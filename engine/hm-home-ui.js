@@ -1,0 +1,11 @@
+// Outfit resolution now handled by HMArt254.
+const hmHub251=hmHub;
+hmHub=function(){hmHub251();app.querySelector('.hmGrid').insertAdjacentHTML('afterbegin','<button onclick="hmPersonalRoom()">リボンの おへや</button>')};
+function hmPersonalRoom(){const n=hmState(),d=n.home.display;hmPage('リボンの おへや',`<div class="hmPersonal">${hmScene('room','ribbon')}${d.includes('lamp')?'<span class="hmLamp" aria-label="星のランプ">✦</span>':''}${d.includes('crown')?'<span class="hmCrown" aria-label="花のティアラ">♕</span>':''}${d.includes('music')?'<span class="hmMusic" aria-label="月のオルゴール">♫</span>':''}</div><p>すきな ドレスと 宝物で おへやを かざろう。</p><div class="hmGrid">${names240.map((name,i)=>`<button aria-pressed="${outfit240()===i}" onclick="hmRoomDress(${i})"><img class="hmDress" src="${sprites240[i]}" alt="">${name}</button>`).join('')}</div><h3>宝物を かざる</h3>${Object.entries(HMKingdomData.shop).map(([id,x])=>`<button ${n.kingdom.owned.includes(id)?'':'disabled'} aria-pressed="${d.includes(id)}" onclick="hmRoomToggle('${id}')">${x.name}：${!n.kingdom.owned.includes(id)?'お店で 交換':d.includes(id)?'かざっている':'かざる'}</button>`).join('')}${d.includes('music')?'<button onclick="hmMusicPlay()">オルゴールを きく</button><button onclick="hmMusicStop()">音を とめる</button>':''}<button onclick="hmShop()">星の お店へ</button><button onclick="roomOpen61()">お城の 家具を ならべる</button>`)}
+function hmRoomDress(i){if(!Number.isInteger(i)||i<0||i>=sprites240.length)return;s.outfit240=i;save();hmPersonalRoom()}
+function hmRoomToggle(id){const n=HMHome.toggle(hmState(),id);if(n){hmSave(n);hmPersonalRoom()}}
+let hmMusicContext=null;
+function hmMusicStop(){if(hmMusicContext){hmMusicContext.close().catch(()=>{});hmMusicContext=null}}
+function hmMusicPlay(){hmMusicStop();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=hmMusicContext=new A();[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,523.25].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05+i*.32;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.62)});}
+const hmPage251=hmPage;hmPage=function(title,body){hmMusicStop();hmPage251(title,body)};
+const hmHome251=home;home=function(){hmMusicStop();hmHome251()};
