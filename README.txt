@@ -213,3 +213,9 @@ v220: approved portrait in quiz feedback, unified quiz colors and responsive lay
 v221: five original SVG navigation medallions; existing button nodes preserved. Browser interaction not verified.
 
 v222: 冒険マップ3地域のSVG背景、主人公画像、星の進捗表示。既存9ステージと解放条件を保持。
+
+v224: library and shop interim UI, original portrait, preserved handlers; no new background illustration.
+
+ v226: narrow-screen text wrapping, focus indicators, reduced motion, migration from v225. No new background art.
+
+v227: 七色の魔法石 第1・2話。物語は任意、進捗はプロフィール別。第3話以降未実装。

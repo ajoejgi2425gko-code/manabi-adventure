@@ -318,8 +318,8 @@ vm.runInContext(`(()=>{let old=s.signs204;partyProgress178=new Set([0,1]);let ke
 
 vm.runInContext(`(()=>{s=freshRecord();resetParty208();partyProgress178.add(0);resetParty208();if(!partyProgress178.has(0))throw Error('same profile');s=freshRecord();resetParty208();if(partyProgress178.size||princessState176!==null)throw Error('profile leak')})()`,context);console.log('PASS v208 party profile isolation');
 
-for(const [f,suffix,first] of [['app.js','',223],['family.js','-profiles',222]]){const src=fs.readFileSync(f,'utf8');const keys=[...src.matchAll(new RegExp("localStorage.getItem\\('manabi-v(\\d+)"+suffix+"'\\)", 'g'))].map(m=>Number(m[1]));assert.deepEqual(keys,Array.from({length:first},(_,i)=>first-i));}console.log('PASS complete ordered migration keys');
-assert.equal((fs.readFileSync('index.html','utf8').match(/まなびアドベンチャー v223/g)||[]).length,2);console.log('PASS version labels');
+for(const [f,suffix,first] of [['app.js','',227],['family.js','-profiles',226]]){const src=fs.readFileSync(f,'utf8');const keys=[...src.matchAll(new RegExp("localStorage.getItem\\('manabi-v(\\d+)"+suffix+"'\\)", 'g'))].map(m=>Number(m[1]));assert.deepEqual(keys,Array.from({length:first},(_,i)=>first-i));}console.log('PASS complete ordered migration keys');
+assert.equal((fs.readFileSync('index.html','utf8').match(/まなびアドベンチャー v227/g)||[]).length,2);console.log('PASS version labels');
 vm.runInContext(`(()=>{s=freshRecord();partyProgress178=new Set([0,1]);signsOpen202();signsPick202(signs202.tasks[0].r[2]);if(!app.innerHTML.includes('1 / 3'))throw Error('sign count');signsNext202();if(!app.innerHTML.includes('1 / 3'))throw Error('sign next count')})()`,context);console.log('PASS sign progress count');
 
 vm.runInContext(`(()=>{s=freshRecord();for(let route of [[0,0,0],[1,1,1]]){taleStep20=0;s.taleDone20=false;taleRender20();for(let i of route)taleChoose20(i);if(taleStep20!==5||!s.taleDone20||!app.innerHTML.includes('もういちど'))throw Error('tale completion')}for(let [step,wrong] of [[1,1],[2,0],[3,1],[4,0]]){taleStep20=step;taleChoose20(wrong);if(taleStep20!==step)throw Error('wrong branch')}})()`,context);console.log('PASS both tale routes and four retry branches');
@@ -345,3 +345,6 @@ for(const k of ['journeyMap()','handsMenu()','school16()','playRoom()','adventur
 for(let i=0;i<3;i++)assert.match(vm.runInContext(`landscape222(${i})`,context),/^<svg.*<\/svg>$/);console.log('PASS three adventure landscapes');
 
 assert.match(vm.runInContext('ribbonRoomArt223()',context),/ribbon.jpg.*ハートミネラルリボンちゃん/);console.log('PASS room portrait');
+for(const kind of ['library','shop'])assert.match(vm.runInContext(`venueGuide224('${kind}')`,context),/ribbon.jpg.*ハートミネラルリボンちゃん/);console.log('PASS venue guide markup');
+
+vm.runInContext(`(()=>{s=freshRecord();storyStart227(1);if(story227!==null)throw Error('locked');storyStart227(0);let p=story227;storyPick227(p.q.opts.findIndex(v=>v!==p.q.c));if(progress227()!==0||!p.hint)throw Error('wrong');storyPick227(p.q.opts.indexOf(p.q.c));if(progress227()!==1)throw Error('reward');storyStart227(1);p=story227;storyPick227(p.q.opts.indexOf(p.q.c));if(progress227()!==2)throw Error('second');storyStart227(0);p=story227;storyPick227(p.q.opts.indexOf(p.q.c));if(progress227()!==2)throw Error('replay');s=freshRecord();if(progress227()!==0)throw Error('profile');console.log('PASS story progression')})()`,context);
