@@ -188,3 +188,7 @@ v206: 未収集の漢字看板を優先出題。全収集後はランダム復�
 v208: 図書館のDOM追記を安全化、プロフィール切替時のお茶会進行を初期化。ブラウザ実機検証未完了。
 
 v209: Service Workerのバージョン別キャッシュ優先、インストール時のHTTPキャッシュ再利用防止。更新は旧タブを閉じて再起動。
+
+ v210: version labels, complete migration key sequence, immediate sign progress count.
+
+v211: 物語入口のイベント保持、ルルの物語の読み上げ停止、分岐回帰テスト。実ブラウザ未検証。
