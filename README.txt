@@ -192,3 +192,24 @@ v209: Service Workerのバージョン別キャッシュ優先、インストー
  v210: version labels, complete migration key sequence, immediate sign progress count.
 
 v211: 物語入口のイベント保持、ルルの物語の読み上げ停止、分岐回帰テスト。実ブラウザ未検証。
+
+ v212: 回答番号の範囲検証、終了後・別教材でのゲーム判定となぞり完了処理の防御。
+
+ v213: 3つの数の計算4形式、図形問題の図と名称を修正。
+
+v213: 文章題のイラスト修正。2000件の生成テスト。
+
+v214: comparison game null-state guards, unbiased ribbon shuffle, 270 comparison tasks and 720 clock positions tested.
+
+v215: contextual reading examples corrected; structural audit of all contextual reading rows.
+
+ v216: 助詞の例文と招待状の宛名を明確化。文章カードの全順列と読解根拠を検証。
+
+v217: 小2算数の選択肢重複・範囲修正。8項目各1000問の生成検証。
+
+v218: supplied protagonist image, home visual refresh, visible character names updated without replacing underlying lesson data. Existing dress-up art is not yet redesigned.
+
+v220: approved portrait in quiz feedback, unified quiz colors and responsive layout. No new character art.
+v221: five original SVG navigation medallions; existing button nodes preserved. Browser interaction not verified.
+
+v222: 冒険マップ3地域のSVG背景、主人公画像、星の進捗表示。既存9ステージと解放条件を保持。
