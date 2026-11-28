@@ -1,1 +1,16 @@
-{"name":"まなびアドベンチャー","short_name":"まなび","start_url":"./","display":"standalone","background_color":"#fff8ef","theme_color":"#7955a8","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "ハートミネラル ～七色の魔法石～",
+  "short_name": "ハートミネラル",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#9b426d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

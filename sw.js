@@ -1,1 +1,25 @@
-const C='manabi-v227';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./app.js','./upgrade.js','./touch.js','./quality.js','./learning.js','./improvements.js','./expansion.js','./family.js','./playworld.js','./storyplay.js','./hands.js','./world16.js','./craft17.js','./polish19.js','./tale20.js','./party21.js','./party22.js','./school25.js','./compare26.js','./reaction27.js','./stroke28.js','./ribbon.jpg','./style.css','./icon.svg','./manifest.webmanifest'].map(url=>new Request(url,{cache:'reload'}))))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('manabi-')&&k!==C).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;if(e.request.mode==='navigate'){const page=await c.match('./index.html');if(page)return page;}return fetch(e.request)}))});
+const scope = self.registration.scope;
+const C = 'manabi-network-first-v1:' + scope;
+const index = new URL('index.html', scope).href;
+self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || !r.url.startsWith(scope)) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(C);
+    try {
+      const response = await fetch(r, {cache:'no-cache'});
+      if (response.ok && response.type === 'basic') {
+        try { await cache.put(r, response.clone());
+          if (r.mode === 'navigate' && [scope,index].includes(new URL(r.url).origin + new URL(r.url).pathname)) await cache.put(index,response.clone());
+        } catch (_) { /* Network response remains usable. */ }
+      }
+      if (response.status < 500) return response;
+      const fallback = await cache.match(r) || (r.mode === 'navigate' ? await cache.match(index) : undefined);
+      return fallback || response;
+    } catch (_) {
+      return await cache.match(r) || (r.mode === 'navigate' ? await cache.match(index) : undefined) || new Response('オフラインです。オンラインで一度アプリを開いてください。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
+});
