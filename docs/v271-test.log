@@ -1,0 +1,163 @@
+TAP version 13
+# adventure unlock, transform, partner, retry, rewards, persistence passed
+# Subtest: tests/adventure.test.cjs
+ok 1 - tests/adventure.test.cjs
+  ---
+  duration_ms: 59.965013
+  type: 'test'
+  ...
+# art registry and scene markup passed
+# Subtest: tests/art259.test.cjs
+ok 2 - tests/art259.test.cjs
+  ---
+  duration_ms: 50.483081
+  type: 'test'
+  ...
+# audio opt-in, replacement, mute passed
+# Subtest: tests/audio.test.cjs
+ok 3 - tests/audio.test.cjs
+  ---
+  duration_ms: 44.367284
+  type: 'test'
+  ...
+# 6 assertions passed
+# Subtest: tests/bouquet.test.cjs
+ok 4 - tests/bouquet.test.cjs
+  ---
+  duration_ms: 34.46172
+  type: 'test'
+  ...
+# campaign tests passed
+# Subtest: tests/campaign.test.cjs
+ok 5 - tests/campaign.test.cjs
+  ---
+  duration_ms: 50.820995
+  type: 'test'
+  ...
+# companion tests passed
+# Subtest: tests/companion.test.cjs
+ok 6 - tests/companion.test.cjs
+  ---
+  duration_ms: 51.02632
+  type: 'test'
+  ...
+# display passed
+# Subtest: tests/display.test.cjs
+ok 7 - tests/display.test.cjs
+  ---
+  duration_ms: 44.550103
+  type: 'test'
+  ...
+# magic stage markup and motion safeguards passed
+# Subtest: tests/effects.test.cjs
+ok 8 - tests/effects.test.cjs
+  ---
+  duration_ms: 42.860965
+  type: 'test'
+  ...
+# exploration tests passed
+# Subtest: tests/exploration.test.cjs
+ok 9 - tests/exploration.test.cjs
+  ---
+  duration_ms: 41.824423
+  type: 'test'
+  ...
+# friend story choice, commit, duplicate and profile guard passed
+# Subtest: tests/friend-story.test.cjs
+ok 10 - tests/friend-story.test.cjs
+  ---
+  duration_ms: 45.793973
+  type: 'test'
+  ...
+# room ownership, toggle, persistence passed
+# Subtest: tests/home.test.cjs
+ok 11 - tests/home.test.cjs
+  ---
+  duration_ms: 41.831136
+  type: 'test'
+  ...
+# keepsakes passed
+# Subtest: tests/keepsakes.test.cjs
+ok 12 - tests/keepsakes.test.cjs
+  ---
+  duration_ms: 41.377012
+  type: 'test'
+  ...
+# kingdom migration, exploration, gifts, friendship events, shop passed
+# Subtest: tests/kingdom.test.cjs
+ok 13 - tests/kingdom.test.cjs
+  ---
+  duration_ms: 35.365013
+  type: 'test'
+  ...
+# letters passed
+# Subtest: tests/letters.test.cjs
+ok 14 - tests/letters.test.cjs
+  ---
+  duration_ms: 49.568968
+  type: 'test'
+  ...
+# life and 35-episode progression passed
+# Subtest: tests/life.test.cjs
+ok 15 - tests/life.test.cjs
+  ---
+  duration_ms: 64.973413
+  type: 'test'
+  ...
+# map routes passed
+# Subtest: tests/map.test.cjs
+ok 16 - tests/map.test.cjs
+  ---
+  duration_ms: 51.95913
+  type: 'test'
+  ...
+# Subtest: tests/mity271.test.cjs
+ok 17 - tests/mity271.test.cjs
+  ---
+  duration_ms: 42.197831
+  type: 'test'
+  ...
+# room guests passed
+# Subtest: tests/room-guests.test.cjs
+ok 18 - tests/room-guests.test.cjs
+  ---
+  duration_ms: 37.874875
+  type: 'test'
+  ...
+# routine passed
+# Subtest: tests/routine.test.cjs
+ok 19 - tests/routine.test.cjs
+  ---
+  duration_ms: 43.84372
+  type: 'test'
+  ...
+# story depth passed
+# Subtest: tests/story-depth.test.cjs
+ok 20 - tests/story-depth.test.cjs
+  ---
+  duration_ms: 41.570583
+  type: 'test'
+  ...
+# 20 episodes and 40 unique choice replies passed
+# Subtest: tests/story268.test.cjs
+ok 21 - tests/story268.test.cjs
+  ---
+  duration_ms: 44.487916
+  type: 'test'
+  ...
+# visits passed
+# Subtest: tests/visits.test.cjs
+ok 22 - tests/visits.test.cjs
+  ---
+  duration_ms: 39.556475
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.452768

@@ -1,5 +1,5 @@
 const HMLife=(()=>{
- const friends=['aqua','flare','flora','luna','stella'],places=['garden','library','room'],actions=['talk','gift','explore','rest'];
+ const friends=['aqua','flare','flora','luna','stella'],places=['garden','library','room'],actions=['talk','gift','explore','rest','wait'];
  const num=(x,max=9999)=>Number.isFinite(x)?Math.max(0,Math.min(max,Math.floor(x))):0;
  const read=r=>({day:Math.max(1,num(r?.day)),slot:num(r?.slot,2),petals:num(r?.petals),stars:num(r?.stars),bonds:Object.fromEntries(friends.map(f=>[f,num(r?.bonds?.[f],20)])),rescued:['c2e4','c3e4','c4e4','c5e4','c6e4','c7e4'].filter(id=>Array.isArray(r?.rescued)&&r.rescued.includes(id)),memories:Array.isArray(r?.memories)?r.memories.filter(x=>typeof x==='string').slice(-40):[]});
  const available=(n,f)=>friends.includes(f)&&n.completed.includes({aqua:'c1e3',flare:'c2e2',flora:'c3e2',luna:'c4e2',stella:'c5e2'}[f]);

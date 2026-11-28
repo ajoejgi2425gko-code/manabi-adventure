@@ -1,15 +1,21 @@
 {
-  "version": 258,
-  "base": 257,
-  "files": {
-    "05_開発進捗管理表.csv": "aded5c409004c30b8e398735a9be0bd9b3bbb26da313f934bc6a52e66d93aa83",
-    "01_素材発注書.md": "7c1de04abc66f29b5f57c5ccfd4cfd7d5a4acaccc66bca49f5c4817c85946acc",
-    "02_統合仕様書.md": "af946d08b190f1da4a4d2a741ca1266b1997fe709ecfa108f34d894e0fd73fb4",
-    "03_素材管理台帳.json": "273fba8e47328a4f3388421a548f7a00664529e4cebf2601c59195c0b6915868",
-    "06_検証結果報告書.md": "6a853d5180d4edf60204679bc36c86d7f17275056d780ee25df9161297bb34ca",
-    "03_素材管理台帳.csv": "4fe89913a1dc2de5a380b79f0111a395e465e37ec69f46b30b2a799b248b0d65",
-    "04_世界観・キャラクター設定.md": "8490daedbaaec0bb919530c50bd67240add53ff92bf739f57958cd1f97acd849",
-    "07_開発変更履歴.md": "6a71da4453d118fefaef5b2853e3b7cc2380e577d8f411fbd029110e067808e8",
-    "00_最初にお読みください.md": "9ee7eeae09b336dc21630b532e35700439e7be43c42d9b24ed10c951d40ec955"
+  "version": 264,
+  "base": 263,
+  "sha256": {
+    "05_開発進捗管理表.csv": "0a618a1f74a57cc9beae78e46b94f4db46c67ddbbf62301d18e383f743a0026d",
+    "01_素材発注書.md": "e2bd2b7838bd97f2ee180c47aa91c46d9b3e58dde605d17e996dbcfed7365a1d",
+    "v259実装変更一覧.md": "8ac1675b45a952ab906ea9ace780adeb2dc30965b77ce3f285b1c7cec9dcbce0",
+    "02_統合仕様書.md": "10c7ae8d52e66df5ed1c3c96576d153b08494b230ab2aa9c764f64c25ba91be8",
+    "v259引き継ぎ.md": "6719d3d4e0c8ccfe5b57e3c1ee25d7c5e78868f269d9f0ce33e192b7fd2c797f",
+    "v259開発残課題.md": "81d12e0d61d624fdb3321c2f0354d82d541816e37633b79e9f9cb23e3384b212",
+    "03_素材管理台帳.json": "8d9af678c04713d086509653e1c027f8a3f7f027fb58753b3c07525d7ae388fd",
+    "v259美術修正依頼.md": "c0dee70023503104012552b188fe49ea56f5a2dfe39811eff087daf38aa3a012",
+    "06_検証結果報告書.md": "6811cc092f5861be38c7a3835fb2653ec13d3f87650c2316706e8e6e103d1c7d",
+    "03_素材管理台帳.csv": "0c1bffb6221e9088f66719e88236e1cacdd52768a2739f2e805c0eb7fd482bdb",
+    "04_世界観・キャラクター設定.md": "b5d0d6103850a5b66090599f83878666d55af44d0575c5934aa75291d477126d",
+    "07_開発変更履歴.md": "0d3181f2b7ecdb5efda2ea6ce98d02c87f32cf2c5d321da1d81817146913038f",
+    "00_最初にお読みください.md": "ae4e799cfacf5fbf80135c1a08ec214dede5a6df26b4eb5cf877522d228d44e7",
+    "v259素材採用結果.md": "84135ccb02e443c4bb8ec1873dc951fc8502aeb8c2c6f1bc71f54c3c101e65bd",
+    "v259品質検証報告.md": "8f7e80e762af18fada3e25dd906230f2a9291b2aae343c908918e25832bc7f7b"
   }
 }
