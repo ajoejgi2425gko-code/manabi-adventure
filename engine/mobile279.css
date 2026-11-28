@@ -1,0 +1,13 @@
+/* v279: bound legacy character stages to their panel, not intrinsic image size. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;min-width:0;margin:0}
+main{width:100%;min-width:0}
+#app,.panel,.hmPanel{min-width:0;max-width:100%}
+#app img{max-width:100%}
+.stage240{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;height:clamp(220px,65vw,420px);min-height:0;overflow:hidden;border-radius:16px}
+.stage240>img,.stage240 .art239 img,.stage240 .portrait230 img{display:block;width:auto;max-width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center}
+.stage240>.art239,.stage240>.portrait230{width:100%;height:100%;min-width:0;display:flex;justify-content:center;align-items:center}
+.friend241 .stage240>img,.activity242 .stage240>img,.companion247 .stage240>img{width:80%;height:85%;max-height:100%;object-fit:contain}
+.hmScene{width:100%;min-width:0;max-width:100%;height:auto;min-height:0}
+.hmScene img{min-width:0;max-height:100%}
+@media(max-width:600px){#app:has(>.hero){display:block}#app>.panel{width:100%}main{padding:8px!important}.panel,.hmPanel{padding:12px;overflow-wrap:anywhere}.stage240{height:clamp(200px,76vw,360px)}.hmScene{aspect-ratio:4/3}.nav230 button{min-width:0;overflow-wrap:anywhere}}
