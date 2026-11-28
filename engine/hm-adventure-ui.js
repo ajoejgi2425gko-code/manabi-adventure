@@ -1,6 +1,6 @@
 let hmAdventureRun=null;
 let hmAdventureEffect='';
-function hmAdventureStage(body,effect){return body.replace('<div class="hmScene"','<div class="hmScene hmMagicStage '+effect+'"').replace('</div>','<span class="hmMagicSpark" aria-hidden="true">✦</span><span class="hmMagicSpark hmMagicSpark2" aria-hidden="true">✧</span><span class="hmMagicRing" aria-hidden="true"></span></div>');}
+function hmAdventureStage(body,effect){return body.replace(/<div class="(hmScene|hmCG259)"/, '<div class="$1 hmMagicStage '+effect+'"').replace('</div>','<span class="hmMagicSpark" aria-hidden="true">✦</span><span class="hmMagicSpark hmMagicSpark2" aria-hidden="true">✧</span><span class="hmMagicRing" aria-hidden="true"></span></div>');}
 
 const hmAdventureNames={heart:'ハートの光',water:'水のしずく',fire:'炎のぬくもり',flower:'花のぬくもり',moon:'月の 夢の光',star:'星の 道しるべ',team:'ふたりの 魔法'};
 const hmAdventureHints={heart:'心を あたためる 魔法',water:'水の 魔法',fire:'火の 魔法',flower:'花の 魔法',moon:'夢を てらす 魔法',star:'星の 道を つくる 魔法',team:'仲間と 力を あわせる 魔法'};
