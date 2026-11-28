@@ -3,270 +3,436 @@
     "id": "art-2961c42b290963fe",
     "path": "assets/art-2961c42b290963fe.webp",
     "role": "リボン変身",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 627,
     "height": 627,
     "sha256": "2961c42b290963fe899fcb2fe970585c43a1f6fbb8c90f40793fa52fcd5bed5f",
     "runtime_reference": false,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-73d5ae88db8fec13",
     "path": "assets/art-73d5ae88db8fec13.webp",
     "role": "ミティ",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 650,
     "height": 710,
     "sha256": "73d5ae88db8fec1368025df55b3e978bfb5d52242d2d852f5f67a75af51efbf2",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-767713cb429aa6ab",
     "path": "assets/art-767713cb429aa6ab.jpg",
     "role": "旧素材・用途要精査",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 768,
     "height": 1024,
     "sha256": "767713cb429aa6ab33949f06d1597b50eb11670ee6945835a7e8912d782cad5a",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-97017aabefde476d",
     "path": "assets/art-97017aabefde476d.webp",
     "role": "月ドレス",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 627,
     "height": 627,
     "sha256": "97017aabefde476db401d013c50c52dce2d827c3177d29f17932e74b20afbc37",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-a34ce84d5428dfae",
     "path": "assets/art-a34ce84d5428dfae.jpg",
     "role": "旧素材・用途要精査",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 1152,
     "height": 1536,
     "sha256": "a34ce84d5428dfae17083527f0266a1667a04ef852c452944d6356704c339c07",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-ce789cfdde43a078",
     "path": "assets/art-ce789cfdde43a078.webp",
     "role": "リボン普段着",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 627,
     "height": 627,
     "sha256": "ce789cfdde43a0785380ec0ae5e2a98351ed55f1bce26ea2dbb0ed79568509f7",
     "runtime_reference": false,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-d89a105ccf65a107",
     "path": "assets/art-d89a105ccf65a107.webp",
     "role": "リボン既存立ち絵",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 637,
     "height": 850,
     "sha256": "d89a105ccf65a107e29e3bae39e819266c812e4515b8339db4104bd94eb00203",
     "runtime_reference": false,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-e09316c4efec9c84",
     "path": "assets/art-e09316c4efec9c84.webp",
     "role": "星ドレス",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 627,
     "height": 627,
     "sha256": "e09316c4efec9c84f4b1efc96af617da8a87066de594f6174b44aa9b3dc49b64",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-f1de612993bda6ed",
     "path": "assets/art-f1de612993bda6ed.jpg",
     "role": "旧素材・用途要精査",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 768,
     "height": 1024,
     "sha256": "f1de612993bda6edd258a3196d9306901ef81fc5727d999f59ef9dad4c3082f2",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "art-f681ffbdc0cfa96e",
     "path": "assets/art-f681ffbdc0cfa96e.jpg",
     "role": "旧素材・用途要精査",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 768,
     "height": 1024,
     "sha256": "f681ffbdc0cfa96ed0b2c0b1a00ed939ca61faf6bf7a8518d4ca7ea9b72d540e",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "magic-library",
     "path": "assets/magic-library.webp",
     "role": "図書館背景",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 1440,
     "height": 810,
     "sha256": "acbce64b852600797092f77aaf3f24c2e8be5f8eb05886930bce817075ea8e6d",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "ribbon-room",
     "path": "assets/ribbon-room.webp",
     "role": "部屋背景",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 1672,
     "height": 941,
     "sha256": "5a293a252e6a06929972918e35645c191e9b83c65ea8ee16af9eb7ed28e56cee",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "royal-garden",
     "path": "assets/royal-garden.webp",
     "role": "庭背景",
-    "status": "既存素材・最終承認未確認",
+    "status": "制作済み",
     "width": 1440,
     "height": 810,
     "sha256": "ea6e99b1367e493f242bf1d97983f46ff912c4db245ea9d076e1237732d1cba7",
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "既存素材・最終承認未確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CH-FLARE",
-    "path": null,
-    "role": "フレア",
-    "status": "未制作・既存背景または名前で代替"
+    "path": "assets/ch-flare.webp",
+    "role": "第2章・交流・友情・冒険",
+    "status": "統合済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "コード接続・実画面未検証",
+    "decision": "採用",
+    "integration": "統合済み",
+    "source": "炎と輝きの魔法少女(1).webp",
+    "source_alpha": [
+      0,
+      254
+    ],
+    "width": 1024,
+    "height": 1536,
+    "sha256": "137000e369c9e68b827c9eeafece1552bc6ffc5fd23fa29392f29b11831c78e9",
+    "runtime_reference": true,
+    "sha256_verified": true
   },
   {
     "id": "CH-FLORA",
-    "path": null,
-    "role": "フローラ",
-    "status": "未制作・既存背景または名前で代替"
+    "path": "assets/ch-flora.webp",
+    "role": "第3章・交流・友情・冒険",
+    "status": "統合済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "コード接続・実画面未検証",
+    "decision": "採用",
+    "integration": "統合済み",
+    "source": "花と緑の魔法姫цәеи(1).webp",
+    "source_alpha": [
+      0,
+      254
+    ],
+    "width": 1024,
+    "height": 1536,
+    "sha256": "ac56186b07944942324ce0c90dbd957a235d90d8bce8eaa80becee47fd166595",
+    "runtime_reference": true,
+    "sha256_verified": true
   },
   {
     "id": "BG-BALL",
-    "path": null,
-    "role": "舞踏会",
-    "status": "未制作・既存背景または名前で代替"
+    "path": "assets/bg-ball.webp",
+    "role": "第2章全5話",
+    "status": "統合済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "コード接続・実画面未検証",
+    "decision": "採用",
+    "integration": "統合済み",
+    "source": "星空煌めく豪華な宮殿舞踏会場(1).webp",
+    "source_alpha": null,
+    "width": 1672,
+    "height": 941,
+    "sha256": "81c5f4374a07226ec966c5d7b30300e8d398c5402537e7ac801204a6d6978714",
+    "runtime_reference": true,
+    "sha256_verified": true
   },
   {
     "id": "BG-FOREST",
-    "path": null,
-    "role": "森",
-    "status": "未制作・既存背景または名前で代替"
+    "path": "assets/bg-forest.webp",
+    "role": "第3章全5話・花時計冒険",
+    "status": "統合済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "コード接続・実画面未検証",
+    "decision": "採用",
+    "integration": "統合済み",
+    "source": "輝くクリスタルの森の小径(1).webp",
+    "source_alpha": null,
+    "width": 1672,
+    "height": 941,
+    "sha256": "e7f66cb8c77073f904de07e8aeff15571ad0cf1d0e41c510f85630d8dc8f4d6d",
+    "runtime_reference": true,
+    "sha256_verified": true
   },
   {
     "id": "EN-SHADOW",
     "path": null,
     "role": "影",
-    "status": "未制作・既存背景または名前で代替"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "FX-HEART",
     "path": null,
     "role": "魔法",
-    "status": "未制作・既存背景または名前で代替"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-C1",
     "path": null,
     "role": "約束",
-    "status": "未制作・既存背景または名前で代替"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-C2",
     "path": null,
     "role": "ダンス",
-    "status": "未制作・既存背景または名前で代替"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-C3",
     "path": null,
     "role": "花冠",
-    "status": "未制作・既存背景または名前で代替"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または名前で代替",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "BG-SHOP",
     "role": "星の店",
-    "status": "未制作・画像未使用",
-    "path": null
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作・画像未使用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-FRIEND-AQUA",
     "role": "水の音楽会",
-    "status": "未制作・画像未使用",
-    "path": null
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作・画像未使用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-FRIEND-FLARE",
     "role": "星のランタン制作",
-    "status": "未制作・画像未使用",
-    "path": null
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作・画像未使用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-FRIEND-FLORA",
     "role": "秘密の花壇",
-    "status": "未制作・画像未使用",
-    "path": null
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作・画像未使用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "ITEM-KINGDOM",
     "role": "宝物5種と交換品3種",
-    "status": "未制作・画像未使用",
-    "path": null
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作・画像未使用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "ROOM-LAMP",
     "path": null,
     "role": "星のランプ",
-    "status": "未制作・文字記号で暫定表示"
+    "status": "発注済み",
+    "previous_status": "未制作・文字記号で暫定表示",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "ROOM-CROWN",
     "path": null,
     "role": "花のティアラ（室内展示）",
-    "status": "未制作・文字記号で暫定表示"
+    "status": "発注済み",
+    "previous_status": "未制作・文字記号で暫定表示",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "ROOM-MUSIC",
     "path": null,
     "role": "月のオルゴール",
-    "status": "未制作・文字記号で暫定表示"
+    "status": "発注済み",
+    "previous_status": "未制作・文字記号で暫定表示",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "BG-ADVENTURE-POND",
     "path": null,
     "role": "涙の泉",
-    "status": "未制作・既存背景または簡易光演出で代用"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または簡易光演出で代用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "FX-TEAM",
     "path": null,
     "role": "共闘魔法",
-    "status": "未制作・既存背景または簡易光演出で代用"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または簡易光演出で代用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CG-ADVENTURE-RESCUE",
     "path": null,
     "role": "精霊の救出",
-    "status": "未制作・既存背景または簡易光演出で代用"
+    "status": "発注済み",
+    "previous_status": "未制作・既存背景または簡易光演出で代用",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
   },
   {
     "id": "CH-RIBBON-MAGIC",
     "path": "assets/ch-ribbon-magic.webp",
     "role": "リボン変身",
-    "status": "統合採用・透過確認",
+    "status": "統合済み",
     "width": 1024,
     "height": 1536,
     "sha256": "5b17861a2a25551e7cfd884527ba9258f7ffc31453c59b1a1adacb17abb861ec",
@@ -277,13 +443,17 @@
       -6
     ],
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "統合採用・透過確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "統合済み"
   },
   {
     "id": "CH-RIBBON-CASUAL",
     "path": "assets/ch-ribbon-casual.webp",
     "role": "リボン日常",
-    "status": "統合採用・透過確認",
+    "status": "統合済み",
     "width": 1024,
     "height": 1536,
     "sha256": "dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8",
@@ -294,13 +464,17 @@
       2
     ],
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "統合採用・透過確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "統合済み"
   },
   {
     "id": "CH-AQUA",
     "path": "assets/ch-aqua.webp",
     "role": "アクア通常",
-    "status": "統合採用・透過確認",
+    "status": "統合済み",
     "width": 1024,
     "height": 1536,
     "sha256": "c9cd63d13b834a7026c67d3b2884112c6ba54c367d7621fe52e8d60c664d97be",
@@ -311,13 +485,17 @@
       -7
     ],
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "統合採用・透過確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "統合済み"
   },
   {
     "id": "CH-RIBBON-CASUAL-POSE",
     "path": "assets/ch-ribbon-casual-pose.webp",
     "role": "リボン別ポーズ",
-    "status": "統合採用・透過確認",
+    "status": "統合済み",
     "width": 1024,
     "height": 1536,
     "sha256": "ff19dd5f1bac8a7c8b30ce1f0b909c70357edb27cce15fd99d464e5303491381",
@@ -328,13 +506,17 @@
       -7
     ],
     "runtime_reference": true,
-    "sha256_verified": true
+    "sha256_verified": true,
+    "previous_status": "統合採用・透過確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "統合済み"
   },
   {
     "id": "CH-AQUA-MAGIC",
     "path": "assets/ch-aqua-magic.webp",
     "role": "アクア魔法",
-    "status": "統合採用・透過確認",
+    "status": "統合済み",
     "width": 1024,
     "height": 1536,
     "sha256": "84774b14b56664de8b7a44fc4eb604ec44f7727921bd56b28f77cdf49010bcd9",
@@ -345,6 +527,203 @@
       12
     ],
     "runtime_reference": true,
+    "sha256_verified": true,
+    "previous_status": "統合採用・透過確認",
+    "verification": "ファイル確認済み・実画面未検証",
+    "decision": "既存判定維持・未確定",
+    "integration": "統合済み"
+  },
+  {
+    "id": "CH-LUNA",
+    "role": "ルーナ",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-STELLA",
+    "role": "ステラ",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-LULU",
+    "role": "ルル",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-NOAH",
+    "role": "ノア",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-NEIGE",
+    "role": "ネージュ",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-VIOLA",
+    "role": "ヴィオラ",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "BG-DREAM",
+    "role": "夢の扉",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "BG-STAR-SEA",
+    "role": "星の海",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-AQUA-EXPRESSION",
+    "role": "アクア表情差分",
+    "status": "発注済み",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-ECLIPSE",
+    "role": "エクリプス",
+    "status": "修正依頼中",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "背景付きCGは別IDで採用。透過立ち絵未納",
+    "decision": "修正依頼",
+    "integration": "未統合"
+  },
+  {
+    "id": "CH-QUEEN",
+    "role": "クリスタル女王",
+    "status": "未発注",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "BG-SHADOW-CASTLE",
+    "role": "影の城",
+    "status": "未発注",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CG-FINALE",
+    "role": "七色の夜明け",
+    "status": "未発注",
+    "path": null,
+    "previous_status": "未制作",
+    "verification": "制作状況未確認。既存発注は再送しない",
+    "decision": "既存判定維持・未確定",
+    "integration": "未統合"
+  },
+  {
+    "id": "CG-FLARE-MAGIC",
+    "path": "assets/cg-flare-magic.webp",
+    "role": "ランタン冒険・成功演出",
+    "status": "統合済み",
+    "decision": "採用",
+    "integration": "統合済み",
+    "verification": "コード接続・実画面未検証",
+    "source": "炎の魔法少女、輝くハート(1).webp",
+    "source_alpha": [
+      154,
+      250
+    ],
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b9d9fb631b6bfa012aec5335b6cce8d4ef27296e1361604f854a7aead9e669ea",
+    "runtime_reference": true,
     "sha256_verified": true
+  },
+  {
+    "id": "CG-FLORA-MAGIC",
+    "path": "assets/cg-flora-magic.webp",
+    "role": "花時計冒険・成功演出",
+    "status": "統合済み",
+    "decision": "採用",
+    "integration": "統合済み",
+    "verification": "コード接続・実画面未検証",
+    "source": "花と光の緑髪プリンセス(1).webp",
+    "source_alpha": [
+      163,
+      250
+    ],
+    "width": 1672,
+    "height": 941,
+    "sha256": "63aa56a39c1562475369f07b77a76a0b1da71f49aa8518cbf5342f88977ee503",
+    "runtime_reference": true,
+    "sha256_verified": true
+  },
+  {
+    "id": "CG-ECLIPSE",
+    "path": "assets/cg-eclipse.webp",
+    "role": "第6・7章エクリプス発言",
+    "status": "統合済み",
+    "decision": "採用",
+    "integration": "統合済み",
+    "verification": "コード接続・実画面未検証",
+    "source": "紫の魔法姫と輝く幻惑の orb(1).webp",
+    "source_alpha": null,
+    "width": 1024,
+    "height": 1536,
+    "sha256": "96165ccd67bd5d883fdab246b305aaae48dbdab2c0cf000cba602f4f382f4d25",
+    "runtime_reference": true,
+    "sha256_verified": true
+  },
+  {
+    "id": "REF-ART-259",
+    "role": "魔法少女図鑑",
+    "source": "ハートミネラル魔法少女図鑑(1).webp",
+    "status": "制作済み",
+    "decision": "採用（設定資料のみ）",
+    "integration": "未統合",
+    "verification": "ゲーム素材として切り出さない"
   }
 ]

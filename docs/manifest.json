@@ -1,0 +1,15 @@
+{
+  "version": 258,
+  "base": 257,
+  "files": {
+    "05_開発進捗管理表.csv": "aded5c409004c30b8e398735a9be0bd9b3bbb26da313f934bc6a52e66d93aa83",
+    "01_素材発注書.md": "7c1de04abc66f29b5f57c5ccfd4cfd7d5a4acaccc66bca49f5c4817c85946acc",
+    "02_統合仕様書.md": "af946d08b190f1da4a4d2a741ca1266b1997fe709ecfa108f34d894e0fd73fb4",
+    "03_素材管理台帳.json": "273fba8e47328a4f3388421a548f7a00664529e4cebf2601c59195c0b6915868",
+    "06_検証結果報告書.md": "6a853d5180d4edf60204679bc36c86d7f17275056d780ee25df9161297bb34ca",
+    "03_素材管理台帳.csv": "4fe89913a1dc2de5a380b79f0111a395e465e37ec69f46b30b2a799b248b0d65",
+    "04_世界観・キャラクター設定.md": "8490daedbaaec0bb919530c50bd67240add53ff92bf739f57958cd1f97acd849",
+    "07_開発変更履歴.md": "6a71da4453d118fefaef5b2853e3b7cc2380e577d8f411fbd029110e067808e8",
+    "00_最初にお読みください.md": "9ee7eeae09b336dc21630b532e35700439e7be43c42d9b24ed10c951d40ec955"
+  }
+}
