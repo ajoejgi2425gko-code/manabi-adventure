@@ -1398,7 +1398,7 @@ const story238base=storyRender227;storyRender227=function(){story238base();let p
 const start238base=storyStart227;storyStart227=function(i){if(!Number.isInteger(i)||i<0||i>=chapters227.length||i>progress227())return;finishPartial();start238base(i);window.scrollTo(0,0);};
 const nav238base=nav230;nav230=function(active){return nav238base(active).replace('<nav ','<nav data-nav238="true" ');};
 
-const ribbon239='assets/ch-ribbon-magic.webp';const mity239='assets/mity-happy.webp';
+const ribbon239='assets/ch-ribbon-magic.webp';const mity239='assets/mity-normal.webp';
 
 art230=function(){return `<div class="portrait230 art239"><img src="${ribbon239}" alt="リボンちゃん"></div>`};outfitArt=art230;ribbonRoomArt223=art230;
 playRoom=function(){finishPartial();app.innerHTML=`<section class="panel closet239"><h2>リボンの クローゼット</h2>${art230()}<h3>ハートの 変身衣装</h3><p>いまは この衣装で ぼうけんできるよ。</p><button onclick="home()">ホームへ</button>${nav230('きせかえ')}</section>`};

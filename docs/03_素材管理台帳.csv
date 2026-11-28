@@ -1,72 +1,121 @@
-﻿decision,height,id,integration,mode,offset,path,previous_record,previous_status,role,runtime_reference,sha256,sha256_verified,source,source_alpha,status,use,verification,width
-既存判定維持・未確定,627,art-2961c42b290963fe,未統合,,,assets/art-2961c42b290963fe.webp,,既存素材・最終承認未確認,リボン変身,False,2961c42b290963fe899fcb2fe970585c43a1f6fbb8c90f40793fa52fcd5bed5f,True,,,制作済み,,ファイル確認済み・実画面未検証,627
-旧ミティ・退役、原本保持,710,art-73d5ae88db8fec13,未参照,,,assets/art-73d5ae88db8fec13.webp,,既存素材・最終承認未確認,ミティ,False,73d5ae88db8fec1368025df55b3e978bfb5d52242d2d852f5f67a75af51efbf2,True,,,制作済み,,ファイル確認済み・実画面未検証,650
-既存判定維持・未確定,1024,art-767713cb429aa6ab,未統合,,,assets/art-767713cb429aa6ab.jpg,,既存素材・最終承認未確認,旧素材・用途要精査,True,767713cb429aa6ab33949f06d1597b50eb11670ee6945835a7e8912d782cad5a,True,,,制作済み,,ファイル確認済み・実画面未検証,768
-既存判定維持・未確定,627,art-97017aabefde476d,未統合,,,assets/art-97017aabefde476d.webp,,既存素材・最終承認未確認,月ドレス,True,97017aabefde476db401d013c50c52dce2d827c3177d29f17932e74b20afbc37,True,,,制作済み,,ファイル確認済み・実画面未検証,627
-既存判定維持・未確定,1536,art-a34ce84d5428dfae,未統合,,,assets/art-a34ce84d5428dfae.jpg,,既存素材・最終承認未確認,旧素材・用途要精査,True,a34ce84d5428dfae17083527f0266a1667a04ef852c452944d6356704c339c07,True,,,制作済み,,ファイル確認済み・実画面未検証,1152
-既存判定維持・未確定,627,art-ce789cfdde43a078,未統合,,,assets/art-ce789cfdde43a078.webp,,既存素材・最終承認未確認,リボン普段着,False,ce789cfdde43a0785380ec0ae5e2a98351ed55f1bce26ea2dbb0ed79568509f7,True,,,制作済み,,ファイル確認済み・実画面未検証,627
-既存判定維持・未確定,850,art-d89a105ccf65a107,未統合,,,assets/art-d89a105ccf65a107.webp,,既存素材・最終承認未確認,リボン既存立ち絵,False,d89a105ccf65a107e29e3bae39e819266c812e4515b8339db4104bd94eb00203,True,,,制作済み,,ファイル確認済み・実画面未検証,637
-既存判定維持・未確定,627,art-e09316c4efec9c84,未統合,,,assets/art-e09316c4efec9c84.webp,,既存素材・最終承認未確認,星ドレス,True,e09316c4efec9c84f4b1efc96af617da8a87066de594f6174b44aa9b3dc49b64,True,,,制作済み,,ファイル確認済み・実画面未検証,627
-既存判定維持・未確定,1024,art-f1de612993bda6ed,未統合,,,assets/art-f1de612993bda6ed.jpg,,既存素材・最終承認未確認,旧素材・用途要精査,True,f1de612993bda6edd258a3196d9306901ef81fc5727d999f59ef9dad4c3082f2,True,,,制作済み,,ファイル確認済み・実画面未検証,768
-既存判定維持・未確定,1024,art-f681ffbdc0cfa96e,未統合,,,assets/art-f681ffbdc0cfa96e.jpg,,既存素材・最終承認未確認,旧素材・用途要精査,True,f681ffbdc0cfa96ed0b2c0b1a00ed939ca61faf6bf7a8518d4ca7ea9b72d540e,True,,,制作済み,,ファイル確認済み・実画面未検証,768
-既存判定維持・未確定,810,magic-library,未統合,,,assets/magic-library.webp,,既存素材・最終承認未確認,図書館背景,True,acbce64b852600797092f77aaf3f24c2e8be5f8eb05886930bce817075ea8e6d,True,,,制作済み,,ファイル確認済み・実画面未検証,1440
-既存判定維持・未確定,941,ribbon-room,未統合,,,assets/ribbon-room.webp,,既存素材・最終承認未確認,部屋背景,True,5a293a252e6a06929972918e35645c191e9b83c65ea8ee16af9eb7ed28e56cee,True,,,制作済み,,ファイル確認済み・実画面未検証,1672
-既存判定維持・未確定,810,royal-garden,未統合,,,assets/royal-garden.webp,,既存素材・最終承認未確認,庭背景,True,ea6e99b1367e493f242bf1d97983f46ff912c4db245ea9d076e1237732d1cba7,True,,,制作済み,,ファイル確認済み・実画面未検証,1440
-採用,1536,CH-FLARE,統合済み,,,assets/ch-flare.webp,,未制作・既存背景または名前で代替,第2章・交流・友情・冒険,True,137000e369c9e68b827c9eeafece1552bc6ffc5fd23fa29392f29b11831c78e9,True,炎と輝きの魔法少女(1).webp,"[0, 254]",統合済み,,コード接続・実画面未検証,1024
-採用,1536,CH-FLORA,統合済み,,,assets/ch-flora.webp,,未制作・既存背景または名前で代替,第3章・交流・友情・冒険,True,ac56186b07944942324ce0c90dbd957a235d90d8bce8eaa80becee47fd166595,True,花と緑の魔法姫цәеи(1).webp,"[0, 254]",統合済み,,コード接続・実画面未検証,1024
-採用,941,BG-BALL,統合済み,,,assets/bg-ball.webp,,未制作・既存背景または名前で代替,第2章全5話,True,81c5f4374a07226ec966c5d7b30300e8d398c5402537e7ac801204a6d6978714,True,星空煌めく豪華な宮殿舞踏会場(1).webp,,統合済み,,コード接続・実画面未検証,1672
-採用,941,BG-FOREST,統合済み,,,assets/bg-forest.webp,,未制作・既存背景または名前で代替,第3章全5話・花時計冒険,True,e7f66cb8c77073f904de07e8aeff15571ad0cf1d0e41c510f85630d8dc8f4d6d,True,輝くクリスタルの森の小径(1).webp,,統合済み,,コード接続・実画面未検証,1672
-既存判定維持・未確定,,EN-SHADOW,未統合,,,,,未制作・既存背景または名前で代替,影,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,FX-HEART,未統合,,,,,未制作・既存背景または名前で代替,魔法,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-C1,未統合,,,,,未制作・既存背景または名前で代替,約束,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-C2,未統合,,,,,未制作・既存背景または名前で代替,ダンス,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-C3,未統合,,,,,未制作・既存背景または名前で代替,花冠,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,BG-SHOP,未統合,,,,,未制作・画像未使用,星の店,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-FRIEND-AQUA,未統合,,,,,未制作・画像未使用,水の音楽会,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-FRIEND-FLARE,未統合,,,,,未制作・画像未使用,星のランタン制作,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-FRIEND-FLORA,未統合,,,,,未制作・画像未使用,秘密の花壇,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,ITEM-KINGDOM,未統合,,,,,未制作・画像未使用,宝物5種と交換品3種,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,ROOM-LAMP,未統合,,,,,未制作・文字記号で暫定表示,星のランプ,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,ROOM-CROWN,未統合,,,,,未制作・文字記号で暫定表示,花のティアラ（室内展示）,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,ROOM-MUSIC,未統合,,,,,未制作・文字記号で暫定表示,月のオルゴール,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,BG-ADVENTURE-POND,未統合,,,,,未制作・既存背景または簡易光演出で代用,涙の泉,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,FX-TEAM,未統合,,,,,未制作・既存背景または簡易光演出で代用,共闘魔法,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-ADVENTURE-RESCUE,未統合,,,,,未制作・既存背景または簡易光演出で代用,精霊の救出,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,1536,CH-RIBBON-MAGIC,統合済み,,"[7, -6]",assets/ch-ribbon-magic.webp,,統合採用・透過確認,リボン変身,True,5b17861a2a25551e7cfd884527ba9258f7ffc31453c59b1a1adacb17abb861ec,True,きらめくハートの魔法少女 Ribbon-chan-1.webp,,統合済み,変身・共闘・衣装,ファイル確認済み・実画面未検証,1024
-既存判定維持・未確定,1536,CH-RIBBON-CASUAL,統合済み,,"[-15, 2]",assets/ch-ribbon-casual.webp,,統合採用・透過確認,リボン日常,True,dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8,True,ハートいっぱいのリボンちゃん-2.webp,,統合済み,ホーム・衣装・会話,ファイル確認済み・実画面未検証,1024
-既存判定維持・未確定,1536,CH-AQUA,統合済み,,"[11, -7]",assets/ch-aqua.webp,,統合採用・透過確認,アクア通常,True,c9cd63d13b834a7026c67d3b2884112c6ba54c367d7621fe52e8d60c664d97be,True,水晶煌めくアクアマジカルガール-3.webp,,統合済み,第1章・交流,ファイル確認済み・実画面未検証,1024
-既存判定維持・未確定,1536,CH-RIBBON-CASUAL-POSE,統合済み,,"[-6, -7]",assets/ch-ribbon-casual-pose.webp,,統合採用・透過確認,リボン別ポーズ,True,ff19dd5f1bac8a7c8b30ce1f0b909c70357edb27cce15fd99d464e5303491381,True,ハートリボンの金髪フリルドレス少女-2.webp,,統合済み,第1章約束,ファイル確認済み・実画面未検証,1024
-既存判定維持・未確定,1536,CH-AQUA-MAGIC,統合済み,,"[7, 12]",assets/ch-aqua-magic.webp,,統合採用・透過確認,アクア魔法,True,84774b14b56664de8b7a44fc4eb604ec44f7727921bd56b28f77cdf49010bcd9,True,水晶水滴の魔法少女-3.webp,,統合済み,共闘・冒険,ファイル確認済み・実画面未検証,1024
-既存判定維持・未確定,,CH-LUNA,未統合,,,,,未制作,ルーナ,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-STELLA,未統合,,,,,未制作,ステラ,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-LULU,未統合,,,,,未制作,ルル,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-NOAH,未統合,,,,,未制作,ノア,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-NEIGE,未統合,,,,,未制作,ネージュ,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-VIOLA,未統合,,,,,未制作,ヴィオラ,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,BG-DREAM,未統合,,,,,未制作,夢の扉,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,BG-STAR-SEA,未統合,,,,,未制作,星の海,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-AQUA-EXPRESSION,未統合,,,,,未制作,アクア表情差分,,,,,,発注済み,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CH-QUEEN,未統合,,,,,未制作,クリスタル女王,,,,,,未発注,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,BG-SHADOW-CASTLE,未統合,,,,,未制作,影の城,,,,,,未発注,,制作状況未確認。既存発注は再送しない,
-既存判定維持・未確定,,CG-FINALE,未統合,,,,,未制作,七色の夜明け,,,,,,未発注,,制作状況未確認。既存発注は再送しない,
-採用,1024,CG-FLARE-MAGIC,統合済み,,,assets/cg-flare-magic.webp,,,ランタン冒険・成功演出,True,b9d9fb631b6bfa012aec5335b6cce8d4ef27296e1361604f854a7aead9e669ea,True,炎の魔法少女、輝くハート(1).webp,"[154, 250]",統合済み,,コード接続・実画面未検証,1536
-採用,941,CG-FLORA-MAGIC,統合済み,,,assets/cg-flora-magic.webp,,,花時計冒険・成功演出,True,63aa56a39c1562475369f07b77a76a0b1da71f49aa8518cbf5342f88977ee503,True,花と光の緑髪プリンセス(1).webp,"[163, 250]",統合済み,,コード接続・実画面未検証,1672
-採用,1536,CG-ECLIPSE,統合済み,,,assets/cg-eclipse.webp,,,第6・7章エクリプス発言,True,96165ccd67bd5d883fdab246b305aaae48dbdab2c0cf000cba602f4f382f4d25,True,紫の魔法姫と輝く幻惑の orb(1).webp,,統合済み,,コード接続・実画面未検証,1024
-採用（設定資料のみ）,,REF-ART-259,未統合,,,,,,魔法少女図鑑,,,,ハートミネラル魔法少女図鑑(1).webp,,制作済み,,ゲーム素材として切り出さない,
-P0 発注書作成済み・送付未確認,1024,CH-MITY-R2,未統合,,,,,新規刷新案件,ミティ全面刷新3案,,,,,,未発注,,,1024
-採用,1536,CH-FLARE-SMILE,統合済み（コード接続）,RGBA,,assets/ch-flare-smile.webp,,,ウインク差分、成功・交流用,True,ed40f7fae547667dcecd9123ed31f0635105d9478d14709c8e7b4055060a949c,True,きらめくハートの魔法姫(1).webp,,採用,,,1024
-採用,1536,CH-FLARE-NORMAL,統合済み（コード接続）,RGBA,,assets/ch-flare-normal.webp,,,両目開き通常、会話用,True,13b9a071a9edbda9adc404f70399848ce751604e82124bfa677319d051e17f52,True,ハート輝くマゼンタ姫アイドル(1).webp,,採用,,,1024
-採用,1536,CH-ECLIPSE,統合済み（コード接続）,RGBA,,assets/ch-eclipse.webp,"{'id': 'CH-ECLIPSE', 'role': 'エクリプス', 'status': '修正依頼中', 'path': None, 'previous_status': '未制作', 'verification': '背景付きCGは別IDで採用。透過立ち絵未納', 'decision': '修正依頼', 'integration': '未統合'}",,既存CGと整合する紫黒衣装、会話用,True,e839fe52fca58111d41aa9efb988b54743d345d6ef74223994c742c7062330f2,True,紫水晶の煌めく月影女王(1).webp,,採用,,,1024
-修正依頼,1536,CAND-ICE,未統合,RGB,,,,,RGB黒背景、人物ID未確定,False,386815f608d38746d0010e8d67206058a4f6ceb105cb923009c60a5b1e0bc12a,,氷の魔法アイドルプリンセス(1).webp,,修正依頼,,,1024
-修正依頼,1536,CAND-MINT,未統合,RGB,,,,,RGB黒背景、既存フローラと衣装差,False,2d226ea3b498f33b722870174dc1d8c0c81ade46fbe63021f57ff9ea6f380ce6,,ミントグリーンの花咲く魔法姫(1).webp,,修正依頼,,,1024
-修正依頼,1536,CAND-STAR,未統合,RGB,,,,,RGB黒背景、ステラ候補だがID未確定,False,b778a368a7bdcb9910812b917f981f873d17e8a246df9958a55fa10a7429d0ce,,星屑きらめく魔法少女(1).webp,,修正依頼,,,1024
-不採用（今回）,1536,CAND-PINK,未統合,RGBA,,,,,リボン候補、既存承認絵との差異,False,7ae42a8a40d0c0b1191c210e8df4ae49060a5b63c457ee75aaff537719a96a7c,,きらめくピンクの魔法姫(1).webp,,不採用（今回）,,,1024
-不採用（今回）,1536,CAND-PURPLE,未統合,RGBA,,,,,ルーナ／ヴィオラの識別未確定,False,1497343ff22bbd97828e6bdc8ade0e287b9e055d658ee480a83b8f9a40600a0c,,紫の魔法少女、輝くハートドレス(1).webp,,不採用（今回）,,,1024
-不採用（今回）,1536,CAND-GOLD,未統合,RGBA,,,,,ステラ候補、星属性の識別不足,False,86f3c23b2bbc8c58ad1e5ae40ada6491a02a0b8a08d99f9eb34af5e60a5ff189,,きらめくハートの魔法少女(3).webp,,不採用（今回）,,,1024
-不採用（今回）,1536,CAND-BLUE,未統合,RGBA,,,,,アクア候補、既存承認絵との差異,False,5a042c5bcf90d18badfaf73ea6d8b18776b7502457b1b961b933fea4c7c702af,,煌めく青髪の魔法少女プリンセス(1).webp,,不採用（今回）,,,1024
-採用,1536,CH-FLORA-NORMAL,統合済み（コード接続）,RGBA,,assets/ch-flora-normal.webp,,,花冠と緑金衣装、通常会話用,True,6e2a5110dcf022e1664e303acb64cee0377c005de5c94a5f25f763d392001421,True,花咲く緑髪の魔法少女(1).webp,,採用,,,1024
-ユーザー承認デザイン,1254,mity-worried,コード参照済み,,,assets/mity-worried.webp,,,ミティ・困り,True,b1b08332765c8b5529240102a07460be647a1854d1184ee4bed489581cfcef0d,True,星飾りのふわふわ妖精💕(1).webp,,採用,,ファイル検証済み,1254
-ユーザー承認デザイン,1254,mity-sad,コード参照済み,,,assets/mity-sad.webp,,,ミティ・涙,True,cc767a47f5cbcc74ee5de03015ccd469eff32ef4bfbe1626dd03a0c29f44e86f,True,涙する星冠の羽根付きフェアリーキャット(1).webp,,採用,,ファイル検証済み,1254
-ユーザー承認デザイン,1254,mity-surprised,コード参照済み,,,assets/mity-surprised.webp,,,ミティ・驚き,True,9730c4ec6243d0a82398eb39df523ef3b3d2d5c1190b1577bdb93e202618a1b2,True,きらめく魔法の妖精マスコット(1).webp,,採用,,ファイル検証済み,1254
-ユーザー承認デザイン,1254,mity-happy,コード参照済み,,,assets/mity-happy.webp,,,ミティ・喜び／暫定通常,True,0875772b1f7fbd98f4cb20215915b9c2dd04d447bebe9065f21bb0b531f311ec,True,きらめく妖精猫の祝福ポーズ(1).webp,,採用,,ファイル検証済み,1254
-統合部採用,1024,bg-castle-night,コード参照済み,,,assets/bg-castle-night.webp,,,夜の城庭園,True,181d455347d471528112b8a3319ad29c9b4c3b076f29aaee27f3ecbfde013e65,True,星降る魔法の城庭園(1).webp,,採用,,ファイル検証済み,1536
+﻿id,path,role,status,width,height,sha256,runtime_reference,sha256_verified,previous_status,verification,decision,integration,source,source_alpha,use,offset,mode,previous_record
+art-2961c42b290963fe,assets/art-2961c42b290963fe.webp,リボン変身,制作済み,627,627,2961c42b290963fe899fcb2fe970585c43a1f6fbb8c90f40793fa52fcd5bed5f,False,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-73d5ae88db8fec13,assets/art-73d5ae88db8fec13.webp,ミティ,制作済み,650,710,73d5ae88db8fec1368025df55b3e978bfb5d52242d2d852f5f67a75af51efbf2,False,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,旧ミティ・退役、原本保持,未参照,,,,,,
+art-767713cb429aa6ab,assets/art-767713cb429aa6ab.jpg,旧素材・用途要精査,制作済み,768,1024,767713cb429aa6ab33949f06d1597b50eb11670ee6945835a7e8912d782cad5a,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-97017aabefde476d,assets/art-97017aabefde476d.webp,月ドレス,制作済み,627,627,97017aabefde476db401d013c50c52dce2d827c3177d29f17932e74b20afbc37,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-a34ce84d5428dfae,assets/art-a34ce84d5428dfae.jpg,旧素材・用途要精査,制作済み,1152,1536,a34ce84d5428dfae17083527f0266a1667a04ef852c452944d6356704c339c07,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-ce789cfdde43a078,assets/art-ce789cfdde43a078.webp,リボン普段着,制作済み,627,627,ce789cfdde43a0785380ec0ae5e2a98351ed55f1bce26ea2dbb0ed79568509f7,False,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-d89a105ccf65a107,assets/art-d89a105ccf65a107.webp,リボン既存立ち絵,制作済み,637,850,d89a105ccf65a107e29e3bae39e819266c812e4515b8339db4104bd94eb00203,False,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-e09316c4efec9c84,assets/art-e09316c4efec9c84.webp,星ドレス,制作済み,627,627,e09316c4efec9c84f4b1efc96af617da8a87066de594f6174b44aa9b3dc49b64,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-f1de612993bda6ed,assets/art-f1de612993bda6ed.jpg,旧素材・用途要精査,制作済み,768,1024,f1de612993bda6edd258a3196d9306901ef81fc5727d999f59ef9dad4c3082f2,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+art-f681ffbdc0cfa96e,assets/art-f681ffbdc0cfa96e.jpg,旧素材・用途要精査,制作済み,768,1024,f681ffbdc0cfa96ed0b2c0b1a00ed939ca61faf6bf7a8518d4ca7ea9b72d540e,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+magic-library,assets/magic-library.webp,図書館背景,制作済み,1440,810,acbce64b852600797092f77aaf3f24c2e8be5f8eb05886930bce817075ea8e6d,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+ribbon-room,assets/ribbon-room.webp,部屋背景,制作済み,1672,941,5a293a252e6a06929972918e35645c191e9b83c65ea8ee16af9eb7ed28e56cee,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+royal-garden,assets/royal-garden.webp,庭背景,制作済み,1440,810,ea6e99b1367e493f242bf1d97983f46ff912c4db245ea9d076e1237732d1cba7,True,True,既存素材・最終承認未確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,未統合,,,,,,
+CH-FLARE,assets/ch-flare.webp,第2章・交流・友情・冒険,統合済み,1024,1536,137000e369c9e68b827c9eeafece1552bc6ffc5fd23fa29392f29b11831c78e9,True,True,未制作・既存背景または名前で代替,コード接続・実画面未検証,採用,統合済み,炎と輝きの魔法少女(1).webp,"[0, 254]",,,,
+CH-FLORA,assets/ch-flora.webp,第3章・交流・友情・冒険,統合済み,1024,1536,ac56186b07944942324ce0c90dbd957a235d90d8bce8eaa80becee47fd166595,True,True,未制作・既存背景または名前で代替,コード接続・実画面未検証,採用,統合済み,花と緑の魔法姫цәеи(1).webp,"[0, 254]",,,,
+BG-BALL,assets/bg-ball.webp,第2章全5話,統合済み,1672,941,81c5f4374a07226ec966c5d7b30300e8d398c5402537e7ac801204a6d6978714,True,True,未制作・既存背景または名前で代替,コード接続・実画面未検証,採用,統合済み,星空煌めく豪華な宮殿舞踏会場(1).webp,,,,,
+BG-FOREST,assets/bg-forest.webp,第3章全5話・花時計冒険,統合済み,1672,941,e7f66cb8c77073f904de07e8aeff15571ad0cf1d0e41c510f85630d8dc8f4d6d,True,True,未制作・既存背景または名前で代替,コード接続・実画面未検証,採用,統合済み,輝くクリスタルの森の小径(1).webp,,,,,
+EN-SHADOW,,影,発注済み,,,,,,未制作・既存背景または名前で代替,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+FX-HEART,,魔法,発注済み,,,,,,未制作・既存背景または名前で代替,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-C1,,約束,発注済み,,,,,,未制作・既存背景または名前で代替,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-C2,,ダンス,発注済み,,,,,,未制作・既存背景または名前で代替,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-C3,,花冠,発注済み,,,,,,未制作・既存背景または名前で代替,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+BG-SHOP,,星の店,発注済み,,,,,,未制作・画像未使用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-FRIEND-AQUA,,水の音楽会,発注済み,,,,,,未制作・画像未使用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-FRIEND-FLARE,,星のランタン制作,発注済み,,,,,,未制作・画像未使用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-FRIEND-FLORA,,秘密の花壇,発注済み,,,,,,未制作・画像未使用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+ITEM-KINGDOM,,宝物5種と交換品3種,発注済み,,,,,,未制作・画像未使用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+ROOM-LAMP,,星のランプ,発注済み,,,,,,未制作・文字記号で暫定表示,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+ROOM-CROWN,,花のティアラ（室内展示）,発注済み,,,,,,未制作・文字記号で暫定表示,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+ROOM-MUSIC,,月のオルゴール,発注済み,,,,,,未制作・文字記号で暫定表示,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+BG-ADVENTURE-POND,,涙の泉,発注済み,,,,,,未制作・既存背景または簡易光演出で代用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+FX-TEAM,,共闘魔法,発注済み,,,,,,未制作・既存背景または簡易光演出で代用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-ADVENTURE-RESCUE,,精霊の救出,発注済み,,,,,,未制作・既存背景または簡易光演出で代用,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-RIBBON-MAGIC,assets/ch-ribbon-magic.webp,リボン変身,統合済み,1024,1536,5b17861a2a25551e7cfd884527ba9258f7ffc31453c59b1a1adacb17abb861ec,True,True,統合採用・透過確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,統合済み,きらめくハートの魔法少女 Ribbon-chan-1.webp,,変身・共闘・衣装,"[7, -6]",,
+CH-RIBBON-CASUAL,assets/ch-ribbon-casual.webp,リボン日常,統合済み,1024,1536,dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8,True,True,統合採用・透過確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,統合済み,ハートいっぱいのリボンちゃん-2.webp,,ホーム・衣装・会話,"[-15, 2]",,
+CH-AQUA,assets/ch-aqua.webp,アクア通常,統合済み,1024,1536,c9cd63d13b834a7026c67d3b2884112c6ba54c367d7621fe52e8d60c664d97be,True,True,統合採用・透過確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,統合済み,水晶煌めくアクアマジカルガール-3.webp,,第1章・交流,"[11, -7]",,
+CH-RIBBON-CASUAL-POSE,assets/ch-ribbon-casual-pose.webp,リボン別ポーズ,統合済み,1024,1536,ff19dd5f1bac8a7c8b30ce1f0b909c70357edb27cce15fd99d464e5303491381,True,True,統合採用・透過確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,統合済み,ハートリボンの金髪フリルドレス少女-2.webp,,第1章約束,"[-6, -7]",,
+CH-AQUA-MAGIC,assets/ch-aqua-magic.webp,アクア魔法,統合済み,1024,1536,84774b14b56664de8b7a44fc4eb604ec44f7727921bd56b28f77cdf49010bcd9,True,True,統合採用・透過確認,ファイル確認済み・実画面未検証,既存判定維持・未確定,統合済み,水晶水滴の魔法少女-3.webp,,共闘・冒険,"[7, 12]",,
+CH-LUNA,,ルーナ,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-STELLA,,ステラ,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-LULU,,ルル,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-NOAH,,ノア,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-NEIGE,,ネージュ,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-VIOLA,,ヴィオラ,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+BG-DREAM,,夢の扉,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+BG-STAR-SEA,,星の海,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-AQUA-EXPRESSION,,アクア表情差分,発注済み,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CH-QUEEN,,クリスタル女王,未発注,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+BG-SHADOW-CASTLE,,影の城,未発注,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-FINALE,,七色の夜明け,未発注,,,,,,未制作,制作状況未確認。既存発注は再送しない,既存判定維持・未確定,未統合,,,,,,
+CG-FLARE-MAGIC,assets/cg-flare-magic.webp,ランタン冒険・成功演出,統合済み,1536,1024,b9d9fb631b6bfa012aec5335b6cce8d4ef27296e1361604f854a7aead9e669ea,True,True,,コード接続・実画面未検証,採用,統合済み,炎の魔法少女、輝くハート(1).webp,"[154, 250]",,,,
+CG-FLORA-MAGIC,assets/cg-flora-magic.webp,花時計冒険・成功演出,統合済み,1672,941,63aa56a39c1562475369f07b77a76a0b1da71f49aa8518cbf5342f88977ee503,True,True,,コード接続・実画面未検証,採用,統合済み,花と光の緑髪プリンセス(1).webp,"[163, 250]",,,,
+CG-ECLIPSE,assets/cg-eclipse.webp,第6・7章エクリプス発言,統合済み,1024,1536,96165ccd67bd5d883fdab246b305aaae48dbdab2c0cf000cba602f4f382f4d25,True,True,,コード接続・実画面未検証,採用,統合済み,紫の魔法姫と輝く幻惑の orb(1).webp,,,,,
+REF-ART-259,,魔法少女図鑑,制作済み,,,,,,,ゲーム素材として切り出さない,採用（設定資料のみ）,未統合,ハートミネラル魔法少女図鑑(1).webp,,,,,
+CH-MITY-R2,,ミティ全面刷新3案,未発注,1024,1024,,,,新規刷新案件,,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-FLARE-SMILE,assets/ch-flare-smile.webp,ウインク差分、成功・交流用,採用,1024,1536,ed40f7fae547667dcecd9123ed31f0635105d9478d14709c8e7b4055060a949c,True,True,,,採用,統合済み（コード接続）,きらめくハートの魔法姫(1).webp,,,,RGBA,
+CH-FLARE-NORMAL,assets/ch-flare-normal.webp,両目開き通常、会話用,採用,1024,1536,13b9a071a9edbda9adc404f70399848ce751604e82124bfa677319d051e17f52,True,True,,,採用,統合済み（コード接続）,ハート輝くマゼンタ姫アイドル(1).webp,,,,RGBA,
+CH-ECLIPSE,assets/ch-eclipse.webp,既存CGと整合する紫黒衣装、会話用,採用,1024,1536,e839fe52fca58111d41aa9efb988b54743d345d6ef74223994c742c7062330f2,True,True,,,採用,統合済み（コード接続）,紫水晶の煌めく月影女王(1).webp,,,,RGBA,"{'id': 'CH-ECLIPSE', 'role': 'エクリプス', 'status': '修正依頼中', 'path': None, 'previous_status': '未制作', 'verification': '背景付きCGは別IDで採用。透過立ち絵未納', 'decision': '修正依頼', 'integration': '未統合'}"
+CAND-ICE,,RGB黒背景、人物ID未確定,修正依頼,1024,1536,386815f608d38746d0010e8d67206058a4f6ceb105cb923009c60a5b1e0bc12a,False,,,,修正依頼,未統合,氷の魔法アイドルプリンセス(1).webp,,,,RGB,
+CAND-MINT,,RGB黒背景、既存フローラと衣装差,修正依頼,1024,1536,2d226ea3b498f33b722870174dc1d8c0c81ade46fbe63021f57ff9ea6f380ce6,False,,,,修正依頼,未統合,ミントグリーンの花咲く魔法姫(1).webp,,,,RGB,
+CAND-STAR,,RGB黒背景、ステラ候補だがID未確定,修正依頼,1024,1536,b778a368a7bdcb9910812b917f981f873d17e8a246df9958a55fa10a7429d0ce,False,,,,修正依頼,未統合,星屑きらめく魔法少女(1).webp,,,,RGB,
+CAND-PINK,,リボン候補、既存承認絵との差異,不採用（今回）,1024,1536,7ae42a8a40d0c0b1191c210e8df4ae49060a5b63c457ee75aaff537719a96a7c,False,,,,不採用（今回）,未統合,きらめくピンクの魔法姫(1).webp,,,,RGBA,
+CAND-PURPLE,,ルーナ／ヴィオラの識別未確定,不採用（今回）,1024,1536,1497343ff22bbd97828e6bdc8ade0e287b9e055d658ee480a83b8f9a40600a0c,False,,,,不採用（今回）,未統合,紫の魔法少女、輝くハートドレス(1).webp,,,,RGBA,
+CAND-GOLD,,ステラ候補、星属性の識別不足,不採用（今回）,1024,1536,86f3c23b2bbc8c58ad1e5ae40ada6491a02a0b8a08d99f9eb34af5e60a5ff189,False,,,,不採用（今回）,未統合,きらめくハートの魔法少女(3).webp,,,,RGBA,
+CAND-BLUE,,アクア候補、既存承認絵との差異,不採用（今回）,1024,1536,5a042c5bcf90d18badfaf73ea6d8b18776b7502457b1b961b933fea4c7c702af,False,,,,不採用（今回）,未統合,煌めく青髪の魔法少女プリンセス(1).webp,,,,RGBA,
+CH-FLORA-NORMAL,assets/ch-flora-normal.webp,花冠と緑金衣装、通常会話用,採用,1024,1536,6e2a5110dcf022e1664e303acb64cee0377c005de5c94a5f25f763d392001421,True,True,,,採用,統合済み（コード接続）,花咲く緑髪の魔法少女(1).webp,,,,RGBA,
+mity-worried,assets/mity-worried.webp,ミティ・困り,採用,1254,1254,b1b08332765c8b5529240102a07460be647a1854d1184ee4bed489581cfcef0d,True,True,,ファイル検証済み,ユーザー承認デザイン,コード参照済み,星飾りのふわふわ妖精💕(1).webp,,,,,
+mity-sad,assets/mity-sad.webp,ミティ・涙,採用,1254,1254,cc767a47f5cbcc74ee5de03015ccd469eff32ef4bfbe1626dd03a0c29f44e86f,True,True,,ファイル検証済み,ユーザー承認デザイン,コード参照済み,涙する星冠の羽根付きフェアリーキャット(1).webp,,,,,
+mity-surprised,assets/mity-surprised.webp,ミティ・驚き,採用,1254,1254,9730c4ec6243d0a82398eb39df523ef3b3d2d5c1190b1577bdb93e202618a1b2,True,True,,ファイル検証済み,ユーザー承認デザイン,コード参照済み,きらめく魔法の妖精マスコット(1).webp,,,,,
+mity-happy,assets/mity-happy.webp,ミティ・喜び／暫定通常,採用,1254,1254,0875772b1f7fbd98f4cb20215915b9c2dd04d447bebe9065f21bb0b531f311ec,True,True,,ファイル検証済み,ユーザー承認デザイン,コード参照済み,きらめく妖精猫の祝福ポーズ(1).webp,,,,,
+bg-castle-night,assets/bg-castle-night.webp,夜の城庭園,採用,1536,1024,181d455347d471528112b8a3319ad29c9b4c3b076f29aaee27f3ecbfde013e65,True,True,,ファイル検証済み,統合部採用,コード参照済み,星降る魔法の城庭園(1).webp,,,,,
+CH-RIBBON-CASUAL-EX-SMILE,assets/ch-ribbon-casual-smile.webp,リボン 普段着 満面の笑顔,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-WINK,assets/ch-ribbon-casual-wink.webp,リボン 普段着 ウインク,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-SHY,assets/ch-ribbon-casual-shy.webp,リボン 普段着 照れ,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-SURPRISE,assets/ch-ribbon-casual-surprise.webp,リボン 普段着 驚き,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-WORRIED,assets/ch-ribbon-casual-worried.webp,リボン 普段着 困り,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-SAD,assets/ch-ribbon-casual-sad.webp,リボン 普段着 涙,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-ANGRY,assets/ch-ribbon-casual-angry.webp,リボン 普段着 怒り,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-FRUSTRATED,assets/ch-ribbon-casual-frustrated.webp,リボン 普段着 悔しさ,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-THINK,assets/ch-ribbon-casual-think.webp,リボン 普段着 考え中,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-RELIEF,assets/ch-ribbon-casual-relief.webp,リボン 普段着 安心,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-PLEAD,assets/ch-ribbon-casual-plead.webp,リボン 普段着 お願い,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-RESOLVE,assets/ch-ribbon-casual-resolve.webp,リボン 普段着 決意,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-JOY,assets/ch-ribbon-casual-joy.webp,リボン 普段着 大喜び,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-CASUAL-EX-SLEEPY,assets/ch-ribbon-casual-sleepy.webp,リボン 普段着 眠そう,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-SMILE,assets/ch-ribbon-magic-smile.webp,リボン 魔法少女衣装 満面の笑顔,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-WINK,assets/ch-ribbon-magic-wink.webp,リボン 魔法少女衣装 ウインク,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-SHY,assets/ch-ribbon-magic-shy.webp,リボン 魔法少女衣装 照れ,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-SURPRISE,assets/ch-ribbon-magic-surprise.webp,リボン 魔法少女衣装 驚き,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-WORRIED,assets/ch-ribbon-magic-worried.webp,リボン 魔法少女衣装 困り,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-SAD,assets/ch-ribbon-magic-sad.webp,リボン 魔法少女衣装 涙,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-ANGRY,assets/ch-ribbon-magic-angry.webp,リボン 魔法少女衣装 怒り,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-FRUSTRATED,assets/ch-ribbon-magic-frustrated.webp,リボン 魔法少女衣装 悔しさ,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-THINK,assets/ch-ribbon-magic-think.webp,リボン 魔法少女衣装 考え中,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-RELIEF,assets/ch-ribbon-magic-relief.webp,リボン 魔法少女衣装 安心,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-PLEAD,assets/ch-ribbon-magic-plead.webp,リボン 魔法少女衣装 お願い,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-RESOLVE,assets/ch-ribbon-magic-resolve.webp,リボン 魔法少女衣装 決意,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-JOY,assets/ch-ribbon-magic-joy.webp,リボン 魔法少女衣装 大喜び,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+CH-RIBBON-MAGIC-EX-SLEEPY,assets/ch-ribbon-magic-sleepy.webp,リボン 魔法少女衣装 眠そう,未発注,1024,1536,,False,,,未制作,P0 発注書作成済み・送付未確認,未統合,,,,,,
+mity-normal,assets/mity-normal.webp,ミティ・通常,制作済み,1254,1254,a5dc4c9c0a28424168d555dbfbc047d7a3c052e1579f4c46ea4d3c03dff1f98e,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+mity-sleep,assets/mity-sleep.webp,ミティ・眠り,制作済み,1254,1254,9614c5901db87b3d66fecba279d60b58612459d5dc577d10a7da84432ea42d3c,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+mity-wink,assets/mity-wink.webp,ミティ・応援,制作済み,1254,1254,840051bec639cf57d1d69ebbbc265cbc244957df3f690fa79569b437bfa3f528,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+mity-excited,assets/mity-excited.webp,ミティ・達成,制作済み,1254,1254,9dbe236817d3a2f5fc6f0324292a140e5b82ea57f738c25d4aee99b12af1fec3,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+mity-magic,assets/mity-magic.webp,ミティ・魔法,制作済み,1254,1254,17b6c7df177bad176cb9c14206f916f409a78e094f8cbef91680d42d534c9f3a,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+mity-determined,assets/mity-determined.webp,ミティ・決意,制作済み,1254,1254,27466975241fe99368a2542327b6d392d544f8d3ae9438410c441b8962f2eac4,True,True,,画像読込・透過チャンネル確認、実画面未検証,正式デザイン差分採用,統合済み,,,,,,
+RIBBON-MAGIC-SURPRISE,assets/ribbon-magic-surprise.webp,リボン変身 surprise,統合済み,1024,1536,9b6246e01a968bb9658cd9d4e65348602b8fb8c0b8e5c3d9586bd5cea1523e76,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,キラキラ魔法少女のびっくりポーズ(1).webp,,,,,
+RIBBON-MAGIC-SURPRISE-STRONG,assets/ribbon-magic-surprise-strong.webp,リボン変身 surprise-strong,統合済み,1024,1536,d3dac944baf39b7ab4ff1a8385412a702a374941715ab617fe42ead0270e3fbe,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,驚きのハート魔法少女(1).webp,,,,,
+RIBBON-MAGIC-SMILE,assets/ribbon-magic-smile.webp,リボン変身 smile,統合済み,1024,1536,adf3f6b1479ee300bbc79dbde0a920c6e6e3efd4cce8d92a9026ffac0b9caa60,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,笑顔で抱きしめる魔法少女(1).webp,,,,,
+RIBBON-MAGIC-WORRIED,assets/ribbon-magic-worried.webp,リボン変身 worried,統合済み,1024,1536,d795f6b521739a42bef4999997888a22330b2dfad05b425b6e63634ce2753334,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,心配顔の魔法少女フルボディスプライト(1).webp,,,,,
+RIBBON-MAGIC-SAD,assets/ribbon-magic-sad.webp,リボン変身 sad,統合済み,1024,1536,cfb5b9931df3bc3129a2f74128b01f0f9eb3e9122331b83946d3c17810733688,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,涙を流すハートの魔法少女(1).webp,,,,,
+RIBBON-MAGIC-SAD-STRONG,assets/ribbon-magic-sad-strong.webp,リボン変身 sad-strong,統合済み,1024,1536,ac29263cf02b14e59ea0e0e194eb8aa95fcbb5aa85558a93f5bcd5d0a70c547e,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,涙を流す魔法少女(1).webp,,,,,
+RIBBON-MAGIC-RESOLVE,assets/ribbon-magic-resolve.webp,リボン変身 resolve,統合済み,1024,1536,3fd1a27c02c0f27c7a4ff4b9292f5de5e0f7ea16f85a3ece354faff1a05ffd70,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,決意のリボンちゃん、魔法のステッキ(1).webp,,,,,
+RIBBON-MAGIC-JOY,assets/ribbon-magic-joy.webp,リボン変身 joy,統合済み,1024,1536,e0b454d59c352c8c78399abe6efab43798ec25828074c677a4842ccd9d6e757a,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,きらめくハートの魔法少女-1 (1).webp,,,,,
+RIBBON-MAGIC-EXCITED,assets/ribbon-magic-excited.webp,リボン変身 excited,統合済み,1024,1536,9ec48a681a7fc4ff16a9a8f00640eaca707ed4fca44c7e7fb644501fcba12c6d,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,きらめくハートの魔法少女-2.webp,,,,,
+RIBBON-MAGIC-SHY,assets/ribbon-magic-shy.webp,リボン変身 shy,統合済み,1024,1536,1bf25a05388849baa60566215f3fd36f686875825d214d288e6c52657476ca8e,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,恥じらいリボンちゃんの魔法姫姿(1).webp,,,,,
+RIBBON-MAGIC-HUG,assets/ribbon-magic-hug.webp,リボン変身 hug,統合済み,1024,1536,ba37aa52c2529d1dfdd17023fa55c4b8504ecc34197e8016fa854823bc48c2ed,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,輝くハートの魔法少女 (1).webp,,,,,
+RIBBON-MAGIC-CHEER,assets/ribbon-magic-cheer.webp,リボン変身 cheer,統合済み,1024,1536,161e7c822baf6ce11aa9da21a109ba1bd0218f28622eccae1ac85af8f9c89589,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,輝くハートの魔法少女(2).webp,,,,,
+RIBBON-MAGIC-WINK,assets/ribbon-magic-wink.webp,リボン変身 wink,統合済み,1024,1536,cf9a1ec9ddfad7c8777f459ec5f48357e301f47509c639d6161603d1abe9f815,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,きらめくハートの魔法少女 (1).webp,,,,,
+RIBBON-MAGIC-THINK,assets/ribbon-magic-think.webp,リボン変身 think,統合済み,1024,1536,36a0af7c32c5388a989a03179877b4c97f178df58c9de936a6d8d1bf62c5fc13,True,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,採用,コード接続,ハート輝く魔法少女の疑問符(1).webp,,,,,
+RIBBON-MAGIC-SLEEP-SCENE,assets/ribbon-magic-sleep-scene.webp,リボン変身 sleep-scene,保留,1024,1536,4c1d1cc46551d6d1dd95a1dee243fe2a3e658f4cb42659b0f2873127b1f2bed0,False,True,新規納品,原本保持・画像読込確認、輪郭目視要確認,背景付きCG候補,未接続,月夜に眠る魔法少女と白猫(1).webp,,,,,
