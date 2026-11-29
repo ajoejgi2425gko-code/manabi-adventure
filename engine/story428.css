@@ -1,0 +1,16 @@
+/* Story presentation only: retain all existing routes and dialogue. */
+.hmPanel.story285{background:#fff7e9;border-color:#c9a66b;padding:clamp(10px,3vw,22px)}
+.story285 .story285Frame{border-radius:18px;box-shadow:0 5px 16px #35234420}
+.story285 .story285Frame .hmScene{height:clamp(200px,65vw,420px);aspect-ratio:auto;background-position:center;isolation:isolate}
+.story285 .story285Frame .hmScene img{max-height:96%;height:96%;max-width:90%;object-fit:contain;object-position:center bottom}
+.story285 .story285Frame .hmScene img:not(:only-child){max-width:49%}
+.story285 .story285Frame .hmDialog{background:#fffaf5;padding:14px clamp(10px,3vw,22px) 16px}
+.story285 .hmDialog>p{font-size:clamp(18px,4.5vw,23px);line-height:2.05;min-height:4.1em;overflow-wrap:anywhere;margin:10px 0 14px}
+.story285 .hmDialog ruby{ruby-align:center}.story285 .hmDialog rt{font-size:.55em;color:#62465e;line-height:1.2}
+.story285 .story285Controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:7px}
+.story285 .story285Controls button{min-height:52px;font-size:clamp(13px,3.5vw,17px);white-space:normal}
+.story285 .story285Controls button:last-child{background:#513153;color:#fff;font-weight:700}
+.story285 .story285Controls button:disabled{opacity:.45}
+.story285 .story285Choices{background:#fffaf5}.story285 .story285Choices button{min-height:52px}
+.story285 .story285Meter{font-size:13px}.story285 .story285Meter progress{height:10px}
+@media(prefers-reduced-motion:reduce){.story285 *{animation:none!important;transition:none!important}}

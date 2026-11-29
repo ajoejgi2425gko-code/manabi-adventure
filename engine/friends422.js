@@ -1,0 +1,6 @@
+const HMFriends422={lines:[['おべんきょうの あとは、いっしょに のんびり しようね。','リボンが がんばると、ぼくも うれしいな！'],['むずかしい ことも、ひとつずつ なら できるね。','つぎは どんな ことを まなぶの？'],['さいごまで やりきったね！','リボンの がんばり、かっこいいよ！'],['ゆっくり そだつ はなも きれいだよ。','きょうの がんばりを たいせつに しようね。'],['あたらしい ことを しるって たのしいね。','つかれたら ゆっくり やすもうね。'],['きょうも ひかりが ふえたね！','リボンと いっしょに ほしを みたいな。']],read(v){return Number.isSafeInteger(v)&&v>=0?Math.min(v,999999):0},message(i,n,original){return n%3===1?original:this.lines[i][n%3===2?0:1]}};
+if(typeof module!=='undefined')module.exports=HMFriends422;
+if(typeof hmPractice295!=='undefined'){
+const next422=next;next=function(){const z=session;next422();const p=app.querySelector('.friend421');if(!z?.school394||z.school394.owner!==s||z.preview||session||!z.locked||z.i<4||!p)return;const n=HMFriends422.read(s.hmStudy422)+1;s.hmStudy422=Math.min(n,999999);const row=HMFriends421.pick(hmState().completed,hmWallet295().xp);p.querySelector('p').textContent=HMFriends422.message(HMFriends421.rows.indexOf(row),n,row[2]);save()};
+const mity422=hmMityLife;hmMityLife=function(){mity422();const n=HMFriends422.read(s.hmStudy422);if(!n)return;const p=app.querySelector('.hmPanel');if(!p)return;const line=HMFriends422.message(0,n,'おべんきょう がんばったね！');const el=document.createElement('p');el.className='friend421 studyMemory422';el.textContent='ミティ：'+line;(p.querySelector('.mity287Stage')||p.firstElementChild)?.after(el)};
+}

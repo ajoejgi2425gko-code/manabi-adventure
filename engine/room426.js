@@ -1,0 +1,10 @@
+// One room view, using existing artwork and actual equipped items. No save changes.
+const roomBase426=hmPersonalRoom;
+hmPersonalRoom=function(){roomBase426();const p=app.querySelector('.hmPanel'),stage=p?.querySelector('.hmPersonal'),tools=p?.querySelector('.room348');if(!stage||!tools)return;p.classList.add('room426');const active=HMCatalog349.read(s.hmCatalog349).active;const items=Object.values(active).map(id=>HMCatalog349.items[id]);const objects=tools.querySelector('.objects350');if(objects){objects.querySelectorAll('.obj350').forEach((e,i)=>{const slot=['curtain','light','bed','petbed','pettoy'][i];if(!active[slot])e.remove()});if(objects.children.length)stage.append(objects);else objects.remove()}
+const mini=tools.querySelector('.mini348');if(mini){mini.style=roomLook349();mini.setAttribute('aria-label','家具の ならび');const label=mini.nextElementSibling;if(label?.tagName==='SMALL')label.remove();mini.remove();}
+const palette=document.createElement('div');palette.className='palette426';for(const item of items.filter(x=>['wall','floor'].includes(x.slot))){const e=document.createElement('span');e.style.borderLeft='8px solid '+item.color;e.textContent=item.name;palette.append(e)}if(palette.children.length)stage.append(palette);
+const grid=p.querySelector('.hmGrid');if(grid&&grid.querySelector('button[onclick^="hmRoomDress"]')){const b=document.createElement('button');b.textContent='きせかえ';b.onclick=()=>playRoom();grid.replaceWith(b);tools.prepend(b)}
+// Keep all original decoration controls and tutorial targets, but group them visually.
+const decor=[...p.querySelectorAll('button[onclick^="hmRoomToggle"],button[onclick^="hmMusic"]')];if(decor.length){const group=document.createElement('div');group.className='decor426';decor[0].before(group);decor.forEach(b=>group.append(b))}
+const edit=tools.querySelector('button[onclick="roomEdit348()"]');if(edit)edit.textContent='家具を ならべる';const style=tools.querySelector('button[onclick="roomStyle349()"]');if(style)style.textContent='かべ・ゆか・家具を えらぶ';
+};

@@ -1,0 +1,10 @@
+.home425 .stage231{height:clamp(230px,66vw,400px)}
+.home425 .greeting290{padding:28px 12px 10px}.home425 .greeting290 span{display:none}.home425 .greeting290 strong{font-size:clamp(20px,5vw,28px)}
+.home425 .dock231{gap:10px;padding:12px;background:linear-gradient(#251c39,#392b49)}
+.home425 .status299{margin:0;padding:7px 10px;border-radius:10px;font-size:13px}
+.home425 .journey330,.home425 .intro370{margin:0;padding:12px;border:1px solid #d9b77d;border-radius:15px;background:#fff7e9;color:#50334f;box-shadow:none}
+.home425 .journey330 h3,.home425 .intro370 h3{margin:4px 0;font-size:19px;line-height:1.45}.home425 .journey330 p,.home425 .intro370 p{margin:4px 0 9px;font-size:14px;line-height:1.6}
+.home425 .journey330 button,.home425 .intro370 button{min-height:48px}.home425 .journey330 button.secondary,.home425 .intro370 button.secondary{min-height:44px}
+.home425 .choices301{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}.home425 .choice301{display:grid;grid-template-columns:1fr;gap:5px;padding:6px;min-width:0;align-content:start;text-align:center;background:#fff7e9}.home425 .choice301 img{width:100%;height:88px;object-fit:cover}.home425 .choice301[onclick="hmMityLife()"] img{object-fit:contain;background:#f7e8f2}.home425 .choice301 b{display:none}.home425 .choice301 strong{font-size:15px}.home425 .choice301 small{font-size:12px;line-height:1.5}.home425 .nav301 button{min-height:48px}.home425 .goal297{margin:0}
+/* v438: keep the optional onboarding action readable on its cream card. */
+.home425 .intro370 button.secondary,.home425 .journey330 button.secondary{color:#58334f!important;background:#fff7e9!important;border:1px solid #94658a}

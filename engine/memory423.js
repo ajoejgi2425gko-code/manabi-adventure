@@ -1,0 +1,6 @@
+const HMStudy423={read(v){return Array.isArray(v)?v.filter(x=>x&&Number.isInteger(x.grade)&&x.grade>=1&&x.grade<=6&&Number.isInteger(x.level)&&x.level>=1&&typeof x.friend==='string').slice(-20):[]},add(v,row){return this.read([...this.read(v),row])}};
+if(typeof module!=='undefined')module.exports=HMStudy423;
+if(typeof hmDiary!=='undefined'){
+const next423=next;next=function(){const owner=s,before=HMFriends422.read(s.hmStudy422);next423();if(s!==owner||HMFriends422.read(s.hmStudy422)<=before)return;const friend=app.querySelector('.friend421 strong');if(!friend)return;s.hmStudyMemory423=HMStudy423.add(s.hmStudyMemory423,{grade:Number(s.grade)||1,level:growth417(hmWallet295().xp).level,friend:friend.textContent});save()};
+const diary423=hmDiary;hmDiary=function(){diary423();const p=app.querySelector('.memory362');if(!p)return;const rows=HMStudy423.read(s.hmStudyMemory423);const box=document.createElement('section');box.className='friend421';const h=document.createElement('h3');h.textContent='まほう学校の おもいで';box.append(h);const total=document.createElement('p');total.textContent='5もんの れんしゅう：'+HMFriends422.read(s.hmStudy422)+'回';box.append(total);for(const row of rows.slice(-3).reverse()){const t=document.createElement('p');t.textContent='✨ '+row.grade+'年生・Lv.'+row.level+'・'+row.friend;box.append(t)}p.after(box)};
+}

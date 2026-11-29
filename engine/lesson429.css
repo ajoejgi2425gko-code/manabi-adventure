@@ -1,0 +1,12 @@
+.lesson429{background:#fffaf5;border:1px solid #d4b582;padding:clamp(12px,3vw,24px)}
+.lesson429 h2{font-size:clamp(20px,5vw,30px);line-height:1.85;overflow-wrap:anywhere;color:#513153}
+.lesson429 .choices{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr))}
+.lesson429 .choices.long429{grid-template-columns:1fr}
+.lesson429 .choices button{min-height:56px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(18px,4.5vw,25px);border:1px solid #cdb7d9;background:#f3eaf9;color:#513153}
+.lesson429 .choices button.good{background:#d8efdf;border-color:#639677;color:#244b35}
+.lesson429 .choices button.wrong429{background:#f4e5dd;color:#72534a;opacity:.8;text-decoration:line-through}
+.lesson429 #feedback{min-height:3em;line-height:1.8;padding:10px;border-radius:12px;background:#f4edf8;color:#513153;overflow-wrap:anywhere}
+.lesson429 #feedback.correct429{background:#e2f1e6;color:#244b35}.lesson429 #feedback.retry429{background:#fff0dc;color:#694b28}
+.lesson429 #next.ready429 button{width:100%;min-height:56px;background:#513153;color:white;font-size:20px}
+.lesson429 button.secondary{min-height:48px}.lesson429 button:focus-visible{outline:3px solid #9366ac;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.lesson429 *{animation:none!important;transition:none!important}}

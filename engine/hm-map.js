@@ -11,5 +11,5 @@ function hmWorldMap(){hmPage('七色の王国 地図','<p>すきな 場所を �
 function hmMapVisit(id){const p=HMMap.find(id);if(!p)return;hmPage(p.name,(p.scene?hmScene(p.scene,'ribbon'):`<div class="hmMapSymbol" aria-hidden="true">${p.icon}</div>`)+`<p>${p.hint}</p>`+p.actions.map(([label,action])=>`<button onclick="hmMapAction('${id}','${action}')">${label}</button>`).join(''))}
 function hmMapAction(id,action){if(!HMMap.allowed(id,action))return;const routes={hmPersonalRoom,roomOpen61,garden:()=>hmExplorePlace('garden'),library:()=>hmExplorePlace('library'),hmGarden:()=>hmGarden(),bookMenu78,hmTraining,hmFriendClub,hmLifeHub,hmShop,hmCollection,hmAdventureHub,hmChapters,hmDiary};routes[action]?.()}
 const hmMapOldPage=hmPage;hmPage=function(title,body){hmMapOldPage(title,body);app.querySelector('.hmNav')?.insertAdjacentHTML('afterbegin','<button onclick="hmWorldMap()">王国の 地図</button>')};
-const hmMapOldHub=hmHub;hmHub=function(){hmMapOldHub();app.querySelector('.hmGrid')?.insertAdjacentHTML('afterbegin','<button onclick="hmWorldMap()">王国の 地図を ひらく</button>')};
+const hmMapOldHub=hmHub;hmHub=function(){hmMapOldHub();app.querySelector('.hmGrid')?.insertAdjacentHTML('afterbegin','<button onclick="hmWorldMap()">王国の 地図へ</button>')};
 hmExploreMap=hmWorldMap;

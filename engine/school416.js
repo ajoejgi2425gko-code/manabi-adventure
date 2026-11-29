@@ -1,0 +1,6 @@
+// Organize existing shortcuts without replacing their handlers or adding navigation.
+function schoolGroup416(action){const k=action.match(/\('([^']+)'\)/)?.[1]||'';return /letter|library/i.test(action)||/^(hira|kata|word|kanji|read|trace|read43|order|particles|smallkana|categories|sentence|storylang|explainlang|listenread|readings194)$|^(kanji47_|reverse48_)/.test(k)?'language':'math'}
+if(typeof module!=='undefined')module.exports=schoolGroup416;
+if(typeof hmPractice295!=='undefined'){
+const prior416=hmPractice295;hmPractice295=function(){prior416();const p=app.querySelector('.school394');if(!p)return;const buttons=[...p.querySelectorAll(':scope > button')];if(!buttons.length)return;const groups={};for(const [key,label] of [['math','算数（さんすう）'],['language','国語（こくご）']]){const section=document.createElement('section');section.className='schoolCorner416';section.dataset.subject=key;const h=document.createElement('h3');h.textContent=label;section.append(h);const grid=document.createElement('div');grid.className='schoolButtons416';section.append(grid);p.append(section);groups[key]=grid}for(const b of buttons)groups[schoolGroup416(b.getAttribute('onclick')||'')].append(b);p.classList.add('organized416');};
+}
