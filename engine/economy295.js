@@ -1,0 +1,3 @@
+// Profile-local common learning currency. Existing stars and possessions remain intact.
+const HMEconomy=(()=>{const cap=x=>Number.isFinite(x)?Math.max(0,Math.min(999999,Math.floor(x))):0;const prices={lamp:30,crown:50,music:70};function read(r){return {jewels:cap(r?.jewels),xp:cap(r?.xp)}}function earn(r,amount,xp=0){const n=read(r);return {jewels:cap(n.jewels+cap(amount)),xp:cap(n.xp+cap(xp))}}function spend(r,id){const n=read(r);if(!Object.hasOwn(prices,id)||n.jewels<prices[id])return null;n.jewels-=prices[id];return n}return {read,earn,spend,prices,level:r=>1+Math.floor(read(r).xp/50)}})();
+if(typeof module!=='undefined')module.exports=HMEconomy;

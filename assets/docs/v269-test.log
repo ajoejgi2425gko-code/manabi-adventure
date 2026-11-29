@@ -1,0 +1,41 @@
+adventure.test.cjs: 0 adventure unlock, transform, partner, retry, rewards, persistence passed
+
+art259.test.cjs: 0 art registry and scene markup passed
+
+bouquet.test.cjs: 0 6 assertions passed
+
+campaign.test.cjs: 0 campaign tests passed
+
+companion.test.cjs: 0 companion tests passed
+
+display.test.cjs: 0 display passed
+
+effects.test.cjs: 0 magic stage markup and motion safeguards passed
+
+exploration.test.cjs: 0 exploration tests passed
+
+friend-story.test.cjs: 0 friend story choice, commit, duplicate and profile guard passed
+
+home.test.cjs: 0 room ownership, toggle, persistence passed
+
+keepsakes.test.cjs: 0 keepsakes passed
+
+kingdom.test.cjs: 0 kingdom migration, exploration, gifts, friendship events, shop passed
+
+letters.test.cjs: 0 letters passed
+
+life.test.cjs: 0 life and 35-episode progression passed
+
+map.test.cjs: 0 map routes passed
+
+room-guests.test.cjs: 0 room guests passed
+
+routine.test.cjs: 0 routine passed
+
+story-depth.test.cjs: 0 story depth passed
+
+story268.test.cjs: 0 20 episodes and 40 unique choice replies passed
+
+visits.test.cjs: 0 visits passed
+
+v269: 変身時の立ち絵出現、成功魔法7種の色別光輪・星演出。操作待ちなし、動き軽減対応。自動テスト20ファイル合格、素材29ファイル一致、キャッシュ79参照存在。実ブラウザ未検証。ミティP0継続。

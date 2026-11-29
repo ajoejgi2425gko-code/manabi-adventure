@@ -1,0 +1,2 @@
+const base324={...HMBattle322};HMBattle322.turn=(b,r,k,id)=>HMBattle324.turn(base324,b,r,k,id);
+const render324=hmAdventureRender;hmAdventureRender=function(message=''){render324(message);const a=hmAdventureRun;if(a?.owner!==s||a.run.phase!=='cast')return;const rule=HMBattle324.rules[a.run.id],panel=app.querySelector('.battle321');if(rule&&panel)panel.insertAdjacentHTML('beforeend',`<div class="enemyRule324"><strong>${rule.name}</strong><div>${rule.tip}</div></div>`)};

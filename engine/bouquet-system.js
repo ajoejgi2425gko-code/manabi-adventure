@@ -1,0 +1,11 @@
+// Pure inventory transitions; flowers remain compatible with v245 saves.
+const Bouquet246=Object.freeze({
+ recipes:Object.freeze([{name:'ハートの はなたば',cost:2,icon:'💐'},{name:'ほしの はなたば',cost:3,icon:'🌟'},{name:'にじの はなたば',cost:5,icon:'🌈'}]),
+ read(raw){return Array.from({length:3},(_,i)=>raw?.[i]===true)},
+ craft(garden,owned,i){const g=Garden245.read(garden),o=this.read(owned),r=this.recipes[i];if(!r||o[i]||g.blooms<r.cost)return null;o[i]=true;return {garden:{...g,blooms:g.blooms-r.cost},owned:o}}
+});
+function bouquet246(){finishPartial();const g=Garden245.read(s.garden245),o=Bouquet246.read(s.bouquet246);app.innerHTML=`<section class="panel bouquet246"><h2>まほうの お花やさん</h2><div class="gardenStage245" role="img" aria-label="王国のお庭"></div><p>お花を あつめて、ミティに はなたばを おくろう！</p><p>もっている お花：<strong>${g.blooms}</strong></p>${Bouquet246.recipes.map((r,i)=>`<article class="memory242"><strong>${r.icon} ${r.name}</strong><p>${o[i]?'ミティに おくったよ！':'お花 '+r.cost+' ほん'}</p><button onclick="gift246(${i})" ${o[i]||g.blooms<r.cost?'disabled':''}>${o[i]?'おくったよ':g.blooms<r.cost?'お花を あつめよう':'プレゼントする'}</button></article>`).join('')}<p id="giftReply246" role="status"></p><button onclick="flower245()">お花を そだてる</button>${nav230('')}</section>`}
+function gift246(i){const result=Bouquet246.craft(s.garden245,s.bouquet246,i);if(!result)return;s.garden245=result.garden;s.bouquet246=result.owned;save();bouquet246();document.getElementById('giftReply246').textContent='ミティ：ありがとう！ たいせつに するね！'}
+const flowerBase246=flower245;flower245=function(){flowerBase246();app.querySelector('.garden245 nav')?.insertAdjacentHTML('beforebegin','<button onclick="bouquet246()">お花で プレゼントを つくる</button>')};
+const albumBase246=album242;album242=function(){albumBase246();const o=Bouquet246.read(s.bouquet246);app.querySelector('.activity242 nav')?.insertAdjacentHTML('beforebegin',`<h3>ミティへの プレゼント ${o.filter(Boolean).length} / 3</h3>${Bouquet246.recipes.map((r,i)=>`<p>${o[i]?r.icon+' '+r.name:'☆ まだ ひみつ'}</p>`).join('')}<button onclick="bouquet246()">お花やさんへ</button>`)};
+const homeBase246=home;home=function(){homeBase246();const target=app.querySelector('.dock231')||app.querySelector('.actions230');if(target&&!target.querySelector('[onclick="garden242()"]'))target.insertAdjacentHTML('beforeend',link230('garden242()','✿','ミティと あそぶ','お花・おもいで'));};

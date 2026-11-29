@@ -1,0 +1,1 @@
+const HMStrategy308=(()=>{const alternatives={water:['heart','team'],fire:['star','team'],flower:['water','team'],moon:['heart','team'],star:['moon','team'],heart:['team'],team:[]};function options(required,available){return [required,...(alternatives[required]||[])].filter(k=>available.includes(k))}return {options}})();if(typeof module!=='undefined')module.exports=HMStrategy308;

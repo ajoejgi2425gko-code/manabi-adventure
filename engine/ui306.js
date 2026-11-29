@@ -1,0 +1,6 @@
+// Level 3 unlock: one additional growth step per successful magic watering.
+function bloomReady306(){return HMEconomy.level(hmWallet295())>=3&&!s.hmBloom306}
+const water306=farmWater300;farmWater300=function(i){water306(i);if(bloomReady306())app.querySelector('.farmQuestion300')?.insertAdjacentHTML('afterbegin','<p class="skillNotice305">開花の魔法：正解すると 一気に 満開！（1回つかえる）</p><label><input type="checkbox" id="bloom306"> 開花の魔法を つかう</label>')};
+const check306=farmCheck300;farmCheck300=function(i){const raw=document.getElementById('farmAnswer300')?.value.trim();if(!document.getElementById('bloom306')?.checked||!bloomReady306())return check306(i);const n=raw&&/^\d+$/.test(raw)?HMGarden300.water(s.hmGarden300,i,Number(raw)):null;if(!n)return check306(i);n.plots[i].stage=2;s.hmBloom306=true;gardenSave300(n);hmFarm300('開花の魔法！ お花が 満開に なったよ！')};
+const harvest306=farmHarvest300;farmHarvest300=function(i){const p=gardenState300().plots[i];if(p?.stage===2&&s.hmBloom306){s.hmBloom306=false;}harvest306(i)};
+const farm306=hmFarm300;hmFarm300=function(msg=''){farm306(msg);if(HMEconomy.level(hmWallet295())>=3)app.querySelector('.farmHero300')?.insertAdjacentHTML('beforeend',`<p class="skillNotice305">開花の魔法：${bloomReady306()?'つかえるよ！':'収穫すると また つかえるよ'}</p>`)};

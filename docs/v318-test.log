@@ -1,0 +1,44 @@
+accessory selection OK
+adventure unlock, transform, partner, retry, rewards, persistence passed
+affinity reward: 14 checks OK
+art registry and scene markup passed
+audio opt-in, replacement, mute passed
+6 assertions passed
+bouquet stock, consumption, repeat and invalid recipe checks OK
+campaign tests passed
+companion tests passed
+daily expression mapping OK
+dance checks OK
+display passed
+display ownership, capacity, removal OK
+dress purchase: 5 checks OK
+economy295 OK
+magic stage markup and motion safeguards passed
+exploration tests passed
+friend story choice, commit, duplicate and profile guard passed
+garden lifecycle, invalid inputs, duplicate harvest OK
+growth milestone eligibility and duplicate protection OK
+hide OK
+room ownership, toggle, persistence passed
+keepsakes passed
+kingdom migration, exploration, gifts, friendship events, shop passed
+letters passed
+life and 35-episode progression passed
+map routes passed
+mity album OK
+mity life OK
+music opt-in, scene switch, mute passed
+partner unlock, one-time memory, normalization OK
+630 contextual questions OK
+adventure keepsakes migration and uniqueness OK
+directed ribbon lines 55
+ribbon expression routing passed
+15 magic paths, cache and routing PASS
+casual paths, cache, outfit guard and fallback PASS
+room guests passed
+routine passed
+skill thresholds OK
+story depth passed
+20 episodes and 40 unique choice replies passed
+strategy choices OK
+visits passed

@@ -1,0 +1,28 @@
+adventure unlock, transform, partner, retry, rewards, persistence passed
+art registry and scene markup passed
+audio opt-in, replacement, mute passed
+6 assertions passed
+campaign tests passed
+companion tests passed
+display passed
+magic stage markup and motion safeguards passed
+exploration tests passed
+friend story choice, commit, duplicate and profile guard passed
+hide OK
+room ownership, toggle, persistence passed
+keepsakes passed
+kingdom migration, exploration, gifts, friendship events, shop passed
+letters passed
+life and 35-episode progression passed
+map routes passed
+mity life OK
+music opt-in, scene switch, mute passed
+directed ribbon lines 55
+ribbon expression routing passed
+room guests passed
+routine passed
+story depth passed
+20 episodes and 40 unique choice replies passed
+visits passed
+
+JS syntax OK; assets identical: 40; cache paths exist: 92

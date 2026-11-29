@@ -1,0 +1,1 @@
+const HMRewards310=(()=>{const items={pond:{name:'泉のしずく',mark:'💧'},lantern:{name:'炎のランタン',mark:'✦'},tree:{name:'花時計の宝石',mark:'❀'},dream:{name:'月のチャーム',mark:'☾'},star:{name:'星のティアラ',mark:'☆'}};const owned=n=>Object.keys(items).filter(k=>n?.adventure?.cleared?.includes(k));return {items,owned}})();if(typeof module!=='undefined')module.exports=HMRewards310;
