@@ -1,0 +1,2 @@
+const HMMity334={games:{star:{level:2,seq:[0,2,1]},moon:{level:3,seq:[1,0,2,1]}},available(id,treats){return Object.hasOwn(this.games,id)&&HMMity333.level(treats)>=this.games[id].level},step(id,i,k){const g=this.games[id];if(!g||!Number.isInteger(i)||i<0||i>=g.seq.length)return null;return {correct:g.seq[i]===k,next:g.seq[i]===k?i+1:i,done:g.seq[i]===k&&i+1===g.seq.length}}};
+if(typeof module!=='undefined')module.exports=HMMity334;

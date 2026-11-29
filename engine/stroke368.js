@@ -1,0 +1,6 @@
+// Optional whole-character replay; cancel on navigation or manual interaction.
+let replay368=0;
+const stroke368Base=strokeRender113;
+strokeRender113=function(){stroke368Base();const svg=app.querySelector('svg[role="img"]');if(!svg)return;const p=strokeStart121(kanjiStroke113[strokeState113.ch][strokeState113.n-1]);if(p){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','start368');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','3.5');c.setAttribute('fill','#df568a');svg.append(c)}const b=app.querySelector('button[onclick="strokeRender113()"]');if(b)b.insertAdjacentHTML('afterend','<button onclick="strokeReplay368()">さいしょから みる</button>');};
+function strokeReplay368(){const token=++replay368,ch=strokeState113.ch;strokeOpen113(ch,1);function next(){if(token!==replay368||!app.querySelector('button[onclick="strokeReplay368()"]')||strokeState113.ch!==ch||strokeState113.n>=kanjiStroke113[ch].length)return;strokeStep113(1);setTimeout(next,1100)}setTimeout(next,1100)}
+app.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('button[onclick="strokeReplay368()"]'))replay368++},true);app.addEventListener('change',()=>replay368++,true);

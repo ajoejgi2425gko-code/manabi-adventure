@@ -1,0 +1,6 @@
+const pet351Base=hmMityLife;
+hmMityLife=function(){pet351Base();const n=HMCatalog349.read(s.hmCatalog349);app.querySelector('.mityGrowth333')?.insertAdjacentHTML('afterend',`<section class="journey330"><h3>ミティの おきにいり</h3>${['petbed','pettoy'].map(id=>`<button onclick="${n.owned.includes(id)?`pet351Start('${id}')`:`roomStyle349('${id}')`}">${id==='petbed'?'おひるね':'おもちゃで あそぶ'}${n.owned.includes(id)?'':'（お店へ）'}</button>`).join('')}</section>`)};
+let pet351Run=null;
+function pet351Start(id){if(!['petbed','pettoy'].includes(id)||!HMCatalog349.read(s.hmCatalog349).owned.includes(id))return;pet351Run={id,owner:s,count:0};pet351Render()}
+function pet351Render(){const r=pet351Run;if(!r||r.owner!==s)return hmMityLife();const bed=r.id==='petbed',done=r.count>=3;hmPage(bed?'ミティの おひるね':'ミティと あそぼう',hmScene('room','mity')+`<section class="journey330"><h3>${done?(bed?'すやすや… おやすみ！':'ミティ：たのしかった！'):(bed?'そっと なでて あげよう':'ボールを ころがそう')}</h3><p role="status">${'♥'.repeat(r.count)}${'♡'.repeat(3-r.count)}</p>${done?`<button onclick="pet351Start('${r.id}')">もういちど</button>`:'<button onclick="pet351Tap()">'+(bed?'なでなで':'ころころ')+'</button>'}<button onclick="hmMityLife()">ミティの ところへ</button></section>`)}
+function pet351Tap(){const r=pet351Run;if(!r||r.owner!==s||r.count>=3||!app.querySelector('button[onclick="pet351Tap()"]'))return;r.count++;pet351Render()}

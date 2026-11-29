@@ -1,0 +1,5 @@
+let game380=null, shown380=false;
+const start380=teaStart357;teaStart357=function(f){game380=null;shown380=false;start380(f)};
+const render380=teaRender357;teaRender357=function(){render380();if(!teaRun357)return;const t=app.querySelector('.teaTable357');if(!t)return;const g=game380;const p=document.createElement('section');p.className='journey330';p.innerHTML='<h3>🎀 おそろいカード</h3>'+(!g?'<p>おともだちと おなじ カードを さがそう！</p><button onclick="teaGame380()">あそぶ</button>':g.done?`<p>３まいの カードで あそんだよ！ ${g.found}まい おそろい！</p><button onclick="teaGame380()">もういちど</button>`:`<p>${g.round+1} / 3　${teaName357(teaRun357.friend)}の カード：${HMTea380.cards[g.target]}</p><div class="teaGuests357">${HMTea380.cards.map((c,i)=>`<button aria-label="${['おはな','ほし','リボン'][i]}" onclick="teaPick380(${i})">${c}</button>`).join('')}</div>`);t.after(p)};
+function teaGame380(){if(!teaRun357)return;game380=HMTea380.start();teaRender357()}
+function teaPick380(i){if(!teaRun357||!game380)return;game380=HMTea380.pick(game380,i);teaRender357()}

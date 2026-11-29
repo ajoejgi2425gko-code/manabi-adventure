@@ -1,0 +1,4 @@
+// Introduce the actual story before optional first-play practice, without gating free play.
+const intro371=hmIntro302;
+hmIntro302=function(){if(hmIntroStep302()==='practice'&&!hmState().completed.includes('c1e1')){hmPage('ミティとの 出会い',hmScene('room',['ribbon','mity'])+'<section class="intro302"><p>星の ような ミティが やってきたよ。リボンの おはなしから はじめよう！</p><button onclick="hmStart(\'c1e1\')">おはなしを よむ</button><button class="secondary" onclick="hmIntroPractice302()">さきに べんきょうする</button><button class="secondary" onclick="hmIntroSkip302()">じゆうに あそぶ</button></section>');return}intro371()};
+const finish371=hmFinish;hmFinish=function(){const id=hmRun?.id;finish371();if(id==='c1e1'&&!hmRun&&hmIntroStep302()==='practice'){app.querySelector('.hmPanel .journey330')?.insertAdjacentHTML('beforebegin','<section class="intro302"><h3>ミティと まほうの れんしゅう</h3><p>5もんに こたえて、星のランプを てにいれよう！</p><button onclick="hmIntro302()">れんしゅうへ</button></section>')}};

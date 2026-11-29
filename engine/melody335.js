@@ -1,0 +1,2 @@
+const HMMelody335={sequence(id,rng=Math.random){const n=id==='star'?3:id==='moon'?4:0;return Array.from({length:n},()=>Math.min(2,Math.max(0,Math.floor(rng()*3))))},step(seq,i,k){if(!Array.isArray(seq)||!Number.isInteger(i)||i<0||i>=seq.length)return null;const correct=seq[i]===k;return {correct,next:i+Number(correct),done:correct&&i+1===seq.length}}};
+if(typeof module!=='undefined')module.exports=HMMelody335;

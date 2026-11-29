@@ -1,0 +1,1 @@
+#app ruby{ruby-position:over;white-space:nowrap}#app rt{font-size:.55em;font-weight:500;line-height:1.15;letter-spacing:0;color:inherit;text-shadow:none}#app button:has(ruby){line-height:1.55}#app h2:has(ruby),#app h3:has(ruby){line-height:1.65}#app p:has(ruby),#app li:has(ruby){line-height:1.8}

@@ -1,0 +1,6 @@
+// Chapter one resolution and a single contextual leisure corner.
+const HMEnding384=[
+[['アクア','リボンちゃん、みて！ 泉の 水が うごきだしたよ。'],['リボン','お庭まで 水が とどくかな？'],['ミティ','ほら、水の 道が 光っているよ！'],['アクア','あの 青い 光は 水の まほう石だわ。'],['アクア','わたし、こわくても さいごまで できた。'],['リボン','ふたりで がんばったからだね。'],['ミティ','石の そばに 黒い バラの はなびらが あるよ。'],['アクア','だれかが 泉の 光を うばったのかな？'],['リボン','まだ わからないね。まず お花に あいに いこう！']],
+[['リボン','ただいま！ 小さな お花さん。'],['アクア','みて、つぼみが ひらいたよ！'],['ミティ','お庭の みんなが 元気に なったね。'],['アクア','リボンちゃん、また いっしょに まほうを つかいたいな。'],['リボン','もちろん。こんどは おへやにも あそびに きてね。'],['ミティ','お城から 赤い 手紙が とどいたよ。'],['リボン','舞踏会の おさそいだ！'],['アクア','でも、手紙の すみに 黒い バラの しるしが ある。'],['ミティ','お城の あかりも きえかけているみたい。'],['リボン','つぎは お城へ いこう。みんなの 笑顔を まもりたい！']]];
+HMEnding384.forEach((lines,i)=>{HMCore.episodes[i+3].lines=lines});
+const tea384=teaRender357;teaRender357=function(){tea384();const t=app.querySelector('.teaTable357');if(!t)return;const games=[...t.parentElement.querySelectorAll('section.journey330')].filter(p=>/おそろいカード|ほうせきの ペアさがし/.test(p.querySelector('h3')?.textContent||''));if(!games.length)return;const corner=document.createElement('section');corner.className='teaPlay384';const h=document.createElement('h3');h.textContent='おともだちと あそぶ';corner.append(h);t.parentElement.append(corner);games.reverse().forEach(p=>corner.append(p));};

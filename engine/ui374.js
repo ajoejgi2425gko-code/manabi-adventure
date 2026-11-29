@@ -1,0 +1,3 @@
+// Replay is cosmetic: never changes rewards or tutorial progress.
+function replayMagic374(){hmPage('まほうの おもいで',`<section class="magic373">${hmScene('room',['ribbonMagic','mityExcited'])}<div class="magicSpark373" aria-hidden="true">✧ ♡ ✦ ♡ ✧</div><h2>リボンの へんしん！</h2><p>なんどでも まほうの すがたを たのしもう。</p><button onclick="replayMagic374()">もういちど へんしん</button><button class="secondary" onclick="hmDiary()">アルバムへ もどる</button></section>`)}
+const diary374=hmDiary;hmDiary=function(){diary374();if(s.hmFirstMagic373||hmState().completed.includes('c1e1'))app.querySelector('.memory362')?.insertAdjacentHTML('beforeend','<button onclick="replayMagic374()">✧ まほうの おもいで</button>')};

@@ -1,0 +1,1 @@
+const HMMagic340={spells:[{name:'ハートの ひかり',need:0},{name:'スター シャワー',need:200},{name:'レインボー ハート',need:500}],spell(xp){return this.spells.filter(s=>xp>=s.need).at(-1)||this.spells[0]}};if(typeof module!=='undefined')module.exports=HMMagic340;

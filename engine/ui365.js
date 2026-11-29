@@ -1,0 +1,3 @@
+// Optional place-value illustration; never displays the answer.
+const hint365Base=hint;
+hint=function(){hint365Base();if(!session||session.locked)return;const m=session.q.t.match(/^(\d{2})\s*([＋−])\s*(\d{2})/);if(!m)return;const f=$('feedback');if(!f)return;const a=+m[1],b=+m[3];const row=(n)=>`<div class="gems365row"><span>${n}</span><div>${'▰'.repeat(Math.floor(n/10))}</div><div>${'◆'.repeat(n%10)||'—'}</div></div>`;f.insertAdjacentHTML('beforeend',`<div class="gems365" aria-label="十のくらいと一のくらい"><div class="gems365row"><span></span><b>10この まとまり</b><b>1この ほうせき</b></div>${row(a)}<div>${m[2]}</div>${row(b)}<small>▰ は10こ、◆ は1こだよ。</small></div>`)};

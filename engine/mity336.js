@@ -1,0 +1,1 @@
+const HMMity336={ready(level,used){return level>=3&&!used},turn(base,b,r,k,id,active){if(!active)return base(b,r,k,id);const t=base({...b,light:b.light+2},r,k,id);return {...t,power:t.power+2}}};if(typeof module!=='undefined')module.exports=HMMity336;

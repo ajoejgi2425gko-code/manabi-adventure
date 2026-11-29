@@ -1,0 +1,1 @@
+const HMBattle338={question(hard,seed){const a=(hard?21:2)+seed%9,b=(hard?12:1)+seed%8,sub=seed%2===1;return {text:`${a} ${sub?'−':'＋'} ${b} = ?`,answer:String(sub?a-b:a+b),damage:hard?3:1}},hit(hp,q,v,bonus=0){return String(v).trim()===q.answer?Math.max(0,hp-q.damage-bonus):hp}};if(typeof module!=='undefined')module.exports=HMBattle338;

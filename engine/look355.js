@@ -1,0 +1,1 @@
+const HMLook355=(()=>{const valid=(v,max,owned)=>v&&Number.isInteger(v.outfit)&&v.outfit>=0&&v.outfit<max?{outfit:v.outfit,accessory:owned.includes(v.accessory)?v.accessory:null}:null;const read=(raw,max,owned)=>Array.from({length:3},(_,i)=>valid(Array.isArray(raw)?raw[i]:null,max,owned));return {read,valid}})();if(typeof module!=='undefined')module.exports=HMLook355;

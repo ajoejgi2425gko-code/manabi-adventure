@@ -1,0 +1,1 @@
+const HMRoom356=(()=>{function read(raw,state,api){return Array.from({length:3},(_,i)=>raw?.[i]&&typeof raw[i]==='object'?api.read({owned:state.owned,active:raw[i]}).active:null)}return {read}})();if(typeof module!=='undefined')module.exports=HMRoom356;
