@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),s=require('../engine/strategy308.js');assert.deepEqual(s.options('water',['heart','water','team']),['water','heart','team']);assert.deepEqual(s.options('team',['heart','team']),['team']);assert.deepEqual(s.options('fire',['heart','fire','team']),['fire','team']);console.log('strategy choices OK');

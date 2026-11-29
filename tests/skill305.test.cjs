@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),s=require('../engine/skill305.js');a.equal(s.bonus('bloom',2),0);a.equal(s.bonus('bloom',3),10);a.equal(s.bonus('heart',4),0);a.equal(s.bonus('heart',5),15);a.equal(s.bonus('bad',99),0);console.log('skill thresholds OK');

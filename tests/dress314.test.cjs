@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),d=require('../engine/dress314.js');assert.equal(d.buy(false,{jewels:119,xp:7}),null);assert.equal(d.buy(true,{jewels:500}),null);assert.deepEqual(d.buy(false,{jewels:120,xp:7}),{owned:true,wallet:{jewels:0,xp:7}});assert.equal(d.owned('true'),false);assert.equal(d.buy(false,{jewels:NaN}),null);console.log('dress purchase: 5 checks OK');

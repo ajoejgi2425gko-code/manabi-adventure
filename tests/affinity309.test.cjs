@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),a=require('../engine/affinity309.js');for(const k of ['heart','water','fire','flower','moon','star','team']){assert.equal(a.reward(k,k),15);assert.equal(a.reward(k,k==='heart'?'team':'heart'),10)}console.log('affinity reward: 14 checks OK');

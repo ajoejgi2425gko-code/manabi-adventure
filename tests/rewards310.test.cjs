@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),r=require('../engine/rewards310.js');assert.deepEqual(r.owned({}),[]);assert.deepEqual(r.owned({adventure:{cleared:['pond','pond','invalid','star']}}),['pond','star']);assert.equal(Object.keys(r.items).length,5);console.log('adventure keepsakes migration and uniqueness OK');
