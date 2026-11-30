@@ -1,0 +1,5 @@
+/tmp/hm522/tests/ui518.py:6: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 care, no legacy menu, album, old level preserved passed
+390 care, no legacy menu, album, old level preserved passed
+768 care, no legacy menu, album, old level preserved passed

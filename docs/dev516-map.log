@@ -1,0 +1,5 @@
+/tmp/h516/tests/ui516.py:6: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 map story, no duplicate entry, in-session state, care level floor passed
+390 map story, no duplicate entry, in-session state, care level floor passed
+768 map story, no duplicate entry, in-session state, care level floor passed

@@ -1,7 +1,7 @@
 const mityTurn336=HMBattle322.turn;let mityCasting336=false;
 HMBattle322.turn=function(b,r,k,id){return HMMity336.turn(mityTurn336,b,r,k,id,mityCasting336)};
-function mityReady336(a){return a?.owner===s&&HMMity336.ready(HMMity333.level(s.hmMityTreat330),a.mityUsed336)}
+function mityReady336(a){return a?.owner===s&&HMMity336.ready(careLevel518(),a.mityUsed336)}
 function mityToggle336(){const a=hmAdventureRun;if(!mityReady336(a)||a.run.phase!=='cast'||!a.quiz296?.spell)return;a.quiz296.mity336=!a.quiz296.mity336;hmAdventureRender()}
 const mityAnswer336=hmAnswer296;hmAnswer296=function(i){const a=hmAdventureRun,b=a?.battle321,active=mityReady336(a)&&a.quiz296?.mity336===true;mityCasting336=active;try{mityAnswer336(i)}finally{mityCasting336=false}if(active&&a.battle321!==b){a.mityUsed336=true;hmAdventureRender('ミティの ほしの ひかり！');app.querySelector('.quest286Controls')?.insertAdjacentHTML('afterbegin','<p role="status" class="journey330">ミティ：いっしょに がんばったね！ ★</p>')}};
 const mityRender336=hmAdventureRender;hmAdventureRender=function(m=''){mityRender336(m);const a=hmAdventureRun;if(a?.owner!==s||a.run.phase!=='cast')return;const q=app.querySelector('.quiz296');if(q&&mityReady336(a)&&a.quiz296?.spell)q.insertAdjacentHTML('afterbegin',`<button aria-pressed="${!!a.quiz296.mity336}" onclick="mityToggle336()">★ ミティの ひかり ${a.quiz296.mity336?'オン':'オフ'}（ひかり +2）</button><small>ぼうけんで 1かい。せいかいすると つかえるよ。</small>`)};
-const mityLife336=hmMityLife;hmMityLife=function(){mityLife336();app.querySelector('.mityGrowth333')?.insertAdjacentHTML('beforeend',`<p>★ ${HMMity333.level(s.hmMityTreat330)>=3?'ぼうけんで ミティの ひかりが つかえるよ！':'なかよし レベル3で ぼうけんを おてつだい！'}</p>`)};
+const mityLife336=hmMityLife;hmMityLife=function(){mityLife336();app.querySelector('.mityGrowth333')?.insertAdjacentHTML('beforeend',`<p>★ ${careLevel518()>=3?'ぼうけんで ミティの ひかりが つかえるよ！':'なかよし レベル3で ぼうけんを おてつだい！'}</p>`)};

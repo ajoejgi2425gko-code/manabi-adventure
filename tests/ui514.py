@@ -19,8 +19,8 @@ with sync_playwright() as p:
    page.locator(f'button[onclick="careAct512(\'{k}\')"]').click()
   assert page.evaluate("careRead512(s.care512).total")==4
   assert page.locator(".care512 h3").inner_text()=="おせわ レベル 3"
-  page.locator('button[onclick="mityLegacy512()"]').click()
-  assert page.locator(".mityGrowth333").count()==1
+  page.locator('button[onclick="hmMityAlbum()"]').click()
+  assert page.locator(".mity287Album").count()==1
   page.evaluate("s.hmCampaign={completed:HMCore.episodes.map(e=>e.id)};hmFriendClub()")
   for f in ('aqua','flare','flora','luna','stella'):
    page.locator(f'button[onclick="friendshipOpen510(\'{f}\')"]').click()

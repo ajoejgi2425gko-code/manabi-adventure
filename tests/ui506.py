@@ -17,6 +17,6 @@ with sync_playwright() as p:
   assert max(heights)-min(heights)<1,heights
   page.evaluate('s.outfit240=0;playRoom()');j=page.locator('.drag506');j.scroll_into_view_if_needed();q=j.bounding_box();page.mouse.move(q['x']+q['width']/2,q['y']+q['height']/2);page.mouse.down();page.mouse.move(q['x']+q['width']/2+25,q['y']+q['height']/2+25);page.mouse.up();a=page.evaluate('jewelPosition506(0,"pond")');assert a!=[50,32],a
   page.evaluate('playRoom()');assert page.evaluate('jewelPosition506(0,"pond")')==a
-  page.locator('.jewelHelp506 button').click();assert page.evaluate('jewelPosition506(0,"pond")')==[50,32]
+  page.locator('.jewelHelp506 [data-reset]').click();assert page.evaluate('jewelPosition506(0,"pond")')==[50,32]
   print(width,heights,'drag/reset passed',flush=True);page.close()
  b.close()
