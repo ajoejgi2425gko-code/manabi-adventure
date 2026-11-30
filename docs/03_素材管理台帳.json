@@ -4748,5 +4748,26 @@
     "offset": "",
     "mode": "",
     "previous_record": ""
+  },
+  {
+    "id": "accessory-lantern",
+    "path": "assets/accessory-lantern.webp",
+    "role": "炎のブローチ",
+    "status": "条件付き採用",
+    "width": "560",
+    "height": "560",
+    "sha256": "81d6db499768beb1a7cb73657d32c02d201fe26c381af55e221568ebcc93b0f2",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "原画目視・低アルファ除去・着せ替え表示検証",
+    "decision": "既存lanternに対応、発注ID未照合",
+    "integration": "統合済み",
+    "source": "docs/v522-originals/炎の宝石と紅リボンの黄金ブローチ.webp",
+    "source_alpha": "RGBA",
+    "use": "着せ替え",
+    "offset": "",
+    "mode": "",
+    "previous_record": ""
   }
 ]

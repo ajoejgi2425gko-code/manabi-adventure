@@ -9,3 +9,6 @@
 
 .choice301 small{color:inherit!important;opacity:1}.choice301 img{object-fit:contain}
 .roomCount511{font-size:.85rem;text-align:center;margin:4px 0;color:inherit}.roomChoices499 small{overflow-wrap:anywhere}
+
+/* dev523: separate furnishing area from character portrait, same geometry in edit/view. */
+.roomFree499{aspect-ratio:1/1;background:linear-gradient(180deg,#fce9f3 0%,#fce9f3 53%,#d8b5a1 53.5%,#f6e2d0 54%,#f6e2d0 100%);border:1px solid #c7a36b;box-sizing:border-box;margin:8px 0}.room426 .hmPersonal + .roomFree499{pointer-events:none}.roomFree499:not(.editing499) .roomPiece499{pointer-events:none}
