@@ -4556,5 +4556,50 @@
     "offset": "",
     "mode": "",
     "previous_record": ""
+  },
+  {
+    "id": "v515-trial-base",
+    "path": "docs/v515-clothing-review/base.webp",
+    "role": "基本立ち絵",
+    "status": "採用保留",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "a72644e1d6156b4742fd5afc998d3a9e9bf66bbfd396167b7d209230950a4e89",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "原画目視・RGBA確認。正式参照原画の使用証明なし。合成未承認",
+    "decision": "再生成禁止・合成試験待ち",
+    "integration": "未統合",
+    "source": "ハート輝く金髪リボンの少女.webp"
+  },
+  {
+    "id": "v515-trial-top",
+    "path": "docs/v515-clothing-review/top.webp",
+    "role": "トップス",
+    "status": "採用保留",
+    "width": "1536",
+    "height": "1024",
+    "sha256": "b3e9d404ead3ff86c7c457a7c9f4036206b30fc0c91ec0f87701e3595f264560",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "原画目視・RGBA確認。正式参照原画の使用証明なし。合成未承認",
+    "decision": "再生成禁止・合成試験待ち",
+    "integration": "未統合",
+    "source": "ピンクのハート宝石付きフリルブラウス.webp"
+  },
+  {
+    "id": "v515-trial-skirt",
+    "path": "docs/v515-clothing-review/skirt.webp",
+    "role": "スカート",
+    "status": "採用保留",
+    "width": "1536",
+    "height": "1024",
+    "sha256": "674ed38f9a099f02a9144d4718d76accffd8c29e5a20c2a83c3cd77331241bc4",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "原画目視・RGBA確認。正式参照原画の使用証明なし。合成未承認",
+    "decision": "再生成禁止・合成試験待ち",
+    "integration": "未統合",
+    "source": "ピンクギンガム魔法少女スカート.webp"
   }
 ]
