@@ -11,3 +11,10 @@ c.hmState=()=>({life:{bonds:{luna:4}},kingdom:{events:[]}});c.hmFriendStory('lun
 c.hmLifeHub=()=>{};vm.runInContext(fs.readFileSync('engine/hm-kingdom-ui.js','utf8'),c);
 c.HMArt254={aqua:true,luna:true};c.hmScene=()=>'<div>fallback</div>';let saved=0;c.hmSave=()=>saved++;c.HMKingdom={event:()=>({state:{},message:'OK'}),talk:()=>({state:{},message:'OK'})};
 for(const id of ['aqua','flare','flora']){c.hmKingdomAction('event',id);assert(page.includes(`cg-friend-${id}.webp`));}c.hmKingdomAction('event','luna');assert(page.includes('fallback'));c.hmKingdomAction('talk','aqua');assert(page.includes('fallback'));assert.equal(saved,5);c.HMKingdom.event=()=>null;c.hmKingdomAction('event','aqua');assert.equal(saved,5);
+
+assert.equal(c.hmFriendReaction('flare','gift'),'flareCasualJoy');assert.equal(c.hmFriendReaction('luna','gift'),'lunaCasual');assert.equal(c.hmFriendReaction('flora','talk'),'floraCasual');assert.equal(c.hmFriendReaction('aqua','gift'),'aquaCasualJoy');assert.equal(c.hmFriendReaction('stella','gift'),'stellaCasual');
+
+assert.equal(c.hmFriendReaction('flora','gift'),'floraCasual');c.hmState=()=>({life:{bonds:{stella:4}},kingdom:{events:[]}});c.hmScene=(scene,cast)=>{scenes.push([scene,...cast]);return ''};c.hmFriendStory('stella');c.hmFriendPick(1);assert.equal(scenes.at(-1)[2],'stellaJoy');assert(fs.existsSync('assets/ch-flora-joy.webp'));
+assert.equal(c.hmFriendReaction('aqua','talk'),'aquaCasual');assert.equal(c.hmFriendReaction('flare','talk'),'flareCasual');for(const id of ['aqua-casual','flare-casual','aqua-joy'])assert(fs.existsSync(`assets/ch-${id}.webp`));
+
+assert.equal(c.hmFriendReaction('luna','event'),'lunaJoy');assert.equal(c.hmFriendReaction('stella','event'),'stellaJoy');

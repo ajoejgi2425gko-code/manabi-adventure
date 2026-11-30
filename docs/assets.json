@@ -1891,5 +1891,26 @@
     "decision": "採用",
     "integration": "統合済み",
     "source": "v442納品"
+  },
+  {
+    "id": "BG-ADVENTURE-POND-AFTER",
+    "path": "assets/bg-pond-after.webp",
+    "role": "涙の泉",
+    "status": "実装済み・静的検証対象",
+    "width": "1670",
+    "height": "941",
+    "sha256": "c3f6705ea76c6c3179a3006785f75c027880eccacdfc6ff78e25421aaf873b21",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "previous_status": "未制作・既存背景または簡易光演出で代用",
+    "verification": "v466 原画目視・WebP変換",
+    "decision": "用途限定採用・再生成禁止",
+    "integration": "実装済み",
+    "source": "file_0000000077f082099b110071ee63272d.png",
+    "source_alpha": "",
+    "use": "pond after",
+    "offset": "",
+    "mode": "",
+    "previous_record": ""
   }
 ]
