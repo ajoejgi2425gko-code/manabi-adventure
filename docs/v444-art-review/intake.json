@@ -1,0 +1,47 @@
+[
+  {
+    "id": "EN-SHADOW",
+    "path": "assets/en-water-shadow.webp",
+    "sha256": "c84162e409e13791bd84cd70d9919f6013caa78892717c17ec75c0acd84b6a06",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "adopted-identical",
+    "production": true
+  },
+  {
+    "id": "TEST-A",
+    "path": "docs/v444-art-review/TEST-A.webp",
+    "sha256": "81ba45163a8360d8d56ce72274dd2a852ce43c6db5e0bea9b109c5ae346b77c9",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "reference-only",
+    "production": false
+  },
+  {
+    "id": "TEST-B",
+    "path": "docs/v444-art-review/TEST-B.webp",
+    "sha256": "54932d99ffe2fa5c245e6f1a8d2c6c835f2bebff3a950770905097029ed41dab",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      152,
+      251
+    ],
+    "status": "reference-only",
+    "production": false
+  }
+]

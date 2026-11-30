@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),c=require('../engine/story403.js');assert.equal(c.length,5);for(const e of c){assert(e.length>=8);for(const l of e){assert.equal(l.length,2);assert(l.every(x=>typeof x==='string'&&x.length>0))}}console.log('chapter 2 revised dialogue structure PASS');

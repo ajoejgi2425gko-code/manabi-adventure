@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/memory423.js');const row={grade:2,level:3,friend:'ミティ'};assert.deepEqual(m.read(null),[]);assert.deepEqual(m.add([],row),[row]);assert.equal(m.read(Array(25).fill(row)).length,20);assert.equal(m.read([{...row,grade:7}]).length,0);console.log('study memory PASS');

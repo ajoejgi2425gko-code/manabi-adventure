@@ -1,0 +1,306 @@
+tests/accessory312.test.cjs: 0
+accessory selection OK
+
+tests/adventure.test.cjs: 0
+adventure unlock, transform, partner, retry, rewards, persistence passed
+
+tests/affinity309.test.cjs: 0
+affinity reward: 14 checks OK
+
+tests/art259.test.cjs: 0
+art registry and scene markup passed
+
+tests/audio.test.cjs: 0
+audio opt-in, replacement, mute passed
+
+tests/battle321.test.cjs: 0
+battle321 OK
+
+tests/battle322.test.cjs: 0
+battle322 OK
+
+tests/battle324.test.cjs: 0
+5 enemy rules, matching/healing/guard preserved, bounds OK
+
+tests/battle338.test.cjs: 0
+battle338 OK
+
+tests/bouquet.test.cjs: 0
+6 assertions passed
+
+tests/bouquet303.test.cjs: 0
+bouquet stock, consumption, repeat and invalid recipe checks OK
+
+tests/campaign.test.cjs: 0
+campaign tests passed
+
+tests/catalog349.test.cjs: 0
+catalog349 PASS
+
+tests/catalog350.test.cjs: 0
+catalog350 PASS
+
+tests/clue398.test.cjs: 0
+five clues valid
+
+tests/companion.test.cjs: 0
+companion tests passed
+
+tests/daily289.test.cjs: 0
+daily expression mapping OK
+
+tests/dance316.test.cjs: 0
+dance checks OK
+
+tests/display.test.cjs: 0
+display passed
+
+tests/display311.test.cjs: 0
+display ownership, capacity, removal OK
+
+tests/dress314.test.cjs: 0
+dress purchase: 5 checks OK
+
+tests/economy295.test.cjs: 0
+economy295 OK
+
+tests/effects.test.cjs: 0
+magic stage markup and motion safeguards passed
+
+tests/exploration.test.cjs: 0
+exploration tests passed
+
+tests/feedback399.test.cjs: 0
+light delta pass
+
+tests/finale411.test.cjs: 0
+finale question structure PASS
+
+tests/finale413.test.cjs: 0
+grade-specific finale progress PASS
+
+tests/friend-story.test.cjs: 0
+friend story choice, commit, duplicate and profile guard passed
+
+tests/garden300.test.cjs: 0
+garden lifecycle, invalid inputs, duplicate harvest OK
+
+tests/grade401.test.cjs: 0
+4000 arithmetic checks passed
+
+tests/growth304.test.cjs: 0
+growth milestone eligibility and duplicate protection OK
+
+tests/hide.test.cjs: 0
+hide OK
+
+tests/home.test.cjs: 0
+room ownership, toggle, persistence passed
+
+tests/kanji366.test.cjs: 0
+kanji366 PASS
+
+tests/keepsakes.test.cjs: 0
+keepsakes passed
+
+tests/kingdom.test.cjs: 0
+kingdom migration, exploration, gifts, friendship events, shop passed
+
+tests/learning363.test.cjs: 0
+learning hints PASS
+
+tests/learning364.test.cjs: 0
+four place-value hints PASS
+
+tests/letter395.test.cjs: 0
+18 letter questions PASS
+
+tests/letter397.test.cjs: 0
+letter unlock gates PASS
+
+tests/letters.test.cjs: 0
+letters passed
+
+tests/life.test.cjs: 0
+life and 35-episode progression passed
+
+tests/look355.test.cjs: 0
+look355 OK
+
+tests/magic339.test.cjs: 0
+magic339 pass
+
+tests/magic340.test.cjs: 0
+automatic spell thresholds pass
+
+tests/map.test.cjs: 0
+map routes passed
+
+tests/mastery325.test.cjs: 0
+mastery thresholds and normalization OK
+
+tests/melody335.test.cjs: 0
+melody335 OK
+
+tests/memory319.test.cjs: 0
+dance album validation and deduplication OK
+
+tests/memory361.test.cjs: 0
+tea memory PASS
+
+tests/mity-album.test.cjs: 0
+mity album OK
+
+tests/mity-life.test.cjs: 0
+mity life OK
+
+tests/mity271.test.cjs: 0
+
+tests/mity274.test.cjs: 0
+
+tests/mity333.test.cjs: 0
+mity growth OK
+
+tests/mity334.test.cjs: 0
+Mity unlock and sequence OK
+
+tests/mity336.test.cjs: 0
+Mity support OK
+
+tests/music.test.cjs: 0
+music opt-in, scene switch, mute passed
+
+tests/partner318.test.cjs: 0
+partner unlock, one-time memory, normalization OK
+
+tests/pet351.test.cjs: 0
+pet351 PASS
+
+tests/quest307.test.cjs: 0
+630 contextual questions OK
+
+tests/reading409.test.cjs: 0
+16 reading items and unlock gates PASS
+
+tests/reading410.test.cjs: 0
+28 grade-specific questions, unique IDs and initial gates PASS
+
+tests/restore329.test.cjs: 0
+six restored approved expressions
+
+tests/restore388.test.cjs: 0
+35 restoration states OK
+
+tests/rewards310.test.cjs: 0
+adventure keepsakes migration and uniqueness OK
+
+tests/ribbon-direction.test.cjs: 0
+directed ribbon lines 55
+
+tests/ribbon-expression.test.cjs: 0
+ribbon expression routing passed
+
+tests/ribbon278.test.cjs: 0
+15 magic paths, cache and routing PASS
+
+tests/ribbon288.test.cjs: 0
+casual paths, cache, outfit guard and fallback PASS
+
+tests/room-guests.test.cjs: 0
+room guests passed
+
+tests/room356.test.cjs: 0
+room356 OK
+
+tests/routine.test.cjs: 0
+routine passed
+
+tests/ruby332.test.cjs: 0
+ruby dictionary segmentation OK
+
+tests/school400.test.cjs: 0
+school progress PASS
+
+tests/skill305.test.cjs: 0
+skill thresholds OK
+
+tests/story-depth.test.cjs: 0
+story depth passed
+
+tests/story268.test.cjs: 0
+20 episodes and 40 unique choice replies passed
+
+tests/story382.test.cjs: 0
+story route: fresh, mission, cleared, legacy save OK
+
+tests/story383.test.cjs: 0
+opening and contextual arithmetic OK
+
+tests/story384.test.cjs: 0
+chapter one ending OK
+
+tests/story386.test.cjs: 0
+chapter 2 dialogue and scope OK
+
+tests/story387.test.cjs: 0
+forest 5 episodes and 2100 contextual questions OK
+
+tests/story389.test.cjs: 0
+Chapter 4: 5 episodes, 40 dialogue lines, structural checks OK
+
+tests/story390.test.cjs: 0
+chapter 5 structure and ending OK
+
+tests/story391.test.cjs: 0
+chapter 6 structure and continuity markers OK
+
+tests/story392.test.cjs: 0
+ending structure OK 40
+
+tests/story402.test.cjs: 0
+chapter 1 revised dialogue structure PASS
+
+tests/story403.test.cjs: 0
+chapter 2 revised dialogue structure PASS
+
+tests/story404.test.cjs: 0
+chapter 3 revised dialogue structure PASS
+
+tests/story405.test.cjs: 0
+chapter 4 revised dialogue structure PASS
+
+tests/story406.test.cjs: 0
+chapter 5 revised dialogue structure PASS
+
+tests/story407.test.cjs: 0
+chapter 6 revised dialogue structure PASS
+
+tests/story408.test.cjs: 0
+chapter 7 revised dialogue structure PASS
+
+tests/strategy308.test.cjs: 0
+strategy choices OK
+
+tests/tea357.test.cjs: 0
+tea357 OK
+
+tests/tea358.test.cjs: 0
+tea358 OK
+
+tests/tea359.test.cjs: 0
+baking guards PASS
+
+tests/tea379.test.cjs: 0
+six guest dialogue sets OK
+
+tests/tea380.test.cjs: 0
+card game OK
+
+tests/tea381.test.cjs: 0
+200 memory games OK
+
+tests/ultimate327.test.cjs: 0
+ultimate327 OK
+
+tests/visits.test.cjs: 0
+visits passed

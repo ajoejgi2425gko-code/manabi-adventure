@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/mity333.js');assert.equal(m.level(0),1);assert.equal(m.level(1),2);assert.equal(m.level(4),3);assert.equal(m.next(3),1);assert.equal(m.read(-1).treats,0);console.log('mity growth OK');

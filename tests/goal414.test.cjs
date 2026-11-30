@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');global.HMGrade401=require('../engine/grade401.js');const g=require('../engine/goal414.js');assert(g.allowed('2','mul44'));assert(g.allowed('3','div45'));assert(!g.allowed('2','hira'));assert(g.allowed('1','hira'));console.log('grade goal subjects PASS');

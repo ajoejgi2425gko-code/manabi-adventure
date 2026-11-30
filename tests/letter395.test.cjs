@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/letter395.js');for(let i=0;i<m.rows.length;i++){const q=m.question(i);assert.equal(q.opts.length,3);assert.equal(new Set(q.opts).size,3);assert(q.opts.includes(q.c));assert(q.t.includes(m.rows[i][1]));}console.log('18 letter questions PASS');

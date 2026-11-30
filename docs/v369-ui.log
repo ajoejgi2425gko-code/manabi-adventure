@@ -1,0 +1,3 @@
+18 units x 200: 3600 questions PASS
+curriculum menu to practice PASS
+Initial test failed book3 range: later question wrapper bypassed curriculumQuestion. Fixed by wrapping final question function. Existing book10/15/17 already randomized by part-05; final wrapper preserves variety and clarifies wording.

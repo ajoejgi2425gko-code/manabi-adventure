@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'), t=require('../engine/tea379.js');for(const f of ['mity','aqua','flare','flora','luna','stella']){const a=t.get(f);assert.equal(a.length,4);assert.equal(new Set(a).size,4);assert(a.every(x=>typeof x==='string'&&x.length));}assert.deepEqual(t.get('unknown'),t.get('mity'));console.log('six guest dialogue sets OK');

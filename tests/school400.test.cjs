@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),progress=require('../engine/school400.js');for(let i=0;i<5;i++){assert.equal(progress(i,false),i);assert.equal(progress(i,true),i+1)}assert.equal(progress(9,true),5);console.log('school progress PASS');

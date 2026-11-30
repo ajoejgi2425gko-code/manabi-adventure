@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),restore=require('../engine/story388.js');for(const id of ['pond','lantern','tree','dream','star'])for(let hp=0;hp<=6;hp++){const r=restore(id,hp);assert.equal(r.count,6-hp);assert.ok(r.symbol&&r.message)}assert.equal(restore('bad',3),null);console.log('35 restoration states OK');

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/magic340.js');for(const [xp,i] of [[0,0],[199,0],[200,1],[499,1],[500,2],[99999,2]])assert.equal(m.spell(xp),m.spells[i]);console.log('automatic spell thresholds pass');

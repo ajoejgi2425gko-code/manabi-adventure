@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),g=require('../engine/tea380.js');let s=g.start();a.equal(g.pick(s,-1),s);for(let i=0;i<3;i++)s=g.pick(s,s.target);a.equal(s.found,3);a.equal(s.done,true);a.equal(g.pick(s,0),s);console.log('card game OK');

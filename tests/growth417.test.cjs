@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),g=require('../engine/growth417.js');assert.deepEqual(g(0),{level:1,progress:0,remaining:50});assert.deepEqual(g(49),{level:1,progress:49,remaining:1});assert.deepEqual(g(50),{level:2,progress:0,remaining:50});assert.equal(g(-1).level,1);console.log('growth boundaries PASS');

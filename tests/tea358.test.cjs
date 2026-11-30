@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),t=require('../engine/tea358.js');for(const [f,g] of Object.entries(t.guests)){a.equal(t.reply(f,g[0],false),g[1]);a.equal(t.reply(f,g[0],true),g[2]);a.equal(t.reply(f,'bad',false),'ありがとう！ おいしいね。')}a.equal(Object.keys(t.guests).length,6);console.log('tea358 OK');

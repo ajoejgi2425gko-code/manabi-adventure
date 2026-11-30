@@ -1,0 +1,24 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import re,base64
+root=Path(__file__).resolve().parents[1]
+html=(root/'index.html').read_text()
+html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\\/script')+'</script>',html)
+html=re.sub(r'<link rel="stylesheet" href="([^"]+)"[^>]*>',lambda m:'<style>'+ (root/m[1]).read_text().replace('../assets/','assets/')+'</style>',html)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ for w in [390]:
+  page=b.new_page(viewport={'width':w,'height':900}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  page.set_content(html,wait_until='domcontentloaded')
+  page.evaluate('hmPractice295()')
+  assert page.locator('.school394 button').count()==5
+  page.locator('button[onclick="schoolStart394(\'add\')"]').click()
+  before=page.evaluate('hmWallet295().jewels')
+  for i in range(5):
+   idx=page.evaluate('session.q.opts.indexOf(session.q.c)');page.locator('#choice'+str(idx)).click();page.locator('#next button').click()
+  assert page.evaluate('hmWallet295().jewels')-before==70
+  page.locator('button[onclick="hmPractice295()"]').first.click()
+  assert page.locator('.school394 button').count()==5
+  assert not errors,errors
+  print('school direct practice, reward and return PASS')
+ b.close()

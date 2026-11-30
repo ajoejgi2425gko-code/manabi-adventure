@@ -1,0 +1,875 @@
+TAP version 13
+# accessory selection OK
+# Subtest: tests/accessory312.test.cjs
+ok 1 - tests/accessory312.test.cjs
+  ---
+  duration_ms: 39.059461
+  type: 'test'
+  ...
+# adventure unlock, transform, partner, retry, rewards, persistence passed
+# Subtest: tests/adventure.test.cjs
+ok 2 - tests/adventure.test.cjs
+  ---
+  duration_ms: 43.981844
+  type: 'test'
+  ...
+# affinity reward: 14 checks OK
+# Subtest: tests/affinity309.test.cjs
+ok 3 - tests/affinity309.test.cjs
+  ---
+  duration_ms: 36.582648
+  type: 'test'
+  ...
+# art registry and scene markup passed
+# Subtest: tests/art259.test.cjs
+ok 4 - tests/art259.test.cjs
+  ---
+  duration_ms: 43.181947
+  type: 'test'
+  ...
+# art440 PASS
+# Subtest: tests/art440.test.cjs
+ok 5 - tests/art440.test.cjs
+  ---
+  duration_ms: 32.982996
+  type: 'test'
+  ...
+# art441 active battle portraits PASS
+# Subtest: tests/art441.test.cjs
+ok 6 - tests/art441.test.cjs
+  ---
+  duration_ms: 35.093974
+  type: 'test'
+  ...
+# All five shadow variants and prototype isolation PASS
+# Subtest: tests/art443.test.cjs
+ok 7 - tests/art443.test.cjs
+  ---
+  duration_ms: 34.260995
+  type: 'test'
+  ...
+# v444 intake isolation PASS
+# Subtest: tests/art444.test.cjs
+ok 8 - tests/art444.test.cjs
+  ---
+  duration_ms: 53.863925
+  type: 'test'
+  ...
+# audio opt-in, replacement, mute passed
+# Subtest: tests/audio.test.cjs
+ok 9 - tests/audio.test.cjs
+  ---
+  duration_ms: 32.528354
+  type: 'test'
+  ...
+# battle321 OK
+# Subtest: tests/battle321.test.cjs
+ok 10 - tests/battle321.test.cjs
+  ---
+  duration_ms: 35.999658
+  type: 'test'
+  ...
+# battle322 OK
+# Subtest: tests/battle322.test.cjs
+ok 11 - tests/battle322.test.cjs
+  ---
+  duration_ms: 38.180472
+  type: 'test'
+  ...
+# 5 enemy rules, matching/healing/guard preserved, bounds OK
+# Subtest: tests/battle324.test.cjs
+ok 12 - tests/battle324.test.cjs
+  ---
+  duration_ms: 43.081267
+  type: 'test'
+  ...
+# battle338 OK
+# Subtest: tests/battle338.test.cjs
+ok 13 - tests/battle338.test.cjs
+  ---
+  duration_ms: 32.111763
+  type: 'test'
+  ...
+# 6 assertions passed
+# Subtest: tests/bouquet.test.cjs
+ok 14 - tests/bouquet.test.cjs
+  ---
+  duration_ms: 36.299699
+  type: 'test'
+  ...
+# bouquet stock, consumption, repeat and invalid recipe checks OK
+# Subtest: tests/bouquet303.test.cjs
+ok 15 - tests/bouquet303.test.cjs
+  ---
+  duration_ms: 44.014583
+  type: 'test'
+  ...
+# campaign tests passed
+# Subtest: tests/campaign.test.cjs
+ok 16 - tests/campaign.test.cjs
+  ---
+  duration_ms: 47.289037
+  type: 'test'
+  ...
+# catalog349 PASS
+# Subtest: tests/catalog349.test.cjs
+ok 17 - tests/catalog349.test.cjs
+  ---
+  duration_ms: 35.853133
+  type: 'test'
+  ...
+# catalog350 PASS
+# Subtest: tests/catalog350.test.cjs
+ok 18 - tests/catalog350.test.cjs
+  ---
+  duration_ms: 76.93882
+  type: 'test'
+  ...
+# five clues valid
+# Subtest: tests/clue398.test.cjs
+ok 19 - tests/clue398.test.cjs
+  ---
+  duration_ms: 35.822513
+  type: 'test'
+  ...
+# companion tests passed
+# Subtest: tests/companion.test.cjs
+ok 20 - tests/companion.test.cjs
+  ---
+  duration_ms: 44.981139
+  type: 'test'
+  ...
+# daily expression mapping OK
+# Subtest: tests/daily289.test.cjs
+ok 21 - tests/daily289.test.cjs
+  ---
+  duration_ms: 83.442406
+  type: 'test'
+  ...
+# dance checks OK
+# Subtest: tests/dance316.test.cjs
+ok 22 - tests/dance316.test.cjs
+  ---
+  duration_ms: 39.128395
+  type: 'test'
+  ...
+# display passed
+# Subtest: tests/display.test.cjs
+ok 23 - tests/display.test.cjs
+  ---
+  duration_ms: 71.959463
+  type: 'test'
+  ...
+# display ownership, capacity, removal OK
+# Subtest: tests/display311.test.cjs
+ok 24 - tests/display311.test.cjs
+  ---
+  duration_ms: 56.050186
+  type: 'test'
+  ...
+# dress purchase: 5 checks OK
+# Subtest: tests/dress314.test.cjs
+ok 25 - tests/dress314.test.cjs
+  ---
+  duration_ms: 48.082137
+  type: 'test'
+  ...
+# economy295 OK
+# Subtest: tests/economy295.test.cjs
+ok 26 - tests/economy295.test.cjs
+  ---
+  duration_ms: 37.594638
+  type: 'test'
+  ...
+# magic stage markup and motion safeguards passed
+# Subtest: tests/effects.test.cjs
+ok 27 - tests/effects.test.cjs
+  ---
+  duration_ms: 36.69061
+  type: 'test'
+  ...
+# exploration tests passed
+# Subtest: tests/exploration.test.cjs
+ok 28 - tests/exploration.test.cjs
+  ---
+  duration_ms: 35.857725
+  type: 'test'
+  ...
+# light delta pass
+# Subtest: tests/feedback399.test.cjs
+ok 29 - tests/feedback399.test.cjs
+  ---
+  duration_ms: 33.84195
+  type: 'test'
+  ...
+# finale question structure PASS
+# Subtest: tests/finale411.test.cjs
+ok 30 - tests/finale411.test.cjs
+  ---
+  duration_ms: 38.840221
+  type: 'test'
+  ...
+# grade-specific finale progress PASS
+# Subtest: tests/finale413.test.cjs
+ok 31 - tests/finale413.test.cjs
+  ---
+  duration_ms: 42.450946
+  type: 'test'
+  ...
+# friend story choice, commit, duplicate and profile guard passed
+# Subtest: tests/friend-story.test.cjs
+ok 32 - tests/friend-story.test.cjs
+  ---
+  duration_ms: 35.328386
+  type: 'test'
+  ...
+# friend unlock and rotation PASS
+# Subtest: tests/friends421.test.cjs
+ok 33 - tests/friends421.test.cjs
+  ---
+  duration_ms: 34.682091
+  type: 'test'
+  ...
+# friend variation PASS
+# Subtest: tests/friends422.test.cjs
+ok 34 - tests/friends422.test.cjs
+  ---
+  duration_ms: 34.327685
+  type: 'test'
+  ...
+# garden lifecycle, invalid inputs, duplicate harvest OK
+# Subtest: tests/garden300.test.cjs
+ok 35 - tests/garden300.test.cjs
+  ---
+  duration_ms: 33.818781
+  type: 'test'
+  ...
+# grade goal subjects PASS
+# Subtest: tests/goal414.test.cjs
+ok 36 - tests/goal414.test.cjs
+  ---
+  duration_ms: 31.739105
+  type: 'test'
+  ...
+# 4000 arithmetic checks passed
+# Subtest: tests/grade401.test.cjs
+ok 37 - tests/grade401.test.cjs
+  ---
+  duration_ms: 56.436802
+  type: 'test'
+  ...
+# growth milestone eligibility and duplicate protection OK
+# Subtest: tests/growth304.test.cjs
+ok 38 - tests/growth304.test.cjs
+  ---
+  duration_ms: 35.272989
+  type: 'test'
+  ...
+# growth boundaries PASS
+# Subtest: tests/growth417.test.cjs
+ok 39 - tests/growth417.test.cjs
+  ---
+  duration_ms: 33.038605
+  type: 'test'
+  ...
+# hide OK
+# Subtest: tests/hide.test.cjs
+ok 40 - tests/hide.test.cjs
+  ---
+  duration_ms: 35.904135
+  type: 'test'
+  ...
+# 8 hint types PASS
+# Subtest: tests/hints432.test.cjs
+ok 41 - tests/hints432.test.cjs
+  ---
+  duration_ms: 36.460419
+  type: 'test'
+  ...
+# 7 units, 8 hint variants PASS
+# Subtest: tests/hints433.test.cjs
+ok 42 - tests/hints433.test.cjs
+  ---
+  duration_ms: 32.426506
+  type: 'test'
+  ...
+# room ownership, toggle, persistence passed
+# Subtest: tests/home.test.cjs
+ok 43 - tests/home.test.cjs
+  ---
+  duration_ms: 36.504056
+  type: 'test'
+  ...
+# kanji366 PASS
+# Subtest: tests/kanji366.test.cjs
+ok 44 - tests/kanji366.test.cjs
+  ---
+  duration_ms: 36.260501
+  type: 'test'
+  ...
+# keepsakes passed
+# Subtest: tests/keepsakes.test.cjs
+ok 45 - tests/keepsakes.test.cjs
+  ---
+  duration_ms: 34.201289
+  type: 'test'
+  ...
+# kingdom migration, exploration, gifts, friendship events, shop passed
+# Subtest: tests/kingdom.test.cjs
+ok 46 - tests/kingdom.test.cjs
+  ---
+  duration_ms: 38.751464
+  type: 'test'
+  ...
+# learning hints PASS
+# Subtest: tests/learning363.test.cjs
+ok 47 - tests/learning363.test.cjs
+  ---
+  duration_ms: 34.667564
+  type: 'test'
+  ...
+# four place-value hints PASS
+# Subtest: tests/learning364.test.cjs
+ok 48 - tests/learning364.test.cjs
+  ---
+  duration_ms: 29.236033
+  type: 'test'
+  ...
+# 18 letter questions PASS
+# Subtest: tests/letter395.test.cjs
+ok 49 - tests/letter395.test.cjs
+  ---
+  duration_ms: 37.210626
+  type: 'test'
+  ...
+# letter unlock gates PASS
+# Subtest: tests/letter397.test.cjs
+ok 50 - tests/letter397.test.cjs
+  ---
+  duration_ms: 32.867688
+  type: 'test'
+  ...
+# letters passed
+# Subtest: tests/letters.test.cjs
+ok 51 - tests/letters.test.cjs
+  ---
+  duration_ms: 34.803163
+  type: 'test'
+  ...
+# life and 35-episode progression passed
+# Subtest: tests/life.test.cjs
+ok 52 - tests/life.test.cjs
+  ---
+  duration_ms: 40.574635
+  type: 'test'
+  ...
+# look355 OK
+# Subtest: tests/look355.test.cjs
+ok 53 - tests/look355.test.cjs
+  ---
+  duration_ms: 36.681522
+  type: 'test'
+  ...
+# magic339 pass
+# Subtest: tests/magic339.test.cjs
+ok 54 - tests/magic339.test.cjs
+  ---
+  duration_ms: 29.22429
+  type: 'test'
+  ...
+# automatic spell thresholds pass
+# Subtest: tests/magic340.test.cjs
+ok 55 - tests/magic340.test.cjs
+  ---
+  duration_ms: 31.986205
+  type: 'test'
+  ...
+# magic tiers PASS
+# Subtest: tests/magic418.test.cjs
+ok 56 - tests/magic418.test.cjs
+  ---
+  duration_ms: 35.040508
+  type: 'test'
+  ...
+# map routes passed
+# Subtest: tests/map.test.cjs
+ok 57 - tests/map.test.cjs
+  ---
+  duration_ms: 34.710003
+  type: 'test'
+  ...
+# mastery thresholds and normalization OK
+# Subtest: tests/mastery325.test.cjs
+ok 58 - tests/mastery325.test.cjs
+  ---
+  duration_ms: 41.981416
+  type: 'test'
+  ...
+# melody335 OK
+# Subtest: tests/melody335.test.cjs
+ok 59 - tests/melody335.test.cjs
+  ---
+  duration_ms: 32.564483
+  type: 'test'
+  ...
+# dance album validation and deduplication OK
+# Subtest: tests/memory319.test.cjs
+ok 60 - tests/memory319.test.cjs
+  ---
+  duration_ms: 27.530628
+  type: 'test'
+  ...
+# tea memory PASS
+# Subtest: tests/memory361.test.cjs
+ok 61 - tests/memory361.test.cjs
+  ---
+  duration_ms: 31.538022
+  type: 'test'
+  ...
+# study memory PASS
+# Subtest: tests/memory423.test.cjs
+ok 62 - tests/memory423.test.cjs
+  ---
+  duration_ms: 32.823933
+  type: 'test'
+  ...
+# memory424 PASS
+# Subtest: tests/memory424.test.cjs
+ok 63 - tests/memory424.test.cjs
+  ---
+  duration_ms: 33.044253
+  type: 'test'
+  ...
+# mity album OK
+# Subtest: tests/mity-album.test.cjs
+ok 64 - tests/mity-album.test.cjs
+  ---
+  duration_ms: 42.460921
+  type: 'test'
+  ...
+# mity life OK
+# Subtest: tests/mity-life.test.cjs
+ok 65 - tests/mity-life.test.cjs
+  ---
+  duration_ms: 34.915787
+  type: 'test'
+  ...
+# Subtest: tests/mity271.test.cjs
+ok 66 - tests/mity271.test.cjs
+  ---
+  duration_ms: 37.136165
+  type: 'test'
+  ...
+# Subtest: tests/mity274.test.cjs
+ok 67 - tests/mity274.test.cjs
+  ---
+  duration_ms: 37.522569
+  type: 'test'
+  ...
+# mity growth OK
+# Subtest: tests/mity333.test.cjs
+ok 68 - tests/mity333.test.cjs
+  ---
+  duration_ms: 31.60614
+  type: 'test'
+  ...
+# Mity unlock and sequence OK
+# Subtest: tests/mity334.test.cjs
+ok 69 - tests/mity334.test.cjs
+  ---
+  duration_ms: 35.893149
+  type: 'test'
+  ...
+# Mity support OK
+# Subtest: tests/mity336.test.cjs
+ok 70 - tests/mity336.test.cjs
+  ---
+  duration_ms: 41.325767
+  type: 'test'
+  ...
+# music opt-in, scene switch, mute passed
+# Subtest: tests/music.test.cjs
+ok 71 - tests/music.test.cjs
+  ---
+  duration_ms: 40.640448
+  type: 'test'
+  ...
+# partner unlock, one-time memory, normalization OK
+# Subtest: tests/partner318.test.cjs
+ok 72 - tests/partner318.test.cjs
+  ---
+  duration_ms: 59.686383
+  type: 'test'
+  ...
+# pet351 PASS
+# Subtest: tests/pet351.test.cjs
+ok 73 - tests/pet351.test.cjs
+  ---
+  duration_ms: 34.541725
+  type: 'test'
+  ...
+# portrait prototype fallback, compatibility and geometry PASS
+# Subtest: tests/portrait437.test.cjs
+ok 74 - tests/portrait437.test.cjs
+  ---
+  duration_ms: 46.040563
+  type: 'test'
+  ...
+# 630 contextual questions OK
+# Subtest: tests/quest307.test.cjs
+ok 75 - tests/quest307.test.cjs
+  ---
+  duration_ms: 46.511851
+  type: 'test'
+  ...
+# 16 reading items and unlock gates PASS
+# Subtest: tests/reading409.test.cjs
+ok 76 - tests/reading409.test.cjs
+  ---
+  duration_ms: 72.824947
+  type: 'test'
+  ...
+# 28 grade-specific questions, unique IDs and initial gates PASS
+# Subtest: tests/reading410.test.cjs
+ok 77 - tests/reading410.test.cjs
+  ---
+  duration_ms: 55.445753
+  type: 'test'
+  ...
+# six restored approved expressions
+# Subtest: tests/restore329.test.cjs
+ok 78 - tests/restore329.test.cjs
+  ---
+  duration_ms: 38.176476
+  type: 'test'
+  ...
+# 35 restoration states OK
+# Subtest: tests/restore388.test.cjs
+ok 79 - tests/restore388.test.cjs
+  ---
+  duration_ms: 36.631507
+  type: 'test'
+  ...
+# adventure keepsakes migration and uniqueness OK
+# Subtest: tests/rewards310.test.cjs
+ok 80 - tests/rewards310.test.cjs
+  ---
+  duration_ms: 39.899582
+  type: 'test'
+  ...
+# directed ribbon lines 55
+# Subtest: tests/ribbon-direction.test.cjs
+ok 81 - tests/ribbon-direction.test.cjs
+  ---
+  duration_ms: 40.010858
+  type: 'test'
+  ...
+# ribbon expression routing passed
+# Subtest: tests/ribbon-expression.test.cjs
+ok 82 - tests/ribbon-expression.test.cjs
+  ---
+  duration_ms: 39.566818
+  type: 'test'
+  ...
+# 15 magic paths, cache and routing PASS
+# Subtest: tests/ribbon278.test.cjs
+ok 83 - tests/ribbon278.test.cjs
+  ---
+  duration_ms: 37.731493
+  type: 'test'
+  ...
+# casual paths, cache, outfit guard and fallback PASS
+# Subtest: tests/ribbon288.test.cjs
+ok 84 - tests/ribbon288.test.cjs
+  ---
+  duration_ms: 34.088405
+  type: 'test'
+  ...
+# room guests passed
+# Subtest: tests/room-guests.test.cjs
+ok 85 - tests/room-guests.test.cjs
+  ---
+  duration_ms: 47.676474
+  type: 'test'
+  ...
+# room356 OK
+# Subtest: tests/room356.test.cjs
+ok 86 - tests/room356.test.cjs
+  ---
+  duration_ms: 31.026385
+  type: 'test'
+  ...
+# routine passed
+# Subtest: tests/routine.test.cjs
+ok 87 - tests/routine.test.cjs
+  ---
+  duration_ms: 39.343317
+  type: 'test'
+  ...
+# ruby dictionary segmentation OK
+# Subtest: tests/ruby332.test.cjs
+ok 88 - tests/ruby332.test.cjs
+  ---
+  duration_ms: 30.235913
+  type: 'test'
+  ...
+# 35 episodes, 302 dialogue lines: coverage and original text PASS
+# Subtest: tests/ruby419.test.cjs
+ok 89 - tests/ruby419.test.cjs
+  ---
+  duration_ms: 48.045196
+  type: 'test'
+  ...
+# 13 contextual readings PASS
+# Subtest: tests/ruby420.test.cjs
+ok 90 - tests/ruby420.test.cjs
+  ---
+  duration_ms: 42.512603
+  type: 'test'
+  ...
+# school progress PASS
+# Subtest: tests/school400.test.cjs
+ok 91 - tests/school400.test.cjs
+  ---
+  duration_ms: 26.914479
+  type: 'test'
+  ...
+# grade kanji keys PASS
+# Subtest: tests/school415.test.cjs
+ok 92 - tests/school415.test.cjs
+  ---
+  duration_ms: 36.135703
+  type: 'test'
+  ...
+# school grouping PASS
+# Subtest: tests/school416.test.cjs
+ok 93 - tests/school416.test.cjs
+  ---
+  duration_ms: 26.100917
+  type: 'test'
+  ...
+# existing grade 2 shortcuts PASS
+# Subtest: tests/school434.test.cjs
+ok 94 - tests/school434.test.cjs
+  ---
+  duration_ms: 34.748822
+  type: 'test'
+  ...
+# Subtest: tests/school435.test.cjs
+ok 95 - tests/school435.test.cjs
+  ---
+  duration_ms: 24.440706
+  type: 'test'
+  ...
+# shop asset, layout, cache OK
+# Subtest: tests/shop449.test.cjs
+ok 96 - tests/shop449.test.cjs
+  ---
+  duration_ms: 33.229231
+  type: 'test'
+  ...
+# skill thresholds OK
+# Subtest: tests/skill305.test.cjs
+ok 97 - tests/skill305.test.cjs
+  ---
+  duration_ms: 33.131074
+  type: 'test'
+  ...
+# story depth passed
+# Subtest: tests/story-depth.test.cjs
+ok 98 - tests/story-depth.test.cjs
+  ---
+  duration_ms: 29.206108
+  type: 'test'
+  ...
+# 20 episodes and 40 unique choice replies passed
+# Subtest: tests/story268.test.cjs
+ok 99 - tests/story268.test.cjs
+  ---
+  duration_ms: 54.995622
+  type: 'test'
+  ...
+# story route: fresh, mission, cleared, legacy save OK
+# Subtest: tests/story382.test.cjs
+ok 100 - tests/story382.test.cjs
+  ---
+  duration_ms: 33.272611
+  type: 'test'
+  ...
+# opening and contextual arithmetic OK
+# Subtest: tests/story383.test.cjs
+ok 101 - tests/story383.test.cjs
+  ---
+  duration_ms: 44.938975
+  type: 'test'
+  ...
+# chapter one ending OK
+# Subtest: tests/story384.test.cjs
+ok 102 - tests/story384.test.cjs
+  ---
+  duration_ms: 44.379014
+  type: 'test'
+  ...
+# chapter 2 dialogue and scope OK
+# Subtest: tests/story386.test.cjs
+ok 103 - tests/story386.test.cjs
+  ---
+  duration_ms: 38.748173
+  type: 'test'
+  ...
+# forest 5 episodes and 2100 contextual questions OK
+# Subtest: tests/story387.test.cjs
+ok 104 - tests/story387.test.cjs
+  ---
+  duration_ms: 33.812616
+  type: 'test'
+  ...
+# Chapter 4: 5 episodes, 40 dialogue lines, structural checks OK
+# Subtest: tests/story389.test.cjs
+ok 105 - tests/story389.test.cjs
+  ---
+  duration_ms: 44.920582
+  type: 'test'
+  ...
+# chapter 5 structure and ending OK
+# Subtest: tests/story390.test.cjs
+ok 106 - tests/story390.test.cjs
+  ---
+  duration_ms: 25.466435
+  type: 'test'
+  ...
+# chapter 6 structure and continuity markers OK
+# Subtest: tests/story391.test.cjs
+ok 107 - tests/story391.test.cjs
+  ---
+  duration_ms: 27.536913
+  type: 'test'
+  ...
+# ending structure OK 40
+# Subtest: tests/story392.test.cjs
+ok 108 - tests/story392.test.cjs
+  ---
+  duration_ms: 25.768995
+  type: 'test'
+  ...
+# chapter 1 revised dialogue structure PASS
+# Subtest: tests/story402.test.cjs
+ok 109 - tests/story402.test.cjs
+  ---
+  duration_ms: 26.224648
+  type: 'test'
+  ...
+# chapter 2 revised dialogue structure PASS
+# Subtest: tests/story403.test.cjs
+ok 110 - tests/story403.test.cjs
+  ---
+  duration_ms: 38.207482
+  type: 'test'
+  ...
+# chapter 3 revised dialogue structure PASS
+# Subtest: tests/story404.test.cjs
+ok 111 - tests/story404.test.cjs
+  ---
+  duration_ms: 26.862496
+  type: 'test'
+  ...
+# chapter 4 revised dialogue structure PASS
+# Subtest: tests/story405.test.cjs
+ok 112 - tests/story405.test.cjs
+  ---
+  duration_ms: 26.761714
+  type: 'test'
+  ...
+# chapter 5 revised dialogue structure PASS
+# Subtest: tests/story406.test.cjs
+ok 113 - tests/story406.test.cjs
+  ---
+  duration_ms: 32.7352
+  type: 'test'
+  ...
+# chapter 6 revised dialogue structure PASS
+# Subtest: tests/story407.test.cjs
+ok 114 - tests/story407.test.cjs
+  ---
+  duration_ms: 30.628908
+  type: 'test'
+  ...
+# chapter 7 revised dialogue structure PASS
+# Subtest: tests/story408.test.cjs
+ok 115 - tests/story408.test.cjs
+  ---
+  duration_ms: 29.150109
+  type: 'test'
+  ...
+# strategy choices OK
+# Subtest: tests/strategy308.test.cjs
+ok 116 - tests/strategy308.test.cjs
+  ---
+  duration_ms: 40.583543
+  type: 'test'
+  ...
+# tea357 OK
+# Subtest: tests/tea357.test.cjs
+ok 117 - tests/tea357.test.cjs
+  ---
+  duration_ms: 30.311462
+  type: 'test'
+  ...
+# tea358 OK
+# Subtest: tests/tea358.test.cjs
+ok 118 - tests/tea358.test.cjs
+  ---
+  duration_ms: 30.378577
+  type: 'test'
+  ...
+# baking guards PASS
+# Subtest: tests/tea359.test.cjs
+ok 119 - tests/tea359.test.cjs
+  ---
+  duration_ms: 29.330845
+  type: 'test'
+  ...
+# six guest dialogue sets OK
+# Subtest: tests/tea379.test.cjs
+ok 120 - tests/tea379.test.cjs
+  ---
+  duration_ms: 37.807682
+  type: 'test'
+  ...
+# card game OK
+# Subtest: tests/tea380.test.cjs
+ok 121 - tests/tea380.test.cjs
+  ---
+  duration_ms: 70.555039
+  type: 'test'
+  ...
+# 200 memory games OK
+# Subtest: tests/tea381.test.cjs
+ok 122 - tests/tea381.test.cjs
+  ---
+  duration_ms: 32.288128
+  type: 'test'
+  ...
+# ultimate327 OK
+# Subtest: tests/ultimate327.test.cjs
+ok 123 - tests/ultimate327.test.cjs
+  ---
+  duration_ms: 34.618876
+  type: 'test'
+  ...
+# visits passed
+# Subtest: tests/visits.test.cjs
+ok 124 - tests/visits.test.cjs
+  ---
+  duration_ms: 30.778813
+  type: 'test'
+  ...
+1..124
+# tests 124
+# suites 0
+# pass 124
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1632.589321

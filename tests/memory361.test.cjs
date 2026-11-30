@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),M=require('../engine/memory361.js');const r={friend:'mity',outfit:1,baked:true};assert.deepEqual(M.add(null,r),[r]);assert.equal(M.read([{friend:'bad',outfit:1},null]).length,0);assert.equal(M.read(Array(30).fill(r)).length,20);assert.equal(M.add([r],{...r,baked:false})[0].baked,false);console.log('tea memory PASS');

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),delta=require('../engine/feedback399.js');assert.equal(delta(6,3),3);assert.equal(delta(3,3),0);assert.equal(delta(1,0),1);assert.equal(delta(2,0),2);console.log('light delta pass');

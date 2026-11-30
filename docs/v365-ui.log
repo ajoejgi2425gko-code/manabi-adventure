@@ -1,0 +1,7 @@
+/mnt/data/v365/tests/ui365.py:14: SyntaxWarning: invalid escape sequence '\d'
+  print(page.evaluate("""k=>{for(let i=0;i<250;i++){const q=question(k),m=q.t.match(/^(\d+)\s*([＋−])\s*(\d+)/),a=+m[1],b=+m[3],plus=m[2]==='＋';if(q.c!==(plus?a+b:a-b)||new Set(q.opts).size!==3||!q.opts.includes(q.c)|| (plus?a%10+b%10>=10:a%10<b%10)!==['carry43','borrow43'].includes(k))throw Error(k+q.t)}return k+' 250 arithmetic checks PASS'}""",k))
+add43 250 arithmetic checks PASS
+sub43 250 arithmetic checks PASS
+carry43 250 arithmetic checks PASS
+borrow43 250 arithmetic checks PASS
+two hints, five correct, 70 jewels PASS

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),f=require('../engine/finale411.js');for(const g of ['1','2','3','4','5','6'])for(const q of [f.reading,...f.questions(g)]){assert.equal(new Set(q[2]).size,3);assert(q[2].includes(q[1]))}console.log('finale question structure PASS');

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const g=require('../engine/grade401.js');for(const k of ['word44','time44','volume44','add344','sub344'])assert(g.school('2').some(x=>x[0]===k));assert.equal(new Set(g.school('2').map(x=>x[0])).size,g.school('2').length);console.log('existing grade 2 shortcuts PASS');

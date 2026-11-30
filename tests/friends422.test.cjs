@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/friends422.js');for(let i=0;i<6;i++)assert.equal(new Set([1,2,3].map(n=>m.message(i,n,'original'))).size,3);for(const v of [null,-1,'2',NaN])assert.equal(m.read(v),0);assert.equal(m.read(1000000),999999);console.log('friend variation PASS');

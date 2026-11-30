@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),r=require('../engine/ruby332.js');assert.deepEqual(r.parts('物語と 冒険'),[['物語','ものがたり'],['と ',''],['冒険','ぼうけん']]);assert.equal(r.parts('魔法学校')[0][1],'まほうがっこう');assert.equal(r.parts('abc').map(x=>x[0]).join(''),'abc');assert.equal(r.parts('謎の扉を開く').map(x=>x[0]).join(''),'謎の扉を開く');console.log('ruby dictionary segmentation OK');

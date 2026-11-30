@@ -1,0 +1,818 @@
+test memory319.test.cjs 0
+dance album validation and deduplication OK
+
+test keepsakes.test.cjs 0
+keepsakes passed
+
+test home.test.cjs 0
+room ownership, toggle, persistence passed
+
+test story403.test.cjs 0
+chapter 2 revised dialogue structure PASS
+
+test story387.test.cjs 0
+forest 5 episodes and 2100 contextual questions OK
+
+test growth304.test.cjs 0
+growth milestone eligibility and duplicate protection OK
+
+test partner318.test.cjs 0
+partner unlock, one-time memory, normalization OK
+
+test quest307.test.cjs 0
+630 contextual questions OK
+
+test feedback399.test.cjs 0
+light delta pass
+
+test economy295.test.cjs 0
+economy295 OK
+
+test growth417.test.cjs 0
+growth boundaries PASS
+
+test learning364.test.cjs 0
+four place-value hints PASS
+
+test ruby420.test.cjs 0
+13 contextual readings PASS
+
+test mity-life.test.cjs 0
+mity life OK
+
+test letters.test.cjs 0
+letters passed
+
+test adventure.test.cjs 0
+adventure unlock, transform, partner, retry, rewards, persistence passed
+
+test memory423.test.cjs 0
+study memory PASS
+
+test tea357.test.cjs 0
+tea357 OK
+
+test battle338.test.cjs 0
+battle338 OK
+
+test clue398.test.cjs 0
+five clues valid
+
+test rewards310.test.cjs 0
+adventure keepsakes migration and uniqueness OK
+
+test story389.test.cjs 0
+Chapter 4: 5 episodes, 40 dialogue lines, structural checks OK
+
+test dance316.test.cjs 0
+dance checks OK
+
+test skill305.test.cjs 0
+skill thresholds OK
+
+test dress314.test.cjs 0
+dress purchase: 5 checks OK
+
+test letter397.test.cjs 0
+letter unlock gates PASS
+
+test ruby332.test.cjs 0
+ruby dictionary segmentation OK
+
+test school416.test.cjs 0
+school grouping PASS
+
+test friend-story.test.cjs 0
+friend story choice, commit, duplicate and profile guard passed
+
+test affinity309.test.cjs 0
+affinity reward: 14 checks OK
+
+test routine.test.cjs 0
+routine passed
+
+test tea379.test.cjs 0
+six guest dialogue sets OK
+
+test ribbon-expression.test.cjs 0
+ribbon expression routing passed
+
+test pet351.test.cjs 0
+pet351 PASS
+
+test story402.test.cjs 0
+chapter 1 revised dialogue structure PASS
+
+test music.test.cjs 0
+music opt-in, scene switch, mute passed
+
+test hints433.test.cjs 0
+7 units, 8 hint variants PASS
+
+test magic418.test.cjs 0
+magic tiers PASS
+
+test kanji366.test.cjs 0
+kanji366 PASS
+
+test learning363.test.cjs 0
+learning hints PASS
+
+test garden300.test.cjs 0
+garden lifecycle, invalid inputs, duplicate harvest OK
+
+test story391.test.cjs 0
+chapter 6 structure and continuity markers OK
+
+test reading410.test.cjs 0
+28 grade-specific questions, unique IDs and initial gates PASS
+
+test finale413.test.cjs 0
+grade-specific finale progress PASS
+
+test mity333.test.cjs 0
+mity growth OK
+
+test battle322.test.cjs 0
+battle322 OK
+
+test life.test.cjs 0
+life and 35-episode progression passed
+
+test look355.test.cjs 0
+look355 OK
+
+test school435.test.cjs 0
+
+test ribbon288.test.cjs 0
+casual paths, cache, outfit guard and fallback PASS
+
+test story404.test.cjs 0
+chapter 3 revised dialogue structure PASS
+
+test melody335.test.cjs 0
+melody335 OK
+
+test catalog349.test.cjs 0
+catalog349 PASS
+
+test tea381.test.cjs 0
+200 memory games OK
+
+test memory424.test.cjs 0
+memory424 PASS
+
+test restore388.test.cjs 0
+35 restoration states OK
+
+test ribbon-direction.test.cjs 0
+directed ribbon lines 55
+
+test story386.test.cjs 0
+chapter 2 dialogue and scope OK
+
+test story392.test.cjs 0
+ending structure OK 40
+
+test school400.test.cjs 0
+school progress PASS
+
+test story384.test.cjs 0
+chapter one ending OK
+
+test effects.test.cjs 0
+magic stage markup and motion safeguards passed
+
+test tea358.test.cjs 0
+tea358 OK
+
+test goal414.test.cjs 0
+grade goal subjects PASS
+
+test room356.test.cjs 0
+room356 OK
+
+test story406.test.cjs 0
+chapter 5 revised dialogue structure PASS
+
+test mity336.test.cjs 0
+Mity support OK
+
+test friends422.test.cjs 0
+friend variation PASS
+
+test tea359.test.cjs 0
+baking guards PASS
+
+test audio.test.cjs 0
+audio opt-in, replacement, mute passed
+
+test accessory312.test.cjs 0
+accessory selection OK
+
+test memory361.test.cjs 0
+tea memory PASS
+
+test tea380.test.cjs 0
+card game OK
+
+test bouquet.test.cjs 0
+6 assertions passed
+
+test magic339.test.cjs 0
+magic339 pass
+
+test mastery325.test.cjs 0
+mastery thresholds and normalization OK
+
+test story408.test.cjs 0
+chapter 7 revised dialogue structure PASS
+
+test battle321.test.cjs 0
+battle321 OK
+
+test companion.test.cjs 0
+companion tests passed
+
+test display.test.cjs 0
+display passed
+
+test story268.test.cjs 0
+20 episodes and 40 unique choice replies passed
+
+test room-guests.test.cjs 0
+room guests passed
+
+test mity-album.test.cjs 0
+mity album OK
+
+test ultimate327.test.cjs 0
+ultimate327 OK
+
+test exploration.test.cjs 0
+exploration tests passed
+
+test display311.test.cjs 0
+display ownership, capacity, removal OK
+
+test letter395.test.cjs 0
+18 letter questions PASS
+
+test catalog350.test.cjs 0
+catalog350 PASS
+
+test map.test.cjs 0
+map routes passed
+
+test strategy308.test.cjs 0
+strategy choices OK
+
+test story405.test.cjs 0
+chapter 4 revised dialogue structure PASS
+
+test magic340.test.cjs 0
+automatic spell thresholds pass
+
+test story407.test.cjs 0
+chapter 6 revised dialogue structure PASS
+
+test reading409.test.cjs 0
+16 reading items and unlock gates PASS
+
+test school434.test.cjs 0
+existing grade 2 shortcuts PASS
+
+test ruby419.test.cjs 0
+35 episodes, 302 dialogue lines: coverage and original text PASS
+
+test story-depth.test.cjs 0
+story depth passed
+
+test bouquet303.test.cjs 0
+bouquet stock, consumption, repeat and invalid recipe checks OK
+
+test story383.test.cjs 0
+opening and contextual arithmetic OK
+
+test kingdom.test.cjs 0
+kingdom migration, exploration, gifts, friendship events, shop passed
+
+test visits.test.cjs 0
+visits passed
+
+test mity334.test.cjs 0
+Mity unlock and sequence OK
+
+test friends421.test.cjs 0
+friend unlock and rotation PASS
+
+test finale411.test.cjs 0
+finale question structure PASS
+
+test art259.test.cjs 0
+art registry and scene markup passed
+
+test daily289.test.cjs 0
+daily expression mapping OK
+
+test story390.test.cjs 0
+chapter 5 structure and ending OK
+
+test mity271.test.cjs 0
+
+test grade401.test.cjs 0
+4000 arithmetic checks passed
+
+test story382.test.cjs 0
+story route: fresh, mission, cleared, legacy save OK
+
+test mity274.test.cjs 0
+
+test restore329.test.cjs 0
+six restored approved expressions
+
+test school415.test.cjs 0
+grade kanji keys PASS
+
+test ribbon278.test.cjs 0
+15 magic paths, cache and routing PASS
+
+test hints432.test.cjs 0
+8 hint types PASS
+
+test campaign.test.cjs 0
+campaign tests passed
+
+test battle324.test.cjs 0
+5 enemy rules, matching/healing/guard preserved, bounds OK
+
+test hide.test.cjs 0
+hide OK
+
+syntax sw.js 0
+
+syntax campaign.js 0
+
+syntax kingdom.js 0
+
+syntax adventures.js 0
+
+syntax ui302.js 0
+
+syntax ui292.js 0
+
+syntax hm-keepsakes.js 0
+
+syntax skill305.js 0
+
+syntax ui381.js 0
+
+syntax ui310.js 0
+
+syntax hm-map.js 0
+
+syntax hm-ribbon-expression.js 0
+
+syntax ultimate327.js 0
+
+syntax hm-display.js 0
+
+syntax catalog349.js 0
+
+syntax hm-routine.js 0
+
+syntax economy295.js 0
+
+syntax goal431.js 0
+
+syntax part-02.js 0
+
+syntax mity333.js 0
+
+syntax ui303.js 0
+
+syntax lesson429.js 0
+
+syntax hm-ui.js 0
+
+syntax dance316.js 0
+
+syntax letter395.js 0
+
+syntax part-13.js 0
+
+syntax part-06.js 0
+
+syntax hm-core.js 0
+
+syntax story386.js 0
+
+syntax ui297.js 0
+
+syntax part-19.js 0
+
+syntax growth304.js 0
+
+syntax tea381.js 0
+
+syntax part-18.js 0
+
+syntax ui314.js 0
+
+syntax hints433.js 0
+
+syntax memory423.js 0
+
+syntax ui334.js 0
+
+syntax memory319.js 0
+
+syntax ui362.js 0
+
+syntax ui318.js 0
+
+syntax ui341.js 0
+
+syntax accessory312.js 0
+
+syntax memory424.js 0
+
+syntax ui360.js 0
+
+syntax hm-hide.js 0
+
+syntax school416.js 0
+
+syntax story407.js 0
+
+syntax ui370.js 0
+
+syntax learning363.js 0
+
+syntax learning364.js 0
+
+syntax ui372.js 0
+
+syntax ui305.js 0
+
+syntax ui290.js 0
+
+syntax hm-music.js 0
+
+syntax growth417.js 0
+
+syntax ui379.js 0
+
+syntax battle324.js 0
+
+syntax pet354.js 0
+
+syntax mity336.js 0
+
+syntax ui378.js 0
+
+syntax ui300.js 0
+
+syntax ui376.js 0
+
+syntax reading410.js 0
+
+syntax story343.js 0
+
+syntax ruby419.js 0
+
+syntax tea380.js 0
+
+syntax ui380.js 0
+
+syntax friends421.js 0
+
+syntax part-05.js 0
+
+syntax feedback399.js 0
+
+syntax ui374.js 0
+
+syntax tea357.js 0
+
+syntax story405.js 0
+
+syntax ui371.js 0
+
+syntax part-12.js 0
+
+syntax part-03.js 0
+
+syntax ui338.js 0
+
+syntax ui385.js 0
+
+syntax ui325.js 0
+
+syntax part-07.js 0
+
+syntax story387.js 0
+
+syntax ui291.js 0
+
+syntax ui304.js 0
+
+syntax story406.js 0
+
+syntax home425.js 0
+
+syntax hm-adventure-ui.js 0
+
+syntax ui336.js 0
+
+syntax ui363.js 0
+
+syntax hints432.js 0
+
+syntax ui321.js 0
+
+syntax story391.js 0
+
+syntax ui311.js 0
+
+syntax part-10.js 0
+
+syntax ui339.js 0
+
+syntax ui395.js 0
+
+syntax story408.js 0
+
+syntax pet353.js 0
+
+syntax ui308.js 0
+
+syntax closet427.js 0
+
+syntax partner318.js 0
+
+syntax ui332.js 0
+
+syntax ui313.js 0
+
+syntax kanji366.js 0
+
+syntax school400.js 0
+
+syntax hm-room-guests.js 0
+
+syntax ui295.js 0
+
+syntax part-01.js 0
+
+syntax display311.js 0
+
+syntax curriculum369.js 0
+
+syntax ui307.js 0
+
+syntax hm-visits.js 0
+
+syntax magic418.js 0
+
+syntax ui364.js 0
+
+syntax ui375.js 0
+
+syntax ui357.js 0
+
+syntax ui320.js 0
+
+syntax story342.js 0
+
+syntax story345.js 0
+
+syntax hm-friend-story.js 0
+
+syntax ui335.js 0
+
+syntax rewards310.js 0
+
+syntax scene-system.js 0
+
+syntax ruby332.js 0
+
+syntax ui286.js 0
+
+syntax ui309.js 0
+
+syntax ui346.js 0
+
+syntax quest307.js 0
+
+syntax ui373.js 0
+
+syntax ui347.js 0
+
+syntax friends422.js 0
+
+syntax companion-system.js 0
+
+syntax story384.js 0
+
+syntax hm-mity-album.js 0
+
+syntax stroke368.js 0
+
+syntax room356.js 0
+
+syntax part-11.js 0
+
+syntax part-00.js 0
+
+syntax bouquet303.js 0
+
+syntax bouquet-system.js 0
+
+syntax ui293.js 0
+
+syntax story382.js 0
+
+syntax story383.js 0
+
+syntax hm-adventure.js 0
+
+syntax mastery325.js 0
+
+syntax ui284.js 0
+
+syntax ui301.js 0
+
+syntax battle321.js 0
+
+syntax tea359.js 0
+
+syntax letter397.js 0
+
+syntax ui356.js 0
+
+syntax ui377.js 0
+
+syntax part-20.js 0
+
+syntax hm-audio.js 0
+
+syntax ui312.js 0
+
+syntax strategy308.js 0
+
+syntax story402.js 0
+
+syntax ui327.js 0
+
+syntax part-04.js 0
+
+syntax ui316.js 0
+
+syntax story344.js 0
+
+syntax memory361.js 0
+
+syntax ui294.js 0
+
+syntax ui298.js 0
+
+syntax finale411.js 0
+
+syntax ui393.js 0
+
+syntax tea379.js 0
+
+syntax ui366.js 0
+
+syntax tea358.js 0
+
+syntax ui358.js 0
+
+syntax story389.js 0
+
+syntax story404.js 0
+
+syntax magic340.js 0
+
+syntax ui317.js 0
+
+syntax hm-kingdom-ui.js 0
+
+syntax goal352.js 0
+
+syntax hm-life.js 0
+
+syntax part-09.js 0
+
+syntax room281.js 0
+
+syntax ui285.js 0
+
+syntax story388.js 0
+
+syntax magic339.js 0
+
+syntax story392.js 0
+
+syntax clue398.js 0
+
+syntax ui299.js 0
+
+syntax grade401.js 0
+
+syntax ui333.js 0
+
+syntax mity334.js 0
+
+syntax ui324.js 0
+
+syntax ui361.js 0
+
+syntax goal414.js 0
+
+syntax room426.js 0
+
+syntax ui296.js 0
+
+syntax story401.js 0
+
+syntax ui287.js 0
+
+syntax hm-home-ui.js 0
+
+syntax ui394.js 0
+
+syntax garden-system.js 0
+
+syntax ui349.js 0
+
+syntax part-08.js 0
+
+syntax school415.js 0
+
+syntax ui319.js 0
+
+syntax part-14.js 0
+
+syntax battle338.js 0
+
+syntax ui323.js 0
+
+syntax ui355.js 0
+
+syntax ui315.js 0
+
+syntax battle322.js 0
+
+syntax hm-mity-life.js 0
+
+syntax affinity309.js 0
+
+syntax part-17.js 0
+
+syntax hm-letters.js 0
+
+syntax ui359.js 0
+
+syntax story390.js 0
+
+syntax ui330.js 0
+
+syntax ui306.js 0
+
+syntax melody335.js 0
+
+syntax part-15.js 0
+
+syntax ui331.js 0
+
+syntax garden300.js 0
+
+syntax reading409.js 0
+
+syntax part-16.js 0
+
+syntax exploration-system.js 0
+
+syntax ui326.js 0
+
+syntax stroke367.js 0
+
+syntax look355.js 0
+
+syntax hm-kingdom.js 0
+
+syntax story403.js 0
+
+syntax ui337.js 0
+
+syntax hm-home.js 0
+
+syntax dress314.js 0
+
+syntax ui348.js 0
+
+syntax ui365.js 0
+
+syntax pet351.js 0

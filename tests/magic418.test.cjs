@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),style=require('../engine/magic418.js');for(const [xp,k] of [[0,'heart'],[199,'heart'],[200,'star'],[499,'star'],[500,'rainbow'],[999999,'rainbow']])assert.equal(style(xp),k);console.log('magic tiers PASS');

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),t=require('../engine/tea357.js');assert.equal(t.start('aqua',['mity']),null);let r=t.start('mity',['mity']);assert.equal(t.serve(r,'bad'),r);r=t.serve(r,'cake');assert.equal(t.serve(r,'cake'),r);r=t.serve(t.serve(r,'cookie'),'fruit');assert.equal(r.finished,true);assert.equal(t.serve(r,'cake'),r);console.log('tea357 OK');

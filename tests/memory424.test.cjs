@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/memory424.js');assert.equal(m.portrait('ミティからの メッセージ'),'mity-happy.webp');assert.equal(m.portrait('ルナからの メッセージ'),null);assert.equal(m.message(null),'');assert.equal(m.message('あ'.repeat(300)).length,240);console.log('memory424 PASS');

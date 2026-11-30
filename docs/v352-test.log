@@ -1,0 +1,126 @@
+tests/accessory312.test.cjs
+accessory selection OK
+tests/adventure.test.cjs
+adventure unlock, transform, partner, retry, rewards, persistence passed
+tests/affinity309.test.cjs
+affinity reward: 14 checks OK
+tests/art259.test.cjs
+art registry and scene markup passed
+tests/audio.test.cjs
+audio opt-in, replacement, mute passed
+tests/battle321.test.cjs
+battle321 OK
+tests/battle322.test.cjs
+battle322 OK
+tests/battle324.test.cjs
+5 enemy rules, matching/healing/guard preserved, bounds OK
+tests/battle338.test.cjs
+battle338 OK
+tests/bouquet.test.cjs
+6 assertions passed
+tests/bouquet303.test.cjs
+bouquet stock, consumption, repeat and invalid recipe checks OK
+tests/campaign.test.cjs
+campaign tests passed
+tests/catalog349.test.cjs
+catalog349 PASS
+tests/catalog350.test.cjs
+catalog350 PASS
+tests/companion.test.cjs
+companion tests passed
+tests/daily289.test.cjs
+daily expression mapping OK
+tests/dance316.test.cjs
+dance checks OK
+tests/display.test.cjs
+display passed
+tests/display311.test.cjs
+display ownership, capacity, removal OK
+tests/dress314.test.cjs
+dress purchase: 5 checks OK
+tests/economy295.test.cjs
+economy295 OK
+tests/effects.test.cjs
+magic stage markup and motion safeguards passed
+tests/exploration.test.cjs
+exploration tests passed
+tests/friend-story.test.cjs
+friend story choice, commit, duplicate and profile guard passed
+tests/garden300.test.cjs
+garden lifecycle, invalid inputs, duplicate harvest OK
+tests/growth304.test.cjs
+growth milestone eligibility and duplicate protection OK
+tests/hide.test.cjs
+hide OK
+tests/home.test.cjs
+room ownership, toggle, persistence passed
+tests/keepsakes.test.cjs
+keepsakes passed
+tests/kingdom.test.cjs
+kingdom migration, exploration, gifts, friendship events, shop passed
+tests/letters.test.cjs
+letters passed
+tests/life.test.cjs
+life and 35-episode progression passed
+tests/magic339.test.cjs
+magic339 pass
+tests/magic340.test.cjs
+automatic spell thresholds pass
+tests/map.test.cjs
+map routes passed
+tests/mastery325.test.cjs
+mastery thresholds and normalization OK
+tests/melody335.test.cjs
+melody335 OK
+tests/memory319.test.cjs
+dance album validation and deduplication OK
+tests/mity-album.test.cjs
+mity album OK
+tests/mity-life.test.cjs
+mity life OK
+tests/mity271.test.cjs
+tests/mity274.test.cjs
+tests/mity333.test.cjs
+mity growth OK
+tests/mity334.test.cjs
+Mity unlock and sequence OK
+tests/mity336.test.cjs
+Mity support OK
+tests/music.test.cjs
+music opt-in, scene switch, mute passed
+tests/partner318.test.cjs
+partner unlock, one-time memory, normalization OK
+tests/pet351.test.cjs
+pet351 PASS
+tests/quest307.test.cjs
+630 contextual questions OK
+tests/restore329.test.cjs
+six restored approved expressions
+tests/rewards310.test.cjs
+adventure keepsakes migration and uniqueness OK
+tests/ribbon-direction.test.cjs
+directed ribbon lines 55
+tests/ribbon-expression.test.cjs
+ribbon expression routing passed
+tests/ribbon278.test.cjs
+15 magic paths, cache and routing PASS
+tests/ribbon288.test.cjs
+casual paths, cache, outfit guard and fallback PASS
+tests/room-guests.test.cjs
+room guests passed
+tests/routine.test.cjs
+routine passed
+tests/ruby332.test.cjs
+ruby dictionary segmentation OK
+tests/skill305.test.cjs
+skill thresholds OK
+tests/story-depth.test.cjs
+story depth passed
+tests/story268.test.cjs
+20 episodes and 40 unique choice replies passed
+tests/strategy308.test.cjs
+strategy choices OK
+tests/ultimate327.test.cjs
+ultimate327 OK
+tests/visits.test.cjs
+visits passed

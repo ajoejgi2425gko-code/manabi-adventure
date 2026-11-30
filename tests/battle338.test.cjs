@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),b=require('../engine/battle338.js');for(let i=0;i<90;i++){for(const hard of [false,true]){const q=b.question(hard,i);assert.equal(b.hit(6,q,'wrong'),6);assert.equal(b.hit(6,q,q.answer),hard?3:5);assert.equal(b.hit(1,q,q.answer),0)}}console.log('battle338 OK');

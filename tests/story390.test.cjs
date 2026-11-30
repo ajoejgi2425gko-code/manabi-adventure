@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const s=require('../engine/story390.js');assert.equal(s.length,5);for(const e of s){assert.ok(e.length>=7);for(const l of e){assert.equal(l.length,2);assert.ok(l.every(x=>typeof x==='string'&&x.length))}}assert.ok(s[4].flat().join('').includes('エクリプス女王'));console.log('chapter 5 structure and ending OK');

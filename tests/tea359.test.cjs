@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),b=require('../engine/tea359.js');let r=b.start();assert.equal(b.bake(r).done,false);r=b.add(r,'egg');assert.equal(b.add(r,'egg'),r);assert.equal(b.add(r,'bad'),r);r=b.add(b.add(r,'berry'),'flour');assert.equal(b.bake(r).done,true);console.log('baking guards PASS');

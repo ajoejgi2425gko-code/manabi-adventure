@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),L=require('../engine/look355.js');assert.deepEqual(L.read(null,4,[]),[null,null,null]);assert.deepEqual(L.read([{outfit:4,accessory:'pond'},{outfit:1,accessory:'pond'}],4,[]),[null,{outfit:1,accessory:null},null]);assert.deepEqual(L.read([{outfit:4,accessory:'pond'}],5,['pond'])[0],{outfit:4,accessory:'pond'});console.log('look355 OK');

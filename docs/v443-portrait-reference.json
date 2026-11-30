@@ -1,0 +1,28 @@
+{
+  "status": "provisional-not-approved",
+  "base": "assets/ch-ribbon-magic.webp",
+  "sha256": "5b17861a2a25551e7cfd884527ba9258f7ffc31453c59b1a1adacb17abb861ec",
+  "canvas": [
+    1024,
+    1536
+  ],
+  "referenceCrop": [
+    410,
+    210,
+    260,
+    240
+  ],
+  "anchor": {
+    "x": 0.400390625,
+    "y": 0.13671875,
+    "width": 0.25390625,
+    "height": 0.15625,
+    "angle": 0
+  },
+  "moods": [
+    "angry",
+    "frustrated",
+    "relief"
+  ],
+  "production": false
+}

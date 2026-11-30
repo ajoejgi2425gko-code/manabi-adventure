@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/school415.js');for(let g=2;g<=6;g++)assert.deepEqual(m.keys(g),['kanji47_'+g,'reverse48_'+g]);assert.deepEqual(m.keys(1),[]);assert.deepEqual(m.keys('bad'),[]);console.log('grade kanji keys PASS');

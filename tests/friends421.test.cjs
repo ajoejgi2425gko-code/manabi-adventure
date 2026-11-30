@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),f=require('../engine/friends421.js');for(let xp=0;xp<1000;xp+=50){assert.equal(f.pick([],xp)[1],'ミティ');assert.ok(['ミティ','アクア'].includes(f.pick(['c1e3'],xp)[1]))}const all=f.rows.map(r=>r[0]);assert.equal(new Set(Array.from({length:6},(_,i)=>f.pick(all,i*50)[1])).size,6);console.log('friend unlock and rotation PASS');

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),m=require('../engine/magic339.js');assert.equal(m.available(49).length,1);assert.equal(m.available(50).length,2);for(let i=0;i<100;i++)for(const h of [false,true]){const q=m.question(h,i),[a,op,b]=q.text.split(' ');assert.equal(+q.answer,op==='−'?+a-+b:+a+ +b);assert.equal(q.damage,h?3:1)}console.log('magic339 pass');

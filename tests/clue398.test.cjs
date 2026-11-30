@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),clues=require('../engine/clue398.js');assert.equal(Object.keys(clues).length,5);for(const q of Object.values(clues)){assert.equal(q.length,6);assert.equal(new Set(q.slice(3)).size,3);assert.ok(q[1].includes(q[3]));}console.log('five clues valid');

@@ -1,0 +1,100 @@
+accessory selection OK
+adventure unlock, transform, partner, retry, rewards, persistence passed
+affinity reward: 14 checks OK
+art registry and scene markup passed
+audio opt-in, replacement, mute passed
+battle321 OK
+battle322 OK
+5 enemy rules, matching/healing/guard preserved, bounds OK
+battle338 OK
+6 assertions passed
+bouquet stock, consumption, repeat and invalid recipe checks OK
+campaign tests passed
+catalog349 PASS
+catalog350 PASS
+five clues valid
+companion tests passed
+daily expression mapping OK
+dance checks OK
+display passed
+display ownership, capacity, removal OK
+dress purchase: 5 checks OK
+economy295 OK
+magic stage markup and motion safeguards passed
+exploration tests passed
+light delta pass
+finale question structure PASS
+friend story choice, commit, duplicate and profile guard passed
+garden lifecycle, invalid inputs, duplicate harvest OK
+4000 arithmetic checks passed
+growth milestone eligibility and duplicate protection OK
+hide OK
+room ownership, toggle, persistence passed
+kanji366 PASS
+keepsakes passed
+kingdom migration, exploration, gifts, friendship events, shop passed
+learning hints PASS
+four place-value hints PASS
+18 letter questions PASS
+letter unlock gates PASS
+letters passed
+life and 35-episode progression passed
+look355 OK
+magic339 pass
+automatic spell thresholds pass
+map routes passed
+mastery thresholds and normalization OK
+melody335 OK
+dance album validation and deduplication OK
+tea memory PASS
+mity album OK
+mity life OK
+mity growth OK
+Mity unlock and sequence OK
+Mity support OK
+music opt-in, scene switch, mute passed
+partner unlock, one-time memory, normalization OK
+pet351 PASS
+630 contextual questions OK
+16 reading items and unlock gates PASS
+28 grade-specific questions, unique IDs and initial gates PASS
+six restored approved expressions
+35 restoration states OK
+adventure keepsakes migration and uniqueness OK
+directed ribbon lines 55
+ribbon expression routing passed
+15 magic paths, cache and routing PASS
+casual paths, cache, outfit guard and fallback PASS
+room guests passed
+room356 OK
+routine passed
+ruby dictionary segmentation OK
+school progress PASS
+skill thresholds OK
+story depth passed
+20 episodes and 40 unique choice replies passed
+story route: fresh, mission, cleared, legacy save OK
+opening and contextual arithmetic OK
+chapter one ending OK
+chapter 2 dialogue and scope OK
+forest 5 episodes and 2100 contextual questions OK
+Chapter 4: 5 episodes, 40 dialogue lines, structural checks OK
+chapter 5 structure and ending OK
+chapter 6 structure and continuity markers OK
+ending structure OK 40
+chapter 1 revised dialogue structure PASS
+chapter 2 revised dialogue structure PASS
+chapter 3 revised dialogue structure PASS
+chapter 4 revised dialogue structure PASS
+chapter 5 revised dialogue structure PASS
+chapter 6 revised dialogue structure PASS
+chapter 7 revised dialogue structure PASS
+strategy choices OK
+tea357 OK
+tea358 OK
+baking guards PASS
+six guest dialogue sets OK
+card game OK
+200 memory games OK
+ultimate327 OK
+visits passed
