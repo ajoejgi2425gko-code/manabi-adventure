@@ -1,0 +1,4 @@
+docs/dev591-originals/viola.webp
+docs/dev590-originals/neige.webp
+docs/dev590-originals/queen.webp
+原画はdev590・dev591差分に保持。

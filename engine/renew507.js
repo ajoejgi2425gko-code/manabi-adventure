@@ -216,3 +216,18 @@ const answer584=answer;answer=function(i){const z=session,was=z?.locked,before=h
 // dev585: explain care results and the next useful action in the same screen.
 const careRender585=hmMityLife;hmMityLife=function(){careRender585();const panel=app.querySelector('.care512');if(!panel)return;const v=careState513(s.careNeed513),keys=Object.keys(v),next=keys.reduce((a,b)=>v[a]<=v[b]?a:b);const labels={feed:'おなか',wash:'きれい',play:'ごきげん',sleep:'げんき'};for(const k of keys){const b=panel.querySelector(`button[onclick="careAct512('${k}')"]`);if(!b)continue;const small=b.querySelector('small');small.textContent=v[k]>=100?'ばっちり！':`${labels[k]} ${v[k]<=60?'おせわ しよう':'げんき'}${k===next?' ★':''}`;}const h=panel.querySelector('h3');h.insertAdjacentHTML('afterend','<p class="careGuide585">ミティの きもちを みて、すきな おせわを えらんでね。★は おすすめだよ。</p>');};
 const careAct585=careAct512;careAct512=function(k){if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return;const before=careState513(s.careNeed513)[k],level=careLevel518();careAct585(k);const after=careState513(s.careNeed513)[k];if(after<=before)return;const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent+=` ${careNeed513[k]}が ${after===100?'ばっちり！':'アップ！'}${careLevel518()>level?' なかよし レベルアップ！':''}`;};
+
+// dev592: clarify that furniture is saved immediately, and identify selected item.
+function roomHint592(panel, id, selected, catalog){
+ const status=panel.querySelector('.roomHint499,[role="status"]');
+ if(!status)return;
+ const item=catalog.find(v=>v.id===(id||selected));
+ status.textContent=id&&item?item.name+'を おく ばしょを タッチ！':item?item.name+'を うごかす ばしょを タッチ！':'家具を えらんで おへやを タッチ！';
+ const done=panel.querySelector('.roomDone498,button[onclick="hmFriendClub()"]');
+ if(done){const note=document.createElement('p');note.className='roomSaved592';note.textContent='ならべた 家具は じどうで ほぞんされるよ。';done.before(note);}
+}
+const room592=roomOpen61;roomOpen61=function(){room592();const panel=app.querySelector('.room499');if(panel)roomHint592(panel,roomPick499,roomPositions499()[roomSelected499]?.id,roomCatalog499())};
+const friend592=friendRoom551;friendRoom551=function(f,selected='',pick=''){friend592(f,selected,pick);const stage=app.querySelector('.friendRoom551');if(stage)roomHint592(stage.closest('.hmPanel')||app,pick,selected,roomCatalog499())};
+
+// dev593: connect completed study to the existing shopping goal without changing prices.
+const next593=next;next=function(){const z=session,done=z?.school394?.owner===s&&z.locked&&z.i===4&&!z.preview;next593();if(!done||session)return;const panel=app.querySelector('.panel')||app;const section=Array.from(panel.querySelectorAll('.journey330')).find(e=>e.querySelector('h3')?.textContent==='まほうの れんしゅう かんりょう！');if(!section)return;const w=hmWallet295().jewels,p=goal352Item(),id=hmGoal297();const note=document.createElement('p');note.textContent=`いま 💎 ${w}こ もっているよ！`;section.querySelector('p').after(note);const button=section.querySelector('button[onclick="hmShop()"]');if(!button)return;let name,price,go;if(p){name=p.name;price=p.price;go=()=>s.friendGoal557?.id===p.id&&friendAllowed552(s.friendGoal557.friend)?friendGoalReturn557():roomStyle349(p.id)}else if(dressGoal315()){name=names240[4];price=HMDress314.price;go=()=>hmDressShop314()}else if(id){name=HMKingdomData.shop[id].name;price=HMEconomy.prices[id];go=()=>hmShop()}if(!go)return;button.removeAttribute('onclick');button.onclick=go;button.textContent=w>=price?name+'を みにいく！':name+'まで あと '+(price-w)+'こ・お店へ';};
