@@ -1,0 +1,4 @@
+/tmp/h556/tests/ui557.py:10: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+
+ブラウザ起動・操作試験は200秒でタイムアウト。合否未確定。

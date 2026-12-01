@@ -1,0 +1,5 @@
+/tmp/h555/tests/ui555.py:10: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 textbook, language, stroke, arithmetic launch OK
+390 textbook, language, stroke, arithmetic launch OK
+768 textbook, language, stroke, arithmetic launch OK

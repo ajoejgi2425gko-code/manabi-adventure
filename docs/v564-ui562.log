@@ -1,0 +1,8 @@
+/tmp/hm564/tests/ui562.py:11: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+965 unit references checked
+320 study activity coverage, subject switching, friend purchase OK
+965 unit references checked
+390 study activity coverage, subject switching, friend purchase OK
+965 unit references checked
+768 study activity coverage, subject switching, friend purchase OK

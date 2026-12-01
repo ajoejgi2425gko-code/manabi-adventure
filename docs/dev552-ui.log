@@ -1,0 +1,10 @@
+/tmp/h548/tests/ui551.py:10: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 five independent layouts, scale, remove, Ribbon unchanged
+390 five independent layouts, scale, remove, Ribbon unchanged
+768 five independent layouts, scale, remove, Ribbon unchanged
+/tmp/h548/tests/ui552.py:10: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 five wardrobes, finishes, undo, layouts, Ribbon unchanged
+390 five wardrobes, finishes, undo, layouts, Ribbon unchanged
+768 five wardrobes, finishes, undo, layouts, Ribbon unchanged
