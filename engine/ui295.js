@@ -1,7 +1,7 @@
 function hmWallet295(){return HMEconomy.read(s.hmEconomy)}
 function hmEarn295(amount,xp){s.hmEconomy=HMEconomy.earn(s.hmEconomy,amount,xp);save()}
 const answer295=answer;answer=function(i){const z=session,locked=z?.locked;answer295(i);if(!z||locked||!z.locked||z.preview||session!==z)return;hmEarn295(10,10);const f=$('feedback');if(f)f.insertAdjacentHTML('beforeend',`<div class="reward295" role="status">ハートジュエル +10　（${hmWallet295().jewels} こ）</div>`)};
-const next295=next;next=function(){const z=session;if(z?.locked&&z.i===4&&!z.preview&&!z.bonus295){z.bonus295=true;hmEarn295(20,0)}next295()};
+const next295=next;next=function(){const z=session;if(z?.locked&&z.i===(z.count610||5)-1&&!z.preview&&!z.bonus295){z.bonus295=true;hmEarn295(20,0)}next295()};
 function hmWalletCard295(){const w=hmWallet295();return `<div class="wallet295"><strong>ハートジュエル ${w.jewels} こ</strong><span>魔法 Lv.${HMEconomy.level(w)}　つぎの レベルまで ${50-w.xp%50} EXP</span><button onclick="hmPractice295()">魔法の れんしゅうで あつめる</button></div>`}
 function hmPractice295(){hmPage('ジュエルを あつめよう',hmScene('library','ribbon')+hmWalletCard295().replace('<button onclick="hmPractice295()">魔法の れんしゅうで あつめる</button>','')+'<p>1もん できたら 10こ。5もん おわったら さらに20こ！</p><button onclick="bookMenu78()">教科書から えらぶ</button><button onclick="gradeMenu45()">学年から えらぶ</button><button onclick="hmShop()">お店へ もどる</button>')}
 const home295=home;home=function(){home295();const d=app.querySelector('.dock231');if(d)d.insertAdjacentHTML('afterbegin',hmWalletCard295()+'<button onclick="hmShop()">ジュエルで おかいもの</button>')};

@@ -21,7 +21,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()
 const voiceAnswerBase=answer;answer=function(i){stopVoice();voiceAnswerBase(i)};
 const adventureStages=[['story','ケーキを つくろう','🍰'],['market','おかいもの','🛍️'],['order','しょうたいじょう','💌'],['clock','じかんを あわせよう','🕰️']];
 let adventureRun=null;function adventureStart(i){if(i>(s.adventureStage||0)||s.grade!=='1')return;start(adventureStages[i][0]);adventureRun={i,z:session}}
-const adventureNext=next;next=function(){if(adventureRun&&adventureRun.z===session&&session.locked&&session.i===4){s.adventureStage=Math.max(s.adventureStage||0,adventureRun.i+1);save();adventureRun=null}adventureNext()};
+const adventureNext=next;next=function(){if(adventureRun&&adventureRun.z===session&&session.locked&&session.i===(session.count610||5)-1){s.adventureStage=Math.max(s.adventureStage||0,adventureRun.i+1);save();adventureRun=null}adventureNext()};
 const adventureHome=home;home=function(){adventureRun=null;adventureHome();if(s.grade!=='1')return;let p=document.createElement('section');p.className='panel adventure';let stage=s.adventureStage||0;p.innerHTML='<h2>🌈 おしろの おまつり</h2><p>'+ (stage>=4?'おまつり かいさい！ 🎉':'4つの おてつだいで おまつりを ひらこう！')+'</p><div class="adventure-path">'+adventureStages.map(([k,n,e],i)=>`<button ${i>stage?'disabled':''} onclick="adventureStart(${i})">${e} ${n} ${i<stage?'✓':i>stage?'🔒':''}</button>`).join('')+'</div>';app.prepend(p)};
 
 // Original curriculum exercises: one representative skill per numbered unit.

@@ -1,0 +1,5 @@
+/tmp/h599/tests/ui600.py:12: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 3 kanji: blank, tap, reverse rejected; correct accepted; clear resets
+390 3 kanji: blank, tap, reverse rejected; correct accepted; clear resets
+768 3 kanji: blank, tap, reverse rejected; correct accepted; clear resets

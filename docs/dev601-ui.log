@@ -1,0 +1,5 @@
+/tmp/h601/tests/ui601.py:12: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 {'count': 508, 'fail': []}
+390 {'count': 508, 'fail': []}
+768 {'count': 508, 'fail': []}

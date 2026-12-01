@@ -1,0 +1,96 @@
+/* dev602: shared magical-girl presentation; no game-state changes. */
+:root{--hm-rose:#a53f79;--hm-ink:#583451;--hm-gold:#d6ae73;--hm-petal:#fff1f8;--hm-lilac:#f1e7ff}
+.hmPanel{background:linear-gradient(145deg,#fffafd,#fff2f8 55%,#f3edff)!important;border:1px solid #dfb7d2!important;box-shadow:0 5px 18px #88558320,inset 0 0 0 3px #fff9!important}
+.hmPanel h2{color:var(--hm-ink)!important;letter-spacing:.035em}
+.hmPanel button:not(:disabled):not([aria-pressed=true]):not(.hmMapTile){border-radius:15px}
+.hmPanel button:focus-visible{outline:3px solid #79428f!important;outline-offset:2px}
+.story285 .story285Frame{border:2px solid #d6ae73;border-radius:23px;background:#fff5fa;box-shadow:0 6px 18px #9c658c26}
+.story285 .story285Frame .hmDialog{position:relative;margin:0;padding:23px 13px 13px;background:linear-gradient(145deg,#fff,#fff0f8 75%,#f3eaff);border:0;border-top:3px double #d6ae73;box-shadow:inset 0 0 0 5px #fff8}
+.story285 .hmDialog:before{content:"";position:absolute;top:-12px;left:35px;width:19px;height:19px;background:#fff;transform:rotate(45deg);border-left:1px solid #d6ae73;border-top:1px solid #d6ae73;pointer-events:none}
+.story285 .hmDialog .story285Name{position:relative;display:inline-block;margin:0;padding:5px 19px;background:linear-gradient(110deg,#a53f79,#8051a1);border:1px solid #e3c18a;border-radius:99px;color:#fff!important;font-size:15px;box-shadow:0 2px 5px #90508030}
+.story285 .story285Name:before{content:"♡ ";color:#ffe4ad}.story285 .hmDialog>p{background:#ffffffb8;border:1px solid #efd3e5;border-radius:15px;padding:12px;margin:10px 0;min-height:3.6em;color:#583451;font-size:clamp(17px,4.6vw,23px);line-height:1.85;animation:hm602-in .22s ease-out}
+.story285 .story285Controls button{background:#fff!important;color:#79446d!important;border:1px solid #dfb7d2!important;box-shadow:0 2px 0 #e9cfe2;min-height:48px;padding:6px 3px}
+.story285 .story285Controls button:last-child,.lesson429 #next.ready429 button{background:linear-gradient(135deg,#b64d88,#854da2)!important;color:white!important;border:1px solid #d6ae73!important;box-shadow:0 3px 0 #70417d}
+.story285 .story285Controls button:disabled{background:#f3eaf0!important;color:#796879!important;box-shadow:none}
+.story285 .story285Meter progress{accent-color:#c55d99}.story285 .story285Kicker{color:#87537b}.story285 .story285Choices{background:#fff2f8}
+.learning292 .companion570,.writingCompanion573{background:linear-gradient(135deg,#fff5fa,#f1e7ff)!important;border:1px solid #dfb7d2;border-radius:19px;box-shadow:0 3px 9px #9c658c15}
+.lesson429 .choices button:not(.good):not(.wrong429){background:linear-gradient(#fff,#f5e8fa);border:1px solid #d8b6dd;box-shadow:0 3px 0 #e3cce9;border-radius:15px}
+.lesson429 #feedback{border:1px solid #dfb7d2;border-radius:16px}.learning292 .reward572{background:linear-gradient(110deg,#fff2d9,#fff0f8);border:1px solid #e3c18a}
+.home425 .dock231{background:linear-gradient(155deg,#6b3b78,#9b477e)}.home425 .journey330,.home425 .intro370,.home425 .choice301{background:linear-gradient(145deg,#fff,#fff0f8);border-color:#e3c18a;border-radius:18px}
+.closet427 .dressGrid284 button,.room426 .room348 button,.room426 .decor426 button,.hmPanel .hmMapTile{border-radius:16px!important;box-shadow:0 2px 5px #88558320}
+.closet427 .accessory312,.closet427 .looks355,.room426 .room348{background:#fff5fa;border-color:#dfb7d2}
+@keyframes hm602-in{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.story285 .hmDialog>p{animation:none}}
+/* Contrast correction after screenshot review. */
+.learning292 .companion570,.learning292 .companion570 p,.learning292 .companion570 strong,.learning292 .companion570 b,.learning292 .companion570 span{color:#583451!important;text-shadow:none!important}
+.story285 .story285Kicker{justify-content:flex-start;gap:12px;letter-spacing:0}.story285 .story285Kicker span{margin-left:auto}
+
+/* dev603: shop and battle presentation */
+.hmShopHero283{position:relative;background:linear-gradient(135deg,#783e79,#b9538b)!important;border:4px double #f4d6a1!important;box-shadow:0 5px 12px #88558330}
+.hmShopHero283 strong:before,.hmShopHero283 strong:after{content:" ✦ ";color:#ffe3a7}
+.hmShopCard283{background:linear-gradient(150deg,#fff,#fff0f8 65%,#f3eaff)!important;border:1px solid #d6ae73!important;box-shadow:0 3px 9px #88558320,inset 0 0 0 3px #fff9}
+.hmShopMark283{border:1px solid #efd3e5;background:radial-gradient(#fff,#f8e1f0)!important}
+.hmShopCard283 button:not(:disabled){background:linear-gradient(135deg,#b64d88,#854da2)!important;color:#fff!important;border:1px solid #d6ae73!important;min-height:48px}
+.wallet295{background:linear-gradient(135deg,#fff3d9,#fff0f8)!important;color:#583451!important;border:1px solid #d6ae73!important;border-radius:18px!important}
+.battle338{background:linear-gradient(145deg,#fffafd,#f9e7f4 60%,#eee3ff)!important;border:3px double #d6ae73!important;box-shadow:0 4px 12px #88558325}
+.battle338 h3:before{content:"✦ ";color:#a36c32}.battle338 label{display:block;background:#fff9;border-radius:12px;padding:8px;color:#583451}
+.battle338 progress{accent-color:#b64d88}.battle338 input{border:2px solid #cda4d4;border-radius:14px;background:#fff;color:#583451}
+.battle338 #status338{background:#fff;border:1px solid #dfb7d2;border-radius:16px;padding:12px;color:#583451;line-height:1.7;min-height:2em}
+.battle338 .keys296 button:last-child{background:linear-gradient(135deg,#b64d88,#854da2)!important;color:#fff!important;border:1px solid #d6ae73!important}
+.shop297 .shopHeader297{background:linear-gradient(135deg,#783e79,#b9538b)!important;color:#fff!important;border:3px double #f4d6a1;border-radius:18px;padding:12px}
+.shop297 .shopItem297{background:linear-gradient(145deg,#fff,#fff0f8,#f3eaff)!important;border:1px solid #d6ae73!important;border-radius:18px;box-shadow:0 3px 9px #88558320}
+.shop297 .shopItem297 button:not(:disabled):not(.secondary){background:linear-gradient(135deg,#b64d88,#854da2)!important;color:white!important;border:1px solid #d6ae73!important}
+
+/* dev604: home and shared navigation, existing art and destinations. */
+.home425 .dock231{background:radial-gradient(ellipse at top,#fff0fa,#e6d4f4 80%)!important;padding:14px;gap:14px}
+.home425 .status299{background:linear-gradient(120deg,#fff8e7,#fff)!important;border:2px solid #d6ae73;color:#633b65!important;border-radius:99px;padding:9px 14px;font-weight:800}
+.home425 .status299 span:last-child:before{content:"✦ ";color:#9c662e}
+.home425 .journey330,.home425 .intro370{position:relative;border:3px double #d6ae73!important;box-shadow:0 4px 12px #9c658c25,inset 0 0 0 3px #fff9;padding:14px}
+.home425 .journey330>small,.home425 .intro370>small{display:inline-block;background:#81528f;color:#fff;border-radius:99px;padding:4px 10px;font-weight:700}
+.home425 .journey330 h3,.home425 .intro370 h3{color:#713965;font-size:20px}
+.home425 .journey330 button:not(.secondary),.home425 .intro370 button:not(.secondary){background:linear-gradient(135deg,#b64d88,#854da2)!important;color:#fff!important;border:1px solid #d6ae73;border-radius:16px;box-shadow:0 3px 0 #70417d}
+.home425 .choice301{border:2px solid #d6ae73!important;padding:8px;background:linear-gradient(#fff,#fff0f8)!important;box-shadow:0 4px 0 #c9a8d5;overflow:hidden}
+.home425 .choice301 img{height:clamp(96px,29vw,160px);border-radius:11px;border:1px solid #efd3e5}
+.home425 .choice301 strong{color:#713965!important;font-size:17px}.home425 .choice301 small{color:#62465f!important}
+.nav301{background:linear-gradient(120deg,#fff4fa,#eee2ff)!important;border-top:2px solid #d6ae73!important}
+.nav301 button{background:#fff9!important;color:#713965!important;border:1px solid #e0c2db!important;border-radius:13px!important;min-height:48px}
+.nav301 button svg{color:#a53f79}.nav301 button:focus-visible,.home425 button:focus-visible{outline:3px solid #79428f!important;outline-offset:2px}
+/* dev605: dressing salon and room decoration, preserving furniture hit geometry. */
+.closet427,.room426,.room499{background:linear-gradient(150deg,#fffafd,#f3e5fa)!important;border:3px double #d5ae76!important;border-radius:24px!important;color:#58345d!important}
+.closet427 h2,.room426 h2,.room499 h2{text-align:center;color:#793d72!important;font-size:clamp(21px,5vw,29px)}
+.closet427 h2::before,.room426 h2::before,.room499 h2::before{content:'♡ ';color:#b44e88}
+.closet427 .dressStage284,.roomFree499{border:4px double #d5ae76!important;border-radius:20px;box-shadow:0 5px 14px #79528430}
+.closet427 .dressCaption284{background:linear-gradient(transparent,#6b3d76ed 48%);padding-bottom:12px}
+.closet427 .dressGrid284 button,.room499 .roomChoices499 button{background:linear-gradient(#fff,#fce8f5)!important;color:#63365f!important;border:1px solid #d7b2d0!important;border-radius:14px;box-shadow:0 3px 0 #d9bedb;min-width:0;white-space:normal}
+.closet427 .dressGrid284 button[aria-pressed=true],.room499 .roomChoices499 button[aria-pressed=true]{background:#f7d1e9!important;outline:3px solid #a64b87;outline-offset:-3px}
+.closet427 .accessory312,.closet427 .looks355,.room426 .room348{background:#fff8fc!important;border:2px solid #e4c7df!important;border-radius:18px;color:#58345d!important}
+.room499 .roomHint499{background:#fff4dc;color:#694360;border:1px solid #d5ae76;border-radius:14px;padding:12px;font-weight:700}
+.room499 .roomChoices499{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.room499 .roomChoices499 button{min-height:84px;padding:6px}.room499 .roomChoices499 img{height:44px}.room499 .roomChoices499 small{font-size:12px;color:#63365f!important}
+.room499 .roomActions499{flex-wrap:wrap}.room499 .roomActions499 button{flex:1 1 42%;min-width:0;white-space:normal}
+.room499 .roomDone498,.room426 .room348 button,.closet427 .return284{background:linear-gradient(135deg,#ad477e,#824b9b)!important;color:#fff!important;border:1px solid #d5ae76!important;border-radius:14px;min-height:48px}
+.closet427 button:focus-visible,.room499 button:focus-visible,.room426 button:focus-visible{outline:3px solid #713e88!important;outline-offset:2px}
+/* dev606: Mity care and illustrated kingdom destinations. */
+.mity287 .mity287Stage{border:4px double #d6ae73;box-shadow:0 5px 18px #a36b9a30;background:#fff5fc}
+.mity287 .mity287Stage .hmScene img:only-child{width:76%;max-width:76%;height:88%;align-self:center;object-position:center}
+.mity287 .mity287Dialogue{background:linear-gradient(135deg,#fff,#fce6f5);color:#583451;border-top:3px double #d6ae73;padding:14px;position:relative}
+.mity287 .mity287Dialogue:before{content:'';position:absolute;top:-9px;left:48%;width:15px;height:15px;background:#fff;transform:rotate(45deg);border-left:1px solid #d6ae73;border-top:1px solid #d6ae73}
+.mity287 .mity287Dialogue strong{background:#89477f;color:white;border-radius:99px}.mity287 .mity287Dialogue strong:before{content:'♡ '}
+.mity287 .mity287Dialogue button{background:#fff!important;color:#713965!important;border:1px solid #d6ae73!important;min-height:44px;margin-top:8px}
+.mity287 .care512{background:linear-gradient(#fff,#fff0fa)!important;border:3px double #d6ae73!important;border-radius:20px;color:#583451!important}
+.mity287 .careNeeds513{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mity287 .careNeeds513>div{background:#fff;border:1px solid #e3c2dc;border-radius:12px;padding:8px;min-width:0}.mity287 .careNeeds513 label{display:flex;flex-direction:column;gap:4px;font-weight:700;color:#63365f}.mity287 .careNeeds513 meter{width:100%;height:16px;accent-color:#c45d99}
+.mity287 .careMessage513{background:#fff5dc;border:1px solid #d6ae73;border-radius:14px;padding:10px;color:#63365f;font-weight:800}
+.mity287 .mity287Cards button{background:linear-gradient(#fff,#fce8f5)!important;color:#63365f!important;border:1px solid #d6ae73!important;border-radius:16px;min-width:0;box-shadow:0 3px 0 #d9bedb}.mity287 .mity287Cards button small{color:#63365f!important}.mity287 .mity287Cards button:disabled{opacity:.65;box-shadow:none}
+.hmMapBanner282{border:4px double #d6ae73!important;border-radius:24px;min-height:190px;text-align:center;box-shadow:0 5px 15px #88558330}.hmMapBanner282 strong:before{content:'✧ '}.hmMapBanner282 strong:after{content:' ✧'}
+.hmMap282 .hmMapTile{background:linear-gradient(#fff,#fce9f6)!important;border:3px double #d6ae73!important;border-radius:19px;box-shadow:0 4px 0 #d9bedb;gap:8px}.hmMap282 .hmMapThumb{aspect-ratio:4/3}.hmMap282 .hmMapTile strong{color:#713965!important}.hmMap282 .hmMapTile small{color:#62465f!important}.hmMap282 .hmMapGo282{background:linear-gradient(135deg,#ad477e,#824b9b);color:#fff;border-radius:99px;padding:7px 4px;font-weight:700;border:1px solid #d6ae73}.hmMap282 .hmMapTile:active{transform:translateY(2px)}
+@media(prefers-reduced-motion:reduce){.hmMap282 .hmMapTile:active{transform:none}}
+/* dev607: nonblocking magic and reward feedback, with reduced-motion support. */
+.celebrate607{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:5px;justify-items:center;text-align:center;padding:14px 8px;margin:8px 0;border:3px double #c99b53;border-radius:22px;background:radial-gradient(ellipse at top,#fff9d9,#fff0fa 65%,#eadcfb);color:#713965!important;box-shadow:0 4px 12px #9e5a8a30;animation:pop607 .45s ease-out both}.celebrate607 strong{font-size:clamp(16px,4.5vw,23px);z-index:1;color:#713965!important}.celebrate607 span{z-index:1;background:#fff;border:1px solid #d6ae73;border-radius:99px;padding:5px 14px;font-weight:800;color:#754a27!important}.celebrate607.victory{background:linear-gradient(135deg,#fff2c7,#fce1f4,#e8ddff)}.spark607{position:absolute;inset:0;pointer-events:none;z-index:0}.spark607 i{position:absolute;left:calc(7% + var(--i)*14%);top:70%;font-style:normal;font-size:22px;color:#c27aa9;animation:float607 .9s ease-out both;animation-delay:calc(var(--i)*35ms)}.spark607 i:nth-child(odd){color:#c99b53}@keyframes pop607{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@keyframes float607{from{opacity:0;transform:translateY(8px) scale(.5)}35%{opacity:.85}to{opacity:0;transform:translateY(-65px) scale(1.2)}}@media(prefers-reduced-motion:reduce){.celebrate607,.spark607 i{animation:none}.spark607{display:none}}
+/* dev608: character-led dialogue, no delayed text or blocked controls. */
+.story285 .hmDialog .speaker608{background:var(--speaker608,#795087);border-color:#e3c18a}.story285 .hmDialog{border-top-color:var(--speaker608,#795087)}.story285 .hmDialog>p{border-left:4px solid var(--speaker608,#795087);margin-bottom:3px}.dialogCue608{display:block;text-align:right;color:var(--speaker608,#795087);font-size:13px;letter-spacing:4px;padding:0 8px 5px}.story285 .hmScene .speaking608{animation:speakerEnter608 .38s ease-out both;filter:drop-shadow(0 4px 7px #fff8)}.story285 .hmScene .listening608{filter:brightness(.84) saturate(.85)}@keyframes speakerEnter608{from{opacity:.55;translate:0 8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){.story285 .hmScene .speaking608{animation:none}}
+/* dev609: magic travels from the heroine to the enemy; no input blocking. */
+.battle338art{position:relative}.projectile609{position:absolute;z-index:9;pointer-events:none;font-size:34px;line-height:1;color:#fff;text-shadow:0 0 4px #ff70b9,0 0 12px #ff70b9,0 0 20px #f8c14e;animation:fly609 .55s ease-in both}.hit609{animation:hit609 .25s .48s ease-out both}@keyframes fly609{0%{transform:translate(-50%,-50%) scale(.55);opacity:.8}85%{opacity:1}100%{transform:translate(calc(var(--dx) - 50%),calc(var(--dy) - 50%)) scale(1.4);opacity:0}}@keyframes hit609{40%{filter:brightness(1.7);translate:3px 0}75%{translate:-3px 0}}@media(prefers-reduced-motion:reduce){.projectile609{display:none}.hit609{animation:none}}
+/* dev611: subtle whole-portrait movement only during speech; no facial rig. */
+.voiceRow611{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.story285 .voiceRow611 button{width:auto;min-height:44px;font-size:14px;padding:6px 12px}.voiceStatus611{font-size:14px;color:#795087}.story285.talking611 .speaking608{animation:talk611 1.4s ease-in-out infinite;transform-origin:center bottom}@keyframes talk611{0%,100%{scale:1}50%{scale:1.018 1.025}}@media(prefers-reduced-motion:reduce){.story285.talking611 .speaking608{animation:none}}
+/* dev615 compact care and scene composition */
+.mity287 .mity287Stage .hmScene{height:clamp(145px,44vw,250px);min-height:0}.mity287 .mity287Stage .hmScene img:only-child{width:48%;max-width:48%;height:88%}.mity287 .mity287Dialogue{padding:9px}.mity287 .mity287Dialogue p{margin:5px 0;line-height:1.5}.mity287 .mity287Dialogue button{margin:3px 0;min-height:44px}.mity287 .care512{padding:9px;margin:8px 0}.mity287 .careNeeds513{gap:5px}.mity287 .careNeeds513>div{padding:5px 8px}.mity287 .careNeeds513 progress{width:100%;height:10px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#f1e3ef}.mity287 .careNeeds513 progress::-webkit-progress-bar{background:#f1e3ef}.mity287 .careNeeds513 progress::-webkit-progress-value{background:#c879b3;border-radius:10px}.mity287 .mity287Cards{gap:6px}.mity287 .mity287Cards button{padding:5px!important;min-height:58px;display:flex;align-items:center;justify-content:center;gap:4px}.mity287 .mity287Cards button img{width:46px!important;height:46px!important}.story285 .hmScene img.mity615{width:35%!important;max-width:35%!important;height:55%!important;align-self:center;object-fit:contain}.story285 .hmScene img.success615{width:55%;height:95%;object-fit:contain;align-self:end}.story285Kicker{justify-content:flex-start!important;gap:8px!important;letter-spacing:normal!important}
