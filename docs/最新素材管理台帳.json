@@ -23,7 +23,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 627×627"
+    "dev588_technical_check": "デコード合格 627×627",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-73d5ae88db8fec13",
@@ -49,7 +53,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 650×710"
+    "dev588_technical_check": "デコード合格 650×710",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-767713cb429aa6ab",
@@ -75,7 +83,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 768×1024"
+    "dev588_technical_check": "デコード合格 768×1024",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-97017aabefde476d",
@@ -101,7 +113,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 627×627"
+    "dev588_technical_check": "デコード合格 627×627",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-a34ce84d5428dfae",
@@ -127,7 +143,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1152×1536"
+    "dev588_technical_check": "デコード合格 1152×1536",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-ce789cfdde43a078",
@@ -153,7 +173,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 627×627"
+    "dev588_technical_check": "デコード合格 627×627",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-d89a105ccf65a107",
@@ -179,7 +203,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 637×850"
+    "dev588_technical_check": "デコード合格 637×850",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-e09316c4efec9c84",
@@ -205,7 +233,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 627×627"
+    "dev588_technical_check": "デコード合格 627×627",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-f1de612993bda6ed",
@@ -231,7 +263,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 768×1024"
+    "dev588_technical_check": "デコード合格 768×1024",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "art-f681ffbdc0cfa96e",
@@ -257,7 +293,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 768×1024"
+    "dev588_technical_check": "デコード合格 768×1024",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "magic-library",
@@ -283,7 +323,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1440×810"
+    "dev588_technical_check": "デコード合格 1440×810",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-room",
@@ -309,7 +353,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1672×941"
+    "dev588_technical_check": "デコード合格 1672×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "royal-garden",
@@ -335,7 +383,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1440×810"
+    "dev588_technical_check": "デコード合格 1440×810",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-FLARE",
@@ -360,7 +412,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-FLORA",
@@ -385,7 +442,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-BALL",
@@ -410,7 +472,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-FOREST",
@@ -435,7 +502,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "FX-HEART",
@@ -460,7 +532,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-C1",
@@ -486,8 +563,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-C2",
@@ -513,8 +593,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-C3",
@@ -540,8 +623,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-SHOP",
@@ -566,7 +652,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FRIEND-AQUA",
@@ -592,7 +683,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1671×941"
+    "dev588_technical_check": "デコード合格 1671×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FRIEND-FLARE",
@@ -618,7 +713,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1672×941"
+    "dev588_technical_check": "デコード合格 1672×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FRIEND-FLORA",
@@ -644,7 +743,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1671×941"
+    "dev588_technical_check": "デコード合格 1671×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ITEM-KINGDOM",
@@ -670,8 +773,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。"
+    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-LAMP",
@@ -696,7 +802,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CROWN",
@@ -721,7 +832,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-MUSIC",
@@ -746,7 +862,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-ADVENTURE-POND",
@@ -772,8 +893,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "FX-TEAM",
@@ -798,7 +922,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-ADVENTURE-RESCUE",
@@ -824,8 +953,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "既発注・既納確認後制作可",
-    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。"
+    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC",
@@ -850,7 +982,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL",
@@ -875,7 +1012,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-AQUA",
@@ -900,7 +1042,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-POSE",
@@ -925,7 +1072,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-AQUA-MAGIC",
@@ -950,7 +1102,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-LUNA",
@@ -976,8 +1133,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-luna.webp SHA256 1c4446b9fbe0075436258a5c0c67f7e7e78451bce58b88f30e3b9204ec579424。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-luna.webp SHA256 1c4446b9fbe0075436258a5c0c67f7e7e78451bce58b88f30e3b9204ec579424。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-luna.webp SHA256 1c4446b9fbe0075436258a5c0c67f7e7e78451bce58b88f30e3b9204ec579424。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-STELLA",
@@ -1003,8 +1163,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-stella.webp SHA256 2467894b935a379e4191dc1337151cbb8f33c76893c35b3ff056258c1653bcf8。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-stella.webp SHA256 2467894b935a379e4191dc1337151cbb8f33c76893c35b3ff056258c1653bcf8。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-stella.webp SHA256 2467894b935a379e4191dc1337151cbb8f33c76893c35b3ff056258c1653bcf8。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-LULU",
@@ -1030,8 +1193,11 @@
     "dev576_case": "現行用途再評価・終了",
     "dev576_reason": "旧ごっこ遊びの名称。現行本筋への追加立ち絵発注は終了。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "現行用途再評価・終了：旧ごっこ遊びの名称。現行本筋への追加立ち絵発注は終了。"
+    "dev586_decision": "現行用途再評価・終了：旧ごっこ遊びの名称。現行本筋への追加立ち絵発注は終了。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-NOAH",
@@ -1057,10 +1223,11 @@
     "dev576_case": "dev577正式発注へ移行",
     "dev576_reason": "港の案内役・第5/6章。旧原画なし。現行キャラと混同しない新規人物設定・参照原画を統合部が確定後制作。",
     "dev576_archive_path_hits": "",
-    "planned_path": "assets/ch-noah.webp",
+    "dev588_technical_check": "デコード合格 1024×1536",
     "dev586_previous_status": "候補受領・正式ID未確認",
     "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。",
-    "dev588_technical_check": "デコード合格 1024×1536"
+    "planned_path": "assets/ch-noah.webp",
+    "source_sha256": ""
   },
   {
     "id": "CH-NEIGE",
@@ -1086,9 +1253,11 @@
     "dev576_case": "dev577正式発注へ移行",
     "dev576_reason": "朝の空を願う人物・第6章。旧原画なし。現行キャラと混同しない新規人物設定・参照原画を統合部が確定後制作。",
     "dev576_archive_path_hits": "",
-    "planned_path": "assets/ch-neige.webp",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。"
+    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。",
+    "planned_path": "assets/ch-neige.webp",
+    "source_sha256": ""
   },
   {
     "id": "CH-VIOLA",
@@ -1114,9 +1283,11 @@
     "dev576_case": "dev577正式発注へ移行",
     "dev576_reason": "歌を届ける人物・第5/6章。旧原画なし。現行キャラと混同しない新規人物設定・参照原画を統合部が確定後制作。",
     "dev576_archive_path_hits": "",
-    "planned_path": "assets/ch-viola.webp",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。"
+    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。",
+    "planned_path": "assets/ch-viola.webp",
+    "source_sha256": ""
   },
   {
     "id": "BG-DREAM",
@@ -1141,7 +1312,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-STAR-SEA",
@@ -1166,7 +1342,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-AQUA-EXPRESSION",
@@ -1192,8 +1373,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-aqua-joy.webp SHA256 788eaf03196bb58247ada9057cca3107092264fe2ff35c9ff578685d5046baa4。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "発注済み",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-aqua-joy.webp SHA256 788eaf03196bb58247ada9057cca3107092264fe2ff35c9ff578685d5046baa4。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-aqua-joy.webp SHA256 788eaf03196bb58247ada9057cca3107092264fe2ff35c9ff578685d5046baa4。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-QUEEN",
@@ -1219,9 +1403,11 @@
     "dev576_case": "dev577正式発注へ移行",
     "dev576_reason": "クリスタル女王・第7章。旧原画なし。現行キャラと混同しない新規人物設定・参照原画を統合部が確定後制作。",
     "dev576_archive_path_hits": "",
-    "planned_path": "assets/ch-queen.webp",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。"
+    "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。",
+    "planned_path": "assets/ch-queen.webp",
+    "source_sha256": ""
   },
   {
     "id": "BG-SHADOW-CASTLE",
@@ -1247,8 +1433,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/bg-castle-night.webp SHA256 181d455347d471528112b8a3319ad29c9b4c3b076f29aaee27f3ecbfde013e65。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "A05 確定発注・既納確認後未制作のみ制作可",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/bg-castle-night.webp SHA256 181d455347d471528112b8a3319ad29c9b4c3b076f29aaee27f3ecbfde013e65。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/bg-castle-night.webp SHA256 181d455347d471528112b8a3319ad29c9b4c3b076f29aaee27f3ecbfde013e65。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FINALE",
@@ -1274,8 +1463,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "A05 確定発注・既納確認後未制作のみ制作可",
-    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。"
+    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FLARE-MAGIC",
@@ -1300,7 +1492,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FLORA-MAGIC",
@@ -1325,7 +1522,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-ECLIPSE",
@@ -1350,7 +1552,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "REF-ART-259",
@@ -1376,8 +1583,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "制作済み",
-    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。"
+    "dev586_decision": "旧発注終了：現行の報酬・救出・最終章・設定運用を優先。専用素材の追加は別途必要性が確定した場合のみ。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-MITY-R2",
@@ -1403,8 +1613,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/mity-normal.webp SHA256 a5dc4c9c0a28424168d555dbfbc047d7a3c052e1579f4c46ea4d3c03dff1f98e。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/mity-normal.webp SHA256 a5dc4c9c0a28424168d555dbfbc047d7a3c052e1579f4c46ea4d3c03dff1f98e。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/mity-normal.webp SHA256 a5dc4c9c0a28424168d555dbfbc047d7a3c052e1579f4c46ea4d3c03dff1f98e。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-FLARE-SMILE",
@@ -1429,7 +1642,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-FLARE-NORMAL",
@@ -1454,7 +1672,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-ECLIPSE",
@@ -1479,7 +1702,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-ICE",
@@ -1505,8 +1733,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-MINT",
@@ -1532,8 +1763,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-STAR",
@@ -1559,8 +1793,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-PINK",
@@ -1586,8 +1823,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "不採用（今回）",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-PURPLE",
@@ -1613,8 +1853,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "不採用（今回）",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-GOLD",
@@ -1640,8 +1883,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "不採用（今回）",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CAND-BLUE",
@@ -1667,8 +1913,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "不採用（今回）",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-FLORA-NORMAL",
@@ -1693,7 +1942,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-worried",
@@ -1718,7 +1972,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-sad",
@@ -1743,7 +2002,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-surprised",
@@ -1768,7 +2032,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-happy",
@@ -1793,7 +2062,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "bg-castle-night",
@@ -1818,7 +2092,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-SMILE",
@@ -1844,8 +2123,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-WINK",
@@ -1871,8 +2153,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-SHY",
@@ -1898,8 +2183,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-SURPRISE",
@@ -1925,8 +2213,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-WORRIED",
@@ -1952,8 +2243,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-SAD",
@@ -1979,8 +2273,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-ANGRY",
@@ -2006,8 +2303,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-FRUSTRATED",
@@ -2033,8 +2333,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-THINK",
@@ -2060,8 +2363,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-RELIEF",
@@ -2087,8 +2393,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ribbon-casual-smile.webp SHA256 7ee5960aa3b8f8c8d8b54532ef563a94cb855c3ad01137040c55e7e12f1cbc7e。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ribbon-casual-smile.webp SHA256 7ee5960aa3b8f8c8d8b54532ef563a94cb855c3ad01137040c55e7e12f1cbc7e。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ribbon-casual-smile.webp SHA256 7ee5960aa3b8f8c8d8b54532ef563a94cb855c3ad01137040c55e7e12f1cbc7e。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-PLEAD",
@@ -2114,8 +2423,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-RESOLVE",
@@ -2141,8 +2453,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-JOY",
@@ -2168,8 +2483,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-CASUAL-EX-SLEEPY",
@@ -2195,8 +2513,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-SMILE",
@@ -2222,8 +2543,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-WINK",
@@ -2249,8 +2573,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-SHY",
@@ -2276,8 +2603,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-SURPRISE",
@@ -2303,8 +2633,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-WORRIED",
@@ -2330,8 +2663,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-SAD",
@@ -2357,8 +2693,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-ANGRY",
@@ -2384,8 +2723,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-FRUSTRATED",
@@ -2411,8 +2753,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-THINK",
@@ -2438,8 +2783,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-RELIEF",
@@ -2465,8 +2813,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ribbon-magic-smile.webp SHA256 adf3f6b1479ee300bbc79dbde0a920c6e6e3efd4cce8d92a9026ffac0b9caa60。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ribbon-magic-smile.webp SHA256 adf3f6b1479ee300bbc79dbde0a920c6e6e3efd4cce8d92a9026ffac0b9caa60。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ribbon-magic-smile.webp SHA256 adf3f6b1479ee300bbc79dbde0a920c6e6e3efd4cce8d92a9026ffac0b9caa60。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-PLEAD",
@@ -2492,8 +2843,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-RESOLVE",
@@ -2519,8 +2873,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-JOY",
@@ -2546,8 +2903,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "表情レジストリとファイル存在を照合"
+    "dev586_decision": "表情レジストリとファイル存在を照合",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-RIBBON-MAGIC-EX-SLEEPY",
@@ -2573,8 +2933,11 @@
     "dev576_case": "旧発注終了",
     "dev576_reason": "既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "未発注",
-    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。"
+    "dev586_decision": "旧発注終了：既存表情運用を優先。怒り等の専用差分は現行必須ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-normal",
@@ -2600,7 +2963,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-sleep",
@@ -2626,7 +2993,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-wink",
@@ -2652,7 +3023,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-excited",
@@ -2678,7 +3053,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-magic",
@@ -2704,7 +3083,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "mity-determined",
@@ -2730,7 +3113,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1254×1254"
+    "dev588_technical_check": "デコード合格 1254×1254",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SURPRISE",
@@ -2755,7 +3142,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SURPRISE-STRONG",
@@ -2780,7 +3172,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SMILE",
@@ -2805,7 +3202,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-WORRIED",
@@ -2830,7 +3232,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SAD",
@@ -2855,7 +3262,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SAD-STRONG",
@@ -2880,7 +3292,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-RESOLVE",
@@ -2905,7 +3322,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-JOY",
@@ -2930,7 +3352,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-EXCITED",
@@ -2955,7 +3382,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SHY",
@@ -2980,7 +3412,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-HUG",
@@ -3005,7 +3442,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-CHEER",
@@ -3030,7 +3472,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-WINK",
@@ -3055,7 +3502,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-THINK",
@@ -3080,7 +3532,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MAGIC-SLEEP-SCENE",
@@ -3105,7 +3562,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-shy",
@@ -3130,7 +3592,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-cheer",
@@ -3155,7 +3622,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-sleepy",
@@ -3180,7 +3652,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-worried",
@@ -3205,7 +3682,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-smile",
@@ -3230,7 +3712,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-wink",
@@ -3255,7 +3742,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-surprise",
@@ -3280,7 +3772,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-hug",
@@ -3305,7 +3802,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-think",
@@ -3330,7 +3832,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-sad",
@@ -3355,7 +3862,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-resolve",
@@ -3380,7 +3892,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-plead",
@@ -3405,7 +3922,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-joy",
@@ -3430,7 +3952,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-excited",
@@ -3455,7 +3982,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-surprise-strong",
@@ -3480,7 +4012,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ribbon-casual-sad-strong",
@@ -3505,7 +4042,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ch-stella",
@@ -3530,7 +4072,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ch-luna-cheer",
@@ -3555,7 +4102,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ch-luna",
@@ -3580,7 +4132,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ch-luna-think",
@@ -3605,7 +4162,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ch-luna-joy",
@@ -3630,7 +4192,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "EN-SHADOW",
@@ -3655,7 +4222,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "TEST-B-R1",
@@ -3680,7 +4252,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-CASUAL-ANGRY",
@@ -3706,8 +4283,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-CASUAL-FRUSTRATED",
@@ -3733,8 +4313,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-CASUAL-RELIEVED",
@@ -3760,8 +4343,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FRIEND-LUNA",
@@ -3787,7 +4373,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1672×941"
+    "dev588_technical_check": "デコード合格 1672×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CG-FRIEND-STELLA",
@@ -3813,7 +4403,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1672×941"
+    "dev588_technical_check": "デコード合格 1672×941",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-AQUA-喜び",
@@ -3839,7 +4433,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-AQUA-心配",
@@ -3865,8 +4463,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-AQUA-驚き",
@@ -3892,8 +4493,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-AQUA-決意",
@@ -3919,8 +4523,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-心配",
@@ -3946,7 +4553,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-驚き",
@@ -3972,7 +4583,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-決意",
@@ -3998,7 +4613,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-喜び",
@@ -4024,7 +4643,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 512×768"
+    "dev588_technical_check": "デコード合格 512×768",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-心配",
@@ -4050,7 +4673,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-驚き",
@@ -4076,7 +4703,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-決意",
@@ -4102,7 +4733,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-LUNA-心配",
@@ -4128,7 +4763,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 832×1088"
+    "dev588_technical_check": "デコード合格 832×1088",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-LUNA-驚き",
@@ -4154,7 +4793,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 832×1088"
+    "dev588_technical_check": "デコード合格 832×1088",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-STELLA-喜び",
@@ -4180,7 +4823,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 512×768"
+    "dev588_technical_check": "デコード合格 512×768",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-STELLA-心配",
@@ -4206,7 +4853,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-STELLA-驚き",
@@ -4232,7 +4883,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-STELLA-決意",
@@ -4258,7 +4913,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 544×800"
+    "dev588_technical_check": "デコード合格 544×800",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-DREAM-AFTER",
@@ -4283,7 +4942,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-STAR-SEA-AFTER",
@@ -4308,7 +4972,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-review-1",
@@ -4333,7 +5002,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-review-2",
@@ -4358,7 +5032,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLARE-review-3",
@@ -4383,7 +5062,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-review-1",
@@ -4408,7 +5092,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-review-2",
@@ -4433,7 +5122,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-review-3",
@@ -4458,7 +5152,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-FLORA-review-4",
@@ -4483,7 +5182,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-ADVENTURE-POND",
@@ -4508,7 +5212,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-ADVENTURE-POND-AFTER",
@@ -4533,7 +5242,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-aqua",
@@ -4558,7 +5272,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-aqua-candidate-1",
@@ -4583,7 +5302,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-aqua-candidate-2",
@@ -4608,7 +5332,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-aqua-candidate-3",
@@ -4633,7 +5362,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-aqua-candidate-4",
@@ -4658,7 +5392,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flare",
@@ -4683,7 +5422,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flare-candidate-1",
@@ -4708,7 +5452,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flare-candidate-2",
@@ -4733,7 +5482,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flare-candidate-3",
@@ -4758,7 +5512,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flora",
@@ -4783,7 +5542,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flora-candidate-1",
@@ -4808,7 +5572,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flora-candidate-2",
@@ -4833,7 +5602,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flora-candidate-3",
@@ -4858,7 +5632,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-flora-candidate-4",
@@ -4883,7 +5662,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-luna",
@@ -4908,7 +5692,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-luna-candidate-1",
@@ -4933,7 +5722,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-luna-candidate-2",
@@ -4958,7 +5752,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-stella",
@@ -4983,7 +5782,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-stella-candidate-1",
@@ -5008,7 +5812,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-stella-candidate-2",
@@ -5033,7 +5842,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-stella-candidate-3",
@@ -5058,7 +5872,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A07-v469-stella-candidate-4",
@@ -5083,7 +5902,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A08-FLORA",
@@ -5109,7 +5933,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1088×1600"
+    "dev588_technical_check": "デコード合格 1088×1600",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A08-LUNA",
@@ -5135,7 +5963,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1088×1600"
+    "dev588_technical_check": "デコード合格 1088×1600",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A08-STELLA",
@@ -5161,7 +5993,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1088×1600"
+    "dev588_technical_check": "デコード合格 1088×1600",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A08-AQUA",
@@ -5187,7 +6023,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1088×1600"
+    "dev588_technical_check": "デコード合格 1088×1600",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A08-FLARE",
@@ -5213,7 +6053,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 1088×1600"
+    "dev588_technical_check": "デコード合格 1088×1600",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-FLARE-JOY",
@@ -5239,7 +6083,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 913×1346"
+    "dev588_technical_check": "デコード合格 913×1346",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-FLARE-WORRIED",
@@ -5265,7 +6113,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 760×1000"
+    "dev588_technical_check": "デコード合格 760×1000",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-AQUA-JOY",
@@ -5291,7 +6143,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 884×1246"
+    "dev588_technical_check": "デコード合格 884×1246",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-AQUA-WORRIED",
@@ -5317,7 +6173,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 760×1000"
+    "dev588_technical_check": "デコード合格 760×1000",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-FLORA-JOY",
@@ -5343,8 +6203,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-flora-joy.webp SHA256 a0510d4995f0597d0e96c2219348ebb4989d83d795fd0f18264918a3c9560fd7。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "確定発注・既納確認条件付き",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-flora-joy.webp SHA256 a0510d4995f0597d0e96c2219348ebb4989d83d795fd0f18264918a3c9560fd7。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-flora-joy.webp SHA256 a0510d4995f0597d0e96c2219348ebb4989d83d795fd0f18264918a3c9560fd7。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-LUNA-JOY",
@@ -5370,8 +6233,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-luna-joy.webp SHA256 b766f60a3b8faa5aedd08f99a972c9d7997e76f6e861b85054fa08c4b3a79c32。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "確定発注・既納確認条件付き",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-luna-joy.webp SHA256 b766f60a3b8faa5aedd08f99a972c9d7997e76f6e861b85054fa08c4b3a79c32。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-luna-joy.webp SHA256 b766f60a3b8faa5aedd08f99a972c9d7997e76f6e861b85054fa08c4b3a79c32。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "A09-STELLA-JOY",
@@ -5397,8 +6263,11 @@
     "dev576_case": "既存素材で対応・終了",
     "dev576_reason": "現行素材 assets/ch-stella-joy.webp SHA256 9703b78a2ef8bdb461eec79952b0ff3edf98bf2e5d56ac73bf8a725cfe573e14。旧原画の復元・同一表情の保証ではない。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "確定発注・既納確認条件付き",
-    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-stella-joy.webp SHA256 9703b78a2ef8bdb461eec79952b0ff3edf98bf2e5d56ac73bf8a725cfe573e14。旧原画の復元・同一表情の保証ではない。"
+    "dev586_decision": "既存素材で対応・終了：現行素材 assets/ch-stella-joy.webp SHA256 9703b78a2ef8bdb461eec79952b0ff3edf98bf2e5d56ac73bf8a725cfe573e14。旧原画の復元・同一表情の保証ではない。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-STAR-JOY",
@@ -5424,7 +6293,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 758×913"
+    "dev588_technical_check": "デコード合格 758×913",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-STAR-THINK",
@@ -5450,7 +6323,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 753×908"
+    "dev588_technical_check": "デコード合格 753×908",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-STAR-WORRIED",
@@ -5476,7 +6353,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 745×907"
+    "dev588_technical_check": "デコード合格 745×907",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MOON-JOY",
@@ -5502,7 +6383,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 793×926"
+    "dev588_technical_check": "デコード合格 793×926",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MOON-THINK",
@@ -5528,7 +6413,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 786×931"
+    "dev588_technical_check": "デコード合格 786×931",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-MOON-WORRIED",
@@ -5554,7 +6443,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 788×934"
+    "dev588_technical_check": "デコード合格 788×934",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-FLOWER-JOY",
@@ -5580,7 +6473,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 675×927"
+    "dev588_technical_check": "デコード合格 675×927",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-FLOWER-THINK",
@@ -5606,7 +6503,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 674×929"
+    "dev588_technical_check": "デコード合格 674×929",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "RIBBON-FLOWER-WORRIED",
@@ -5632,7 +6533,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 674×930"
+    "dev588_technical_check": "デコード合格 674×930",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-09",
@@ -5658,7 +6563,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-10",
@@ -5684,7 +6593,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-13",
@@ -5710,7 +6623,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-14",
@@ -5736,7 +6653,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-15",
@@ -5762,7 +6683,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-16",
@@ -5788,7 +6713,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "v515-trial-base",
@@ -5813,7 +6742,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "v515-trial-top",
@@ -5838,7 +6772,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "v515-trial-skirt",
@@ -5863,7 +6802,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-01",
@@ -5889,7 +6833,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-02",
@@ -5915,7 +6863,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-03",
@@ -5941,7 +6893,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-04",
@@ -5967,7 +6923,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-05",
@@ -5993,7 +6953,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-06",
@@ -6019,7 +6983,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-07",
@@ -6045,7 +7013,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-08",
@@ -6071,7 +7043,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-11",
@@ -6097,7 +7073,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "F01-12",
@@ -6123,7 +7103,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CLOTHING-SHOES-v522",
@@ -6149,8 +7133,11 @@
     "dev576_case": "既決裁終了",
     "dev576_reason": "旧候補・不採用・追加採用終了の既決裁を維持。",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "追加採用終了・原画保管",
-    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。"
+    "dev586_decision": "既決裁終了：旧候補・不採用・追加採用終了の既決裁を維持。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "accessory-lantern",
@@ -6176,7 +7163,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "accessory-pond",
@@ -6202,7 +7193,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "accessory-tree",
@@ -6228,7 +7223,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "accessory-dream",
@@ -6254,7 +7253,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "accessory-star",
@@ -6280,7 +7283,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "dev588_technical_check": "デコード合格 560×560"
+    "dev588_technical_check": "デコード合格 560×560",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-FREE-dev504",
@@ -6305,7 +7312,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "V535-CG-READING-CANDIDATE",
@@ -6330,7 +7342,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v546-1",
@@ -6341,13 +7358,26 @@
     "height": "1254",
     "sha256": "3b44e9ac4bea95fca590d0ab071f38779aefeeca641b4297e02a5f8055d01c74",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床境界・窓位置不一致、原画保管・再生成禁止",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v546-2",
@@ -6358,13 +7388,26 @@
     "height": "1254",
     "sha256": "d5d14e234d034aad73fea88ba4ac0e1faf057a3f4c7f92ec9f1fcb009e28d855",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床境界・窓位置不一致、原画保管・再生成禁止",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v554-1",
@@ -6375,13 +7418,26 @@
     "height": "1254",
     "sha256": "e8b72588cbe0b018be30fc66667e8b8f81ec6f9a471e9eddf90db9e54b2480a3",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床壁境界が現行約50%より下、現行配置互換性不足。原画保持・再生成不要",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v554-2",
@@ -6392,13 +7448,26 @@
     "height": "1254",
     "sha256": "70fcc8a409f18705cd5bfe9b5209b4a844c2e1e32a869ead5276331a21a3f9ae",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床壁境界が現行約50%より下、現行配置互換性不足。原画保持・再生成不要",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v554-3",
@@ -6409,13 +7478,26 @@
     "height": "1254",
     "sha256": "d8fd108debb228f7f51ff994e009694bd5fad44938613762ba81db4eb6ec5c71",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床壁境界が現行約50%より下、現行配置互換性不足。原画保持・再生成不要",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CAND-v554-4",
@@ -6426,13 +7508,26 @@
     "height": "1254",
     "sha256": "e9288fc3c44932354788af85667798490705f04a1f64244e1d22537c606f4f82",
     "runtime_reference": "False",
+    "sha256_verified": "False",
+    "previous_status": "",
+    "verification": "",
     "decision": "床壁境界が現行約50%より下、現行配置互換性不足。原画保持・再生成不要",
     "integration": "未統合",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
     "distribution_v574": "保管資料・配布除外",
-    "sha256_verified": "False",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-BASE-SIMPLE-555-C1",
@@ -6457,7 +7552,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-BASE-SIMPLE-555-C2",
@@ -6482,7 +7582,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-RUG-555",
@@ -6507,7 +7612,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CHANDELIER-555",
@@ -6533,8 +7643,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
     "dev586_previous_status": "納品済み・本番未採用",
-    "dev586_decision": "assets/room-chandelier565.webp が存在。旧候補は保管。"
+    "dev586_decision": "assets/room-chandelier565.webp が存在。旧候補は保管。",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CHANDELIER-555-R1",
@@ -6559,7 +7672,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-BASE-563-C1",
@@ -6584,7 +7702,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-BASE-563-C2",
@@ -6609,7 +7732,12 @@
     "distribution_v574": "保管資料・配布除外",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-BASE-565",
@@ -6634,7 +7762,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-RUG-565",
@@ -6659,7 +7792,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "ROOM-CHANDELIER-565",
@@ -6684,7 +7822,12 @@
     "distribution_v574": "同梱",
     "dev576_case": "",
     "dev576_reason": "",
-    "dev576_archive_path_hits": ""
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "CH-SELENITE-MASK",
@@ -6710,10 +7853,11 @@
     "dev576_case": "",
     "dev576_reason": "",
     "dev576_archive_path_hits": "",
-    "planned_path": "assets/ch-selenite-mask.webp",
+    "dev588_technical_check": "デコード合格 1024×1536",
     "dev586_previous_status": "発注済み",
     "dev586_decision": "既存発注を一本化。候補不採用は人物発注の終了ではない。",
-    "dev588_technical_check": "デコード合格 1024×1536"
+    "planned_path": "assets/ch-selenite-mask.webp",
+    "source_sha256": ""
   },
   {
     "id": "CH-SELENITE-UNMASKED",
@@ -6809,17 +7953,17 @@
     "id": "PART-TOP-595-PINK",
     "path": "assets/part-top-595-pink.png",
     "role": "試験衣装 top pink",
-    "status": "制作条件確定・基準待ち",
-    "width": "",
-    "height": "",
+    "status": "受領・原寸合成不採用",
+    "width": "1024",
+    "height": "1536",
     "sha256": "",
     "runtime_reference": "",
     "sha256_verified": "",
     "previous_status": "",
-    "verification": "",
-    "decision": "dev595試験専用・未納",
+    "verification": "dev637 原寸合成目視：襟が顔に重なり、袖が手を覆う",
+    "decision": "既存発注の座標修正継続・再生成不要な場合は補正",
     "integration": "未統合",
-    "source": "",
+    "source": "docs/dev637-art-review/top-pink.webp",
     "source_alpha": "",
     "use": "",
     "offset": "",
@@ -6832,23 +7976,24 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": "d32c0e7f971d11bd43b5f756d88fbb6bde3777b57dd31241918e8a715d7b6f06"
   },
   {
     "id": "PART-TOP-595-BLUE",
     "path": "assets/part-top-595-blue.png",
     "role": "試験衣装 top blue",
-    "status": "制作条件確定・基準待ち",
-    "width": "",
-    "height": "",
+    "status": "受領・原寸合成不採用",
+    "width": "1024",
+    "height": "1536",
     "sha256": "",
     "runtime_reference": "",
     "sha256_verified": "",
     "previous_status": "",
-    "verification": "",
-    "decision": "dev595試験専用・未納",
+    "verification": "dev637 原寸合成目視：襟が顔に重なり、袖が手を覆う",
+    "decision": "既存発注の座標修正継続・再生成不要な場合は補正",
     "integration": "未統合",
-    "source": "",
+    "source": "docs/dev637-art-review/top-blue.webp",
     "source_alpha": "",
     "use": "",
     "offset": "",
@@ -6861,23 +8006,24 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": "44b1d7d2edd0246e4f2fdde85331eda7b570b55cc6fecc21150a3ffe75d87b06"
   },
   {
     "id": "PART-SKIRT-595-PINK",
     "path": "assets/part-skirt-595-pink.png",
     "role": "試験衣装 skirt pink",
-    "status": "制作条件確定・基準待ち",
-    "width": "",
-    "height": "",
+    "status": "受領・修正必要",
+    "width": "1024",
+    "height": "1536",
     "sha256": "",
     "runtime_reference": "",
     "sha256_verified": "",
     "previous_status": "",
-    "verification": "",
-    "decision": "dev595試験専用・未納",
+    "verification": "原寸合成・透過境界検査済み",
+    "decision": "現候補不採用・座標修正のみ",
     "integration": "未統合",
-    "source": "",
+    "source": "docs/dev634-art-review/skirt-pink-original.webp",
     "source_alpha": "",
     "use": "",
     "offset": "",
@@ -6890,7 +8036,8 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": "4d41d09754c29798bc17ad5ed81d71bea504da95f1ddc6ae8ecb584fba6d1876"
   },
   {
     "id": "PART-SKIRT-595-BLUE",
@@ -6919,23 +8066,24 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "PART-SHOES-595-PINK",
     "path": "assets/part-shoes-595-pink.png",
     "role": "試験衣装 shoes pink",
-    "status": "制作条件確定・基準待ち",
-    "width": "",
-    "height": "",
+    "status": "受領・修正必要",
+    "width": "1024",
+    "height": "1536",
     "sha256": "",
     "runtime_reference": "",
     "sha256_verified": "",
     "previous_status": "",
-    "verification": "",
-    "decision": "dev595試験専用・未納",
+    "verification": "原寸合成・透過境界検査済み",
+    "decision": "現候補不採用・座標修正のみ",
     "integration": "未統合",
-    "source": "",
+    "source": "docs/dev634-art-review/shoes-pink-original.webp",
     "source_alpha": "",
     "use": "",
     "offset": "",
@@ -6948,7 +8096,8 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": "042ae5e17ca7bbdebc12dae54e818a9a66fd584ef96c6957d660e2dfca1642d9"
   },
   {
     "id": "PART-SHOES-595-BLUE",
@@ -6977,7 +8126,8 @@
     "dev588_technical_check": "",
     "dev586_previous_status": "",
     "dev586_decision": "",
-    "planned_path": ""
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "BG-TEA-623",
@@ -6989,9 +8139,25 @@
     "sha256": "070d718f43b4e56fe837f533d34f51acc0ba06b661587b37f934ec9e5620a943",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "人物なし、描画済みテーブルあり",
     "decision": "背景採用、テーブル別発注停止",
-    "integration": "お茶会"
+    "integration": "お茶会",
+    "source": "",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": ""
   },
   {
     "id": "PROP-TEA-623-CAKE",
@@ -7003,10 +8169,24 @@
     "sha256": "2ddaff0ed8c6900093d4a36cd458eb78e07e8b38206dd05490d9c6fd148c5b94",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既存画像保持・3画面幅購入配置検証",
     "decision": "再生成禁止",
     "integration": "お茶会・家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
   },
   {
@@ -7019,10 +8199,24 @@
     "sha256": "3794fe3b3bf6e56cdd72705446a541735d43317169a2a37ac68be67da72946f0",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既存画像保持・3画面幅購入配置検証",
     "decision": "再生成禁止",
     "integration": "お茶会・家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
   },
   {
@@ -7035,10 +8229,24 @@
     "sha256": "ea2c48b4cd5d75806e694adc4d8ca2a2809a066e0c752ee75da46713340d67e5",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既存画像保持・3画面幅購入配置検証",
     "decision": "再生成禁止",
     "integration": "お茶会・家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
   },
   {
@@ -7051,10 +8259,24 @@
     "sha256": "12965d58b777c59415fbb6202b9339ef434be54bc6378834a7fd6aa9b543c564",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既存画像保持・3画面幅購入配置検証",
     "decision": "再生成禁止",
     "integration": "お茶会・家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
   },
   {
@@ -7067,10 +8289,24 @@
     "sha256": "acfa15d41762c77b1b3ed511aba0982ae0a25bb38a1f9af6f97b7d3c76f35a22",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既存画像保持・3画面幅購入配置検証",
     "decision": "再生成禁止",
     "integration": "お茶会・家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
   },
   {
@@ -7083,10 +8319,934 @@
     "sha256": "e1b1200c146fd2480a07bc6bd22cc961cbe2a5af9c1437aae0593ebfa4b113d2",
     "runtime_reference": "True",
     "sha256_verified": "True",
+    "previous_status": "",
     "verification": "既納シートから連結成分切出し・透過補正・3画面幅配置",
     "decision": "再生成禁止",
     "integration": "家具ショップ・自由配置",
     "source": "魔法のお姫様ティーパーティーセット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
     "source_sha256": "624c902627552141158581bb1ce2339c606559ec27fc6722effbf2b4e60325dc"
+  },
+  {
+    "id": "room-coord638-bbb",
+    "path": "assets/room-coord638-bbb.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "8d8625abdb79d704eebdc4cd3d529e94ac6c3972b8a82eab22aec17f1e6ef70d",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-bbp",
+    "path": "assets/room-coord638-bbp.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "c49a09f0a166696ae75f65f843b6f0734c26924ec2c48cf9b6426f7027cec491",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-bpb",
+    "path": "assets/room-coord638-bpb.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "46a3115ba45401bfd9617245a4aa0208c1026d6f6d2bddacf547357824723e2a",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-bpp",
+    "path": "assets/room-coord638-bpp.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "3492b4b5aebf1ce4fa6a8f56fade526cc9bcda5c79f63d65560e0d3347ef15a8",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-pbb",
+    "path": "assets/room-coord638-pbb.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "0e8e9a04bd5975d868e628503002e313150233bacea51f65d39bbfc8943239c9",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-pbp",
+    "path": "assets/room-coord638-pbp.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "5dd4a2ec6dc23d8b13501038c45971a8087b2ba226ec4f264b3afdcc623e36a5",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "room-coord638-ppb",
+    "path": "assets/room-coord638-ppb.webp",
+    "role": "お部屋専用色コーデ",
+    "status": "採用・実装済み（色差分）",
+    "width": "1024",
+    "height": "1536",
+    "sha256": "6cc5622e1fa21d474ab294d69a017a838efd1e6234fa7b9685a1a49ef88c24c0",
+    "runtime_reference": "True",
+    "sha256_verified": "True",
+    "source": "assets/ch-ribbon-casual.webp",
+    "decision": "再生成不要",
+    "verification": "ブラウザ画像読込・お部屋反映"
+  },
+  {
+    "id": "DEV638-RECEIVED-285",
+    "path": "docs/dev638-art-review/パステルブルーの魔法少女ブーツ duo.webp",
+    "role": "衣装パーツ原画",
+    "status": "受領済み・未採用",
+    "sha256": "89563b1476322b6dcd21e6b2f748e22b76815360e1cd95d41b921bd4804ae711",
+    "decision": "重複発注禁止・合成未検証"
+  },
+  {
+    "id": "DEV638-RECEIVED-286",
+    "path": "docs/dev638-art-review/パステルブルーの宝石付きフリルスカート.webp",
+    "role": "衣装パーツ原画",
+    "status": "受領済み・未採用",
+    "sha256": "c648216f3f7d0b11ff817ac68446df81040ecc4139587fe1403063ce75c3d20c",
+    "decision": "重複発注禁止・合成未検証"
+  },
+  {
+    "id": "SHEET-DRESS-639",
+    "path": "",
+    "role": "全身衣装6着",
+    "status": "受領済み・未販売",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d",
+    "verification": "原画目視・等分切出し・alpha検査"
+  },
+  {
+    "id": "SHEET-FURN-639",
+    "path": "",
+    "role": "家具6点",
+    "status": "受領済み・未販売",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d",
+    "verification": "原画目視・等分切出し・alpha検査"
+  },
+  {
+    "id": "SHEET-WALL-639",
+    "path": "",
+    "role": "壁紙8柄",
+    "status": "受領済み・未販売",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42",
+    "verification": "原画目視・等分切出し・alpha検査"
+  },
+  {
+    "id": "SHEET-FLOOR-639",
+    "path": "",
+    "role": "床8柄",
+    "status": "受領済み・未販売",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf",
+    "verification": "原画目視・等分切出し・alpha検査"
+  },
+  {
+    "id": "SHEET-DRESS-639-01",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "a5c78955835eb9fe6f43076acfab08f53452e8f548f78704c18a0c5e0ba1f0ff",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-DRESS-639-02",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "72123f64fd6a08c5cbb2f56a8ec126bc2397f29bb8975c59cebb848f24d4381c",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-DRESS-639-03",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "4a4ca4bcca7fd3cb3bc160fad372fadbb51918fd3126938536a9b17fa0c0becf",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-DRESS-639-04",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "18bf2dd7be7ea086f6f29d831d0f19cfb0099e77ae36cfd99c40df959b452798",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-DRESS-639-05",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "e1eb899425f54d1f865a1de246212725ecbbf38471de2da1865b4723e34a3d57",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-DRESS-639-06",
+    "path": "",
+    "role": "SHEET-DRESS-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "f7e88979fb2f199065e0a6bd54e4366624d54d36a5fda37ff886028087ce1db2",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "金髪少女のきらめく六つの衣装展覧会.webp",
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "id": "SHEET-FURN-639-01",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "30a0d8e32a1fc6bc2b758b81aba2fdff61950a163896cd82a1a03a07a93bc6dd",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-FURN-639-02",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "9ff661bbe997fbe94238fbd1cb3525a632c4bd0fd373007a447aef5a89bbb843",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-FURN-639-03",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "c0445606cfec3a7b3d22d437d2bf304e35c3dbbb91db6a12ccacbacc9cf535b0",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-FURN-639-04",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "385807871fae4f8436fd550a12f0bd1a261ab00ae4f27bb4f68f3e03fdad744d",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-FURN-639-05",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "da16aa706a0fb49773f190d0f0bd6536f28bc3f16a798ef46b0cc534dbe2f7b9",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-FURN-639-06",
+    "path": "",
+    "role": "SHEET-FURN-639 候補",
+    "status": "現候補不採用",
+    "width": "512",
+    "height": "512",
+    "sha256": "4e1023b71b63921a56967556e0ec46678628198ae4d76a39ded7fc86f9e951ae",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "['touches-cell-edge']",
+    "decision": "セル境界接触・透過残留、現候補不採用",
+    "integration": "未統合・原画別保管",
+    "source": "ハートジュエルの魔法家具セット.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d"
+  },
+  {
+    "id": "SHEET-WALL-639-01",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "443",
+    "sha256": "daa4bd7cc5483856728aacb6dff4ed944bf26ea6a49cb746fe9450a630ee9803",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-02",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "443",
+    "sha256": "b8aedaa1a531d98e4d61a56fcc70e90b51c89bb67359e2609531ee9ba24ff99f",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-03",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "443",
+    "sha256": "2625bad2b459071f55b208fe9a88641c020ad8f4d7c9be0daa68cab28dae4f8c",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-04",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "443",
+    "sha256": "73641019c5480a150e81f8800b592f813a2538f427313a31e3ac8aa93de11724",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-05",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "444",
+    "sha256": "dab7521b265ae2dc3d16c16fb42b1e45f96cb435990cb78dde6648a1059ab0c0",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-06",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "444",
+    "sha256": "499a6ec7d67a449ddf583081b5c0aeae40280b1c00736c42097d17fcc5d12225",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-07",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "444",
+    "sha256": "cb42a1f1b096b88a7d5d73509deed7be5bc897353b13fd7068c212e4b5bc808b",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-WALL-639-08",
+    "path": "",
+    "role": "SHEET-WALL-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "444",
+    "sha256": "6beba1f7b1d3138aad6645e283a5653c298c5278dff29a4ea3431e96038b6ca1",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "ゆめかわプリンセス壁紙コラージュ.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42"
+  },
+  {
+    "id": "SHEET-FLOOR-639-01",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "443",
+    "sha256": "d429ea0570cc2ca48db1a1f87c6258d8f8c570e2447381231b518e59711b509c",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-02",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "443",
+    "sha256": "fe818c8f7a7db4a3fe7ff0ff52a6c2c390f8f56ff910c231a3c781558bfcee0e",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-03",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "443",
+    "sha256": "e55369ffd75fbfbc9e6021e60546ffe386600aabf66c63d1bb929d9f2a466295",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-04",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "443",
+    "sha256": "65c3ad3b4e7385ec0e1f03cf761a800a4b3850201f958774e795811eb369a1e6",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-05",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "444",
+    "sha256": "d55b055b3c02e3ec06e7b20dc3dfe17fdac13ff93036738b453a10ca37a767ab",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-06",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "444",
+    "sha256": "a17f4ca13ef9ab3ff081098fe60a4837684ce4ba4eff8645d4f3631d4053f647",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-07",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "443",
+    "height": "444",
+    "sha256": "b7b0c6bb5078a1d7cf342a5feca346259883ac44b7df9e0089b019ebf101a226",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
+  },
+  {
+    "id": "SHEET-FLOOR-639-08",
+    "path": "",
+    "role": "SHEET-FLOOR-639 候補",
+    "status": "技術候補・未実装",
+    "width": "444",
+    "height": "444",
+    "sha256": "d408fbc6fa685cf5e4972a4467b4f4cfe4f940367a94b9d040ec718b91268a2b",
+    "runtime_reference": "False",
+    "sha256_verified": "True",
+    "previous_status": "",
+    "verification": "[]",
+    "decision": "柄8点切り出し済み・画像適用UI未実装、販売保留",
+    "integration": "未統合・原画別保管",
+    "source": "パステルな魔法のお姫様フロアタイル集.webp",
+    "source_alpha": "",
+    "use": "",
+    "offset": "",
+    "mode": "",
+    "previous_record": "",
+    "distribution_v574": "",
+    "dev576_case": "",
+    "dev576_reason": "",
+    "dev576_archive_path_hits": "",
+    "dev588_technical_check": "",
+    "dev586_previous_status": "",
+    "dev586_decision": "",
+    "planned_path": "",
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf"
   }
 ]
