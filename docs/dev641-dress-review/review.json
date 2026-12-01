@@ -1,0 +1,114 @@
+{
+  "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d",
+  "kind": "dress",
+  "cells": [
+    {
+      "file": "dress-01.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "a5c78955835eb9fe6f43076acfab08f53452e8f548f78704c18a0c5e0ba1f0ff",
+      "status": "pending-visual-review"
+    },
+    {
+      "file": "dress-02.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "72123f64fd6a08c5cbb2f56a8ec126bc2397f29bb8975c59cebb848f24d4381c",
+      "status": "pending-visual-review"
+    },
+    {
+      "file": "dress-03.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        500,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "4a4ca4bcca7fd3cb3bc160fad372fadbb51918fd3126938536a9b17fa0c0becf",
+      "status": "pending-visual-review"
+    },
+    {
+      "file": "dress-04.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "18bf2dd7be7ea086f6f29d831d0f19cfb0099e77ae36cfd99c40df959b452798",
+      "status": "pending-visual-review"
+    },
+    {
+      "file": "dress-05.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "e1eb899425f54d1f865a1de246212725ecbbf38471de2da1865b4723e34a3d57",
+      "status": "pending-visual-review"
+    },
+    {
+      "file": "dress-06.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        0,
+        0,
+        490,
+        512
+      ],
+      "flags": [
+        "touches-cell-edge"
+      ],
+      "sha256": "f7e88979fb2f199065e0a6bd54e4366624d54d36a5fda37ff886028087ce1db2",
+      "status": "pending-visual-review"
+    }
+  ]
+}

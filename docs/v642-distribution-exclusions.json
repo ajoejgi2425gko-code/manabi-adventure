@@ -1,0 +1,142 @@
+[
+  {
+    "path": "docs/dev638-closet.png",
+    "bytes": 221895,
+    "sha256": "711391b52c73b37f1ad77cc619d052c170c625656e918264441868f256a8963b"
+  },
+  {
+    "path": "docs/dev636-room.png",
+    "bytes": 416877,
+    "sha256": "108bb33c745f0fcc4dc4fb25a40f7734dbdda2c0f16a28089e9187601fe3ed51"
+  },
+  {
+    "path": "docs/dev638-room.png",
+    "bytes": 371660,
+    "sha256": "8ded8c7090092948463be0871aae5b11650730a04568805cfe05a62257aeea97"
+  },
+  {
+    "path": "docs/dev636-story.png",
+    "bytes": 373980,
+    "sha256": "91addde6cbaa56c98e8e73bf9ab7077abc9b4f4da75360ab32b4795f20d2497f"
+  },
+  {
+    "path": "docs/dev641-study.png",
+    "bytes": 1104779,
+    "sha256": "ef9a7de2644159f1164e9944bd886e12acdefd9f14806c1401b211268489a1c6"
+  },
+  {
+    "path": "docs/dev635-art-review/top-pink-revised.webp",
+    "bytes": 642052,
+    "sha256": "e6bc7df478396e4e1344965c5bb188700b0e0850dddb563a30b3f0546b25d605"
+  },
+  {
+    "path": "docs/dev635-art-review/overlay635.png",
+    "bytes": 255226,
+    "sha256": "bb1a0c349df58bf93a493b2d00f0a1dea87aea33fc31fa1c0e5a3d363b2dfda1"
+  },
+  {
+    "path": "docs/dev635-art-review/fit635.png",
+    "bytes": 211200,
+    "sha256": "ffaa51504095404ee0e9619eb597f7de20586f1ba1e757f1800b70faa8018316"
+  },
+  {
+    "path": "docs/dev634-art-review/skirt-pink-original.webp",
+    "bytes": 686594,
+    "sha256": "4d41d09754c29798bc17ad5ed81d71bea504da95f1ddc6ae8ecb584fba6d1876"
+  },
+  {
+    "path": "docs/dev634-art-review/original-overlay-comparison.jpg",
+    "bytes": 93223,
+    "sha256": "4da73e0c36ada18adc5485a4e3a1c93e5df18cb9930fcc05e4e2dad7a07d95aa"
+  },
+  {
+    "path": "docs/dev634-art-review/top-pink-original.webp",
+    "bytes": 737832,
+    "sha256": "ff71003bb2dc24e1e91762ab1a6520820e98d2bfbad1579a319c42fc03f60775"
+  },
+  {
+    "path": "docs/dev634-art-review/shoes-pink-original.webp",
+    "bytes": 829202,
+    "sha256": "042ae5e17ca7bbdebc12dae54e818a9a66fd584ef96c6957d660e2dfca1642d9"
+  },
+  {
+    "path": "docs/dev637-art-review/top-pink.webp",
+    "bytes": 650112,
+    "sha256": "d32c0e7f971d11bd43b5f756d88fbb6bde3777b57dd31241918e8a715d7b6f06"
+  },
+  {
+    "path": "docs/dev637-art-review/overlay-pink.png",
+    "bytes": 1463567,
+    "sha256": "7e484ac615421f3bdb256862928723b182309730bee4324d7cb05e8fbdfa4929"
+  },
+  {
+    "path": "docs/dev637-art-review/overlay-blue.png",
+    "bytes": 1467349,
+    "sha256": "e18ffed5876c8b0e98bdeab3c5e20df25364e0e155a7f7ef9df4057f2fda5022"
+  },
+  {
+    "path": "docs/dev637-art-review/top-blue.webp",
+    "bytes": 654084,
+    "sha256": "44b1d7d2edd0246e4f2fdde85331eda7b570b55cc6fecc21150a3ffe75d87b06"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-06.webp",
+    "bytes": 269266,
+    "sha256": "f7e88979fb2f199065e0a6bd54e4366624d54d36a5fda37ff886028087ce1db2"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-05.webp",
+    "bytes": 232730,
+    "sha256": "e1eb899425f54d1f865a1de246212725ecbbf38471de2da1865b4723e34a3d57"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-02.webp",
+    "bytes": 240994,
+    "sha256": "72123f64fd6a08c5cbb2f56a8ec126bc2397f29bb8975c59cebb848f24d4381c"
+  },
+  {
+    "path": "docs/dev641-dress-review/source.webp",
+    "bytes": 1460316,
+    "sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-03.webp",
+    "bytes": 268004,
+    "sha256": "4a4ca4bcca7fd3cb3bc160fad372fadbb51918fd3126938536a9b17fa0c0becf"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-01.webp",
+    "bytes": 202970,
+    "sha256": "a5c78955835eb9fe6f43076acfab08f53452e8f548f78704c18a0c5e0ba1f0ff"
+  },
+  {
+    "path": "docs/dev641-dress-review/dress-04.webp",
+    "bytes": 194222,
+    "sha256": "18bf2dd7be7ea086f6f29d831d0f19cfb0099e77ae36cfd99c40df959b452798"
+  },
+  {
+    "path": "docs/dev638-art-review/パステルブルーの宝石付きフリルスカート.webp",
+    "bytes": 593408,
+    "sha256": "c648216f3f7d0b11ff817ac68446df81040ecc4139587fe1403063ce75c3d20c"
+  },
+  {
+    "path": "docs/dev638-art-review/パステルブルーの魔法少女ブーツ duo.webp",
+    "bytes": 730744,
+    "sha256": "89563b1476322b6dcd21e6b2f748e22b76815360e1cd95d41b921bd4804ae711"
+  },
+  {
+    "path": "docs/dev633-art-review/overlay.png",
+    "bytes": 448568,
+    "sha256": "1df975b7f81483c57f460a3b2cfafb9662062253ed88bd6656fae3f9513ade61"
+  },
+  {
+    "path": "docs/dev633-art-review/base.png",
+    "bytes": 1032641,
+    "sha256": "9aac8b335091e3877b1030caf40d4da9e955f2bfab343e31e8acf50db2c6af1d"
+  },
+  {
+    "path": "docs/dev633-art-review/top-pink-original.webp",
+    "bytes": 737832,
+    "sha256": "ff71003bb2dc24e1e91762ab1a6520820e98d2bfbad1579a319c42fc03f60775"
+  }
+]

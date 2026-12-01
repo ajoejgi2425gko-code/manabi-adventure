@@ -1,0 +1,498 @@
+{
+  "dress": {
+    "source_sha256": "80868299644b8062b910b548d581575d3a492cf4ca989ad94e50936f4cbfab7d",
+    "kind": "dress",
+    "cells": [
+      {
+        "file": "dress-01.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "a5c78955835eb9fe6f43076acfab08f53452e8f548f78704c18a0c5e0ba1f0ff",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "dress-02.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "72123f64fd6a08c5cbb2f56a8ec126bc2397f29bb8975c59cebb848f24d4381c",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "dress-03.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          500,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "4a4ca4bcca7fd3cb3bc160fad372fadbb51918fd3126938536a9b17fa0c0becf",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "dress-04.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "18bf2dd7be7ea086f6f29d831d0f19cfb0099e77ae36cfd99c40df959b452798",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "dress-05.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "e1eb899425f54d1f865a1de246212725ecbbf38471de2da1865b4723e34a3d57",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "dress-06.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          490,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "f7e88979fb2f199065e0a6bd54e4366624d54d36a5fda37ff886028087ce1db2",
+        "status": "pending-visual-review"
+      }
+    ]
+  },
+  "furn": {
+    "source_sha256": "4471326122a7f7dacb4e125c59f822c7aca19c7e11f94bb6741a56293b1b2a0d",
+    "kind": "furn",
+    "cells": [
+      {
+        "file": "furn-01.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "30a0d8e32a1fc6bc2b758b81aba2fdff61950a163896cd82a1a03a07a93bc6dd",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "furn-02.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "9ff661bbe997fbe94238fbd1cb3525a632c4bd0fd373007a447aef5a89bbb843",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "furn-03.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          511,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "c0445606cfec3a7b3d22d437d2bf304e35c3dbbb91db6a12ccacbacc9cf535b0",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "furn-04.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "385807871fae4f8436fd550a12f0bd1a261ab00ae4f27bb4f68f3e03fdad744d",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "furn-05.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "da16aa706a0fb49773f190d0f0bd6536f28bc3f16a798ef46b0cc534dbe2f7b9",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "furn-06.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bbox": [
+          0,
+          0,
+          509,
+          512
+        ],
+        "flags": [
+          "touches-cell-edge"
+        ],
+        "sha256": "4e1023b71b63921a56967556e0ec46678628198ae4d76a39ded7fc86f9e951ae",
+        "status": "pending-visual-review"
+      }
+    ]
+  },
+  "wall": {
+    "source_sha256": "5d0b0e5141c66830201d6d16523673eb04d3bff5439642c7f3a8ebf65e5abe42",
+    "kind": "wall",
+    "cells": [
+      {
+        "file": "wall-01.webp",
+        "size": [
+          443,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "flags": [],
+        "sha256": "daa4bd7cc5483856728aacb6dff4ed944bf26ea6a49cb746fe9450a630ee9803",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-02.webp",
+        "size": [
+          444,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          443
+        ],
+        "flags": [],
+        "sha256": "b8aedaa1a531d98e4d61a56fcc70e90b51c89bb67359e2609531ee9ba24ff99f",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-03.webp",
+        "size": [
+          443,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "flags": [],
+        "sha256": "2625bad2b459071f55b208fe9a88641c020ad8f4d7c9be0daa68cab28dae4f8c",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-04.webp",
+        "size": [
+          444,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          443
+        ],
+        "flags": [],
+        "sha256": "73641019c5480a150e81f8800b592f813a2538f427313a31e3ac8aa93de11724",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-05.webp",
+        "size": [
+          443,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          444
+        ],
+        "flags": [],
+        "sha256": "dab7521b265ae2dc3d16c16fb42b1e45f96cb435990cb78dde6648a1059ab0c0",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-06.webp",
+        "size": [
+          444,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "flags": [],
+        "sha256": "499a6ec7d67a449ddf583081b5c0aeae40280b1c00736c42097d17fcc5d12225",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-07.webp",
+        "size": [
+          443,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          444
+        ],
+        "flags": [],
+        "sha256": "cb42a1f1b096b88a7d5d73509deed7be5bc897353b13fd7068c212e4b5bc808b",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "wall-08.webp",
+        "size": [
+          444,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "flags": [],
+        "sha256": "6beba1f7b1d3138aad6645e283a5653c298c5278dff29a4ea3431e96038b6ca1",
+        "status": "pending-visual-review"
+      }
+    ]
+  },
+  "floor": {
+    "source_sha256": "84e821a435ad19f58a3d7c559d7cd9561397e84be1048a9bfa44f7264d5998bf",
+    "kind": "floor",
+    "cells": [
+      {
+        "file": "floor-01.webp",
+        "size": [
+          443,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "flags": [],
+        "sha256": "d429ea0570cc2ca48db1a1f87c6258d8f8c570e2447381231b518e59711b509c",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-02.webp",
+        "size": [
+          444,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          443
+        ],
+        "flags": [],
+        "sha256": "fe818c8f7a7db4a3fe7ff0ff52a6c2c390f8f56ff910c231a3c781558bfcee0e",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-03.webp",
+        "size": [
+          443,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "flags": [],
+        "sha256": "e55369ffd75fbfbc9e6021e60546ffe386600aabf66c63d1bb929d9f2a466295",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-04.webp",
+        "size": [
+          444,
+          443
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          443
+        ],
+        "flags": [],
+        "sha256": "65c3ad3b4e7385ec0e1f03cf761a800a4b3850201f958774e795811eb369a1e6",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-05.webp",
+        "size": [
+          443,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          444
+        ],
+        "flags": [],
+        "sha256": "d55b055b3c02e3ec06e7b20dc3dfe17fdac13ff93036738b453a10ca37a767ab",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-06.webp",
+        "size": [
+          444,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "flags": [],
+        "sha256": "a17f4ca13ef9ab3ff081098fe60a4837684ce4ba4eff8645d4f3631d4053f647",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-07.webp",
+        "size": [
+          443,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          443,
+          444
+        ],
+        "flags": [],
+        "sha256": "b7b0c6bb5078a1d7cf342a5feca346259883ac44b7df9e0089b019ebf101a226",
+        "status": "pending-visual-review"
+      },
+      {
+        "file": "floor-08.webp",
+        "size": [
+          444,
+          444
+        ],
+        "bbox": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "flags": [],
+        "sha256": "d408fbc6fa685cf5e4972a4467b4f4cfe4f940367a94b9d040ec718b91268a2b",
+        "status": "pending-visual-review"
+      }
+    ]
+  }
+}

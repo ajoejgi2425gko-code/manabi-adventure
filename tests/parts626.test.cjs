@@ -1,1 +1,11 @@
 const assert=require('node:assert/strict'),p=require('../engine/parts626.js');for(const top of p.colors)for(const skirt of p.colors)for(const shoes of p.colors){const c={top,skirt,shoes};assert(p.valid(c));assert.deepEqual(p.read(c),c)}assert(!p.valid({top:'bad'}));assert.deepEqual(p.read(null),{top:'pink',skirt:'pink',shoes:'pink'});console.log('8 combinations and invalid save fallback OK');
+const pink={top:'pink',skirt:'pink',shoes:'pink'};assert.equal(p.choices([]).length,0);assert.deepEqual(p.choices(['pink/pink/pink']),[pink]);assert.equal(p.approved({...pink,top:'blue'},['pink/pink/pink']),false);assert.equal(p.approved(null,['']),false);assert.equal(p.choices(['invalid']).length,0);
+const keys=['pink/pink/pink'],prices={'top/pink':30,'skirt/pink':40,'shoes/pink':20};
+assert.equal(p.purchase(pink,keys,[],{jewels:89,xp:12},prices),null);
+assert.equal(p.purchase(pink,[],[],{jewels:100},prices),null);
+const bought=p.purchase(pink,keys,[],{jewels:100,xp:12},prices);assert.equal(bought.wallet.jewels,10);assert.equal(bought.wallet.xp,12);assert.equal(bought.owned.length,3);
+assert.equal(p.purchase(pink,keys,bought.owned,bought.wallet,prices).wallet.jewels,10);
+assert.equal(p.quote(pink,keys,['top/pink'],prices).cost,60);assert.equal(p.quote(pink,keys,[],{}),null);
+assert.deepEqual(p.owned(['top/pink','top/pink','bad']),['top/pink']);
+console.log('purchase transaction, ownership and duplicate charge tests OK');
+for(const a of 'pb')for(const b of 'pb')for(const c of 'pb'){const k=a+b+c;assert(require('fs').existsSync(p.room638.art(k)));assert.equal(p.room638.pick(k,1,'b'),a+'b'+c)}assert.equal(p.room638.art('bad'),null);
