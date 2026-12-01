@@ -1,5 +1,5 @@
 let teaRun357=null;
-const teaFoods357={cake:['🍰','ケーキ'],cookie:['🍪','クッキー'],fruit:['🍓','いちご']};
+const teaFoods357={cake:['🍰','ケーキ'],cookie:['🍪','クッキー'],fruit:['🍓','フルーツ']};
 function teaGuests357(){return ['mity',...Object.keys(HMKingdomData.friends).filter(f=>HMLife.available(hmState(),f))]}
 function teaName357(f){return f==='mity'?'ミティ':HMKingdomData.friends[f].name}
 function teaMenu357(){teaRun357=null;hmPage('おちゃかい',hmScene('room','ribbon')+`<p>だれと おちゃかいを する？</p><div class="teaGuests357">${teaGuests357().map(f=>`<button onclick="teaStart357('${f}')">${HMArt254[f]?`<img src="${HMArt254[f][0]}" alt="">`:'💗'}${teaName357(f)}</button>`).join('')}</div><button class="secondary" onclick="hmPersonalRoom()">おへやへ もどる</button>`)}
