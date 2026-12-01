@@ -6,3 +6,6 @@ const HMEnding408=[
 [['リボン','ただいま、ミティ。やっと お部屋に 帰ってきたね。'],['ミティ','おかえり！ 明日は 何を する？'],['リボン','学校で 新しい 魔法を 練習したいな。'],['ミティ','お友だちを お茶会に 呼ぶのも 楽しそう！'],['リボン','夜の お城の お友だちにも 会いたいね。'],['ミティ','もう 道は 閉じていないもんね。'],['リボン','これからも 失敗するかもしれない。でも 一緒なら また やり直せる。'],['ミティ','うん！ わたしたちの 魔法の 毎日は まだまだ 続くよ。']]];
 if(typeof module!=='undefined')module.exports=HMEnding408;
 if(typeof HMCore!=='undefined')HMEnding408.forEach((lines,i)=>{HMCore.episodes[30+i].lines=lines});
+
+// dev579: moonlight knight, preserving original episode and quest IDs.
+HMEnding408[2].splice(2,0,...[["セレナイト", "月の 光で 門を 支えるよ。リボン、みんなの 光を つないで！"]]);

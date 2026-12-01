@@ -1,0 +1,5 @@
+/tmp/hm565/tests/ui565.py:15: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\/script')+'</script>',html)
+320 six rooms, embedded local images, mock save restore OK
+390 six rooms, embedded local images, mock save restore OK
+768 six rooms, embedded local images, mock save restore OK

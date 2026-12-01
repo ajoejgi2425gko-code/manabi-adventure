@@ -6,3 +6,6 @@ const HMChapter403=[
 [['ミティ','わあ、広場も お城も きらきら！'],['フレア','リボン、次は わたしが あなたを 手伝う番だよ。'],['リボン','ありがとう！'],['アクア','あれ？ 小鳥が 手紙を 運んできたよ。'],['ミティ','森の 花時計が 止まったんだって。'],['フレア','手紙には 黒い バラの 印が ないね。'],['アクア','同じ 事件とは 限らないよ。'],['リボン','決めつけずに 調べよう。'],['フレア','舞踏会が 終わったら、みんなで 森へ 行こう！']]];
 if(typeof module!=='undefined')module.exports=HMChapter403;
 if(typeof HMCore!=='undefined')HMChapter403.forEach((lines,i)=>{HMCore.episodes[5+i].lines=lines});
+
+// dev579: moonlight knight, preserving original episode and quest IDs.
+HMChapter403[0].splice(1,0,...[["月光の騎士", "また 会えたね。暗い 広場では 足もとに 気をつけて。"], ["リボン", "今度は わたしたちが 明かりを 取り戻すよ！"]]);

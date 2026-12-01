@@ -6,3 +6,6 @@ const HMChapter405=[
 [['ルーナ','朝だね。失敗する 日も あるけど、もう 夢に 隠れないよ。'],['ネージュ','約束を 覚えていてくれたんだね。'],['リボン','もちろん！ 一緒に 朝ごはんを 食べよう。'],['ミティ','四枚の 花びらから 歌が 聞こえるよ。「帰る 道を、星の 光で」。'],['ルーナ','夢で 見た 古い 星の 地図を 描いてみたの。'],['フローラ','海の 向こうに、消された お城の 印が あるね。'],['アクア','港から 船が 帰れないという 手紙も 届いたよ。'],['リボン','星の 光と 帰る 道……次は 港へ 行こう！']]];
 if(typeof module!=='undefined')module.exports=HMChapter405;
 if(typeof HMCore!=='undefined')HMChapter405.forEach((lines,i)=>{HMCore.episodes[15+i].lines=lines});
+
+// dev579: moonlight knight, preserving original episode and quest IDs.
+HMChapter405[0].splice(4,0,...[["月光の騎士", "昔は 二つの お城を 結ぶ 道を 守っていたんだ。"], ["リボン", "あなたも 帰る 道を 探しているの？"], ["月光の騎士", "そうだよ。みんなの 力なら 道を 開けると 信じている。"]]);

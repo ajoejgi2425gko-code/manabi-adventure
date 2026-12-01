@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('story mission accepts fullwidth numeric input',()=>{const src=fs.readFileSync(__dirname+'/../engine/ui298.js','utf8').split('function question484')[0];const ctx=vm.createContext({});vm.runInContext(src+';globalThis.check=HMStoryMission298.correct',ctx);assert(ctx.check({answer:'23'},'２３'));assert(!ctx.check({answer:'23'},'２４'));assert(!ctx.check({answer:'23'},''));});

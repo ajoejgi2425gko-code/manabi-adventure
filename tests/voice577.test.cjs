@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../engine/part-00.js'),'utf8');
+const code=src.slice(src.indexOf('function voices519()'),src.indexOf('function speak(t)'));
+test('Japanese female label and explicit selection',()=>{const voices=[{name:'Generic Natural',lang:'ja-JP',voiceURI:'generic'},{name:'日本語 女性',lang:'ja-JP',voiceURI:'female'},{name:'日本語 男性',lang:'ja-JP',voiceURI:'male'},{name:'Female',lang:'en-US',voiceURI:'en'}];const c=vm.createContext({s:{},speechSynthesis:{getVoices:()=>voices}});vm.runInContext(code,c);assert.equal(c.voice519().voiceURI,'female');c.s.voiceURI519='male';assert.equal(c.voice519().voiceURI,'male');c.s.voiceURI519='missing';assert.equal(c.voice519().voiceURI,'female');});

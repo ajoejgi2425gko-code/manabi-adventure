@@ -9,4 +9,4 @@ const HMChapter342=[
 HMCore.episodes.slice(0,5).forEach((e,i)=>{e.lines=HMChapter342[i];e.choices[0][1]=['王国への とびらが ひらいた。','お花を 元気に しよう。','泉へ むかおう。','水の 光が もどった。','赤い 手紙の なぞが はじまる。'][i]});
 const render342=hmRender;
 hmRender=function(){const p=hmRun;if(p?.owner===s&&p.id==='c1e4'&&hmState().adventure.cleared.includes('pond')&&!hmState().battle){const n=hmState();n.battle=true;hmSave(n)}render342();if(p?.id==='c1e4'&&!hmState().adventure.cleared.includes('pond')&&!hmState().battle){const b=app.querySelector('button[onclick="hmBattleStart(true)"]');if(b){b.textContent='泉へ ぼうけんに いく';b.onclick=()=>hmAdventureStart('pond')}}};
-const start342=hmStart;hmStart=function(id){if(id==='c1e4'&&!hmState().battle&&!hmState().adventure.cleared.includes('pond'))return hmAdventureStart('pond');return start342(id)};
+const start342=hmStart;hmStart=function(id){if(id==='c1e4'&&HMCore.unlocked(hmState(),id)&&!hmState().battle&&!hmState().adventure.cleared.includes('pond'))return hmAdventureStart('pond');return start342(id)};
