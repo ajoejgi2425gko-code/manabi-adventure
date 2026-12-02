@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),q=require('../engine/dev684.js');
+test('grade prep and 4-6 arithmetic: 720 deterministic cases',()=>{for(const g of ['prep','4','5','6'])for(const hard of [false,true])for(let seed=0;seed<90;seed++){const r=q.question(g,hard,seed);const [a,op,b]=r.text.split(' '),x=+a,y=+b;assert.equal(+r.answer,({'＋':()=>x+y,'−':()=>x-y,'×':()=>x*y,'÷':()=>x/y})[op]());assert.match(r.answer,/^\d{1,3}$/);assert.equal(r.damage,hard?3:1);if(g==='prep')assert.ok(+r.answer<=10)}});

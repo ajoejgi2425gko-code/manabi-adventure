@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),battle=require('../engine/battle338.js');
+test('all 90 seeds both modes have nonnegative reachable integer answers',()=>{for(const h of [false,true])for(let seed=0;seed<90;seed++){const q=battle.question(h,seed);assert(/^\d{1,3}$/.test(q.answer));const [a,op,b]=q.text.split(' ');assert.equal(Number(q.answer),op==='＋'?+a+ +b:+a- +b);assert.equal(battle.hit(6,q,q.answer),6-q.damage)}});
