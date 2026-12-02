@@ -1,0 +1,242 @@
+[
+  {
+    "character": "ribbon",
+    "path": "docs/AI美術制作部/参照原画/ribbon-straight-candidate.png",
+    "bbox": [
+      204,
+      40,
+      779,
+      1435
+    ],
+    "foot_y_exclusive": 1435,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "87b4f4abb2b674efcd258db115a700d373c5f97628a9bdd65664e9d65f84b413",
+    "points": {
+      "pupil_l": {
+        "x": 442,
+        "y": 340,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 550,
+        "y": 340,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 493,
+        "y": 430,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 493,
+        "y": 395,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  },
+  {
+    "character": "stella",
+    "path": "docs/AI美術制作部/参照原画/stella675-2.png",
+    "bbox": [
+      112,
+      44,
+      937,
+      1451
+    ],
+    "foot_y_exclusive": 1451,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "600489dfbeeb5e8e60bab30a446a189489e48128a20022098a330b9e449a185b",
+    "points": {
+      "pupil_l": {
+        "x": 474,
+        "y": 345,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 590,
+        "y": 330,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 550,
+        "y": 440,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 542,
+        "y": 395,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  },
+  {
+    "character": "luna",
+    "path": "docs/AI美術制作部/参照原画/luna676.png",
+    "bbox": [
+      115,
+      44,
+      916,
+      1425
+    ],
+    "foot_y_exclusive": 1425,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "cc8c4d877b9424eb007a3282fc318238ab57716b08ea20450b4fca8267452ce5",
+    "points": {
+      "pupil_l": {
+        "x": 465,
+        "y": 330,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 582,
+        "y": 330,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 523,
+        "y": 423,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 523,
+        "y": 385,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  },
+  {
+    "character": "aqua",
+    "path": "docs/AI美術制作部/参照原画/aqua677.png",
+    "bbox": [
+      113,
+      46,
+      915,
+      1435
+    ],
+    "foot_y_exclusive": 1435,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "f4ad365e6c1959bcbc14db01700d335f9cd2ab84ccdf77e34e0141f2397339af",
+    "points": {
+      "pupil_l": {
+        "x": 488,
+        "y": 363,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 597,
+        "y": 363,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 544,
+        "y": 470,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 544,
+        "y": 424,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  },
+  {
+    "character": "flora",
+    "path": "docs/AI美術制作部/参照原画/flora677.png",
+    "bbox": [
+      95,
+      49,
+      959,
+      1446
+    ],
+    "foot_y_exclusive": 1446,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "f7766511e2b5b4b2fc8313878b415b3edee328547ad527dceb73b70675a3406f",
+    "points": {
+      "pupil_l": {
+        "x": 525,
+        "y": 343,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 642,
+        "y": 343,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 585,
+        "y": 450,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 585,
+        "y": 400,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  },
+  {
+    "character": "flare",
+    "path": "docs/AI美術制作部/参照原画/flare678.png",
+    "bbox": [
+      54,
+      40,
+      970,
+      1456
+    ],
+    "foot_y_exclusive": 1456,
+    "anatomical_anchors": "可視4点概算・隠れた関節未計測",
+    "composition": "未承認",
+    "sha256": "40b9a8c32eeb1bca080cf85e63d0cc940302b389e4fbb1a87de6f2aee94f7ce5",
+    "points": {
+      "pupil_l": {
+        "x": 470,
+        "y": 342,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "pupil_r": {
+        "x": 570,
+        "y": 342,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "chin": {
+        "x": 523,
+        "y": 450,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      },
+      "mouth": {
+        "x": 523,
+        "y": 400,
+        "status": "estimated",
+        "method": "縮小グリッド目視概算・未ロック"
+      }
+    }
+  }
+]

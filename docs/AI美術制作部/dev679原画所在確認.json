@@ -1,0 +1,27 @@
+{
+  "FURN": {
+    "sha256": "9520daf93a967a0d2b9209feb8c35d326523ba6a2a0157950df99dc614786b12",
+    "exact_source_found": null,
+    "source_name": "file_00000000b8cc820982381875362cd8b3.png"
+  },
+  "FLORA": {
+    "sha256": "5d6526e7199eb07a3631b7ae8ee1151bc5f2d4b76700d773d212f031b8788084",
+    "exact_source_found": null,
+    "source_name": "file_000000000b048209929fde2aca15b784.png"
+  },
+  "FLARE": {
+    "sha256": "266f1a66c0578a08d034302979d47399bd73768303b6e954e4ab52895d26836d",
+    "exact_source_found": null,
+    "source_name": "file_00000000c98c8209bde57975adb8e733.png"
+  },
+  "STELLA": {
+    "sha256": "1e39eb157b5c7674639d1cb41e8f18fdab564e1509ee2aa083d184404c64fb94",
+    "exact_source_found": null,
+    "source_name": "file_00000000fed08209a362830f766c84df.png"
+  },
+  "AQUA": {
+    "sha256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+    "exact_source_found": null,
+    "source_name": "file_00000000759482098c36c794bf0ddbd7.png"
+  }
+}

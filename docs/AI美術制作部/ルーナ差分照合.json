@@ -1,0 +1,22 @@
+[
+  {
+    "path": "assets/ch-luna-cheer.webp",
+    "sha256": "42cf5c04e90f3ca6301b631877a3a6db1560e806dafeae7fd850a931f7968489"
+  },
+  {
+    "path": "assets/ch-luna-joy.webp",
+    "sha256": "b766f60a3b8faa5aedd08f99a972c9d7997e76f6e861b85054fa08c4b3a79c32"
+  },
+  {
+    "path": "assets/ch-luna-surprised.webp",
+    "sha256": "d0628f2ad552d894819bca17ac46403d08aeb91726a934b88ac020dcd8afe7ae"
+  },
+  {
+    "path": "assets/ch-luna-think.webp",
+    "sha256": "3be0d39c4fd327e18569551518a14b761de9db1ba6401719ad1c023fd296890a"
+  },
+  {
+    "path": "assets/ch-luna-worried.webp",
+    "sha256": "48af4e8f52ed4a6d5fd59df03e304352e78266fbe04c4f2596e91ab0d65e9b00"
+  }
+]

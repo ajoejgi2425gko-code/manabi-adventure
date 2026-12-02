@@ -1,0 +1,4 @@
+﻿priority,category,id,title,status,notes
+A,room,ART-ROOM-THEME-01,完成背景候補,6原画受領・12レイヤー実装済,再生成禁止。残り4商品は14台帳のみ
+A,study,ART-STUDY-01,学習スタンプ,制作保留,既存FX・進捗UIを優先、用途の不足が具体化した時に解禁
+B,ui,ART-ACCESSORY-01,冒険アクセサリーサムネイル,新規発注取消,既存5画像を確認し再利用、再生成禁止

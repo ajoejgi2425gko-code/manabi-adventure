@@ -1,0 +1,5 @@
+/tmp/hm689/tests/ui688.py:25: SyntaxWarning: invalid escape sequence '\d'
+  result=page.evaluate("""()=>{const out=[];for(const g of ['prep','1','2','3','4','5','6']){s.grade=g;const ops=new Set(),answers=new Set();for(const hard of [false,true])for(let seed=0;seed<90;seed++){const q=HMBattle338.question(hard,seed);const m=q.text.match(/^(\d+) ([＋−×÷]) (\d+) = \?$/);if(!m)throw Error(q.text);const x=+m[1],y=+m[3],v=m[2]==='＋'?x+y:m[2]==='−'?x-y:m[2]==='×'?x*y:x/y;if(v!==+q.answer||!Number.isInteger(v)||v<0||v>999||q.damage!==(hard?3:1))throw Error(JSON.stringify(q));if(g==='prep'&&hard&&m[2]==='−')answers.add(v);if(!hard)ops.add(m[2]);}out.push([g,[...ops],answers.size]);}return out}""");assert result[0][2]>1 and '−' in result[2][1] and '−' in result[3][1],result
+320 seat art, costume guard, tea, addition touch, care, friend finishes, mock storage reload PASS
+390 seat art, costume guard, tea, addition touch, care, friend finishes, mock storage reload PASS
+768 seat art, costume guard, tea, addition touch, care, friend finishes, mock storage reload PASS
