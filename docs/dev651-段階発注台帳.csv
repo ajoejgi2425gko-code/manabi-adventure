@@ -11,7 +11,7 @@ PLAN651-RIBBON-POSE-2,リボン,3,勝利,学習・戦闘・交流・承認後の
 PLAN651-RIBBON-POSE-3,リボン,3,お祝い,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,assets/ch-ribbon-star-joy.webp; assets/ribbon-casual-excited.webp; assets/ribbon-casual-joy.webp; assets/ribbon-magic-joy.webp; assets/ch-ribbon-moon-joy.webp; assets/ch-ribbon-flower-joy.webp; assets/ribbon-magic-excited.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-RIBBON-POSE-4,リボン,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,assets/ch-ribbon-magic.webp; assets/ribbon-magic-surprise-strong.webp; assets/ribbon-magic-resolve.webp; assets/ribbon-magic-shy.webp; assets/ribbon-magic-wink.webp; assets/ribbon-magic-cheer.webp; assets/ribbon-magic-sad.webp; assets/ribbon-magic-hug.webp; assets/ribbon-magic-joy.webp; assets/ribbon-magic-think.webp; assets/ribbon-magic-worried.webp; assets/ribbon-magic-surprise.webp; assets/ribbon-magic-sad-strong.webp; assets/ribbon-magic-sleep-scene.webp; assets/ribbon-magic-smile.webp; assets/ribbon-magic-excited.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-RIBBON-HAIR-1,リボン,4,ポニーテール,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-RIBBON-HAIR-2,リボン,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-RIBBON-HAIR-2,リボン,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,,dev679単独全身差分のみ制作開始可・合成不可,既納原画・旧案件照合後に不足確定
 PLAN651-RIBBON-HAIR-3,リボン,4,お団子,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-ribbon-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-RIBBON-DAILY-1,リボン,5,座る,お部屋・学習,assets/ch-ribbon-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-RIBBON-DAILY-2,リボン,5,眠る,お部屋・学習,assets/ch-ribbon-casual.webp,assets/ribbon-casual-sleepy.webp; assets/ribbon-magic-sleep-scene.webp,段階発注予約・制作開始不可,候補照合・再利用優先
@@ -21,7 +21,7 @@ PLAN651-AQUA-FACE-1,アクア,2,喜,会話・学習結果・承認後の日常�
 PLAN651-AQUA-FACE-2,アクア,2,怒,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-FACE-3,アクア,2,哀,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,assets/ch-aqua-casual-worried.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-AQUA-FACE-4,アクア,2,楽,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,assets/ch-aqua-casual-joy.webp; assets/ch-aqua-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
-PLAN651-AQUA-FACE-5,アクア,2,驚き,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-AQUA-FACE-5,アクア,2,驚き,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,EX677-AQUA-SURPRISEと同一用途・別発注禁止,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-FACE-6,アクア,2,照れ,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-POSE-1,アクア,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-POSE-2,アクア,3,勝利,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,assets/ch-aqua-casual-joy.webp; assets/ch-aqua-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
@@ -40,7 +40,7 @@ PLAN651-FLARE-FACE-3,フレア,2,哀,会話・学習結果・承認後の日常�
 PLAN651-FLARE-FACE-4,フレア,2,楽,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/ch-flare-casual-joy.webp; assets/ch-flare-smile.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-FLARE-FACE-5,フレア,2,驚き,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/ch-flare-surprised.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-FLARE-FACE-6,フレア,2,照れ,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-FLARE-POSE-1,フレア,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-FLARE-POSE-1,フレア,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,,dev679単独全身差分のみ制作開始可・合成不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLARE-POSE-2,フレア,3,勝利,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/ch-flare-determined.webp; assets/ch-flare-casual-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-FLARE-POSE-3,フレア,3,お祝い,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/ch-flare-casual-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-FLARE-POSE-4,フレア,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/cg-flare-magic.webp,段階発注予約・制作開始不可,候補照合・再利用優先
@@ -64,7 +64,7 @@ PLAN651-FLORA-POSE-4,フローラ,3,魔法発動,学習・戦闘・交流・承�
 PLAN651-FLORA-HAIR-1,フローラ,4,ポニーテール,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLORA-HAIR-2,フローラ,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLORA-HAIR-3,フローラ,4,お団子,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-FLORA-DAILY-1,フローラ,5,座る,お部屋・学習,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-FLORA-DAILY-1,フローラ,5,座る,お部屋・学習,assets/ch-flora-casual.webp,,dev679単独全身差分のみ制作開始可・合成不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLORA-DAILY-2,フローラ,5,眠る,お部屋・学習,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLORA-DAILY-3,フローラ,5,勉強する,お部屋・学習,assets/ch-flora-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-BASE-1,ルーナ,1,正面直立,着せ替え・合成基準・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-casual.webp,正式発注・同等原画照合優先,dev659規格・原画実測・合成基準承認
@@ -77,7 +77,7 @@ PLAN651-LUNA-FACE-6,ルーナ,2,照れ,会話・学習結果・承認後の日�
 PLAN651-LUNA-POSE-1,ルーナ,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-cheer.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-POSE-2,ルーナ,3,勝利,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-POSE-3,ルーナ,3,お祝い,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
-PLAN651-LUNA-POSE-4,ルーナ,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-LUNA-POSE-4,ルーナ,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,dev679単独全身差分のみ制作開始可・合成不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-HAIR-1,ルーナ,4,ポニーテール,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-HAIR-2,ルーナ,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-HAIR-3,ルーナ,4,お団子,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
@@ -91,7 +91,7 @@ PLAN651-STELLA-FACE-3,ステラ,2,哀,会話・学習結果・承認後の日常
 PLAN651-STELLA-FACE-4,ステラ,2,楽,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,assets/ch-stella-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-STELLA-FACE-5,ステラ,2,驚き,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,assets/ch-stella-surprised.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-STELLA-FACE-6,ステラ,2,照れ,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-STELLA-POSE-1,ステラ,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
+PLAN651-STELLA-POSE-1,ステラ,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,,dev679単独全身差分のみ制作開始可・合成不可,既納原画・旧案件照合後に不足確定
 PLAN651-STELLA-POSE-2,ステラ,3,勝利,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,assets/ch-stella-determined.webp; assets/ch-stella-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-STELLA-POSE-3,ステラ,3,お祝い,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,assets/ch-stella-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-STELLA-POSE-4,ステラ,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
