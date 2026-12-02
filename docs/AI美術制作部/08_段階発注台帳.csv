@@ -30,7 +30,7 @@ PLAN651-AQUA-POSE-4,アクア,3,魔法発動,学習・戦闘・交流・承認�
 PLAN651-AQUA-HAIR-1,アクア,4,ポニーテール,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-HAIR-2,アクア,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-HAIR-3,アクア,4,お団子,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-AQUA-DAILY-1,アクア,5,座る,お部屋・学習,docs/AI美術制作部/参照原画/aqua677.png,,単独全身差分・制作開始可・既納照合優先,同等既納品があれば提出のみ。私服の顔・髪・衣装維持。椅子なしの座る全身、1024×1536 RGBA、全周40px透明。お茶会・部屋用。足裏固定不要。合成用ではない。
+PLAN651-AQUA-DAILY-1,アクア,5,座る,お部屋・学習,docs/AI美術制作部/参照原画/aqua677.png,,単独全身正式採用・お茶会実装済み・再生成禁止,同等既納品があれば提出のみ。私服の顔・髪・衣装維持。椅子なしの座る全身、1024×1536 RGBA、全周40px透明。お茶会・部屋用。足裏固定不要。合成用ではない。
 PLAN651-AQUA-DAILY-2,アクア,5,眠る,お部屋・学習,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-AQUA-DAILY-3,アクア,5,勉強する,お部屋・学習,assets/ch-aqua-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-FLARE-BASE-1,フレア,1,正面直立,着せ替え・合成基準・承認後の日常物語（固定CG除外）,assets/ch-flare-casual.webp,assets/ch-flare-casual.webp,正式発注・同等原画照合優先,dev659規格・原画実測・合成基準承認
@@ -74,14 +74,14 @@ PLAN651-LUNA-FACE-3,ルーナ,2,哀,会話・学習結果・承認後の日常�
 PLAN651-LUNA-FACE-4,ルーナ,2,楽,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-FACE-5,ルーナ,2,驚き,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-surprised.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-FACE-6,ルーナ,2,照れ,会話・学習結果・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,単独全身制作開始可・既納照合優先,同等既納の再送優先。私服の表情差分のみ。合成承認不要。
-PLAN651-LUNA-POSE-1,ルーナ,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-cheer.webp,段階発注予約・制作開始不可,候補照合・再利用優先
+PLAN651-LUNA-POSE-1,ルーナ,3,応援,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-cheer.webp,dev697段階解禁・既納照合優先,既存魔法衣装応援との差を確認。私服単独差分・既納優先
 PLAN651-LUNA-POSE-2,ルーナ,3,勝利,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-POSE-3,ルーナ,3,お祝い,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-joy.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-LUNA-POSE-4,ルーナ,3,魔法発動,学習・戦闘・交流・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,assets/ch-luna-casual-cast684.webp,単独全身正式採用・お茶会実装済み・再生成禁止,正式採用済み。再生成禁止
 PLAN651-LUNA-HAIR-1,ルーナ,4,ポニーテール,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-HAIR-2,ルーナ,4,三つ編み,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-HAIR-3,ルーナ,4,お団子,着せ替え・承認後の日常物語（固定CG除外）,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
-PLAN651-LUNA-DAILY-1,ルーナ,5,座る,お部屋・学習,docs/AI美術制作部/参照原画/luna676.png,,単独全身差分・制作開始可・既納照合優先,同等既納品があれば提出のみ。私服の顔・髪・衣装維持。椅子なしの座る全身、1024×1536 RGBA、全周40px透明。お茶会・部屋用。足裏固定不要。合成用ではない。
+PLAN651-LUNA-DAILY-1,ルーナ,5,座る,お部屋・学習,docs/AI美術制作部/参照原画/luna676.png,,単独全身正式採用・お茶会実装済み・再生成禁止,同等既納品があれば提出のみ。私服の顔・髪・衣装維持。椅子なしの座る全身、1024×1536 RGBA、全周40px透明。お茶会・部屋用。足裏固定不要。合成用ではない。
 PLAN651-LUNA-DAILY-2,ルーナ,5,眠る,お部屋・学習,assets/ch-luna-casual.webp,,段階発注予約・制作開始不可,既納原画・旧案件照合後に不足確定
 PLAN651-LUNA-DAILY-3,ルーナ,5,勉強する,お部屋・学習,assets/ch-luna-casual.webp,assets/ch-luna-think.webp,段階発注予約・制作開始不可,候補照合・再利用優先
 PLAN651-STELLA-BASE-1,ステラ,1,正面直立,着せ替え・合成基準・承認後の日常物語（固定CG除外）,assets/ch-stella-casual.webp,assets/ch-stella-casual.webp,正式発注・同等原画照合優先,dev659規格・原画実測・合成基準承認

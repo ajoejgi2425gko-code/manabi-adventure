@@ -1,0 +1,12 @@
+{
+  "base_version": "v698",
+  "target_version": "dev703",
+  "base_files": 2698,
+  "target_files": 2895,
+  "added": 197,
+  "modified": 28,
+  "deleted": 0,
+  "existing_assets_unchanged": 259,
+  "previous_delta_sha256_match": 161,
+  "note": "restore.json 自身を追加に含む。差分全ハッシュと復元検証は下記 ZIP 生成処理で検証。"
+}

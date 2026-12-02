@@ -7,7 +7,7 @@ question=function(k){
  }
  if(k==='book17'){
   const a=r(2,8),b=r(1,a-1),add=pick([true,false]),c=add?a+b:a-b;
-  return make(add?`あめが ${a}こ。 ${b}こ もらいました。ぜんぶで？`:`あめが ${a}こ。 ${b}こ あげました。のこりは？`,c,[c+1,c+2],'',add?'ふえたときは たしざん':'へったときは ひきざん');
+  return make(add?`あめが ${a}こ。 ${b}こ もらいました。ぜんぶで？`:`あめが ${a}こ。 ${b}こ あげました。のこりは？`,c,[c+1,c+2], '🍬'.repeat(a)+' '+(add?'＋':'−')+' '+'🍬'.repeat(b),add?'ふえたときは たしざん':'へったときは ひきざん');
  }
  const q=curriculum369Base(k),max={book1:10,book3:10,book4:10,book7:40,book14:120}[k];
  if(max!==undefined){const candidates=[q.c,...q.opts.filter(x=>Number.isInteger(x)&&x>=0&&x<=max),q.c-1,q.c-2,q.c+1,q.c+2].filter(x=>Number.isInteger(x)&&x>=0&&x<=max);q.opts=shuffle([...new Set(candidates)].slice(0,3));}
