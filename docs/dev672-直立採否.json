@@ -1,0 +1,72 @@
+[
+  {
+    "candidate": 1,
+    "character": "ribbon",
+    "source": "きらめくハートの魔法少女.webp",
+    "sha256": "1561383da2ec290a7d6f66726d972dd79a0f3fde22f46784e29db171cb101db8",
+    "reference": "assets/ch-ribbon-casual.webp",
+    "reference_sha256": "dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8",
+    "decision": "不合格",
+    "reason": "短い横巻き髪・片側リボン・ピンクチェック私服を保持"
+  },
+  {
+    "candidate": 2,
+    "character": "stella",
+    "source": "星飾りの金髪アイドル少女.webp",
+    "sha256": "767ee79f3c2db94e8ad4857c73602b6c11256bc060bf9bc32291ef6851888644",
+    "reference": "assets/ch-stella-casual.webp",
+    "reference_sha256": "df926adc06b08864b98c47ce84d0e51c80d79cd94b9a1002dcfee4fac741e011",
+    "decision": "不合格",
+    "reason": "青い瞳・両側の豊かな巻き髪・黄色ジャケットと青チェック裙を保持"
+  },
+  {
+    "candidate": 3,
+    "character": "luna",
+    "source": "月と星の紫魔法少女.webp",
+    "sha256": "d52a0c38826b8e359fe42bfb00b654453d2f029356b2018ef38680cb334f38e5",
+    "reference": "assets/ch-luna-casual.webp",
+    "reference_sha256": "e840173c69cb37b164fae3faf01c40aab953dc4690321d6fe8c4d0feee7c24cc",
+    "decision": "不合格",
+    "reason": "淡紫の髪色・片側月飾り・紫の私服を保持"
+  },
+  {
+    "candidate": 4,
+    "character": "aqua",
+    "source": "氷青のハートジュエル少女.webp",
+    "sha256": "87e9816c4431c9b3d0a0ce433f7609a4e65b4350f69420279d758919c1635a8e",
+    "reference": "assets/ch-aqua-casual.webp",
+    "reference_sha256": "54dbc11ad3fb39d800d0620aa8b5a2a3015c0684648bf40cdb5ff5e66110d224",
+    "decision": "不合格",
+    "reason": "頭頂のまとめ髪・青ジャケットと紺プリーツ裙を保持"
+  },
+  {
+    "candidate": 5,
+    "character": "flora",
+    "source": "花とリボンの緑髪魔法少女.webp",
+    "sha256": "504a4999908b7dacb2868f48302ab9e575e382f9958a4c7118dd453ee9928c61",
+    "reference": "assets/ch-flora-casual.webp",
+    "reference_sha256": "0ecb86e3a15397f9c897836ef1e13c521dcffedfc1da2f99f83f6866f84945b4",
+    "decision": "不合格",
+    "reason": "豊かな緑巻き髪・花飾り・白緑花柄ワンピースを保持"
+  },
+  {
+    "candidate": 6,
+    "character": "flare",
+    "source": "赤いハートの魔法少女アイドル.webp",
+    "sha256": "460337706dc3c7b9ee4e867d0c05c7c201385d4a62413e1703c50ea908710678",
+    "reference": "assets/ch-flare-casual.webp",
+    "reference_sha256": "fe51f3e098cbfe91880b97299578d8928361fdf499443073c0dd7403cf308842",
+    "decision": "不合格",
+    "reason": "赤い長い巻き髪・赤ジャケット・茶色ショートパンツ・赤ブーツを保持"
+  },
+  {
+    "candidate": 7,
+    "character": "aqua",
+    "source": "青いハートのフリルドレス少女.webp",
+    "sha256": "e5f74c95ab40108105105e47bffa6a552dab10b7a28d578ce4a04f859ee1f32e",
+    "reference": "assets/ch-aqua-casual.webp",
+    "reference_sha256": "54dbc11ad3fb39d800d0620aa8b5a2a3015c0684648bf40cdb5ff5e66110d224",
+    "decision": "不合格",
+    "reason": "頭頂のまとめ髪・青ジャケットと紺プリーツ裙を保持"
+  }
+]

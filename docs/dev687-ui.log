@@ -1,0 +1,7 @@
+320 owned ['pond', 'lantern']
+320 independent room art, purchase, reset, accessory preview, counting, answer and progress PASS
+390 owned ['pond', 'lantern']
+[['DIV', 'studyNav630', None, '‹ もどる⌂ ホーム'], ['DIV', 'studyProgress687', None, 'まほうの ひかり 0 / 5'], ['DIV', 'reaction27 companion570', None, 'リボンリボンと いっしょに 5もん やってみよう！'], ['DIV', 'reward572', None, 'この れんしゅうで 💎 0 こ あつめたよ！💎 ハートジュエル 390 こ'], ['H2', 'learningQuestion292', None, 'いくつ あるかな？🔊'], ['DIV', 'objects studyObjects686 count687', None, 'ひとつずつ タッチして かぞえよう🌼🌼'], ['DIV', 'choices', None, '312'], ['P', '', None, 'こたえを えらんでね'], ['BUTTON', 'secondary', 'hint()', 'ヒントを みる'], ['DIV', '', None, '']]
+390 independent room art, purchase, reset, accessory preview, counting, answer and progress PASS
+768 owned ['pond', 'lantern']
+768 independent room art, purchase, reset, accessory preview, counting, answer and progress PASS

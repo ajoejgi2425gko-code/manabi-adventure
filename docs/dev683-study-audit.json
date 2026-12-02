@@ -1,0 +1,562 @@
+[
+  {
+    "g": "prep",
+    "k": "count",
+    "issues": []
+  },
+  {
+    "g": "prep",
+    "k": "compare",
+    "issues": []
+  },
+  {
+    "g": "prep",
+    "k": "shape",
+    "issues": []
+  },
+  {
+    "g": "prep",
+    "k": "hira",
+    "issues": []
+  },
+  {
+    "g": "prep",
+    "k": "word",
+    "issues": []
+  },
+  {
+    "g": "prep",
+    "k": "trace",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "count",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "add",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "sub",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "compare",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "clock",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "shape",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "hira",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "kata",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "word",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "kanji",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "read",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "trace",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "read43",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book1",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book2",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book3",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book4",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book5",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book6",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book7",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book8",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book9",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book10",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book11",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book12",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book13",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book14",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book15",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book16",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book17",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "book18",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "particles",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "smallkana",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "categories",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "sentence",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "storylang",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "explainlang",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "listenread",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "order",
+    "issues": []
+  },
+  {
+    "g": "1",
+    "k": "readings194",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "add43",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "carry43",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "sub43",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "borrow43",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "mul44",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "add344",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "sub344",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "length44",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "time44",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "volume44",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "word44",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "place46",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "clock46",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "kanji47_2",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "reverse48_2",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "num79",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "shape79",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "half79",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "table79",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "right93",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "fraction93",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "elapsed93",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "particles",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "smallkana",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "categories",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "sentence",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "storylang",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "explainlang",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "listenread",
+    "issues": []
+  },
+  {
+    "g": "2",
+    "k": "order",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "div45",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "frac45",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "rem46",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "mul46",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "dec46",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "weight46",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "fracsub46",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "kanji47_3",
+    "issues": []
+  },
+  {
+    "g": "3",
+    "k": "reverse48_3",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "area45",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "angle45",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "div46",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "decmul46",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "decdiv46",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "big46",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "perim46",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "kanji47_4",
+    "issues": []
+  },
+  {
+    "g": "4",
+    "k": "reverse48_4",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "avg45",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "volume45",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "percent46",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "unlike46",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "tri46",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "unit46",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "decprod46",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "kanji47_5",
+    "issues": []
+  },
+  {
+    "g": "5",
+    "k": "reverse48_5",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "ratio45",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "circle45",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "fm46",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "fd46",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "prop46",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "speed46",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "cyl46",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "kanji47_6",
+    "issues": []
+  },
+  {
+    "g": "6",
+    "k": "reverse48_6",
+    "issues": []
+  }
+]

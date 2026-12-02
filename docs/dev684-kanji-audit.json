@@ -1,0 +1,402 @@
+[
+  {
+    "ch": "一",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "二",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "三",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "四",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "五",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "六",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "七",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "八",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "九",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "十",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "百",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "千",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "上",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "下",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "左",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "右",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "中",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "大",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "小",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "月",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "日",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "年",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "早",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "木",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "林",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "森",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "山",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "川",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "土",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "空",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "田",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "天",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "生",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "花",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "草",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "虫",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "犬",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "人",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "名",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "女",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "男",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "子",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "目",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "耳",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "口",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "手",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "足",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "見",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "音",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "力",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "気",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "円",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "入",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "出",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "立",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "休",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "先",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "夕",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "本",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "文",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "字",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "学",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "校",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "村",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "町",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "赤",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "青",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "白",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "水",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "火",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "金",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "石",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "竹",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "糸",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "貝",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "車",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "王",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "正",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "玉",
+    "exact": true,
+    "missing": true
+  },
+  {
+    "ch": "雨",
+    "exact": true,
+    "missing": true
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "ribbon": {
+    "source": "docs/AI美術制作部/参照原画/seat688-ribbon-source.webp",
+    "source_sha256": "9b1a3345857ce9e5017bc6d6e14b9c343c2b551bc4fbeacec3644fbf89d6f296",
+    "path": "assets/ch-ribbon-casual-seat688.webp",
+    "bbox": [
+      138,
+      40,
+      885,
+      1456
+    ],
+    "sha256": "12701da5afda28cfb615301053e5eb4b1cd3d9ecb2104b7399d06efa9b1789bb"
+  },
+  "flora": {
+    "source": "docs/AI美術制作部/参照原画/seat688-flora-source.webp",
+    "source_sha256": "28cb9ba9436e83268a8aa286f9f894f58031248ec6d467ad304aef95cedb1cd9",
+    "path": "assets/ch-flora-casual-seat688.webp",
+    "bbox": [
+      40,
+      69,
+      984,
+      1456
+    ],
+    "sha256": "1216cf8f380a9cdb65c0b0218e3b12438e41141f56dca4ec7b4fcaab549ddb5a"
+  },
+  "flare": {
+    "source": "docs/AI美術制作部/参照原画/seat688-flare-source.png",
+    "source_sha256": "a8effba66e99cb4b39794de2e6e1d3e37b68b61165e410aa2497cb67be218543",
+    "path": "assets/ch-flare-casual-seat688.webp",
+    "bbox": [
+      40,
+      120,
+      984,
+      1456
+    ],
+    "sha256": "4b71376e101380a06877a3fe6afb5836c947a8e9db70f38b966fc82492399291"
+  },
+  "stella": {
+    "source": "docs/AI美術制作部/参照原画/seat688-stella-source.webp",
+    "source_sha256": "743e3d0c6e7cad7af13c306767045ce0d41b0b83cf87b8114c7ce58418990598",
+    "path": "assets/ch-stella-casual-seat688.webp",
+    "bbox": [
+      43,
+      40,
+      981,
+      1456
+    ],
+    "sha256": "b72e50938e4050cd3ac25fc52e0c6cbcbb7da54a71c77f9eff263c5725a73fd4"
+  }
+}
