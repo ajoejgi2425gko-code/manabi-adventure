@@ -1,0 +1,227 @@
+[
+  {
+    "candidate_sheet": "FURN",
+    "file": "file_00000000b8cc820982381875362cd8b3.png",
+    "sha256": "9520daf93a967a0d2b9209feb8c35d326523ba6a2a0157950df99dc614786b12",
+    "size": [
+      1536,
+      1024
+    ],
+    "cells": [
+      {
+        "alpha_gt16": 69046,
+        "alpha_ge240": 63608,
+        "edge_gt16": 279
+      },
+      {
+        "alpha_gt16": 139039,
+        "alpha_ge240": 134130,
+        "edge_gt16": 387
+      },
+      {
+        "alpha_gt16": 135473,
+        "alpha_ge240": 131940,
+        "edge_gt16": 160
+      },
+      {
+        "alpha_gt16": 129248,
+        "alpha_ge240": 125175,
+        "edge_gt16": 0
+      },
+      {
+        "alpha_gt16": 51048,
+        "alpha_ge240": 39317,
+        "edge_gt16": 84
+      },
+      {
+        "alpha_gt16": 93805,
+        "alpha_ge240": 87032,
+        "edge_gt16": 455
+      },
+      {
+        "alpha_gt16": 99914,
+        "alpha_ge240": 91282,
+        "edge_gt16": 573
+      },
+      {
+        "alpha_gt16": 88354,
+        "alpha_ge240": 72068,
+        "edge_gt16": 156
+      }
+    ],
+    "decision": "合成用不採用・通常素材は個別切出し再検査待ち",
+    "identity_confirmed": false
+  },
+  {
+    "candidate_sheet": "FLORA",
+    "file": "file_000000000b048209929fde2aca15b784.png",
+    "sha256": "5d6526e7199eb07a3631b7ae8ee1151bc5f2d4b76700d773d212f031b8788084",
+    "size": [
+      1536,
+      1024
+    ],
+    "cells": [
+      {
+        "alpha_gt16": 80807,
+        "alpha_ge240": 67573,
+        "edge_gt16": 60
+      },
+      {
+        "alpha_gt16": 87143,
+        "alpha_ge240": 74866,
+        "edge_gt16": 104
+      },
+      {
+        "alpha_gt16": 147201,
+        "alpha_ge240": 135964,
+        "edge_gt16": 103
+      },
+      {
+        "alpha_gt16": 96985,
+        "alpha_ge240": 85491,
+        "edge_gt16": 77
+      },
+      {
+        "alpha_gt16": 99169,
+        "alpha_ge240": 87506,
+        "edge_gt16": 124
+      },
+      {
+        "alpha_gt16": 109019,
+        "alpha_ge240": 97778,
+        "edge_gt16": 117
+      }
+    ],
+    "decision": "合成用不採用・通常素材は個別切出し再検査待ち",
+    "identity_confirmed": false
+  },
+  {
+    "candidate_sheet": "FLARE",
+    "file": "file_00000000c98c8209bde57975adb8e733.png",
+    "sha256": "266f1a66c0578a08d034302979d47399bd73768303b6e954e4ab52895d26836d",
+    "size": [
+      1536,
+      1024
+    ],
+    "cells": [
+      {
+        "alpha_gt16": 83035,
+        "alpha_ge240": 71082,
+        "edge_gt16": 71
+      },
+      {
+        "alpha_gt16": 93175,
+        "alpha_ge240": 81657,
+        "edge_gt16": 58
+      },
+      {
+        "alpha_gt16": 143796,
+        "alpha_ge240": 134498,
+        "edge_gt16": 94
+      },
+      {
+        "alpha_gt16": 94404,
+        "alpha_ge240": 86364,
+        "edge_gt16": 72
+      },
+      {
+        "alpha_gt16": 98904,
+        "alpha_ge240": 87555,
+        "edge_gt16": 55
+      },
+      {
+        "alpha_gt16": 108553,
+        "alpha_ge240": 98540,
+        "edge_gt16": 103
+      }
+    ],
+    "decision": "合成用不採用・通常素材は個別切出し再検査待ち",
+    "identity_confirmed": false
+  },
+  {
+    "candidate_sheet": "STELLA",
+    "file": "file_00000000fed08209a362830f766c84df.png",
+    "sha256": "1e39eb157b5c7674639d1cb41e8f18fdab564e1509ee2aa083d184404c64fb94",
+    "size": [
+      1536,
+      1024
+    ],
+    "cells": [
+      {
+        "alpha_gt16": 91462,
+        "alpha_ge240": 70434,
+        "edge_gt16": 182
+      },
+      {
+        "alpha_gt16": 99679,
+        "alpha_ge240": 77198,
+        "edge_gt16": 209
+      },
+      {
+        "alpha_gt16": 164738,
+        "alpha_ge240": 139125,
+        "edge_gt16": 304
+      },
+      {
+        "alpha_gt16": 106042,
+        "alpha_ge240": 87539,
+        "edge_gt16": 130
+      },
+      {
+        "alpha_gt16": 108618,
+        "alpha_ge240": 85249,
+        "edge_gt16": 176
+      },
+      {
+        "alpha_gt16": 121208,
+        "alpha_ge240": 99371,
+        "edge_gt16": 213
+      }
+    ],
+    "decision": "合成用不採用・通常素材は個別切出し再検査待ち",
+    "identity_confirmed": false
+  },
+  {
+    "candidate_sheet": "AQUA",
+    "file": "file_00000000759482098c36c794bf0ddbd7.png",
+    "sha256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+    "size": [
+      1536,
+      1024
+    ],
+    "cells": [
+      {
+        "alpha_gt16": 101926,
+        "alpha_ge240": 65459,
+        "edge_gt16": 232
+      },
+      {
+        "alpha_gt16": 111463,
+        "alpha_ge240": 71962,
+        "edge_gt16": 327
+      },
+      {
+        "alpha_gt16": 147521,
+        "alpha_ge240": 113701,
+        "edge_gt16": 338
+      },
+      {
+        "alpha_gt16": 103747,
+        "alpha_ge240": 76138,
+        "edge_gt16": 153
+      },
+      {
+        "alpha_gt16": 108981,
+        "alpha_ge240": 76104,
+        "edge_gt16": 221
+      },
+      {
+        "alpha_gt16": 114732,
+        "alpha_ge240": 87841,
+        "edge_gt16": 231
+      }
+    ],
+    "decision": "合成用不採用・通常素材は個別切出し再検査待ち",
+    "identity_confirmed": false
+  }
+]

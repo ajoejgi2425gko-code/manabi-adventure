@@ -7,3 +7,5 @@
 
 /* dev639: legible finish swatches */
 .choices349 button{min-width:0;overflow-wrap:anywhere;min-height:76px}.choices349 button small{color:#fff!important;opacity:1!important}.choices349 button[aria-pressed="true"] small{color:inherit!important}.choices349 button>span:not(:has(img)){min-width:54px;min-height:30px;border:2px solid #d8b37d;border-radius:8px}
+
+.collection375 .choices349 button small{color:#65415d!important}

@@ -1,0 +1,77 @@
+[
+  {
+    "path": "docs/dev667-candidates/04.png",
+    "sha256": "03d9cd1567e5517605ff655201759a8d5ebd5aa441ea0ff0205748638f3d4c6b",
+    "bytes": 1255653
+  },
+  {
+    "path": "docs/dev667-candidates/05.png",
+    "sha256": "b478f0d8371c9b4c78842889afc8692f913f78c7e1274331d0a4b33d8c62746d",
+    "bytes": 1381868
+  },
+  {
+    "path": "docs/dev667-candidates/06.png",
+    "sha256": "ad57841eb64d93448a504883f6588357880a10f919cc564c7192b53b9765766d",
+    "bytes": 1245061
+  },
+  {
+    "path": "docs/dev667-candidates/02.png",
+    "sha256": "15440f5e302000fbd9ab96649615fca88d3fdae73242280145358c5624445619",
+    "bytes": 1340655
+  },
+  {
+    "path": "docs/dev667-candidates/03.png",
+    "sha256": "87df420f58cd3bcb9887871a250ccc08382bd7409375ac8c4202aa4d51ac4199",
+    "bytes": 1273754
+  },
+  {
+    "path": "docs/dev667-candidates/01.png",
+    "sha256": "64770099d2e3725c7f322bae97bbcdcaaafb280010dae28e079e4cdeaa46aa04",
+    "bytes": 1369419
+  },
+  {
+    "path": "docs/dev667-candidates/07.png",
+    "sha256": "b591f5083c230bfb6b9431519cd547b8696ed484cd974099d5ff4313788bde3a",
+    "bytes": 1274003
+  },
+  {
+    "path": "docs/dev650-tea.png",
+    "sha256": "81308b0f38bf339728bed8e84ef633ccb9bef9ec4f37e719ba865f963427d4a7",
+    "bytes": 276051
+  },
+  {
+    "path": "docs/dev645-closet.png",
+    "sha256": "d8e3badc71869c4b2b655eb3c9cb9d3cd904b50cd23d03a1db1e6235c5cb8abf",
+    "bytes": 297614
+  },
+  {
+    "path": "docs/dev644-room-screen.png",
+    "sha256": "c059b8d95d20f9aea56468b1ac431a4a9eda69704836e7b5e6d1a521c66c12c1",
+    "bytes": 383155
+  },
+  {
+    "path": "docs/dev662-room.png",
+    "sha256": "8ca73c43306d1aa53a0388df4ced82efe20268aa089b9713daa7b8ea3e0aee77",
+    "bytes": 381146
+  },
+  {
+    "path": "docs/dev644-furn-review.png",
+    "sha256": "2bb17838897bab3c2da8f3c6fcffd8457c2a98fa1913c23e6c9a762d8e8e1ce7",
+    "bytes": 669649
+  },
+  {
+    "path": "docs/dev644-dress-screen.png",
+    "sha256": "9fde8d3aef46379bcaafc69acd37bab1423362a78c0ed151bc50d0f09847afca",
+    "bytes": 267704
+  },
+  {
+    "path": "docs/dev646-room.png",
+    "sha256": "701492f51a050bd154bb96881a08e70ff68521c0de236ef3377781d783483adc",
+    "bytes": 375303
+  },
+  {
+    "path": "docs/dev644-dress-review.png",
+    "sha256": "e40479f1cc449e2d272391ab3b9a942354c6e29acf601975bfceb70e4c04a16a",
+    "bytes": 471299
+  }
+]

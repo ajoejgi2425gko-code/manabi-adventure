@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../engine/part-00.js'),'utf8');
+const code=src.slice(src.indexOf('function voices519()'),src.indexOf('function oldRenderQ()'));
+test('speech uses Japanese voice or stays silent instead of wrong language',()=>{let spoken=[],voices=[{lang:'en-US',name:'English'}];const synth={getVoices:()=>voices,cancel(){},speak:u=>spoken.push(u)};const c=vm.createContext({s:{},window:{speechSynthesis:synth},speechSynthesis:synth,SpeechSynthesisUtterance:function(t){this.text=t}});vm.runInContext(code,c);c.speak('こんにちは');assert.equal(spoken.length,0);voices.push({lang:'ja-JP',name:'女性',voiceURI:'ja'});c.speak('こんにちは');assert.equal(spoken.length,1);assert.equal(spoken[0].voice.voiceURI,'ja')});

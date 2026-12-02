@@ -24,3 +24,8 @@
 .study555{display:grid;gap:8px;max-width:540px;margin:auto}.study555 label{font-weight:bold}.study555 select,.study555 button{width:100%;min-height:48px;font-size:18px;box-sizing:border-box}.study555 button{margin-top:8px}
 /* dev565: furniture is artwork, not a purple menu button. */
 .hmPanel .roomFree499 button.roomPiece499,.roomFree499 button.roomPiece499{background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important}
+
+/* dev643 */
+.roomFree499 .finishWall643,.roomFree499 .finishFloor643{position:absolute;inset:0;pointer-events:none;z-index:0;background-repeat:repeat;background-size:36% auto;}
+.finishWall643{background-image:var(--wallPattern643,none);clip-path:polygon(evenodd,5.5% 10%,94.5% 10%,94.5% 55%,5.5% 55%,5.5% 10%,12% 10%,12% 52%,52% 52%,52% 10%,12% 10%)}
+.finishFloor643{background-image:var(--floorPattern643,none);clip-path:polygon(5.5% 58%,94.5% 58%,100% 61%,100% 100%,0 100%,0 61%);background-size:40% 28%!important}

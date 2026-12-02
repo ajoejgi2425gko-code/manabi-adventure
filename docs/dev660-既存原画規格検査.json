@@ -1,0 +1,169 @@
+[
+  {
+    "character": "ribbon",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox": [
+      4,
+      2,
+      989,
+      1526
+    ],
+    "errors": [
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  },
+  {
+    "character": "aqua",
+    "size": [
+      1088,
+      1600
+    ],
+    "bbox": [
+      97,
+      32,
+      978,
+      1568
+    ],
+    "errors": [
+      "canvas mismatch",
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  },
+  {
+    "character": "flare",
+    "size": [
+      1088,
+      1600
+    ],
+    "bbox": [
+      47,
+      32,
+      1044,
+      1568
+    ],
+    "errors": [
+      "canvas mismatch",
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  },
+  {
+    "character": "flora",
+    "size": [
+      1088,
+      1600
+    ],
+    "bbox": [
+      32,
+      32,
+      1056,
+      1568
+    ],
+    "errors": [
+      "canvas mismatch",
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  },
+  {
+    "character": "luna",
+    "size": [
+      1088,
+      1600
+    ],
+    "bbox": [
+      32,
+      32,
+      1056,
+      1568
+    ],
+    "errors": [
+      "canvas mismatch",
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  },
+  {
+    "character": "stella",
+    "size": [
+      1088,
+      1600
+    ],
+    "bbox": [
+      32,
+      32,
+      1055,
+      1568
+    ],
+    "errors": [
+      "canvas mismatch",
+      "transparent margin <40",
+      "bottom alpha != y1456 (sole requires visual confirmation)"
+    ],
+    "geometry_pass": false,
+    "adopted": false,
+    "manual_required": [
+      "face and body landmarks",
+      "pose",
+      "identity",
+      "halo",
+      "sole",
+      "layer compatibility"
+    ]
+  }
+]

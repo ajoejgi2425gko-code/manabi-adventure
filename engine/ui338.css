@@ -3,3 +3,5 @@
 .battle338art>.waterShadow442{position:absolute;right:3%;top:12%;width:32%;height:auto;max-height:76%;object-fit:contain;pointer-events:none}.shadow323>.waterShadow442{width:100%;height:auto;object-fit:contain}
 /* Keep the enemy between the two allies rather than over a face. */
 .battle338art:has(.hmScene img:nth-child(2))>svg,.battle338art:has(.hmScene img:nth-child(2))>.waterShadow442{right:40%;top:58%;width:20%;max-height:40%;pointer-events:none}
+
+.rescue666{padding:.8em;text-align:center;border:2px solid #d7a6cf;border-radius:16px;background:#fff4fb;color:#713a69;font-weight:bold}
