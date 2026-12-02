@@ -1,0 +1,30 @@
+blocked state {'sess': False, 'limit': 10, 'mode': True, 'time': 721} きょうの べんきょうじかんに なったよ
+
+おうちの ひとと そうだんしてね。
+
+おうちの方へ：保護者ほごしゃ設定せっていで設定せっていした1日の学習がくしゅう時間じかんに達しました。学習がくしゅう記録きろくはそのまま保存ほぞんされています。
+
+ホームへ もどる保護者ほごしゃ設定せってい
+blocked state {'sess': False, 'limit': 10, 'mode': True, 'time': 602} きょうの べんきょうじかんに なったよ
+
+おうちの ひとと そうだんしてね。
+
+おうちの方へ：保護者ほごしゃ設定せっていで設定せっていした1日の学習がくしゅう時間じかんに達しました。学習がくしゅう記録きろくはそのまま保存ほぞんされています。
+
+ホームへ もどる保護者ほごしゃ設定せってい
+320 PASS legacy default >10 min, math/lang mix, unit, next, timer, explicit limit and parent release, next day, migration
+blocked state {'sess': False, 'limit': 10, 'mode': True, 'time': 721} きょうの べんきょうじかんに なったよ
+
+おうちの ひとと そうだんしてね。
+
+おうちの方へ：保護者ほごしゃ設定せっていで設定せっていした1日の学習がくしゅう時間じかんに達しました。学習がくしゅう記録きろくはそのまま保存ほぞんされています。
+
+ホームへ もどる保護者ほごしゃ設定せってい
+blocked state {'sess': False, 'limit': 10, 'mode': True, 'time': 602} きょうの べんきょうじかんに なったよ
+
+おうちの ひとと そうだんしてね。
+
+おうちの方へ：保護者ほごしゃ設定せっていで設定せっていした1日の学習がくしゅう時間じかんに達しました。学習がくしゅう記録きろくはそのまま保存ほぞんされています。
+
+ホームへ もどる保護者ほごしゃ設定せってい
+390 PASS legacy default >10 min, math/lang mix, unit, next, timer, explicit limit and parent release, next day, migration

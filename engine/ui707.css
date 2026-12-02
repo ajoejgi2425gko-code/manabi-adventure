@@ -1,0 +1,30 @@
+/* Story conversation mode only: retain the ordinary shell for choice/reward pages. */
+main:has(#app .story707){padding:0!important;max-width:1040px!important}
+main:has(#app .story707)>header{display:none!important}
+#app .hmPanel.story707{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.story707>:is(.status299,.story285Kicker,.nav299,.hmNav){display:none!important}
+.story707 .story285Frame{position:relative;display:flex;flex-direction:column;isolation:isolate;border:0!important;border-radius:0!important;min-height:min(100svh,760px);background-color:#553b6a;background-size:cover;background-position:center;overflow:hidden;box-shadow:none!important}
+.story707 .storyHead707{position:absolute;inset:0 0 auto;z-index:4;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 10px;background:linear-gradient(#31213eaa,transparent);color:white}
+.story707 .storyHead707 h2{color:white!important;text-shadow:0 1px 5px #38223d;margin:0!important;font-size:clamp(15px,4vw,24px);text-align:center;line-height:1.45}
+.story707 .storyHead707 button{min-height:42px;width:auto;margin:0!important;padding:5px 10px!important;font-size:13px;background:#fff9f6!important;color:#70405f!important;border:1px solid #dbb675!important;box-shadow:0 2px 5px #38223d44}
+.story707 .storyHead707 .story285Meter{grid-row:2;grid-column:1/-1;margin:0!important;font-size:12px;color:white;text-shadow:0 1px 3px #321b35}
+.story707 .storyHead707 progress{height:6px!important}
+.story707 .story285Frame .hmScene,.story707 .story285Frame .hmCG259{position:relative;height:clamp(330px,61svh,520px)!important;min-height:0!important;flex:1 0 auto;align-items:flex-end;overflow:hidden;margin:0!important;border:0!important;border-radius:0!important;background-color:transparent!important}
+.story707 .story285Frame .hmScene img{object-position:center bottom;max-height:90%;height:90%;max-width:90%;filter:drop-shadow(0 4px 7px #4f335944)}
+.story707 .story285Frame .hmScene img:not(:only-child){max-width:48%}
+.story707 .story285Frame .portrait707 img:only-child{height:145%!important;max-height:none!important;max-width:none!important;width:auto!important;object-fit:contain;position:absolute;top:12%;bottom:auto;left:50%;translate:-50% 0;animation:none!important}
+.story707 .story285Frame .hmDialog{position:relative;z-index:3;margin:-28px 9px 9px!important;padding:20px 12px 8px!important;border:1px solid #d6ae73!important;border-radius:17px!important;background:#fffaf6f5!important;box-shadow:0 3px 15px #38223d40!important;min-width:0;flex:0 0 auto}
+.story707 .hmDialog:before{display:none!important}
+.story707 .hmDialog .story285Name{position:absolute!important;top:-15px;left:12px;max-width:calc(100% - 24px);font-size:clamp(12px,3.6vw,16px);white-space:normal;line-height:1.3;padding:5px 14px!important}
+.story707 .hmDialog>p{padding:5px 0!important;border:0!important;background:transparent!important;min-height:0!important;margin:5px 0 8px!important;font-size:clamp(17px,4.6vw,23px)!important;line-height:1.85!important}
+.story707 .story285Controls{grid-template-columns:1fr 1fr 1.45fr;gap:5px}
+.story707 .story285Controls button{min-height:44px!important;font-size:14px!important;margin:0!important}
+.story707 .voiceRow611{margin-top:6px;justify-content:flex-end;min-height:0}
+.story707 .voiceRow611 button{min-height:36px!important;margin:0!important;font-size:12px!important;padding:4px 9px!important}
+.story707 .voiceStatus611{font-size:12px}
+@media(max-width:360px){.story707 .story285Frame .hmScene,.story707 .story285Frame .hmCG259{height:clamp(280px,54svh,470px)!important}.story707 .storyHead707{padding:6px;gap:4px}.story707 .hmDialog>p{font-size:17px!important}}
+@media(min-width:700px){.story707 .story285Frame{min-height:0;aspect-ratio:16/9}.story707 .story285Frame .hmScene,.story707 .story285Frame .hmCG259{height:clamp(330px,51vw,540px)!important}.story707 .story285Frame .hmDialog{margin:-120px 26px 15px!important}.story707 .story285Frame .portrait707 img:only-child{height:150%!important;top:8%}.story707 .hmDialog>p{min-height:2.5em!important}}
+@media(prefers-reduced-motion:reduce){.story707 *{animation:none!important}}
+.story707 .dialogCue608[hidden]{display:none!important}
+/* Do not clip the voice toggle or long dialogue on wide displays. */
+@media(min-width:700px){.story707 .story285Frame{aspect-ratio:auto;min-height:0}.story707 .story285Frame .hmScene,.story707 .story285Frame .hmCG259{flex:0 0 auto}.story707 .story285Frame .hmDialog{flex:0 0 auto}}

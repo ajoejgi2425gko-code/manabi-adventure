@@ -1,0 +1,24 @@
+/* dev710: persistent event CG gallery. Unlock only real event illustrations. */
+const HMCG710=Object.freeze({
+ 'cg-eclipse.webp':['エクリプス','ものがたり'],
+ 'cg-flare-magic.webp':['フレアの まほう','ぼうけん'],
+ 'cg-flora-magic.webp':['フローラの まほう','ぼうけん'],
+ ...Object.fromEntries(Object.entries(HMFriendCG).map(([f,[file,title]])=>[file,[title,'なかま']]))
+});
+function cgRead710(raw){return Array.isArray(raw)?[...new Set(raw.filter(x=>typeof x==='string'&&Object.hasOwn(HMCG710,x)))]:[]}
+function cgUnlock710(file,owner=s){if(owner!==s||!Object.hasOwn(HMCG710,file))return false;const a=cgRead710(s.eventCG710);if(a.includes(file))return false;s.eventCG710=[...a,file];save();return true}
+function cgMigrate710(){const n=hmState(),p=friendshipRead510(n.friendship510);for(const [f,[file]] of Object.entries(HMFriendCG))if(p[f].length>friendCG538[f].i||n.kingdom.events.includes(f))cgUnlock710(file);if(HMCore.episodes.some(e=>n.completed.includes(e.id)&&e.lines.some(l=>l[0]==='エクリプス')))cgUnlock710('cg-eclipse.webp');return cgRead710(s.eventCG710)}
+function cgCapture710(owner){for(const img of app.querySelectorAll('.hmCG259 img')){const file=img.getAttribute('src')?.match(/^assets\/(cg-[a-z-]+\.webp)$/)?.[1];if(!file||!Object.hasOwn(HMCG710,file))continue;const ready=()=>{if(owner===s&&app.contains(img)&&img.naturalWidth>0&&img.getClientRects().length&&cgUnlock710(file,owner)){const note=document.createElement('span');note.className='cgNotice710';note.setAttribute('role','status');note.textContent='♡ アルバムに のこしたよ！';img.parentElement.append(note)}};if(img.complete)ready();else img.addEventListener('load',ready,{once:true})}}
+function cgAlbum710(){const a=cgMigrate710();hmPage('おもいで アルバム',`<section class="cgAlbum710"><p>であった えを もういちど みよう！ <strong>${a.length} / ${Object.keys(HMCG710).length} まい</strong></p><div class="cgGrid710">${Object.entries(HMCG710).map(([file,[title,category]],i)=>a.includes(file)?`<button data-cg710="${file}" onclick="cgView710('${file}')" aria-label="${esc(title)}"><img src="assets/${file}" alt="${esc(title)}"><span>${esc(title)}</span></button>`:`<div class="cgLocked710" aria-label="まだ みていない え ${i+1}"><span aria-hidden="true">♡</span><small>まだ ひみつ</small></div>`).join('')}</div><button class="secondary" onclick="cgOldDiary710()">なかまとの おはなしを よむ</button><button onclick="hmPlay301()">あそぶへ もどる</button></section>`)}
+function cgView710(file){const seen=cgMigrate710(),a=Object.keys(HMCG710).filter(k=>seen.includes(k));if(!a.includes(file))return;const [title,category]=HMCG710[file],i=a.indexOf(file);hmPage('おもいでの え',`<section class="cgView710"><img src="assets/${file}" alt="${esc(title)}"><h3>${esc(title)}</h3><p>${category} · ${i+1} / ${a.length}</p><div class="cgNav710"><button ${i===0?'disabled':''} onclick="cgView710('${a[i-1]||file}')">‹ まえ</button><button onclick="cgAlbum710()">アルバム</button><button ${i===a.length-1?'disabled':''} onclick="cgView710('${a[i+1]||file}')">つぎ ›</button></div></section>`)}
+const cgOldDiary710=hmDiary;
+hmDiary=cgAlbum710;
+(function(){
+ const story=hmRender;hmRender=function(){if(hmRun?.owner!==s)return;story();cgCapture710(s)};
+ const adventure=hmAdventureRender;hmAdventureRender=function(message=''){if(hmAdventureRun?.owner!==s)return;adventure(message);cgCapture710(s)};
+ const friend=friendshipRender510;friendshipRender510=function(){if(friendshipRun510?.owner!==s)return;friend();cgCapture710(s)};
+ const outing=hmFriendStoryRender;hmFriendStoryRender=function(){if(hmFriendRun?.owner!==s)return;outing();cgCapture710(s)};
+ const kingdom=hmKingdomAction;hmKingdomAction=function(a,b,c){kingdom(a,b,c);if(a==='event')cgCapture710(s)};
+ const play=hmPlay301;hmPlay301=function(){play();const list=app.querySelector('.choices301');if(list&&!list.querySelector('button[onclick="hmDiary()"]')){const art=cgMigrate710()[0];list.insertAdjacentHTML('beforeend',hmChoice301('おもいで アルバム','あつめた えを みる','hmDiary()',art||'ribbon-room.webp'))}};
+ const club=hmFriendClub;hmFriendClub=function(){club();const panel=app.querySelector('.hmPanel');if(!panel)return;let b=panel.querySelector('button[onclick="hmDiary()"]');if(!b){b=document.createElement('button');b.className='secondary';b.onclick=()=>hmDiary();panel.append(b)}b.textContent='おもいで アルバム'};
+})();

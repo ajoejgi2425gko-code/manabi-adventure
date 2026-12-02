@@ -1,0 +1,218 @@
+[
+  {
+    "key": "ppp",
+    "path": "assets/ch-ribbon-casual.webp",
+    "sha256": "dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "ppb",
+    "path": "assets/room-coord638-ppb.webp",
+    "sha256": "6cc5622e1fa21d474ab294d69a017a838efd1e6234fa7b9685a1a49ef88c24c0",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "ppl",
+    "path": "assets/room-coord706-ppl.webp",
+    "sha256": "8dc27b9b90b957108fc511d64c1dd8b208d7c2529860064f6f2906de2d7272e1",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "pbp",
+    "path": "assets/room-coord638-pbp.webp",
+    "sha256": "5dd4a2ec6dc23d8b13501038c45971a8087b2ba226ec4f264b3afdcc623e36a5",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "pbb",
+    "path": "assets/room-coord638-pbb.webp",
+    "sha256": "0e8e9a04bd5975d868e628503002e313150233bacea51f65d39bbfc8943239c9",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "pbl",
+    "path": "assets/room-coord706-pbl.webp",
+    "sha256": "be66e4cc2cb454d00e753df5a96f9954446c8a55f474a33c7b6d0bf1b7602b03",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "plp",
+    "path": "assets/room-coord706-plp.webp",
+    "sha256": "d167814632d402b6ff6d3a23fa2c3998c209850d4ab4ab98b19a455f437e78c7",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "plb",
+    "path": "assets/room-coord706-plb.webp",
+    "sha256": "820e0db1a4fa9948468fcd84b94b444354b4e7f358c0adfef0ccb13a56af6a1d",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "pll",
+    "path": "assets/room-coord706-pll.webp",
+    "sha256": "ff09bd6c49df836abe21b76f3753b27c1338ba44a6412ac03f8d240da9887c98",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "bpp",
+    "path": "assets/room-coord638-bpp.webp",
+    "sha256": "3492b4b5aebf1ce4fa6a8f56fade526cc9bcda5c79f63d65560e0d3347ef15a8",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "bpb",
+    "path": "assets/room-coord638-bpb.webp",
+    "sha256": "46a3115ba45401bfd9617245a4aa0208c1026d6f6d2bddacf547357824723e2a",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "bpl",
+    "path": "assets/room-coord706-bpl.webp",
+    "sha256": "baeffda8670dbeb0219dd426dd0d9c1ae1c0c66e584da8278f37136eddd8a323",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "bbp",
+    "path": "assets/room-coord638-bbp.webp",
+    "sha256": "c49a09f0a166696ae75f65f843b6f0734c26924ec2c48cf9b6426f7027cec491",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "bbb",
+    "path": "assets/room-coord638-bbb.webp",
+    "sha256": "8d8625abdb79d704eebdc4cd3d529e94ac6c3972b8a82eab22aec17f1e6ef70d",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": 0
+  },
+  {
+    "key": "bbl",
+    "path": "assets/room-coord706-bbl.webp",
+    "sha256": "bc84c71878b54fa00e9d195fb7552334f28c42df2d30e70701bd9ec7fd96f899",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "blp",
+    "path": "assets/room-coord706-blp.webp",
+    "sha256": "e0c62cb14284ce8847fe5cd43a707c7b539aa85019cba6c84a7e0fbd67a44bc9",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "blb",
+    "path": "assets/room-coord706-blb.webp",
+    "sha256": "299e063721ca689f9b348f5e83231ded2ea38cd84709207384a5a0ae91970ca9",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "bll",
+    "path": "assets/room-coord706-bll.webp",
+    "sha256": "4d1574425fadb20c365a6791dcf789d4658c6eff72e2a49362660d028b96c281",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lpp",
+    "path": "assets/room-coord706-lpp.webp",
+    "sha256": "aa4ab997cbc247cbf9874333dfdbbbd05082947bbfc1ada2e90c8d8d13d52a98",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lpb",
+    "path": "assets/room-coord706-lpb.webp",
+    "sha256": "55853163cdcdd6189498910555431e2a6a39a67ecffe95852def0ef887c76408",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lpl",
+    "path": "assets/room-coord706-lpl.webp",
+    "sha256": "95b351460498f7fe2a12d0327fee30fe3ea29c6e3011862caf9b366104e799f9",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lbp",
+    "path": "assets/room-coord706-lbp.webp",
+    "sha256": "9b5c7d1cec80723f877f29ae6b35cbbfea7ac62ec941a159315e3bb095f0e13b",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lbb",
+    "path": "assets/room-coord706-lbb.webp",
+    "sha256": "d1d392c7e2126a30e95dcf1df4a2bb62670105439dfe9ccb192b278099e254f3",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lbl",
+    "path": "assets/room-coord706-lbl.webp",
+    "sha256": "6644c6f83849f4a3fcb726052b3d4ba7f7b4dd456352735cd9e8f005d0432a9c",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "llp",
+    "path": "assets/room-coord706-llp.webp",
+    "sha256": "3571a018981ff65de43714f5428a88ccd9865f8b28c7d54699320e20220400a6",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "llb",
+    "path": "assets/room-coord706-llb.webp",
+    "sha256": "4eccc2fda75a3c04b30bdc81e43fad73ab0cfb97c2b73231e96575038f8f6694",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  },
+  {
+    "key": "lll",
+    "path": "assets/room-coord706-lll.webp",
+    "sha256": "9fd34a203b4ea3a2e8ce530d095d20c906eaf1fb6d982ea7f2cca9980810a851",
+    "alpha_diff": 0,
+    "outside_slots_visible_diff": 0,
+    "old_visible_diff": null
+  }
+]

@@ -1,0 +1,8 @@
+320 bounds [['.battle338art', 72, 232, 640], ['#answer338', 379, 417, 640], ['.combatCast708', 580, 621, 640]]
+320 PASS wrong/right, visible stage and answer, damage, pause/resume, challenge, victory reward
+390 bounds [['.battle338art', 72, 287, 740], ['#answer338', 441, 479, 740], ['.combatCast708', 636, 680, 740]]
+390 PASS wrong/right, visible stage and answer, damage, pause/resume, challenge, victory reward
+768 bounds [['.battle338art', 83, 613, 1024], ['#answer338', 242, 280, 1024], ['.combatCast708', 464, 508, 1024]]
+768 PASS wrong/right, visible stage and answer, damage, pause/resume, challenge, victory reward
+1280 bounds [['.battle338art', 83, 613, 800], ['#answer338', 242, 280, 800], ['.combatCast708', 464, 508, 800]]
+1280 PASS wrong/right, visible stage and answer, damage, pause/resume, challenge, victory reward

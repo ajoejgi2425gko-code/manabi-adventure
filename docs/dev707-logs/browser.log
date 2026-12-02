@@ -1,0 +1,8 @@
+320 story next {'x': 186.1875, 'y': 536, 'width': 111.8125, 'height': 44}
+320 PASS subject menu, mix, story advance/back/choice, normal shell, natural voice option
+390 story next {'x': 226.78125, 'y': 636, 'width': 141.21875, 'height': 44}
+390 PASS subject menu, mix, story advance/back/choice, normal shell, natural voice option
+768 story next {'x': 443.1875, 'y': 400.765625, 'width': 285.796875, 'height': 44}
+768 PASS subject menu, mix, story advance/back/choice, normal shell, natural voice option
+1280 story next {'x': 720.875, 'y': 511.5, 'width': 400.109375, 'height': 44}
+1280 PASS subject menu, mix, story advance/back/choice, normal shell, natural voice option

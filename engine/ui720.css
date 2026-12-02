@@ -1,0 +1,57 @@
+/* Room editor: a horizontal item tray, unobstructed placement stage, and compact controls. */
+#app .room720{background:radial-gradient(ellipse at 50% 15%,#fff0f6,#e5b5d1 75%,#b28eb7)!important;color:#63345d!important}
+#app .room720 .sceneTop715{min-height:42px;padding:3px 8px;background:linear-gradient(180deg,#fff9ed,#f8dce9)!important;color:#74375e;border-bottom:2px solid #d9ac70;gap:5px}
+#app .room720 .sceneTop715 h2{color:#74375e!important;font-size:clamp(13px,2.2vw,19px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .room720 .sceneTop715 button{min-height:36px!important;font-size:12px!important;padding:3px 8px!important;background:#fffaf5!important;color:#74375e!important;border:1px solid #d7ad79!important;border-radius:14px!important;box-shadow:0 2px 0 #ca9cb8!important}
+.roomWallet720{font-size:12px;font-weight:bold;white-space:nowrap;color:#89486d}
+#app .room720 .sceneBody715{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:2px!important;padding:3px!important;position:relative}
+#app .room720 .sceneView715{grid-column:1;grid-row:1;background:radial-gradient(ellipse,#fff8f37a,transparent 72%);overflow:hidden}
+#app .room720 .sceneView715>.roomFree499{border:1px solid #d5ad77!important;border-radius:12px!important;box-sizing:border-box;box-shadow:0 2px 12px #80546b40!important}
+#app .room720 .sceneControls715{grid-column:1;grid-row:2;overflow:visible!important;border:0!important;background:transparent!important;padding:0!important;display:block!important;max-height:none!important}
+.roomTray720{padding:3px;border:1px solid #d8a85e;border-radius:14px;background:linear-gradient(#fff9f4,#fce7ef);box-shadow:inset 0 0 0 2px #fff7df;display:grid;gap:3px;color:#71385c}
+.roomTabs720{display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin;overscroll-behavior:contain}
+#app .room720 .roomTabs720 button{flex:1 0 auto;min-width:55px!important;min-height:39px!important;display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;padding:2px 5px!important;margin:0!important;line-height:1.05;font-size:10px!important;background:#fff9f4!important;color:#733a60!important;border:1px solid #d4a6b8!important;border-radius:9px!important;box-shadow:none!important}
+#app .room720 .roomTabs720 button[aria-pressed=true]{background:linear-gradient(#f58cbd,#cf4289)!important;color:white!important;border-color:#e5b264!important;box-shadow:inset 0 0 0 1px #fff4d5!important}.roomIcon720{font-size:17px;line-height:1}
+.roomShelf720{display:flex;align-items:stretch;gap:4px;min-width:0}
+#app .room720 .roomItems720{display:flex!important;align-items:stretch;gap:5px;flex:1;min-width:0;overflow-x:auto!important;scrollbar-width:thin;padding:2px!important;margin:0!important;overscroll-behavior:contain}
+#app .room720 .roomItems720 button{position:relative;flex:0 0 71px;min-width:0!important;min-height:65px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:3px!important;margin:0!important;gap:1px;background:#fffaf5!important;color:#74375e!important;border:1px solid #d5a7b7!important;border-radius:10px!important;box-shadow:none!important;white-space:normal!important}
+#app .room720 .roomItems720 button img{width:100%;height:41px!important;max-height:41px!important;object-fit:contain}
+#app .room720 .roomItems720 button small{font-size:10px!important;line-height:1.15;display:block;max-width:100%;color:#74375e!important;overflow-wrap:anywhere}
+#app .room720 .roomItems720 button[aria-pressed=true]{outline:2px solid #e4ae44;outline-offset:-2px;background:#fff2d2!important}
+.roomItems720 .placed720::after{content:'✓';position:absolute;right:3px;top:2px;color:#37794b;background:#fff;border-radius:50%;font-size:11px;width:16px;height:16px}
+#app .room720 .roomArrow720{flex:0 0 28px;min-width:28px!important;min-height:50px!important;width:28px!important;padding:1px!important;font-size:26px!important;color:#a43f7c!important;background:#fff5f0!important;border:1px solid #e3b1c8!important;margin:0!important}
+.roomActions720{display:flex;flex-direction:column;gap:2px;flex:0 0 77px}
+#app .room720 .roomActions720 button,#app .room720 .roomTools720 button,#app .room720 .roomInfo720 button{min-height:28px!important;font-size:11px!important;padding:3px 5px!important;margin:0!important;background:#fff7f0!important;color:#803c66!important;border:1px solid #d8ae77!important;border-radius:10px!important;box-shadow:none!important;line-height:1.15}
+#app .room720 .roomActions720 .roomDone498{background:linear-gradient(#fa91c5,#d1448c)!important;color:white!important;order:-1}
+#app .room720 button:disabled{opacity:.45!important}.roomTools720,.roomInfo720{position:absolute;top:7px;display:flex;flex-direction:column;gap:5px;z-index:5;width:min(18%,150px)}.roomTools720{left:8px}.roomInfo720{right:8px}.roomInfo720>*{margin:0!important;font-size:11px!important;line-height:1.35;color:#733c63!important}.roomInfo720 .roomHint499{padding:5px!important;background:#fff8efdc!important;border-radius:10px!important}.roomHelp720{font-size:10px!important}.roomEmpty720{color:#733c63;padding:6px;font-size:12px!important}.roomRibbon720{position:absolute!important;left:54%;top:58%;width:22%!important;height:36%!important;object-fit:contain;object-position:center bottom;pointer-events:none;z-index:58;filter:drop-shadow(0 2px 2px #8f587b55)}
+#app .room720.roomViewOnly720 .sceneBody715{grid-template-rows:minmax(0,1fr)!important}#app .room720.roomViewOnly720 .sceneControls715{display:none!important}
+@media (orientation:portrait),(max-width:559px){#app .room720 .sceneBody715{grid-template-rows:minmax(0,1fr) auto!important}#app .room720 .sceneView715{padding-top:44px;box-sizing:border-box}.roomTools720,.roomInfo720{top:2px;width:auto;max-width:48%;flex-direction:row;flex-wrap:wrap}.roomInfo720 .roomHelp720,.roomInfo720 .roomCount511,.roomInfo720 .roomSelected720{display:none}.roomWallet720{font-size:10px}.roomTabs720{flex-wrap:nowrap}.roomActions720{flex-basis:65px}#app .room720 .roomItems720 button{flex-basis:66px}#app .room720 .sceneTop715 h2{font-size:12px!important}}
+/* Until the ordered panoramic room is available, protect the size of the square room.
+   Landscape: square scene left, item tray at the bottom right. No fake expanded floor. */
+@media (orientation:landscape) and (min-width:560px){
+ #app .room720 .sceneBody715{grid-template-columns:minmax(0,43%) minmax(0,57%)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:4px!important;padding:5px!important}
+ #app .room720 .sceneView715{grid-column:1;grid-row:1/3;align-self:stretch!important}
+ #app .room720 .sceneControls715{grid-column:2;grid-row:2;align-self:end!important}
+ .room720 .roomInfo720{position:relative;grid-column:2;grid-row:1;top:auto;right:auto;align-self:start;justify-self:stretch;width:auto;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:4px 6px;z-index:2}
+ .room720 .roomInfo720 .roomHint499{grid-column:1/-1;font-size:15px!important;min-height:28px;display:grid;place-items:center;text-align:center}
+ .room720 .roomInfo720 .roomHelp720{grid-column:1/-1;display:block}
+ .room720 .roomInfo720 .roomCount511{font-size:12px!important}.room720 .roomInfo720 .roomSelected720{grid-column:1/-1}
+ .room720 .roomTools720{top:auto;bottom:155px;left:auto;right:8px;width:54%;max-width:none;flex-direction:row;justify-content:flex-end;gap:4px;z-index:3;pointer-events:none}.room720 .roomTools720 button{pointer-events:auto;flex:1;min-height:34px!important}
+ #app .room720 .roomTabs720 button{min-height:44px!important;min-width:60px!important;font-size:11px!important}
+ #app .room720 .roomItems720 button{min-height:78px!important;flex-basis:76px}
+ #app .room720 .roomItems720 button img{height:49px!important;max-height:49px!important}
+ #app .room720 .roomActions720 button{min-height:29px!important}
+ #app .room720.roomViewOnly720 .sceneBody715{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ #app .room720.roomViewOnly720 .sceneView715{grid-column:1;grid-row:1}
+ #app .room720.roomViewOnly720 .roomTools720,#app .room720.roomViewOnly720 .roomInfo720{display:none!important}
+}
+@media (orientation:landscape) and (min-width:560px){
+ #app .room720 .sceneBody715{grid-template-rows:minmax(0,1fr) auto auto!important}
+ #app .room720 .sceneView715{grid-row:1/4}
+ #app .room720 .sceneControls715{grid-row:3}
+ .room720 .roomTools720{position:relative;grid-column:2;grid-row:2;bottom:auto;right:auto;left:auto;top:auto;width:auto;align-self:end;max-width:none;margin:0 3px}
+ .room720 .roomInfo720{min-height:0;overflow:auto;max-height:100%;padding:2px 4px;gap:2px}.room720 .roomInfo720 .roomHint499{font-size:13px!important;min-height:24px;padding:3px!important}.room720 .roomInfo720 .roomHelp720{font-size:10px!important}
+ .room720 .roomTabs720{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:3px}
+ #app .room720 .roomTabs720 button{min-width:0!important;min-height:38px!important;padding:2px!important;font-size:10px!important}.room720 .roomTabs720 .roomIcon720{font-size:15px}
+ #app .room720.roomViewOnly720 .sceneView715{grid-row:1}
+}

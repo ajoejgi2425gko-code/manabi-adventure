@@ -1,0 +1,5 @@
+390 question 3 ＋ 5 は？ layout [434, 435]
+PASS 390 5/5 and final scene
+PASS 10 mixed, retry and normal completion
+PASS 20 mixed, retry and normal completion
+PASS hint, return

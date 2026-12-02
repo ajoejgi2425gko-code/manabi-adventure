@@ -1,0 +1,10 @@
+{
+  "base_files": 2698,
+  "target_files": 2944,
+  "cumulative_added": 246,
+  "cumulative_modified": 28,
+  "deleted": [],
+  "prior_delta_sha_verified": 291,
+  "restored_files_verified": 2944,
+  "note": "Counts include the new restore report, not delta-manifest. Base+delta SHA map exactly matches target."
+}

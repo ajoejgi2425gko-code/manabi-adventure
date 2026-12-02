@@ -30,7 +30,7 @@ with sync_playwright() as p:
   page.evaluate(f'bugStart69({k})')
   for i in range(total-1):page.evaluate(f'bugPick69({i})');progress(i+1,total)
   page.evaluate('bugBody69(1)');progress(total,total)
- page.evaluate('englishPreview70(1)');assert page.locator('.englishArt699').count()==5
+ page.evaluate('englishPreview70(1)');assert page.locator('.englishArt699').count()==6
  page.evaluate('englishStart70(1)')
  for i in range(6):
   page.evaluate('englishPick70(eng70.options.indexOf(eng70.qs[eng70.i]))');progress(i+1,6);page.evaluate('englishNext70()')
