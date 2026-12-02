@@ -1,0 +1,19 @@
+/* dev700: recover friendship progression; guard stale clock and profile restore; clarify growth. */
+(function(){
+ let clockProfile=null,clockState=null;
+ const start=clockStart96;clockStart96=function(){clockProfile=s;start();clockState=clock96;};
+ function activeClock(){return clockProfile===s&&clockState===clock96&&!!app.querySelector('.clock96');}
+ const move=clockMove96,check=clockCheck96,next=clockNext96;
+ clockMove96=function(d){if(activeClock())return move(d)};
+ clockCheck96=function(){if(activeClock())return check()};
+ clockNext96=function(){if(activeClock())return next()};
+ // A completed tea party is a natural entry into existing friendship episodes, not a new activity.
+ const tea=teaRender357;teaRender357=function(){tea();const z=teaRun357,p=app.querySelector('.tea622');if(!p||!z?.finished||teaMemory361?.owner!==s||!Object.hasOwn(friendship510,z.friend)||!HMLife.available(hmState(),z.friend))return;const owner=s,f=z.friend,n=friendshipRead510(hmState().friendship510)[f].length,total=friendship510[f].length;const b=document.createElement('button');b.type='button';b.className='secondary teaFriend700';b.textContent=n<total?'ふたりの おはなしへ':'ふたりの おもいでを みる';b.onclick=()=>{if(s===owner&&teaRun357===z&&b.isConnected)friendshipOpen510(f)};const line=document.createElement('p');line.className='teaFriend700label';line.textContent=`ふたりの おはなし ${n} / ${total}`;const anchor=p.querySelector('.teaProgress699')||p.querySelector('.teaProgress669');if(anchor)anchor.after(line,b);else p.append(line,b);};
+ // Show a useful existing reward destination after a successful adventure; preserve all wallet rules.
+ const finish=hmAdventureFinish;hmAdventureFinish=function(){const z=hmAdventureRun;if(z?.owner!==s||z.run.phase!=='done')return;finish();if(hmAdventureRun===null){const b=app.querySelector('button[onclick="hmAdventureHub()"]');if(b){const gift=document.createElement('button');gift.type='button';gift.className='secondary';gift.textContent='まほうの せいちょうを みる';gift.onclick=()=>hmGrowth304();b.after(gift)}}};
+ const growth=hmGrowth304;hmGrowth304=function(){growth();const p=app.querySelector('.growth304');if(!p)return;const xp=magicXP339(),sp=HMMagic340.spell(xp),next=HMMagic340.spells.find(x=>x.need>xp);const box=document.createElement('section');box.className='growth700';const h=document.createElement('h3');h.textContent='おぼえた まほう';box.append(h);for(const m of HMMagic340.spells){const row=document.createElement('p');row.textContent=(xp>=m.need?'✦ ':'○ ')+m.name+'　'+(xp>=m.need?'おぼえたよ':`あと ${m.need-xp} EXP`);row.className=xp>=m.need?'learned700':'locked700';box.append(row)}const note=document.createElement('small');note.textContent='いまの まほう：'+sp.name+(next?'／つぎまで '+(next.need-xp)+' EXP':'');box.append(note);p.prepend(box)};
+ // Show only actual missing care at a glance; highlight completed milestone for this action.
+ const care=careAct512;careAct512=function(k){const before=careLevel518();care(k);if(!app.querySelector('.care512')||careLevel518()<=before)return;const dialogue=app.querySelector('.mity287Dialogue');if(dialogue){const line=document.createElement('strong');line.className='careLevel700';line.setAttribute('role','status');line.textContent=`✦ なかよし レベル ${before} → ${careLevel518()}！`;dialogue.append(line)}};
+ // Use visual candy groups in the existing word problem, and clarify subtraction vs addition.
+ const render=renderQ;renderQ=function(){render();const z=session,p=app.querySelector('.study687 .objects');if(!z||z.k!=='book17'||!p)return;const m=p.textContent.trim().match(/^(🍬+)\s*([＋−])\s*(🍬+)$/u);if(!m)return;const groups=m.slice(1);p.replaceChildren();p.classList.add('wordObjects700');const a=document.createElement('div');a.className='wordGroup700';a.textContent=groups[0];const sign=document.createElement('strong');sign.textContent=groups[1];const b=document.createElement('div');b.className='wordGroup700';b.textContent=groups[2];p.append(a,sign,b);};
+})();

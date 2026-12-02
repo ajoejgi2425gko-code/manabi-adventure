@@ -1,0 +1,15 @@
+/* dev694: approved study art and existing care/room usability. */
+(function(){
+const arts={'🍎':['apple','りんご'],'🍊':['orange','みかん'],'🍓':['strawberry','いちご'],'🌼':['flower','お花'],'🌸':['flower','お花'],'🌷':['flower','お花'],'🍌':['banana','バナナ'],'🍇':['grape','ぶどう'],'🍏':['greenapple','青りんご']};
+function decorateArt(root){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(Array.from(n.nodeValue).some(c=>arts[c])&&!n.parentElement.closest('ruby,rt,script,style,svg,.studyArt694'))nodes.push(n)}for(const n of nodes){const f=document.createDocumentFragment();for(const c of Array.from(n.nodeValue)){if(!arts[c]){f.append(c);continue}const img=document.createElement('img');img.className='studyArt694';img.src=`assets/study694-${arts[c][0]}.webp`;img.alt=arts[c][1];img.decoding='async';img.onerror=()=>img.replaceWith(document.createTextNode(c));f.append(img)}n.replaceWith(f)}}
+const render=renderQ;renderQ=function(){render();const p=app.querySelector('.study687 .objects');if(session&&!session.q.game&&!session.q.gamePractice&&schoolGroup416(`start('${session.k}')`)==='math')decorateArt(p)};
+const fruit=fruitRender153;fruitRender153=function(){fruit();const p=app.querySelector('.activity691');if(!p)return;decorateArt(p.querySelector('.fruitGraph692'));for(const b of p.querySelectorAll('button[onclick^="fruitSort153"]'))decorateArt(b);const graph=p.querySelector('.fruitGraph692');if(graph)decorateArt(graph.previousElementSibling)};
+const ten=tenRender143;tenRender143=function(){ten();for(const p of app.querySelectorAll('.ten143,.tenBox144'))decorateArt(p)};
+const carry=carryRender145;carryRender145=function(){carry();for(const p of app.querySelectorAll('.tenBox144'))decorateArt(p)};
+const borrow=borrowRender146;borrowRender146=function(){borrow();for(const p of app.querySelectorAll('.tenBox144'))decorateArt(p)};
+// Owned finishes also get image thumbnails, with the existing equip actions unchanged.
+function thumbnails694(slot){const grid=app.querySelector('.ownedChoices690');if(!grid)return;for(const b of grid.querySelectorAll('button')){const id=b.getAttribute('onclick')?.match(/,'([^']+)'/ )?.[1];const d=HMCatalog349.items[id];if(!d)continue;const art=id==='jade'?'assets/finish694-floor-jade.webp':(['rose','moon','mint','lavender','peach','pearl','berry','sky','honey','lilac','peachfloor','cream'].includes(id)?`assets/finish687-${slot}-${id}.webp`:['aqua','lemon','snow'].includes(id)?`assets/finish690-${slot}-${id}.webp`:d.image);if(!art)continue;const sample=document.createElement('span');sample.className='sample694 '+slot;sample.style.backgroundImage=`url(${assetURL690(art)})`;sample.setAttribute('aria-hidden','true');b.prepend(sample)}}
+const owned=ownedFinish690;window.ownedFinish690=function(slot){owned(slot);thumbnails694(slot)};
+// equipFinish690 closes over the older renderer; repaint after its synchronous rebuild.
+const equip=window.equipFinish690;window.equipFinish690=function(slot,id){equip(slot,id);if(app.querySelector('.ownedFinish690')&&!app.querySelector('.sample694'))thumbnails694(slot)};
+})();

@@ -1,0 +1,106 @@
+[
+  {
+    "name": "apple",
+    "source": "study694-count-source.png",
+    "bbox": [
+      52,
+      40,
+      459,
+      472
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "orange",
+    "source": "study694-count-source.png",
+    "bbox": [
+      40,
+      54,
+      472,
+      457
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "strawberry",
+    "source": "study694-count-source.png",
+    "bbox": [
+      88,
+      40,
+      423,
+      472
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "flower",
+    "source": "study694-count-source.png",
+    "bbox": [
+      40,
+      54,
+      472,
+      457
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "banana",
+    "source": "study694-fruit-source.png",
+    "bbox": [
+      49,
+      40,
+      462,
+      472
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "grape",
+    "source": "study694-fruit-source.png",
+    "bbox": [
+      79,
+      40,
+      432,
+      472
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "greenapple",
+    "source": "study694-fruit-source.png",
+    "bbox": [
+      61,
+      40,
+      450,
+      472
+    ],
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "name": "jade",
+    "source": "finish694-floor-jade-source.png",
+    "mask_equal": true,
+    "max_top_shift": 9.0
+  }
+]
