@@ -1,0 +1,42 @@
+[
+  {
+    "file": "星飾りのピンクメイドプリンセス-2.webp",
+    "sha256": "ac18a2a4ce88f26c0e0519116ba91bea1c6cc91f8f969f76558215f98ceaba2b",
+    "decision": "基準立ち絵採用"
+  },
+  {
+    "file": "照れ笑いの赤髪ちびキャラ.webp",
+    "sha256": "eacead6952fe85a46dd9aab78d9d96f1bc717b19c023df8622beb2ef69b689de",
+    "decision": "既納重複・dev733採用維持（本番ハッシュ一致）"
+  },
+  {
+    "file": "きらめく魔法雑貨店の看板娘.webp",
+    "sha256": "7c2deb028e421e4f8f3d490fe7876d2036a195d1053514d8d8492ee0eb96ad7c",
+    "decision": "案内差分採用"
+  },
+  {
+    "file": "紫の魔法学園教師 レイディ.webp",
+    "sha256": "0c0ab844b821ef04a67d3adca6d81eacf108a934f438ce1d118d63921f4140b0",
+    "decision": "案内差分採用"
+  },
+  {
+    "file": "紫の魔法学者と煌めく装飾-1.webp",
+    "sha256": "c2ad3f15c936e643e8a9d540755f4e4ec478432aaf627cf5f721c1a844304a43",
+    "decision": "基準立ち絵採用"
+  },
+  {
+    "file": "照れ笑いの赤毛フレアちゃん.webp",
+    "sha256": "dcc5cfcb0896a545f9ffcf128a1687002dc99ea8bb900db639f100b94855f118",
+    "decision": "既納重複・類似候補保管（dev733判定維持）"
+  },
+  {
+    "file": "花冠と緑髪の花柄ドレス少女.webp",
+    "sha256": "e87a1d65dbffdc75c5ed9dc189f5a331566f0c715b023729ca3ffe9a7b8ac9b8",
+    "decision": "既納重複・保管"
+  },
+  {
+    "file": "星飾りのブロンド少女cuntegn.webp",
+    "sha256": "5d3b1c01b602b4fd7e6890fe62cc4d99b2e610c3387f809cfdc53f520d955046",
+    "decision": "既納重複・保管"
+  }
+]

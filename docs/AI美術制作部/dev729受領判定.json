@@ -1,0 +1,114 @@
+[
+  {
+    "source": "金髪三つ編みのハートリボン少女.webp",
+    "id": "PLAN651-RIBBON-HAIR-2",
+    "role": "リボン三つ編み",
+    "source_sha256": "e43cecb3d23b4a7ccb62e7782f00f6c02034763c65c03a048cecde75d0fbdc16",
+    "original_bbox": [
+      191,
+      39,
+      814,
+      1437
+    ],
+    "target": "assets/art729-ribbon-braid.webp",
+    "decision": "条件付き採用"
+  },
+  {
+    "source": "花飾りの元気なグリーンヘア少女.webp",
+    "id": "PLAN651-FLORA-POSE-1",
+    "role": "フローラ応援・片手",
+    "source_sha256": "2f05920f7cf32b99f6c63ccd549d1f182ae9d2e61b67b95b7d0c7800c15b9a34",
+    "original_bbox": [
+      81,
+      13,
+      931,
+      1479
+    ],
+    "target": "assets/art729-flora-wave.webp",
+    "decision": "条件付き採用"
+  },
+  {
+    "source": "元気いっぱいのピンク髪アイドル少女.webp",
+    "id": "",
+    "role": "発注外・別衣装別髪型",
+    "source_sha256": "6a965dc32c98e0c709244bbf559f5c0b05ea518efd7a27451d0d4380d033ff69",
+    "original_bbox": [
+      187,
+      11,
+      811,
+      1515
+    ],
+    "target": "",
+    "decision": "保管・不採用"
+  },
+  {
+    "source": "ハートリボンの少女・全身イラスト.webp",
+    "id": "",
+    "role": "発注外・別衣装別髪型",
+    "source_sha256": "79d3a7c62662ad32fb01d5b82285e79febe34bfa0eacec6e44fb5950de11d40b",
+    "original_bbox": [
+      162,
+      10,
+      854,
+      1527
+    ],
+    "target": "",
+    "decision": "保管・不採用"
+  },
+  {
+    "source": "元気いっぱいの青髪少女応援ポーズ.webp",
+    "id": "PLAN651-AQUA-POSE-1",
+    "role": "アクア応援",
+    "source_sha256": "7c33da62fab47bb9897da39c5b740cbbb893f5a061572092c1aa46996b01be88",
+    "original_bbox": [
+      100,
+      7,
+      922,
+      1508
+    ],
+    "target": "assets/art729-aqua-cheer.webp",
+    "decision": "条件付き採用"
+  },
+  {
+    "source": "緑髪少女の元気な応援ポーズ.webp",
+    "id": "",
+    "role": "フローラ応援・両手",
+    "source_sha256": "ba01ee9dee7b8f82f4cbf6dc27d9b7a2456b67aee3f7ec466bbefbf6e1f61c82",
+    "original_bbox": [
+      80,
+      21,
+      953,
+      1510
+    ],
+    "target": "assets/art729-flora-cheer.webp",
+    "decision": "条件付き採用"
+  },
+  {
+    "source": "照れ笑いの青髪少女.webp",
+    "id": "PLAN651-AQUA-FACE-6",
+    "role": "アクア照れ",
+    "source_sha256": "97adc271efd9fde117a73f54e6c0361c7d9fa063f00ecdc6749196c54b32bce9",
+    "original_bbox": [
+      117,
+      24,
+      904,
+      1447
+    ],
+    "target": "assets/art729-aqua-shy.webp",
+    "decision": "条件付き採用"
+  },
+  {
+    "source": "file_0000000048108209ba3b1c0290db5f8b.png",
+    "id": "",
+    "role": "フレア喜び・閉眼",
+    "source_sha256": "ae712a3158af0ab7c2f671cf751ab58f9f04577d413c51b364e62946293b11ba",
+    "original_bbox": [
+      57,
+      37,
+      971,
+      1458
+    ],
+    "target": "assets/art729-flare-joy.webp",
+    "decision": "条件付き採用"
+  }
+]

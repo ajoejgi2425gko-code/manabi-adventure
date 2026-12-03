@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/mnt/data/work737/tests/persistence737.py", line 15, in <module>
+    c=launch();page=openpage(c);page.evaluate("let n=hmState();n.completed=['c1e3','c2e2'];n.keepsakes=['aqua','flare'];n.displayKeepsakes=['aqua','flare'];hmSave(n);hmGuestVisit('aqua');s.roomMity735=true;save();hmPersonalRoom()")
+                    ~~~~~~~~^^^
+  File "/mnt/data/work737/tests/persistence737.py", line 14, in openpage
+    page=c.pages[0];page.route('http://hm.test/game/**',lambda r:r.fulfill(path=str(root/r.request.url.split('/game/',1)[1].split('?',1)[0])) if (root/r.request.url.split('/game/',1)[1].split('?',1)[0]).is_file() else r.abort());page.goto(url,wait_until='load',timeout=60000);page.evaluate('home()');return page
+                                                                                                                                                                                                                                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://hm.test/game/index.html
+Call log:
+  - navigating to "http://hm.test/game/index.html", waiting until "load"
+
