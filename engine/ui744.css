@@ -1,0 +1,10 @@
+#app .home744 .portrait230{pointer-events:none!important}
+#app .home744 .homeRibbon744{position:absolute;inset:5% 31% 30%;width:38%!important;height:65%!important;min-height:44px!important;pointer-events:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer;z-index:2}
+#app .home744 .homeMity744{position:absolute;z-index:6;left:12%;bottom:24%;width:clamp(70px,16vw,160px)!important;height:28%!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.homeMity744 img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #56304f55)}
+.homeSpeech744{position:absolute;left:4%;bottom:16%;max-width:68%;z-index:9;padding:7px 14px;background:#fff8f3f5;border:2px solid #dcb773;border-radius:18px;color:#73385e;font-weight:bold;font-size:clamp(12px,2.2vw,20px);pointer-events:none;box-shadow:0 3px 12px #63375655}
+.homeSpeech744[hidden]{display:none!important}.homeBounce744{animation:homeBounce744 .42s ease-in-out}@keyframes homeBounce744{50%{translate:0 -7px}}
+@media(orientation:portrait){#app .home744 .homeMity744{bottom:29%;left:8%}.homeSpeech744{bottom:25%;max-width:88%}}
+@media(prefers-reduced-motion:reduce){.homeBounce744{animation:none}}
+
+.home744.reacting744 .greeting290{visibility:hidden!important}

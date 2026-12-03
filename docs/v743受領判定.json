@@ -1,0 +1,123 @@
+[
+  {
+    "file": "ステラの照れ笑い全身ポーズ.webp",
+    "status": "類似候補保管",
+    "reason": "既採用ステラ照れと同用途。再生成不要。",
+    "sha256": "f90601d7bacba628f88ecca046bea7662a55ce5b8b71c34546d67dcef841b496",
+    "size": [
+      1034,
+      1521
+    ],
+    "mode": "RGBA",
+    "delta_matches": [
+      "docs/AI美術制作部/参照原画/dev741受領/ステラの照れ笑い全身ポーズ.webp"
+    ]
+  },
+  {
+    "file": "星輝くステラの恥じらいポーズ.webp",
+    "status": "既採用維持",
+    "reason": "dev741のステラ私服照れ原画と一致。",
+    "sha256": "d112732a8fd64d6f20dfb6782840eb2bbdcf5ce06730a25bc6a5c1a56e0a9999",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "delta_matches": [
+      "docs/AI美術制作部/参照原画/dev741受領/星輝くステラの恥じらいポーズ.webp"
+    ]
+  },
+  {
+    "file": "緑髪フローラルプリンセス.webp",
+    "status": "既採用維持",
+    "reason": "dev741のフローラ私服照れ原画と一致。",
+    "sha256": "b519e58c61d6393ba2f1c178bff18a2423f0307fc07abdca72b1f36425842786",
+    "size": [
+      1034,
+      1521
+    ],
+    "mode": "RGBA",
+    "delta_matches": [
+      "docs/AI美術制作部/参照原画/dev741受領/緑髪フローラルプリンセス.webp"
+    ]
+  },
+  {
+    "file": "赤髪と紫髪の元気な応援ガールズ.webp",
+    "status": "シート保管",
+    "reason": "個別候補を用途限定採用。シートの重複実装なし。",
+    "sha256": "e2e0be02497e0506c17579c1f0acfd1e8dd5331f9fd839d74034324c21449c35",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "delta_matches": [
+      "docs/AI美術制作部/参照原画/dev741受領/赤髪と紫髪の元気な応援ガールズ.webp"
+    ]
+  },
+  {
+    "file": "きらめく王宮庭園の仲良しファンタジー.webp",
+    "status": "既採用維持",
+    "reason": "dev742到着後の庭園案内。",
+    "sha256": "a8321c9732d4a8442ece1d6a0348b2834ad3efaa1228ba0520cb3e083181ef53",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "delta_matches": [
+      "assets/cg-arrival742.webp",
+      "docs/AI美術制作部/参照原画/dev742受領/きらめく王宮庭園の仲良しファンタジー.webp"
+    ]
+  },
+  {
+    "file": "薔薇と宝石のプリンセスベッド.webp",
+    "status": "未採用・局所加工検証",
+    "reason": "微小アルファが左端に接触、床との視点・実配置未検証。再生成前に既納原画を加工検証。",
+    "sha256": "2302eaf43fa8ce5335487cdbfff3fd5a851ff34ebf86056cde778359c6cb4c79",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "delta_matches": [
+      "docs/AI美術制作部/参照原画/dev742受領/薔薇と宝石のプリンセスベッド.webp"
+    ]
+  },
+  {
+    "file": "luna-cheer-candidate.webp",
+    "status": "用途限定採用",
+    "reason": "私服・閉眼の喜び。お茶会最終クッキー時のみ。両手を上げる応援の発注は未完。",
+    "sha256": "bd8e516de372347f48839a698af5206ce2a6b9774a9161377baf9370887f0b56",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "delta_matches": []
+  },
+  {
+    "file": "flare-cheer-candidate.webp",
+    "status": "用途限定採用",
+    "reason": "私服・片手応援。お茶会最終ケーキ時のみ。",
+    "sha256": "57352f444f009d02a949ad5e5e3a6d11a02d8e890f307cd538cba5a6c972df15",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "delta_matches": []
+  },
+  {
+    "file": "きらめく魔法少女の変身舞台.webp",
+    "status": "採用",
+    "reason": "初変身完了CG、アルバム収録。基準立ち絵の置換なし。",
+    "sha256": "82830f543088372503aff2cde4214d9d80de68d5dfb2889f640e3697a54ac2be",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "delta_matches": []
+  }
+]

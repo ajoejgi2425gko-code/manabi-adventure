@@ -1,0 +1,3 @@
+assets/ch-ribbon-magic.webp
+{'x': 120.890625, 'y': 95.359375, 'width': 148.1875, 'height': 362.0625} {'x': 31.1875, 'y': 362.9375, 'width': 70, 'height': 236.3125}
+PASS home touch, character reaction, reset, save unchanged; no JS errors

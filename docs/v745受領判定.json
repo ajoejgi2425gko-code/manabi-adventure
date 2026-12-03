@@ -1,0 +1,284 @@
+[
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_22-1.webp",
+    "sha256": "87ea41a263c4759bb66ce5b403ebe69d2393f1ac0222eaedc7af61b220f2a7f7",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_23-2.webp",
+    "sha256": "5bcb782ff20ecd5e43c4afcc2b38f9d9a25241ff7cfa118626eda083c3820ff9",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_25-3.webp",
+    "sha256": "018078828cb3e21073b48ee5e5fb70ba4c45ad3d6d34f53706f8ff69fa15df5a",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_27-4.webp",
+    "sha256": "f8a45df935f218116185ff78d1cb3cc4748431ee00d5c268575cbdd2718ecc00",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_29-5.webp",
+    "sha256": "bffe4432c360123e9dbccb484673e7bb8884c1a04d5fa8b68116a4f9da112d75",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_30-6.webp",
+    "sha256": "608be55ab1e24f749c04a8a881ea459ba5b513d2382f8935550b0c6f59fd254a",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。40px透明余白未達。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_32-7.webp",
+    "sha256": "c8213c13b41161f7f51b725af9a0ae9e00a332f33382db5f5110ddcb31970840",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。強い端部アルファ残りもあり。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_01_33-8.webp",
+    "sha256": "eee865c3ac82da52f371f48e2130cba2375310a244e8d9442b46c3534bc03cf8",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "status": "現修正案件への採用不可・原画保管",
+    "reason": "旧3101/3103シート原画が取得できず局所修正の同一性を証明できない。強い端部アルファ残りもあり。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_07_20-1.webp",
+    "sha256": "3b9b722409c547aa22653bdabb5d8d02bcd409360fbf4f5c65584a6fe430f6ea",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "未接続・原画保管",
+    "reason": "宝物店CG。既存専用イベントとの対応未確定。新機能を追加せず保管。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_07_21-2.webp",
+    "sha256": "41a74fb6a31e7ede38b3c44580614fc57e31ed63efe83953e5012afa62825a1b",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c1e1.webp",
+    "role": "窓辺の星",
+    "episode": "c1e1",
+    "line": 4,
+    "asset_sha256": "41a74fb6a31e7ede38b3c44580614fc57e31ed63efe83953e5012afa62825a1b",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_07_22-3.webp",
+    "sha256": "8377304585965b9663ccd172fa2e197932999d20a871321545450a58416ad368",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c1e2.webp",
+    "role": "色をなくした庭",
+    "episode": "c1e2",
+    "line": 7,
+    "asset_sha256": "8377304585965b9663ccd172fa2e197932999d20a871321545450a58416ad368",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "ChatGPT 画像 2026年12月3日 17_07_22-4.webp",
+    "sha256": "e7e06d68e3f4a26a09e42d8ff66bb3540ae95c8397d25c82dd25a503aba2b9de",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c1e3.webp",
+    "role": "水色の出会い",
+    "episode": "c1e3",
+    "line": 0,
+    "asset_sha256": "e7e06d68e3f4a26a09e42d8ff66bb3540ae95c8397d25c82dd25a503aba2b9de",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "F01-09-padding-candidate (1).webp",
+    "sha256": "9b06aa5c9756f309fd515fd9d242400a947ce3374315c47778e7af03ff1a8273",
+    "size": [
+      1616,
+      1104
+    ],
+    "mode": "RGBA",
+    "status": "既採用維持",
+    "asset": "assets/bed744-rose.webp",
+    "reason": "SHA256一致、重複実装なし"
+  },
+  {
+    "file": "きらめく魔法の庭園```-1.webp",
+    "sha256": "ea95e7b415688fdab095808cd2845be87cd44d3461c2ba24877aa7ce0627891e",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c1e4.webp",
+    "role": "はじめての共闘",
+    "episode": "c1e4",
+    "line": 1,
+    "asset_sha256": "ea95e7b415688fdab095808cd2845be87cd44d3461c2ba24877aa7ce0627891e",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "きらめく魔法図書館の授業.webp",
+    "sha256": "6c7606630fefd98b9b6bd29bf6821d2ac0d94d9453ecae72922029e87cb55059",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-school.webp",
+    "role": "はじめての まほう学校",
+    "episode": "school",
+    "line": 2,
+    "asset_sha256": "6c7606630fefd98b9b6bd29bf6821d2ac0d94d9453ecae72922029e87cb55059",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "星明かりの魔法舞踏会-6.webp",
+    "sha256": "b3ff51a958908da4eb9f484e9ef15cb4b33fc2592d8258b3284fc26e5bc4e434",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "単独CG不採用・シート保管",
+    "reason": "複数カットのコラージュ、個別16:9イベントCGの条件を満たさない。分離元の単独原画を優先。"
+  },
+  {
+    "file": "涙する炎の精霊と魔法少女たち-5.webp",
+    "sha256": "be245653f51380bdf7662417107fd2d15580d433c4bef2fe40917a339f71a244",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c2e3.webp",
+    "role": "小さな火の精",
+    "episode": "c2e3",
+    "line": 1,
+    "asset_sha256": "be245653f51380bdf7662417107fd2d15580d433c4bef2fe40917a339f71a244",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "紫髪少女の応援ポーズ.webp",
+    "sha256": "c0ff4aeac7cb4f35dcae5d36a45cbe7acc078aca6ed8c642de0a3cd9126c365c",
+    "size": [
+      1034,
+      1521
+    ],
+    "mode": "RGBA",
+    "status": "用途限定採用",
+    "asset": "assets/art745-luna-cheer.webp",
+    "role": "ルーナ私服両手応援",
+    "episode": "luna",
+    "line": 0,
+    "asset_sha256": "6e249f93734397227c8d2fe390db8b3649530b3e7503189bcafd555ef9d609a0",
+    "reason": "私服の両手応援。余白40px追加、原画保持。標準衣装のお茶会のみ。"
+  },
+  {
+    "file": "輝くランタンと魔法少女たち-3.webp",
+    "sha256": "fb7bbe8211cb4f01b87becd9f7c38f2ff864feea2f5a9aa74197415ec912926d",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c2e1.webp",
+    "role": "消えたランタン",
+    "episode": "c2e1",
+    "line": 2,
+    "asset_sha256": "fb7bbe8211cb4f01b87becd9f7c38f2ff864feea2f5a9aa74197415ec912926d",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "魔法少女たちの指切り約束-2.webp",
+    "sha256": "17b865bb2334da8721ff1c99d11ccd784602602df6588e3abb45a4a12195b804",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c1e5.webp",
+    "role": "ふたりの約束",
+    "episode": "c1e5",
+    "line": 2,
+    "asset_sha256": "17b865bb2334da8721ff1c99d11ccd784602602df6588e3abb45a4a12195b804",
+    "reason": "既存場面・人物と目視照合。"
+  },
+  {
+    "file": "魔法舞踏会のきらめく応援と炎-4.webp",
+    "sha256": "69a0b0bd7b3c5746651da947ce17fddc703a69777e8fb9640a786a214f37f407",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "用途限定採用",
+    "asset": "assets/cg745-c2e2.webp",
+    "role": "赤いリボンの少女",
+    "episode": "c2e2",
+    "line": 4,
+    "asset_sha256": "69a0b0bd7b3c5746651da947ce17fddc703a69777e8fb9640a786a214f37f407",
+    "reason": "既存場面・人物と目視照合。"
+  }
+]
