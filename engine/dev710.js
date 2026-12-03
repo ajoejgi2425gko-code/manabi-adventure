@@ -1,5 +1,16 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
+ "cg745-c1e1.webp":["窓辺の星","ものがたり"],
+ "cg745-c1e2.webp":["色をなくした庭","ものがたり"],
+ "cg745-c1e3.webp":["水色の出会い","ものがたり"],
+ "cg745-c1e4.webp":["はじめての共闘","ものがたり"],
+ "cg745-c1e5.webp":["ふたりの約束","ものがたり"],
+ "cg745-c2e1.webp":["消えたランタン","ものがたり"],
+ "cg745-c2e2.webp":["赤いリボンの少女","ものがたり"],
+ "cg745-c2e3.webp":["小さな火の精","ものがたり"],
+ "cg745-school.webp":["はじめての まほう学校","であい"],
+ 'cg-transform743.webp':['はじめての へんしん','であい'],
+ 'cg-arrival742.webp':['王国へ ようこそ','であい'],
  'cg-eclipse.webp':['エクリプス','ものがたり'],
  'cg-flare-magic.webp':['フレアの まほう','ぼうけん'],
  'cg-flora-magic.webp':['フローラの まほう','ぼうけん'],
