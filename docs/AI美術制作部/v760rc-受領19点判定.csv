@@ -1,0 +1,20 @@
+﻿番号,原画,SHA256,判定,接続先,理由
+1,ChatGPT 画像 2026年12月3日 19_52_00-1.webp,52820f329906e6ef64e2ef6b0e798735c7e0db263cdc8bdbf2293d15a52b7549,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-01.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+2,ChatGPT 画像 2026年12月3日 19_52_01-2.webp,151d6c94226019022fc74f73b3db392257acbb12d3c1b70b7bc5fd6e412e9fd6,既存採用を維持,cg757-c3e3.webp;delta:assets/cg757-c3e3.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+3,ChatGPT 画像 2026年12月3日 19_52_01-3.webp,5c3a14c9738569a84e836f4491c2da61d0efe1d1e3a435c62457c5a624cfa890,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-03.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+4,ChatGPT 画像 2026年12月3日 19_52_02-4.webp,71476038b906bbb905007298d5750408d0697fea85153cd841d53423658b442d,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-04.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+5,希望の朝焼けと魔法少女たち.webp,e8326d550c835afa522bc9557562b2bec8b2075bacc8b74b6acece301eb28977,今回不採用・原画保管,,ネージュの配色・衣装意匠が正式原画と異なる。c4e5候補として保管
+6,星明かりの華麗な舞踏会.webp,b018fd2f84b03669dbb50236b2460cd011728fd3321fd69c6bab0042f08fc16f,既存採用を維持,cg757-c2e5.webp;delta:assets/cg757-c2e5.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+7,星降る庭の魔法のクリスタル.webp,93bbd80923c9427de40d1e861ff48d4ec917f03f6f5385b387726eb421b60229,今回不採用・原画保管,,c4e4候補。13と類似、ネージュの衣装意匠も異なる
+8,星降る港の星図会議.webp,af7afeefcb08a8acbd1410a68a70e11c2d8bda8df2c381b921d509b75b96f76c,用途限定採用候補（v760rc）,assets/cg760-c5e1.webp,星の手紙 台詞番号2の場面に一致。正式立ち絵の髪・配色・衣装特徴を確認。専用CGのみ、基準原画変更なし
+9,星降る魔法の扉と少女たち.webp,85abe067001a28b0a99c413a5e45709e8e7c288543e97488d528338ac079afd3,既存採用を維持,cg757-c4e1.webp;delta:assets/cg757-c4e1.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+10,月光のクリスタルと妖精の贈り物-2.webp,f5843efb47e8e1f0c5956f69d02e6d359d5a942cd15d37eb51296e626de16dc9,今回不採用・原画保管,,月の贈り物の具体的な台詞・対象未確定
+11,月夜に驚く魔法少女と妖精.webp,02e1e4c8dcd871dd626f2aef8f1a752a362405b795d964d2444af6a11b1e5b3f,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-07.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+12,月夜の庭で輝くクリスタル-1.webp,101b75c8f688a9c2da53db91ec06152739250ac0d2471d1859e7ec50b8141dde,今回不採用・原画保管,,ネージュの衣装意匠差、場面の対応が未確定
+13,月夜の庭で輝く魔法のクリスタル.webp,e6b869a05ea0644aaac1f1639dd7fb66526229b94292afdd7bc11bec54cc322c,今回不採用・原画保管,,c4e4候補。7と類似、ネージュの衣装意匠差
+14,森の妖精たちと花便り.webp,62ae15666117ed709a31a942feae7f664a571c07dca9bac9d84079ff381f7a98,既存採用を維持,cg757-c3e1.webp;delta:assets/cg757-c3e1.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+15,灯台に響く希望の帰港.webp,585fdd9c91ac1a3aeeb76ae12e5e756a65464e992d28653dd9852b5f10b61a09,用途限定採用候補（v760rc）,assets/cg760-c5e3.webp,騎士の灯台 台詞番号1の場面に一致。正式立ち絵の髪・配色・衣装特徴を確認。専用CGのみ、基準原画変更なし
+16,輝くベルと魔法の花園迷路.webp,d8d1c291e067b21bb6169b277712eaa6608fd7490e45fd6dc0bcfd1ec43999f0,用途限定採用候補（v760rc）,assets/cg760-c4e3.webp,ルルの鈴 台詞番号4の場面に一致。正式立ち絵の髪・配色・衣装特徴を確認。専用CGのみ、基準原画変更なし
+17,魔法のハートクリスタルと少女たち.webp,9c4abba847963433272ac7b473ba0301cead3f4aeb02ed4dad162b743d9b707c,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-09.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+18,魔法少女たちの輝く薔薇救出劇.webp,0cc1eef6bed0836caf06f696b0bf5626995970b2f1833cdfac47ef4118aef6ff,既存保管を維持,delta:docs/AI美術制作部/dev757候補原画/candidate-10.webp,dev759採用・保管原画とSHA256一致。重複登録・再生成なし
+19,黄昏の港を見つめる魔法少女たち.webp,70e454a5096ee1f94428a2f59a6f2101c9844f89d5bbf7040321daaf2e66d20e,今回不採用・原画保管,,c5e1候補だが星図会議CGと用途競合。場面追加の根拠不足

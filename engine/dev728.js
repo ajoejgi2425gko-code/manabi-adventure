@@ -6,7 +6,7 @@
  // Keep tutorial, chapter continuation and existing purchase goals, with original listeners.
  const resume=dock.querySelector(".storyLaunch718");if(resume)dock.querySelector(".journey330")?.append(resume);
  for(const el of [...dock.children]){if(el.matches('.homeActions718,.choices301'))continue;body.append(el)}
- const more=[['ミティ',()=>hmMityLife()],['アルバム',()=>hmDiary()],['王国の 地図',()=>hmWorldMap()],['クエスト手帳',()=>hmJournal299()],['舞踏会',()=>hmBall316()],['宝物ノート',()=>hmCollection()]];
+ const more=[]; // five main destinations; no retired kingdom directories
  for(const [label,fn] of more){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;body.append(b)}
  dock.remove();p.querySelector(':scope > .nav301')?.remove();const nav=document.createElement('nav');nav.className='homeNav728';nav.setAttribute('aria-label','あそびを えらぶ');
  for(const [key,label,art,fn] of destinations){const b=document.createElement('button');b.type='button';b.dataset.home728=key;const img=document.createElement('img');img.src='assets/'+art;img.alt='';const text=document.createElement('span');text.textContent=label;b.append(img,text);b.onclick=fn;nav.append(b)}

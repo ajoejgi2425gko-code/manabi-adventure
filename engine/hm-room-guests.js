@@ -6,6 +6,6 @@ const HMRoomGuests=Object.freeze({
  visit(n,f){if(!this.available(n,f))return null;return {...n,roomGuests:this.read([...this.read(n.roomGuests),f])}}
 });
 const hmGuestRoom=hmPersonalRoom;
-hmPersonalRoom=function(){hmGuestRoom();const n=hmState();app.querySelector('.hmDisplay')?.insertAdjacentHTML('afterend',`<section class="hmRoutine"><h3>おともだちを よぼう</h3><p>宝物を かざると、その 仲間を おへやに よべるよ。</p>${Object.keys(HMRoomGuests.stories).filter(f=>HMRoomGuests.available(n,f)).map(f=>`<button onclick="hmGuestVisit('${f}')">${hmFriendNames[f]}を よぶ ${n.roomGuests.includes(f)?'♡':''}</button>`).join('')}<button onclick="hmGuestAlbum()">おへやの 思い出</button></section>`)};
+hmPersonalRoom=function(){hmGuestRoom();const n=hmState();app.querySelector('.hmDisplay')?.insertAdjacentHTML('afterend',`<section class="hmRoutine"><h3>おともだちを よぼう</h3><p>宝物を かざると、その 仲間を おへやに よべるよ。</p>${Object.keys(HMRoomGuests.stories).filter(f=>HMRoomGuests.available(n,f)).map(f=>`<button onclick="hmGuestVisit('${f}')">${hmFriendNames[f]}を よぶ ${n.roomGuests.includes(f)?'♡':''}</button>`).join('')}</section>`)};
 function hmGuestVisit(f){const n=HMRoomGuests.visit(hmState(),f);if(!n)return;hmSave(n);hmPage('おへやで いっしょに',hmScene('room',['ribbon',f])+`<p>${hmFriendNames[f]}：${HMRoomGuests.stories[f][0]}</p><p>リボン：${HMRoomGuests.stories[f][1]}</p><button onclick="hmPersonalRoom()">おへやへ</button>`)}
-function hmGuestAlbum(){const n=hmState();hmPage('おへやの 思い出',n.roomGuests.map(f=>`<section class="hmRoutine"><strong>${hmFriendNames[f]}</strong><p>${HMRoomGuests.stories[f][0]}</p></section>`).join('')+'<button onclick="hmPersonalRoom()">おへやへ</button>')}
+function hmGuestAlbum(){return hmPersonalRoom()}

@@ -1,0 +1,12 @@
+NO_ART d8
+NO_ART d9
+NO_ART d10
+NO_ART d11
+NO_ART d12
+NO_ART d13
+NO_ART d14
+NO_ART d15
+NO_ART d16
+catalog 50 furniture (41 images, 9 legacy symbols), 32 wall/floor images decoded
+PASS {'rooms': 6, 'furniture': 50, 'finish': 32, 'ops': 1800, 'finishOps': 384} save failure rollback, CG retry, cross-room isolation
+PASS serialized room save restored after new document

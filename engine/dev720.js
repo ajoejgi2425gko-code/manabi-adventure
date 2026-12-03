@@ -3,19 +3,15 @@
  const categories=[['furniture','かぐ','🛋'],['wall','かべ','▧'],['floor','ゆか','▱'],['bed','ベッド','🛏'],['curtain','カーテン','🎀'],['light','あかり','✧'],['petbed','ミティのベッド','♡'],['pettoy','おもちゃ','🧸'],['tea','おちゃかい','☕']];
  const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e};
  const button=(text,fn,cls='secondary')=>{const b=make('button',cls,text);b.type='button';b.onclick=()=>{if(b.isConnected)fn()};return b};
- let category='furniture',owner=null,wideView=false,history=null,trayScroll=0,undos=[],previous=null;
- const snapshot=()=>({positions:roomPositions499().map(v=>({...v})),active:{...HMCatalog349.read(s.hmCatalog349).active}});
- function record(){const now=snapshot();if(previous&&JSON.stringify(previous)!==JSON.stringify(now)){undos.push(previous);if(undos.length>20)undos.shift()}previous=now;}
- function undoAll(){if(owner!==s||!undos.length)return;const old=undos.pop(),n=HMCatalog349.read(s.hmCatalog349);for(const slot of ['wall','floor']){const id=old.active[slot];if(id&&n.owned.includes(id))n.active[slot]=id;else delete n.active[slot]}s.hmCatalog349=n;s.roomFree499=old.positions;s.roomFurniture501=true;roomPick499=null;roomSelected499=-1;roomUndo499=null;history=null;previous=snapshot();save();roomOpen61()}
+ let category='furniture',owner=null,wideView=false,trayScroll=0;
+ function undoAll(){if(owner!==s||!HMRoom753.undo(roomAdapter753()))return;roomPick499=null;roomSelected499=-1;roomUndo499=null;roomOpen61()}
  const slotOf=d=>d.slot||HMCatalog349.items[d.id]?.slot||(d.id==='chandelier565'?'light':'furniture');
- const entry=roomEdit348;roomEdit348=function(...a){category='furniture';owner=s;wideView=false;history=null;trayScroll=0;undos=[];previous=null;return entry(...a)};
- const commit=roomCommit499;roomCommit499=function(a){if(owner===s&&roomMode348)history={kind:'furniture',owner:s};return commit(a)};
+ const entry=roomEdit348;roomEdit348=function(...a){category='furniture';owner=s;wideView=false;trayScroll=0;return entry(...a)};
  const prevOpen=roomOpen61;
  function art(slot,id){const files={wall:['rose','moon','mint','lavender','peach','pearl'],floor:['berry','sky','honey','lilac','peachfloor','cream']};if(files[slot]?.includes(id))return `assets/finish687-${slot}-${id}.webp`;if(['aqua','lemon','snow'].includes(id))return `assets/finish690-${slot}-${id}.webp`;if(id==='jade')return 'assets/finish694-floor-jade.webp';const im=HMCatalog349.items[id]?.image;return im?assetURL690(im):'assets/room-free.webp'}
- function chooseFinish(slot,id){const n=HMCatalog349.read(s.hmCatalog349);if(id!=='original'&&(!n.owned.includes(id)||HMCatalog349.items[id]?.slot!==slot))return;const old=n.active[slot];if(old===id||(!old&&id==='original'))return;history={kind:'finish',owner:s,slot,old};if(id==='original')delete n.active[slot];else n.active[slot]=id;s.hmCatalog349=n;save();roomPick499=null;roomSelected499=-1;roomOpen61()}
- function restoreFinish(){if(history?.owner!==s||history.kind!=='finish')return;const n=HMCatalog349.read(s.hmCatalog349);if(history.old&&n.owned.includes(history.old))n.active[history.slot]=history.old;else delete n.active[history.slot];s.hmCatalog349=n;history=null;roomUndo499=null;save();roomOpen61()}
+ function chooseFinish(slot,id){if(owner!==s||!HMRoom753.finish(roomAdapter753(),slot,id))return;roomPick499=null;roomSelected499=-1;roomOpen61()}
  roomOpen61=function(...a){prevOpen(...a);const p=app.querySelector('.roomEditScene715'),stage=p?.querySelector('.roomFree499'),view=p?.querySelector('.sceneView715'),controls=p?.querySelector('.sceneControls715'),top=p?.querySelector('.sceneTop715'),body=p?.querySelector('.sceneBody715'),items=p?.querySelector('.roomChoices499');if(!stage||!view||!controls||!top||!body||!items)return;
- if(owner!==s){owner=s;category='furniture';history=null;wideView=false;trayScroll=0;roomUndo499=null;undos=[];previous=null}record();
+ if(owner!==s){owner=s;category='furniture';wideView=false;trayScroll=0;roomUndo499=null}
  if(roomPick499){const d=roomCatalog499().find(x=>x.id===roomPick499);if(d)category=slotOf(d)}
  p.classList.add('room720');p.classList.toggle('roomViewOnly720',wideView);
  const catalog=roomCatalog499(),n=HMCatalog349.read(s.hmCatalog349),placed=roomPositions499(),all=[...items.querySelectorAll('button[data-id]')],hint=controls.querySelector('.roomHint499'),count=controls.querySelector('.roomCount511');
@@ -27,15 +23,15 @@
  if(hint)right.append(hint);if(count)right.append(count);
  const selected=placed[roomSelected499];if(selected)right.append(make('strong','roomSelected720',catalog.find(d=>d.id===selected.id)?.name));
  if(small){small.textContent='− ちいさく';left.append(small)}if(big){big.textContent='＋ おおきく';left.append(big)}if(fit){fit.textContent='かぐを まとめる';left.append(fit)}
- if(undo){undo.disabled=!undos.length;undo.onclick=()=>{if(undo.isConnected)undoAll()};undo.textContent='↶ もどす';undo.title=`あと ${undos.length}かい もどせる`;actions.append(undo)}
+ if(undo){undo.disabled=!HMRoom753.count(roomAdapter753());undo.onclick=()=>{if(undo.isConnected)undoAll()};undo.textContent='↶ もどす';undo.title=`あと ${HMRoom753.count(roomAdapter753())}かい もどせる`;actions.append(undo)}
  if(remove){remove.textContent='しまう';actions.append(remove)}if(done){done.textContent='できた！';actions.append(done)}if(shop){shop.textContent='お店';top.insertBefore(shop,wallet)}
  const help=make('p','roomHelp720',roomPick499?'おきたい ばしょを タッチしてね。':selected?'かぐを ひっぱって うごかそう。':'かぐを えらぼう。');right.append(help);
  const icons={furniture:'assets/furn644-1.webp',wall:'assets/finish687-wall-rose.webp',floor:'assets/finish687-floor-cream.webp',bed:'assets/bed711-pink.webp',curtain:'assets/furniture-curtainrose.webp',light:'assets/furniture-lightheart.webp',petbed:'assets/furniture-petbed.webp',pettoy:'assets/furniture-pettoy.webp',tea:'assets/tea-627-pot.png'};
- const ribbon=make('img','roomRibbon720');ribbon.src=teaRibbon650();ribbon.alt='リボン';stage.append(ribbon);
- for(const [key,label,icon] of categories){const b=button('',()=>{category=key;trayScroll=0;roomPick499=null;roomSelected499=-1;roomOpen61()});b.dataset.category720=key;b.setAttribute('aria-pressed',String(category===key));const im=make('img','roomIcon721');im.src=icons[key];im.alt='';b.append(im,make('span','',label));tabs.append(b)}
+ const ribbon=make('img','roomRibbon720');ribbon.src=teaRibbon650();ribbon.alt='リボン';HMRoom754.portrait(stage,ribbon);
+ HMRoom754.tabs(tabs,category,key=>{category=key;trayScroll=0;roomPick499=null;roomSelected499=-1;roomOpen61()},HMRoom754.categories,(b,key,label)=>{b.className='secondary';b.dataset.category720=key;const im=make('img','roomIcon721');im.src=icons[key];im.alt='';b.replaceChildren(im,make('span','',label))});
  const scroll=()=>{trayScroll=items.scrollLeft};items.addEventListener('scroll',scroll,{passive:true});items.classList.add('roomItems720');
  if(category==='wall'||category==='floor'){
-  items.replaceChildren();for(const id of ['original',...n.owned.filter(k=>HMCatalog349.items[k]?.slot===category)]){const d=HMCatalog349.items[id],b=button('',()=>{trayScroll=items.scrollLeft;chooseFinish(category,id)});b.dataset.finish720=id;b.setAttribute('aria-pressed',String(id===(n.active[category]||'original')));const im=make('img','');im.src=art(category,id);im.alt='';b.append(im,make('small','',d?.name||'もとの もよう'));items.append(b)}
+  items.replaceChildren();HMRoom754.finishCards(items,category,n.owned,n.active,id=>{trayScroll=items.scrollLeft;chooseFinish(category,id)});
   if(hint)hint.textContent='すきな もようを えらぼう';if(remove)remove.disabled=true;
  }else{
   for(const b of all){const d=catalog.find(x=>x.id===b.dataset.id);if(!d||slotOf(d)!==category){b.remove();continue}const old=b.onclick;b.onclick=e=>{trayScroll=items.scrollLeft;old.call(b,e)};const label=b.querySelector('small');if(label)label.textContent=d.name;b.title=d.name;b.classList.toggle('placed720',placed.some(v=>v.id===d.id));}

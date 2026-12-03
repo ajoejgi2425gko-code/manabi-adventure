@@ -1,0 +1,10 @@
+scene c2e5 星明かりのダンス ['ミティ', 'わあ、広場も お城も きらきら！']
+PASS c2e5 decode / display / unlock / repeat unchanged
+scene c3e1 森からの手紙 ['ミティ', '森の 花時計が 止まったという 手紙だよ。']
+PASS c3e1 decode / display / unlock / repeat unchanged
+scene c3e3 迷子の小鳥 ['ミティ', '花時計が 動き出した！']
+PASS c3e3 decode / display / unlock / repeat unchanged
+scene c4e1 眠れない夜 ['ルーナ', 'その 門を 開けないで！ 夢から 帰れなくなるよ。']
+PASS c4e1 decode / display / unlock / repeat unchanged
+PASS gift exploration cannot reopen from unrelated screen
+JS errors []

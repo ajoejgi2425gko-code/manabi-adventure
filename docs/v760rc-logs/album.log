@@ -1,0 +1,47 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+Traceback (most recent call last):
+  File [35m"/mnt/data/v760-work/tests/dev759-album.py"[0m, line [35m16[0m, in [35m<module>[0m
+    [31mp.set_content[0m[1;31m('<base href="https://hm759.test/">'+shim+html,wait_until='domcontentloaded')[0m
+    [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py"[0m, line [35m8982[0m, in [35mset_content[0m
+    [31mself._sync[0m[1;31m([0m
+    [31m~~~~~~~~~~[0m[1;31m^[0m
+        [1;31mself._impl_obj.set_content([0m
+        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+            [1;31mhtml=html, timeout=timeout, waitUntil=wait_until[0m
+            [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+        [1;31m)[0m
+        [1;31m^[0m
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py"[0m, line [35m115[0m, in [35m_sync[0m
+    return [31mtask.result[0m[1;31m()[0m
+           [31m~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py"[0m, line [35m543[0m, in [35mset_content[0m
+    return [1;31mawait self._main_frame.set_content(**locals_to_params(locals()))[0m
+           [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py"[0m, line [35m483[0m, in [35mset_content[0m
+    await self._channel.send(
+        "setContent", self._navigation_timeout, locals_to_params(locals())
+    )
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py"[0m, line [35m69[0m, in [35msend[0m
+    return [1;31mawait self._connection.wrap_api_call([0m
+           [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    ...<3 lines>...
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py"[0m, line [35m559[0m, in [35mwrap_api_call[0m
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+[1;35mplaywright._impl._errors.Error[0m: [35mPage.set_content: Page crashed
+Call log:
+  - setting frame content, waiting until "domcontentloaded"
+[0m

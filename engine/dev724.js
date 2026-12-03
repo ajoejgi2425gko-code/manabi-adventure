@@ -28,14 +28,9 @@
   const stage=p?.querySelector('.roomFree499'),top=p?.querySelector('.sceneTop715');if(!stage||!top)return;
   if(owner!==s){owner=s;wide=true;}
   const active=HMCatalog349.read(s.hmCatalog349).active;
-  const compatible=(!active.wall||/^wallpattern[1-8]$/.test(active.wall))&&(!active.floor||/^floorpattern[1-8]$/.test(active.floor));
-  const enabled=wide&&compatible;
-  p.classList.toggle('panorama724',enabled);stage.classList.toggle('panoramaStage724',enabled);
-  if(enabled){stage.dataset.wideWall725=active.wall||'';stage.dataset.wideFloor725=active.floor||'';}
-  for(const el of stage.querySelectorAll('.roomPiece499')){const width=parseFloat(el.style.width);if(Number.isFinite(width))el.style.setProperty('--widePiece724',`${width*941/1672}%`)}
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='roomLayout724 secondary';toggle.textContent=enabled?'いつもの へや':'ひろい へや';toggle.setAttribute('aria-pressed',String(enabled));toggle.disabled=!compatible;
-  toggle.onclick=()=>{if(!toggle.isConnected||owner!==s)return;wide=!wide;edit?roomOpen61():hmPersonalRoom()};top.append(toggle);
-  if(!compatible){const note=document.createElement('small');note.className='roomCompatibility724';note.textContent='この かざりつきの かべ・ゆかは いつもの へやで つかえるよ。';(p.querySelector('.roomInfo720')||p.querySelector('.sceneControls715'))?.prepend(note)}
+  const enabled=roomGeometry753(stage,active);
+  p.classList.toggle('panorama724',enabled);
+
  }
  const editBase=roomOpen61;roomOpen61=function(...a){editBase(...a);applyRoom(app.querySelector('.roomEditScene715'),true)};
  const roomBase=hmPersonalRoom;hmPersonalRoom=function(...a){roomBase(...a);applyRoom(app.querySelector('.roomScene715'),false)};

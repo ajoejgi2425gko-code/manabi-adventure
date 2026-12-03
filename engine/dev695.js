@@ -3,7 +3,7 @@
  const teaBase=teaRender357,menuBase=teaMenu357,startBase=teaStart357;
  let topic=null,owner=null,friend=null;
  teaStart357=function(f){topic=null;owner=s;friend=f;startBase(f)};
- teaMenu357=function(){topic=null;owner=null;friend=null;menuBase();const p=app.querySelector('.teaPick622');if(!p)return;const b=document.createElement('button');b.className='secondary teaAlbum695';b.textContent='おちゃかいの おもいで';b.onclick=()=>teaAlbum361();p.after(b)};
+ teaMenu357=function(){topic=null;owner=null;friend=null;menuBase()};
  teaRender357=function(){teaBase();const r=teaRun357,p=app.querySelector('.tea622');if(!r||!p)return;
   if(owner!==s||friend!==r.friend){topic=null;owner=s;friend=r.friend}
   const a=HMTea379.get(r.friend),speech=p.querySelector('.teaSpeech622');if(!speech)return;
@@ -11,7 +11,6 @@
   const buttons=document.createElement('div');buttons.className='teaTopics695';for(const i of [0,1]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=a[2*i];b.setAttribute('aria-pressed',String(topic===i));b.onclick=()=>{if(owner!==s||teaRun357!==r||!chat.isConnected)return;topic=i;buttons.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));line.textContent=a[2*i+1];if(s.storyAutoVoice611!==false)speak(line.textContent)};buttons.append(b)}
   const line=document.createElement('p');line.setAttribute('role','status');line.textContent=topic===null?'すきな おはなしを えらんでね。':a[topic*2+1];chat.append(buttons,line);speech.after(chat);
   const food=p.querySelector('div.teaFood622');if(food&&!r.finished&&!r.served.includes('cake')){const b=document.createElement('button');b.className='secondary teaBake695';b.textContent='ケーキを つくって あげる';b.onclick=()=>{if(teaRun357===r&&owner===s)bakeStart359()};food.after(b)}
-  if(r.finished){const b=document.createElement('button');b.className='secondary teaAlbum695';b.textContent='おもいでを みる';b.onclick=()=>teaAlbum361();p.querySelector('.teaProgress669')?.after(b)}
  };
  // The old serve guard only allows the tea screen, so return to it before serving.
  bakeServe359=function(){if(!bakeValid359()||!bake359.recipe.done||!app.querySelector('button[onclick="bakeServe359()"]')||teaMemory361?.owner!==s)return;teaMemory361.baked=true;bake359=null;teaRender357();teaServe357('cake')};

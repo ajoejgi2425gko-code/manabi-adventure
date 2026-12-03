@@ -1,0 +1,5 @@
+PASS 390 844 6 separate rooms persisted in serialized mock storage; 3 new scene CG decoded and unlocked; progression unchanged
+PASS 844 390 6 separate rooms persisted in serialized mock storage; 3 new scene CG decoded and unlocked; progression unchanged
+PASS 768 1024 6 separate rooms persisted in serialized mock storage; 3 new scene CG decoded and unlocked; progression unchanged
+PASS 1366 768 6 separate rooms persisted in serialized mock storage; 3 new scene CG decoded and unlocked; progression unchanged
+JS errors []

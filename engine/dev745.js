@@ -1,5 +1,10 @@
-/* v745: scene-specific art; preserve existing dialogue, rewards, save schema. */
-const storyArt745=Object.freeze({"c1e1": ["cg745-c1e1.webp", 4, "窓辺の星"], "c1e2": ["cg745-c1e2.webp", 7, "色をなくした庭"], "c1e3": ["cg745-c1e3.webp", 0, "水色の出会い"], "c1e4": ["cg745-c1e4.webp", 1, "はじめての共闘"], "c1e5": ["cg745-c1e5.webp", 2, "ふたりの約束"], "c2e1": ["cg745-c2e1.webp", 2, "消えたランタン"], "c2e2": ["cg745-c2e2.webp", 4, "赤いリボンの少女"], "c2e3": ["cg745-c2e3.webp", 1, "小さな火の精"]});
-(()=>{const old=hmRender;hmRender=function(...args){old(...args);const r=hmRun,m=storyArt745[r?.id],owner=s;if(!m||r?.owner!==owner||r.line!==m[1])return;const frame=app.querySelector('.story707 .story285Frame'),scene=frame?.querySelector('.hmScene');if(!scene||!frame.querySelector('.hmDialog')||scene.querySelector('.success615'))return;const img=new Image();img.alt=m[2];img.className='storyCG745';const ready=()=>{if(owner!==s||hmRun!==r||r.line!==m[1]||!scene.isConnected||!img.naturalWidth)return;scene.replaceChildren(img);scene.classList.remove('portrait707','ensemble719');scene.classList.add('storyArt745');frame.classList.add('frameArt745');cgUnlock710(m[0],owner)};img.addEventListener('load',ready,{once:true});img.src='assets/'+m[0];if(img.complete)ready()};
-const guest=teaGuest650;teaGuest650=function(f,happy=false){const r=teaRun357;if(f==='luna'&&happy&&r?.finished&&r.friend===f&&r.served.at(-1)==='fruit'&&friendLookIndex681(f)===0)return 'assets/art745-luna-cheer.webp';return guest(f,happy)};
+/* Use the new open-eyed cheering pose only for Luna's standard private outfit after a treat. */
+(()=>{
+ const guest=teaGuest650;
+ teaGuest650=function(f,happy=false){const base=guest(f,happy),r=teaRun357;if(f==='luna'&&happy&&r?.friend===f&&r.served.length>0&&!r.finished&&friendLookIndex681(f)===0)return 'assets/art745-luna-cheer.webp';return base};
+ /* Preserve gallery context when entering from the story or another facility. */
+ const album=hmDiary;let returnTo=()=>hmChapters();
+ hmDiary=function(...a){if(app.querySelector('.sceneHome714'))returnTo=()=>home();else if(app.querySelector('.roster734'))returnTo=()=>hmFriendClub();else if(!app.querySelector('.gallery739,.intro740'))returnTo=()=>hmChapters();album(...a);const head=app.querySelector('.galleryHead739');const close=head&&[...head.querySelectorAll('button')].find(b=>b.textContent==='×');if(close&&!app.querySelector('.galleryFull739'))close.onclick=()=>returnTo()};
+ cgAlbum710=hmDiary;
+ new MutationObserver(()=>{const grid=app.querySelector(".galleryGrid739"),head=app.querySelector(".galleryHead739");if(head&&app.querySelector(".galleryFull739")){const close=[...head.querySelectorAll("button")].find(b=>b.textContent==="×");if(close)close.onclick=()=>hmDiary()}if(grid&&head){const close=[...head.querySelectorAll("button")].find(b=>b.textContent==="×");if(close)close.onclick=()=>returnTo()}}).observe(app,{childList:true,subtree:true});
 })();

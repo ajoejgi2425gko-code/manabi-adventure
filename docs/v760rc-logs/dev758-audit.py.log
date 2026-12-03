@@ -1,0 +1,48 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+PASS retired direct routes and preserved legacy data
+MENU prep math launches 3 failures 0
+MENU prep lang launches 6 failures 0
+MENU prep social launches 6 failures 0
+MENU prep science launches 6 failures 0
+MENU prep english launches 6 failures 0
+MENU 1 math launches 44 failures 0
+MENU 1 lang launches 71 failures 0
+MENU 1 social launches 71 failures 0
+MENU 1 science launches 71 failures 0
+MENU 1 english launches 71 failures 0
+MENU 2 math launches 103 failures 0
+MENU 2 lang launches 116 failures 0
+MENU 2 social launches 116 failures 0
+MENU 2 science launches 116 failures 0
+MENU 2 english launches 116 failures 0
+MENU 3 math launches 130 failures 0
+MENU 3 lang launches 134 failures 0
+MENU 3 social launches 134 failures 0
+MENU 3 science launches 134 failures 0
+MENU 3 english launches 136 failures 0
+MENU 4 math launches 145 failures 0
+MENU 4 lang launches 149 failures 0
+MENU 4 social launches 149 failures 0
+MENU 4 science launches 149 failures 0
+MENU 4 english launches 151 failures 0
+MENU 5 math launches 160 failures 0
+MENU 5 lang launches 164 failures 0
+MENU 5 social launches 164 failures 0
+MENU 5 science launches 164 failures 0
+MENU 5 english launches 166 failures 0
+MENU 6 math launches 173 failures 0
+MENU 6 lang launches 177 failures 0
+MENU 6 social launches 177 failures 0
+MENU 6 science launches 177 failures 0
+MENU 6 english launches 179 failures 0
+RESULT menus 35 launches 179 failures [] JS errors []
+PASS registered school activity launches 67

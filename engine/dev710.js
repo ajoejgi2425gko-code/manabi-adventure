@@ -1,26 +1,42 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
- "cg745-c1e1.webp":["窓辺の星","ものがたり"],
- "cg745-c1e2.webp":["色をなくした庭","ものがたり"],
- "cg745-c1e3.webp":["水色の出会い","ものがたり"],
- "cg745-c1e4.webp":["はじめての共闘","ものがたり"],
- "cg745-c1e5.webp":["ふたりの約束","ものがたり"],
- "cg745-c2e1.webp":["消えたランタン","ものがたり"],
- "cg745-c2e2.webp":["赤いリボンの少女","ものがたり"],
- "cg745-c2e3.webp":["小さな火の精","ものがたり"],
- "cg745-school.webp":["はじめての まほう学校","であい"],
+
+ 'cg757-c2e5.webp':["星明かりのダンス", 'ものがたり'],
+ 'cg757-c3e1.webp':["森からの手紙", 'ものがたり'],
+ 'cg757-c3e3.webp':["迷子の小鳥", 'ものがたり'],
+ 'cg757-c4e1.webp':["眠れない夜", 'ものがたり'],
+
+ 'cg745-c1e1.webp':["窓辺の星", "ものがたり"],
+ 'cg745-c1e2.webp':["色をなくした庭", "ものがたり"],
+ 'cg745-c1e3.webp':["水色の出会い", "ものがたり"],
+ 'cg745-c1e4.webp':["はじめての共闘", "ものがたり"],
+ 'cg745-school.webp':["はじめての まほう学校", "であい"],
+ 'cg745-c2e3.webp':["小さな火の精", "ものがたり"],
+ 'cg745-c2e1.webp':["消えたランタン", "ものがたり"],
+ 'cg745-c1e5.webp':["ふたりの約束", "ものがたり"],
+ 'cg745-c2e2.webp':["赤いリボンの少女", "ものがたり"],
+
+ 'cg-shop749.webp':['星の宝物店初訪問','であい'],
+ 'cg-room749.webp':['自分のお部屋','であい'],
+ 'cg-garden749.webp':['色をなくした庭','ものがたり'],
+ 'cg-aqua749.webp':['水色の出会い','ものがたり'],
+ 'cg-school749.webp':['魔法学校初訪問','であい'],
+
  'cg-transform743.webp':['はじめての へんしん','であい'],
  'cg-arrival742.webp':['王国へ ようこそ','であい'],
  'cg-eclipse.webp':['エクリプス','ものがたり'],
  'cg-flare-magic.webp':['フレアの まほう','ぼうけん'],
  'cg-flora-magic.webp':['フローラの まほう','ぼうけん'],
- ...Object.fromEntries(Object.entries(HMFriendCG).map(([f,[file,title]])=>[file,[title,'なかま']]))
+ ...Object.fromEntries(Object.entries(HMFriendCG).map(([f,[file,title]])=>[file,[title,'なかま']])),
+ "cg760-c4e3.webp":["ルルの鈴", 'ものがたり'],
+ "cg760-c5e1.webp":["星の手紙", 'ものがたり'],
+ "cg760-c5e3.webp":["騎士の灯台", 'ものがたり'],
 });
 function cgRead710(raw){return Array.isArray(raw)?[...new Set(raw.filter(x=>typeof x==='string'&&Object.hasOwn(HMCG710,x)))]:[]}
-function cgUnlock710(file,owner=s){if(owner!==s||!Object.hasOwn(HMCG710,file))return false;const a=cgRead710(s.eventCG710);if(a.includes(file))return false;s.eventCG710=[...a,file];save();return true}
-function cgMigrate710(){const n=hmState(),p=friendshipRead510(n.friendship510);for(const [f,[file]] of Object.entries(HMFriendCG))if(p[f].length>friendCG538[f].i||n.kingdom.events.includes(f))cgUnlock710(file);if(HMCore.episodes.some(e=>n.completed.includes(e.id)&&e.lines.some(l=>l[0]==='エクリプス')))cgUnlock710('cg-eclipse.webp');return cgRead710(s.eventCG710)}
-function cgCapture710(owner){for(const img of app.querySelectorAll('.hmCG259 img')){const file=img.getAttribute('src')?.match(/^assets\/(cg-[a-z-]+\.webp)$/)?.[1];if(!file||!Object.hasOwn(HMCG710,file))continue;const ready=()=>{if(owner===s&&app.contains(img)&&img.naturalWidth>0&&img.getClientRects().length&&cgUnlock710(file,owner)){const note=document.createElement('span');note.className='cgNotice710';note.setAttribute('role','status');note.textContent='♡ アルバムに のこしたよ！';img.parentElement.append(note)}};if(img.complete)ready();else img.addEventListener('load',ready,{once:true})}}
-function cgAlbum710(){const a=cgMigrate710();hmPage('おもいで アルバム',`<section class="cgAlbum710"><p>であった えを もういちど みよう！ <strong>${a.length} / ${Object.keys(HMCG710).length} まい</strong></p><div class="cgGrid710">${Object.entries(HMCG710).map(([file,[title,category]],i)=>a.includes(file)?`<button data-cg710="${file}" onclick="cgView710('${file}')" aria-label="${esc(title)}"><img src="assets/${file}" alt="${esc(title)}"><span>${esc(title)}</span></button>`:`<div class="cgLocked710" aria-label="まだ みていない え ${i+1}"><span aria-hidden="true">♡</span><small>まだ ひみつ</small></div>`).join('')}</div><button class="secondary" onclick="cgOldDiary710()">なかまとの おはなしを よむ</button><button onclick="hmPlay301()">あそぶへ もどる</button></section>`)}
+function cgUnlock710(file,owner=s){if(owner!==s||!Object.hasOwn(HMCG710,file))return false;const a=cgRead710(s.eventCG710);if(a.includes(file))return false;const had=Object.hasOwn(s,"eventCG710"),old=s.eventCG710;s.eventCG710=[...a,file];if(save()===false){if(had)s.eventCG710=old;else delete s.eventCG710;return false}return true}
+function cgMigrate710(){return cgRead710(s.eventCG710)} // preserve all recorded unlocks; no inference from completion alone.
+function cgCapture710(owner){for(const img of app.querySelectorAll('.hmCG259 img')){const file=img.getAttribute('src')?.match(/^assets\/(cg-[a-z0-9-]+\.webp)$/)?.[1];if(!file||!Object.hasOwn(HMCG710,file))continue;const ready=()=>{if(owner===s&&app.contains(img)&&img.naturalWidth>0&&img.getClientRects().length&&cgUnlock710(file,owner)){const note=document.createElement('span');note.className='cgNotice710';note.setAttribute('role','status');note.textContent='♡ アルバムに のこしたよ！';img.parentElement.append(note)}};if(img.complete)ready();else img.addEventListener('load',ready,{once:true})}}
+function cgAlbum710(){const a=cgMigrate710();hmPage('おもいで アルバム',`<section class="cgAlbum710"><p>であった えを もういちど みよう！ <strong>${a.length} / ${Object.keys(HMCG710).length} まい</strong></p><div class="cgGrid710">${Object.entries(HMCG710).map(([file,[title,category]],i)=>a.includes(file)?`<button data-cg710="${file}" onclick="cgView710('${file}')" aria-label="${esc(title)}"><img src="assets/${file}" alt="${esc(title)}"><span>${esc(title)}</span></button>`:`<div class="cgLocked710" aria-label="まだ みていない え ${i+1}"><span aria-hidden="true">♡</span><small>まだ ひみつ</small></div>`).join('')}</div><button class="secondary" onclick="cgOldDiary710()">なかまとの おはなしを よむ</button><button onclick="hmChapters()">ものがたりへ もどる</button></section>`)}
 function cgView710(file){const seen=cgMigrate710(),a=Object.keys(HMCG710).filter(k=>seen.includes(k));if(!a.includes(file))return;const [title,category]=HMCG710[file],i=a.indexOf(file);hmPage('おもいでの え',`<section class="cgView710"><img src="assets/${file}" alt="${esc(title)}"><h3>${esc(title)}</h3><p>${category} · ${i+1} / ${a.length}</p><div class="cgNav710"><button ${i===0?'disabled':''} onclick="cgView710('${a[i-1]||file}')">‹ まえ</button><button onclick="cgAlbum710()">アルバム</button><button ${i===a.length-1?'disabled':''} onclick="cgView710('${a[i+1]||file}')">つぎ ›</button></div></section>`)}
 const cgOldDiary710=hmDiary;
 hmDiary=cgAlbum710;

@@ -2,5 +2,5 @@ let teaMemory361=null;
 const start361=teaStart357;teaStart357=function(f){teaMemory361={owner:s,baked:false,saved:false,outfit:outfit240()};start361(f)};
 const bake361=bakeServe359;bakeServe359=function(){if(bakeValid359()&&bake359.recipe.done&&teaMemory361?.owner===s)teaMemory361.baked=true;bake361()};
 const render361=teaRender357;teaRender357=function(){render361();const r=teaRun357,m=teaMemory361;if(!r?.finished||m?.owner!==s)return;if(!m.saved){s.hmTeaMemory361=HMMemory361.add(s.hmTeaMemory361,{friend:r.friend,outfit:m.outfit,baked:m.baked});m.saved=true;save()}};
-function teaAlbum361(){const records=HMMemory361.read(s.hmTeaMemory361);hmPage('おちゃかいの おもいで',`<section class="journey330"><p>${records.length} / 20</p><div class="album319">${records.map(r=>`<article><div class="ballStage316"><img src="${sprites240[r.outfit]||sprites240[outfit240()]}" alt="リボン"></div><p>${teaName357(r.friend)}と おちゃかい</p><p>${r.baked?'🍰 てづくりケーキ':'🍪 おやつの じかん'}</p></article>`).join('')||'<p>おちゃかいを ひらくと おもいでが ふえるよ！</p>'}</div><button onclick="teaMenu357()">おちゃかいへ</button><button class="secondary" onclick="hmPersonalRoom()">おへやへ</button></section>`)}
+function teaAlbum361(){return hmDiary()}
 const menu361=teaMenu357;teaMenu357=function(){menu361();};
