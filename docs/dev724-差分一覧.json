@@ -1,0 +1,37 @@
+{
+  "base": "v723",
+  "target": "dev724",
+  "base_zip_sha256": "f3515065f8368f0e5fd616479f2a3ed81bc99dbb8d96ca13468aed7e39ad5d67",
+  "added": [
+    "assets/room-wide724.webp",
+    "docs/AI美術制作部/44_dev724実行台帳.csv",
+    "docs/AI美術制作部/参照原画/room-ui-concept720.png",
+    "docs/AI美術制作部/参照原画/room-wide723-source.png",
+    "docs/dev724-logs/bed-844x390.png",
+    "docs/dev724-logs/home-844x390.png",
+    "docs/dev724-logs/personal-844x390.png",
+    "docs/dev724-logs/rotate-390x740.png",
+    "docs/dev724-logs/view-844x390.png",
+    "docs/dev724-logs/wall-844x390.png",
+    "docs/dev724-品質検証報告.md",
+    "docs/dev724-長期残課題台帳.md",
+    "docs/dev724-開発引き継ぎ.md",
+    "engine/dev724.js",
+    "engine/ui724.css",
+    "tests/ui724.py",
+    "docs/dev724-差分一覧.json"
+  ],
+  "changed": [
+    "README.txt",
+    "docs/AI美術制作部/美術制作確定指示書.md",
+    "docs/最新素材管理台帳.csv",
+    "docs/最新素材管理台帳.json",
+    "docs/美術制作確定指示書.md",
+    "index.html",
+    "manifest.webmanifest",
+    "sw.js",
+    "tests/pwa458.test.cjs",
+    "docs/manifest.json"
+  ],
+  "removed": []
+}

@@ -1,0 +1,7 @@
+/* Facility welcome, persistent Mity guest, visual category navigation. */
+(()=>{
+ const el=(tag,cls,text)=>Object.assign(document.createElement(tag),{className:cls,textContent:text||''});
+ const school=gradeMenu45;gradeMenu45=function(...a){school(...a);const hero=app.querySelector('.academyHero291');if(!hero)return;const note=el('div','welcome735','先生：きょうは どんな まほうを れんしゅうする？');hero.append(note)};
+ const shop=hmShop;hmShop=function(...a){shop(...a);const grid=app.querySelector('.shopButtons734');if(!grid)return;const icons=['accessory-star.webp','furniture-bedrose.webp','dress644-1.webp','ch-ribbon-magic.webp'];[...grid.children].forEach((b,i)=>{const img=el('img','shopIcon735');img.src='assets/'+icons[i];img.alt='';b.prepend(img)});grid.before(el('p','shopWelcome735','店員さん：いらっしゃい！ なにを さがしているの？'))};
+ const room=hmPersonalRoom;hmPersonalRoom=function(...a){room(...a);const stage=app.querySelector('.roomScene715 .roomFree499'),old=app.querySelector('.inviteList734 button');if(!stage||!old)return;const refresh=()=>{stage.querySelector('.mityGuest734')?.remove();if(s.roomMity735===true){const i=el('img','mityGuest734');i.src='assets/mity-normal.webp';i.alt='ミティ';stage.append(i)}old.textContent=s.roomMity735===true?'ミティを おくる':'ミティを よぶ';old.setAttribute('aria-pressed',String(s.roomMity735===true))};old.onclick=()=>{s.roomMity735=s.roomMity735!==true;save();refresh()};refresh()};
+})();

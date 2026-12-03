@@ -1,0 +1,8 @@
+{
+  "base_assets_preserved": 367,
+  "base_assets_total": 367,
+  "dev736_manifest_hash_match": 158,
+  "dev736_restored_files": 3247,
+  "expected_final_files": 3290,
+  "verification_method": "base hash map overlaid with actual delta zip member hashes, compared against working tree"
+}

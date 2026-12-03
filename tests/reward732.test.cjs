@@ -1,0 +1,2 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),r=require('../engine/dev732.js'),g=require('../engine/dev731.js');
+test('magic never lowers same-mode battle jewel totals, no overkill or wrong-answer payout',()=>{for(const hard of [false,true])for(const pet of [0,1])for(const xp of [0,200,500]){let hp=6,total=0,p=pet,base=hard?3:1;while(hp){const next=Math.max(0,hp-g.power(hard,xp)-p);total+=r.jewels(hp,next,base,p);hp=next;p=0}a.equal(total,10*Math.ceil((6-pet)/base));}a.equal(r.jewels(1,0,1),10);a.equal(r.jewels(6,6,1),0);});
