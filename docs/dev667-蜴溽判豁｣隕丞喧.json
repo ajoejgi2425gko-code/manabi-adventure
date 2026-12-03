@@ -1,0 +1,275 @@
+[
+  {
+    "source": "きらめくハートの魔法少女.webp",
+    "source_sha256": "1561383da2ec290a7d6f66726d972dd79a0f3fde22f46784e29db171cb101db8",
+    "source_bbox": [
+      0,
+      0,
+      1012,
+      1536
+    ],
+    "scale": 0.9225260416666666,
+    "offset": [
+      45,
+      40
+    ],
+    "output": "docs/dev667-candidates/01.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        45,
+        40,
+        979,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "星飾りの金髪アイドル少女.webp",
+    "source_sha256": "767ee79f3c2db94e8ad4857c73602b6c11256bc060bf9bc32291ef6851888644",
+    "source_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "scale": 0.921875,
+    "offset": [
+      40,
+      41
+    ],
+    "output": "docs/dev667-candidates/02.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        40,
+        41,
+        984,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "月と星の紫魔法少女.webp",
+    "source_sha256": "d52a0c38826b8e359fe42bfb00b654453d2f029356b2018ef38680cb334f38e5",
+    "source_bbox": [
+      0,
+      0,
+      988,
+      1536
+    ],
+    "scale": 0.9225260416666666,
+    "offset": [
+      56,
+      40
+    ],
+    "output": "docs/dev667-candidates/03.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        56,
+        40,
+        967,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "氷青のハートジュエル少女.webp",
+    "source_sha256": "87e9816c4431c9b3d0a0ce433f7609a4e65b4350f69420279d758919c1635a8e",
+    "source_bbox": [
+      0,
+      0,
+      1018,
+      1536
+    ],
+    "scale": 0.9225260416666666,
+    "offset": [
+      42,
+      40
+    ],
+    "output": "docs/dev667-candidates/04.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        42,
+        40,
+        981,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "花とリボンの緑髪魔法少女.webp",
+    "source_sha256": "504a4999908b7dacb2868f48302ab9e575e382f9958a4c7118dd453ee9928c61",
+    "source_bbox": [
+      0,
+      0,
+      1000,
+      1536
+    ],
+    "scale": 0.9225260416666666,
+    "offset": [
+      50,
+      40
+    ],
+    "output": "docs/dev667-candidates/05.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        50,
+        40,
+        973,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "赤いハートの魔法少女アイドル.webp",
+    "source_sha256": "460337706dc3c7b9ee4e867d0c05c7c201385d4a62413e1703c50ea908710678",
+    "source_bbox": [
+      0,
+      8,
+      1010,
+      1536
+    ],
+    "scale": 0.9273560209424084,
+    "offset": [
+      43,
+      40
+    ],
+    "output": "docs/dev667-candidates/06.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        43,
+        40,
+        980,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  },
+  {
+    "source": "青いハートのフリルドレス少女.webp",
+    "source_sha256": "e5f74c95ab40108105105e47bffa6a552dab10b7a28d578ce4a04f859ee1f32e",
+    "source_bbox": [
+      0,
+      0,
+      1010,
+      1536
+    ],
+    "scale": 0.9225260416666666,
+    "offset": [
+      46,
+      40
+    ],
+    "output": "docs/dev667-candidates/07.png",
+    "inspection": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bbox": [
+        46,
+        40,
+        978,
+        1457
+      ],
+      "errors": [],
+      "geometry_pass": true,
+      "adopted": false,
+      "manual_required": [
+        "face and body landmarks",
+        "pose",
+        "identity",
+        "halo",
+        "sole",
+        "layer compatibility"
+      ]
+    }
+  }
+]

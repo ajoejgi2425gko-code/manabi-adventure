@@ -1,0 +1,80 @@
+[
+  {
+    "character": "ribbon",
+    "path": "docs/AI美術制作部/参照原画/ribbon-straight-candidate.png",
+    "bbox": [
+      204,
+      40,
+      779,
+      1435
+    ],
+    "foot_y_exclusive": 1435,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  },
+  {
+    "character": "stella",
+    "path": "docs/AI美術制作部/参照原画/stella675-2.png",
+    "bbox": [
+      112,
+      44,
+      937,
+      1451
+    ],
+    "foot_y_exclusive": 1451,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  },
+  {
+    "character": "luna",
+    "path": "docs/AI美術制作部/参照原画/luna676.png",
+    "bbox": [
+      115,
+      44,
+      916,
+      1425
+    ],
+    "foot_y_exclusive": 1425,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  },
+  {
+    "character": "aqua",
+    "path": "docs/AI美術制作部/参照原画/aqua677.png",
+    "bbox": [
+      113,
+      46,
+      915,
+      1435
+    ],
+    "foot_y_exclusive": 1435,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  },
+  {
+    "character": "flora",
+    "path": "docs/AI美術制作部/参照原画/flora677.png",
+    "bbox": [
+      95,
+      49,
+      959,
+      1446
+    ],
+    "foot_y_exclusive": 1446,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  },
+  {
+    "character": "flare",
+    "path": "docs/AI美術制作部/参照原画/flare678.png",
+    "bbox": [
+      54,
+      40,
+      970,
+      1456
+    ],
+    "foot_y_exclusive": 1456,
+    "anatomical_anchors": "未確定",
+    "composition": "未承認"
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "file": "file_000000000b688211a42bc078a665a407.png",
+    "sha256": "484d6d6da8c51f061f2165e28657f7e17d31cf03f3a7ae14d0ae7e08960dee4f",
+    "label": "夜の城背景",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000001714821193f8664dda894bcb.png",
+    "sha256": "099587dffb620919f2d1016c5f94eb37fd0b7c622739da2afa066858bf3e3201",
+    "label": "リボン・ルーナCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000002ff48209bb3da5c26227330c(2).png",
+    "sha256": "2b9097aaac76d9238936ab2464845a7182fb77edb00fdd78af258d5e00ea5c65",
+    "label": "魔法演出候補",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000003d5082119b0d73967c19fac9(3).png",
+    "sha256": "1e323c2ded1cfc4ae920c9e9e2eb598c871f798af58dc6d54aeec09e72f39e4a",
+    "label": "アクア友情CG",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_0000000046e482098b827380c0ebeab3(1).png",
+    "sha256": "85599f4ceb3cffb07de9a8b1d2e0a5ee3a69eb8118c499d7edcc783856d29d4d",
+    "label": "全身立ち絵候補",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000005cec8209ad6fed4ac9b63db7.png",
+    "sha256": "c617b2b9e557101bbd476e612a57543face3ad85ffa593c09e983268eb07627c",
+    "label": "リボン・アクア・ルーナCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000006b2482119e71d255b1de43d6.png",
+    "sha256": "8f7f1e4e0afcfce357d0f2ee42cf84ebffeada000b0b2542cde8744ae5bbe5af",
+    "label": "夢の扉後",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_0000000077f082099b110071ee63272d.png",
+    "sha256": "0640cf201b9b50d86dfce6d744d9927be86c2951b02a758c8e2876fc66c00602",
+    "label": "泉後",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_0000000078dc8211b7050d2895c858f8.png",
+    "sha256": "7967fd27709bb3c8319579c765930056510e43e9be91cdcb6c3ccce71ebb427e",
+    "label": "リボン・ルーナCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_0000000089308209bc6511e98dd3d831.png",
+    "sha256": "5bc971f7e7a30df538b611e2fcc483920fe8311453efd38b358c0b53f8de3355",
+    "label": "リボン・アクア・フレアCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_000000008fcc821194199521287e5be7(3).png",
+    "sha256": "102f82f6e75052519681caacc3098bd27ddfd2562921314b7be880050a75f0f0",
+    "label": "フレア友情CG",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000b9d482099e5fb53a6153208f.png",
+    "sha256": "0fd4b78e785d6b506f2fe1e1ab871c8b3a5965a6d69f3c1b6ee2e1f8de807b9c",
+    "label": "リボン・フレアCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_00000000d19c82118330a6e2d757ce91(1).png",
+    "sha256": "36b69e6653cfd6d0c4213410319728265476424a12cab9a24ef160dddce326b7",
+    "label": "魔法演出候補",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_00000000d2808209aab76742d16a5a50(3).png",
+    "sha256": "378986afff41c2e1eea555180d215e76df3fefdc5d818b6da8de5fcbf7bf4fc8",
+    "label": "フローラ友情CG",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000def0820698c5f8ff5df221e4.png",
+    "sha256": "c3eaff441dd9533cc9c5eb23272be9c02f4118e994fb38ba360cbc72652baa00",
+    "label": "集合CG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_00000000e43c8209b8ddedd21c3e9192.png",
+    "sha256": "830651d9dbfeb87b5e382a3bc5cef6d2dc406358901a66dc82e66c713d9d7608",
+    "label": "夢の扉前",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000e6ec8211aef039b8d642c383.png",
+    "sha256": "3e68129308b9c3763a1722a152d4faa33a8a6995b0862d81de9a4b680228cd02",
+    "label": "星の海前",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000f14082118559c61c28253b0f(3).png",
+    "sha256": "aafe83f99cc7e5e0b7a5c5fc44e3372ef62ff3a473f56dde35c3740ab2197cb8",
+    "label": "泉前",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000f480821189b830d0c0c8508f.png",
+    "sha256": "91ff174316586e953fa05e811766b02eda9f82c28e089c40c22825f1af917573",
+    "label": "リボン・アクアCG",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  },
+  {
+    "file": "file_00000000f7b08209947115bb7c295baa.png",
+    "sha256": "2a403b223eb971377ee75480931a2795512dc77b6a5ac1ce533d8e5685b2b26d",
+    "label": "星の海後",
+    "status": "既存または今回の背景・友情CG対応候補"
+  },
+  {
+    "file": "file_00000000fdc08211909eaf5c8755cb0a(2).png",
+    "sha256": "e51fb2b3c502b964ad9f33280fa9ed3721c8081f7bd164d4e4d89af277a6b88b",
+    "label": "ポーズシート",
+    "status": "原画受領・用途照合保留・再生成禁止"
+  }
+]

@@ -1,0 +1,17 @@
+#app .home728 .homeNav728{position:absolute;z-index:7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;inset:auto 8px 8px;padding:0;background:none}
+#app .home728 .homeNav728 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;margin:0!important;padding:3px!important;border:2px solid #eac079!important;border-radius:17px!important;background:linear-gradient(#fff9f2f5,#f5c1dff5)!important;color:#663054!important;box-shadow:0 3px 5px #54284d88,inset 0 0 0 1px #fff9da;font-size:13px!important;font-weight:800;line-height:1.2}
+.homeNav728 img{width:38px;height:34px;object-fit:contain;border-radius:8px}.homeNav728 span{white-space:nowrap}
+#app .home728 .homeExtra728{position:absolute;right:8px;top:55px;z-index:12;background:none;border:0;padding:0;margin:0;width:auto;max-width:85%}
+.homeExtra728 summary{list-style:none;cursor:pointer;background:#fff6ed;color:#74375d;border:1px solid #deb36b;border-radius:14px;padding:9px;font-weight:bold;min-height:36px;box-sizing:border-box;text-align:center}.homeExtra728 summary::-webkit-details-marker{display:none}
+.homeExtra728[open] .homeExtraBody728{background:#fff7f2;border:2px solid #e4bc77;border-radius:12px;padding:7px;max-height:65svh;overflow:auto;display:grid;gap:4px;width:min(280px,76vw);box-shadow:0 5px 20px #43213c77}.homeExtraBody728 button{min-height:42px!important;margin:0!important;font-size:13px!important}.homeExtraBody728 .journey330,.homeExtraBody728 .intro370{color:#50334f!important}
+@media (orientation:landscape) and (min-width:560px){
+#app .home728 .homeNav728{inset:auto 8px 6px;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#app .home728 .homeNav728 button{min-height:58px;max-height:74px;font-size:14px!important}
+#app .home728 .homeNav728 [data-home728=school]{position:absolute;right:4px;bottom:83px;width:clamp(110px,20vw,190px);min-height:76px;max-height:none;background:linear-gradient(150deg,#fff3cb,#f5a3d2,#dc6cae)!important;font-size:17px!important;grid-column:auto;}
+#app .home728 .homeNav728{grid-template-columns:repeat(5,minmax(0,1fr));left:12%;right:12%}
+#app .home728 .homeNav728 [data-home728=school] img{width:55px;height:42px}
+#app .home728 .stage231 .portrait230{inset:4% auto auto 15%!important;width:65%!important;height:114%!important}
+#app .home728 .greeting290{bottom:84px!important;max-width:24%!important}
+#app .home728 .journey232{right:80px!important;top:5px!important}
+#app .home728 .homeExtra728{top:56px;right:8px}
+}

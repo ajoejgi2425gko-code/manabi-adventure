@@ -1,0 +1,191 @@
+[
+  {
+    "key": "ppp",
+    "path": "assets/room-shape704-ppp.webp",
+    "sha256": "d5cd27afe3f35ca8059e34d0cdb028a5c376a2db62c472498c636d848e0647dd",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "ppb",
+    "path": "assets/room-shape704-ppb.webp",
+    "sha256": "25da2bc73763820d87c31ba2e6624001dd4520247db68516b2497f4f951da67c",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "ppl",
+    "path": "assets/room-shape704-ppl.webp",
+    "sha256": "e0ee23f965aef093e6576bd8854a1156576b6ce33058d053ca0ada34f338fc78",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "pbp",
+    "path": "assets/room-shape704-pbp.webp",
+    "sha256": "4ae5f3682911ccdc1538e00e51451f521d94bdd4a264ce73d7bedaed68361e66",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "pbb",
+    "path": "assets/room-shape703-p.webp",
+    "sha256": "01fdf598fea944691efc86f6ac85d3081bd3a465689c0bb04e640c720e73f69c",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "pbl",
+    "path": "assets/room-shape704-pbl.webp",
+    "sha256": "554ae29efc13583c983e70b061aa0275409e9f2a0d320ae0a44a2f180308b8b0",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "plp",
+    "path": "assets/room-shape704-plp.webp",
+    "sha256": "b0d5add3817a9bc7a408962843a3cd4e1b7addbcef6680814d41afe8e5f4369d",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "plb",
+    "path": "assets/room-shape704-plb.webp",
+    "sha256": "2ca08e6b9519bad870473a054a06110e4b315405ee0c16f16522dd5394466c15",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "pll",
+    "path": "assets/room-shape704-pll.webp",
+    "sha256": "03e3a1c26833bb64b1307737f6a6259296197854b6076f8f6d71276d0c8a7113",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bpp",
+    "path": "assets/room-shape704-bpp.webp",
+    "sha256": "1eb6e6e69efecc09c1b6885f356f2fb34c4434ebc8416708b412769f2ea72975",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bpb",
+    "path": "assets/room-shape704-bpb.webp",
+    "sha256": "584029caa8dfb98697de1db3a42915f0fb10b498e700c507b700f44fa8973440",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bpl",
+    "path": "assets/room-shape704-bpl.webp",
+    "sha256": "7c636f314c196f8ef5d8a9ad152a8ab34a9c4c83f4414384095e107f513aba4a",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bbp",
+    "path": "assets/room-shape704-bbp.webp",
+    "sha256": "6e60b1c73ba048d0cb7cf1bc5fdf81bf148418742728c0d36960c583a941d8bf",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bbb",
+    "path": "assets/room-shape703-b.webp",
+    "sha256": "1c5a3267090ca62d9ebd1b5c46cdef952276f0aae0d5dd9f6c1ca4d42b73d4d9",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bbl",
+    "path": "assets/room-shape704-bbl.webp",
+    "sha256": "b96f5443440caca608a1c2bfd1e8d693cdf404de7273465af2bc8326ed0b517e",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "blp",
+    "path": "assets/room-shape704-blp.webp",
+    "sha256": "abe3bb5aa96cf3625fc2830666c2358469ff9e5ab862275d566b48275ad16989",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "blb",
+    "path": "assets/room-shape704-blb.webp",
+    "sha256": "b34504f6354d0b57bc7d06c07df72279356e2933ca8cab913063e5788317d096",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "bll",
+    "path": "assets/room-shape704-bll.webp",
+    "sha256": "242762bb602142561c45d9a94c96aa93545898af3d3e7cf32f2a96048f3e004f",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lpp",
+    "path": "assets/room-shape704-lpp.webp",
+    "sha256": "9e6a0f72177909742559cb14da3f30b2063d49e1ece895fc885c81aa3b743203",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lpb",
+    "path": "assets/room-shape704-lpb.webp",
+    "sha256": "0bf6fb7420d4e0c7165e9f39c15aeed0fc5718302c1e72fc3a151445a2f6a4ea",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lpl",
+    "path": "assets/room-shape704-lpl.webp",
+    "sha256": "cdab5fd5eae7ced5e7343cd536c3b98e4199b6679d96449b1fe13a4d497a8830",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lbp",
+    "path": "assets/room-shape704-lbp.webp",
+    "sha256": "f4d55b5a2c15bc83b0028967dc87810771fdecc9bcbd72136b690c7b99697dc1",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lbb",
+    "path": "assets/room-shape704-lbb.webp",
+    "sha256": "c57b3d1ac39cdcd83f17bd402f04804e2b1007a3780d18ccd8079cfbacc15223",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lbl",
+    "path": "assets/room-shape704-lbl.webp",
+    "sha256": "8f297bdbd6302bd9a37725eedb3267cd42b1932fc5619b83cb7431021317d6ac",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "llp",
+    "path": "assets/room-shape704-llp.webp",
+    "sha256": "c44764f15214678b3bccc3215a4256719894ca196d9c0186ef107f04bbf215ea",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "llb",
+    "path": "assets/room-shape704-llb.webp",
+    "sha256": "1a8793a01f1e95fb320112b4dfecb639947169c6cd971278337fba3f349e57e3",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "key": "lll",
+    "path": "assets/room-shape704-lll.webp",
+    "sha256": "8c9186ae09b3638ca00e2212767818870a066ecf5b7fc4a4672a939e15ec679e",
+    "width": 1024,
+    "height": 1536
+  }
+]

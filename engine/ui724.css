@@ -1,0 +1,43 @@
+/* Landscape launch prompt (dismissible; no forced rotation of the DOM). */
+.turn724[hidden]{display:none!important}.turn724{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#35243be8;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:auto}.turnCard724{width:min(100%,360px);box-sizing:border-box;border:2px solid #e7bd75;border-radius:24px;padding:18px;background:linear-gradient(#fff9ec,#f9d9e8);color:#713c66;text-align:center;box-shadow:0 0 0 3px #fff2d0;display:grid;gap:10px}.turnCard724 h2,.turnCard724 p{margin:0;color:#713c66}.turnCard724 h2{font-size:24px}.turnCard724 p{font-size:15px;line-height:1.5}.turnIcon724{font-size:52px;color:#be4d87;line-height:1}.turnCard724 button{min-height:48px;margin:0!important;padding:8px!important}.turnCard724 [data-skip724]{background:#fff9f4!important;color:#713c66!important}.turnNote724:empty{display:none}.fullscreen724{position:absolute!important;z-index:30;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:36px!important;min-width:38px!important;width:38px!important;padding:0!important;font-size:22px!important;background:#fff5e6!important;color:#793a6a!important;border:1px solid #d9b370!important;border-radius:12px!important}.roomCompatibility724{font-size:11px;color:#74375e;background:#fff6df;padding:4px;border-radius:6px}.roomLayout724{display:none!important}
+@media (orientation:landscape) and (min-width:560px){
+ #app .roomLayout724{display:block!important;min-height:30px!important;font-size:11px!important;padding:3px 6px!important}
+ #app .panorama724 .sceneView715>.panoramaStage724{background:url('../assets/room-wide724.webp') center/100% 100% no-repeat!important;width:min(100cqw,177.683cqh)!important;height:min(56.2799cqw,100cqh)!important;aspect-ratio:1672/941!important;flex:none!important}
+ .panoramaStage724 .roomPiece499{width:var(--widePiece724)!important}
+ .panoramaStage724>.roomRibbon720{width:12.4%!important;left:65%;top:58%}
+ .panoramaStage724>.roomPortrait529{max-width:16%!important}
+ #app .room720.panorama724 .sceneBody715{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:2px!important;padding:3px!important}
+ #app .room720.panorama724 .sceneView715{grid-column:1;grid-row:1;align-self:stretch!important}
+ #app .room720.panorama724 .sceneControls715{grid-column:1;grid-row:2;align-self:end!important}
+ #app .room720.panorama724 .roomTools720,#app .room720.panorama724 .roomInfo720{position:absolute;top:5px;bottom:auto;grid-area:auto;width:min(17%,125px);margin:0;max-height:100%;display:flex;flex-direction:column;gap:3px}
+ #app .room720.panorama724 .roomTools720{left:5px;right:auto;pointer-events:none}#app .room720.panorama724 .roomTools720 button{pointer-events:auto;min-height:32px!important}
+ #app .room720.panorama724 .roomInfo720{right:5px;left:auto;overflow:auto}.room720.panorama724 .roomHint499{font-size:12px!important}
+ #app .room720.panorama724 .roomTabs720 button{min-height:36px!important;min-width:48px!important;font-size:10px!important}
+ #app .room720.panorama724 .roomItems720 button{min-height:66px!important;flex-basis:69px}#app .room720.panorama724 .roomItems720 button img{height:38px!important;max-height:38px!important}
+ #app .room720.panorama724 .roomActions720{display:grid;grid-template-columns:1fr 1fr;flex-basis:132px;align-items:stretch}#app .room720.panorama724 .roomActions720 button{min-height:31px!important;white-space:nowrap}
+ #app .room720.panorama724.roomViewOnly720 .sceneBody715{grid-template-rows:minmax(0,1fr)!important}#app .room720.panorama724.roomViewOnly720 .roomTools720,#app .room720.panorama724.roomViewOnly720 .roomInfo720{display:none!important}
+ #app .roomScene715.panorama724 .sceneBody715{grid-template-columns:minmax(0,1fr) minmax(130px,24%)!important;grid-template-rows:minmax(0,1fr)!important}
+}
+@media (orientation:landscape) and (min-width:560px){
+ #app .room720.panorama724 .roomTabs720{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));overflow:visible!important;gap:2px}
+ #app .room720.panorama724 .roomTabs720 button{min-width:0!important;min-height:35px!important;gap:1px;padding:1px!important}
+ #app .room720.panorama724 .roomIcon721{height:18px;width:25px}
+ #app .room720.panorama724 .roomItems720 button{min-height:63px!important;height:63px!important}
+ #app .room720.panorama724 .roomActions720{grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;flex-basis:150px}
+ #app .room720.panorama724 .roomActions720 .roomDone498{grid-column:auto;order:3}
+ #app .room720.panorama724 .roomActions720 button{min-height:32px!important}
+ #app .room720.panorama724 .roomShelf720{height:68px;min-height:68px}
+ #app .room720.panorama724 .roomArrow720{min-height:48px!important}
+ #app .room720.panorama724 .roomTray720{padding:3px;gap:2px}
+}
+/* Keep the existing settings button and stone counter unobstructed. */
+@media (orientation:landscape){.fullscreen724{right:max(174px,calc(env(safe-area-inset-right) + 168px));top:max(8px,env(safe-area-inset-top))}}
+@media (orientation:portrait){.fullscreen724{right:max(112px,calc(env(safe-area-inset-right) + 106px));top:max(78px,calc(env(safe-area-inset-top) + 72px))}}
+
+/* dev725: preserve the native panorama, window, trim and floor boundaries. */
+@media (orientation:landscape) and (min-width:560px){
+ .panoramaStage724::before{display:none!important}
+ .panoramaStage724 .finishWall643,.panoramaStage724 .finishFloor643{display:none!important}
+ .panoramaStage724[data-wide-wall725^="wallpattern"] .finishWall643{display:block!important;clip-path:none!important;mask-image:url('../assets/room-wide-wall-mask725.svg')!important;mask-size:100% 100%!important;mask-repeat:no-repeat!important;background-size:19% auto!important;opacity:1!important}
+ .panoramaStage724[data-wide-floor725^="floorpattern"] .finishFloor643{display:block!important;clip-path:polygon(0 70.5%,27.5% 59.4%,89.6% 59.4%,100% 66.5%,100% 100%,0 100%)!important;background-size:22% 25%!important;opacity:1!important}
+}

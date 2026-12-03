@@ -1,0 +1,7 @@
+PASS care 4 activities, cancel, one increment
+PASS magic school 5/5
+Traceback (most recent call last):
+  File "/mnt/data/work730/game/tests/ui727-core.py", line 30, in <module>
+    page.locator('.combatCast708').click();assert page.evaluate('hmAdventureRun.simple338.hp')<hp;assert page.locator('.spellBurst722').count();snap('hit');print('PASS spell display and attack',flush=True);assert not errs,errs;b.close()
+                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError

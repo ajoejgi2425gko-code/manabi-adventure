@@ -1,0 +1,248 @@
+[
+  {
+    "character": "ribbon",
+    "path": "docs/AI美術制作部/参照原画/ribbon-straight-candidate.png",
+    "sha256": "87b4f4abb2b674efcd258db115a700d373c5f97628a9bdd65664e9d65f84b413",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      205,
+      42,
+      778,
+      1435
+    ],
+    "foot_alignment_translation_y": 21,
+    "visible_points": {
+      "screen_left_pupil": [
+        442,
+        345
+      ],
+      "screen_right_pupil": [
+        544,
+        343
+      ],
+      "mouth_center": [
+        496,
+        398
+      ],
+      "chin": [
+        496,
+        435
+      ],
+      "clothing_collar_center": [
+        498,
+        490
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": -1.1,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  },
+  {
+    "character": "stella",
+    "path": "docs/AI美術制作部/参照原画/stella675-2.png",
+    "sha256": "600489dfbeeb5e8e60bab30a446a189489e48128a20022098a330b9e449a185b",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      113,
+      45,
+      936,
+      1450
+    ],
+    "foot_alignment_translation_y": 6,
+    "visible_points": {
+      "screen_left_pupil": [
+        479,
+        348
+      ],
+      "screen_right_pupil": [
+        593,
+        324
+      ],
+      "mouth_center": [
+        547,
+        398
+      ],
+      "chin": [
+        550,
+        438
+      ],
+      "clothing_collar_center": [
+        566,
+        510
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": -11.9,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  },
+  {
+    "character": "luna",
+    "path": "docs/AI美術制作部/参照原画/luna676.png",
+    "sha256": "cc8c4d877b9424eb007a3282fc318238ab57716b08ea20450b4fca8267452ce5",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      115,
+      45,
+      916,
+      1424
+    ],
+    "foot_alignment_translation_y": 32,
+    "visible_points": {
+      "screen_left_pupil": [
+        472,
+        330
+      ],
+      "screen_right_pupil": [
+        578,
+        329
+      ],
+      "mouth_center": [
+        527,
+        386
+      ],
+      "chin": [
+        527,
+        426
+      ],
+      "clothing_collar_center": [
+        527,
+        485
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": -0.5,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  },
+  {
+    "character": "aqua",
+    "path": "docs/AI美術制作部/参照原画/aqua677.png",
+    "sha256": "f4ad365e6c1959bcbc14db01700d335f9cd2ab84ccdf77e34e0141f2397339af",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      114,
+      47,
+      914,
+      1434
+    ],
+    "foot_alignment_translation_y": 22,
+    "visible_points": {
+      "screen_left_pupil": [
+        488,
+        375
+      ],
+      "screen_right_pupil": [
+        598,
+        380
+      ],
+      "mouth_center": [
+        542,
+        435
+      ],
+      "chin": [
+        544,
+        480
+      ],
+      "clothing_collar_center": [
+        549,
+        550
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": 2.6,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  },
+  {
+    "character": "flora",
+    "path": "docs/AI美術制作部/参照原画/flora677.png",
+    "sha256": "f7766511e2b5b4b2fc8313878b415b3edee328547ad527dceb73b70675a3406f",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      96,
+      49,
+      958,
+      1446
+    ],
+    "foot_alignment_translation_y": 10,
+    "visible_points": {
+      "screen_left_pupil": [
+        511,
+        351
+      ],
+      "screen_right_pupil": [
+        607,
+        350
+      ],
+      "mouth_center": [
+        560,
+        405
+      ],
+      "chin": [
+        559,
+        444
+      ],
+      "clothing_collar_center": [
+        563,
+        514
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": -0.6,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  },
+  {
+    "character": "flare",
+    "path": "docs/AI美術制作部/参照原画/flare678.png",
+    "sha256": "40b9a8c32eeb1bca080cf85e63d0cc940302b389e4fbb1a87de6f2aee94f7ce5",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "alpha128_bbox": [
+      55,
+      41,
+      969,
+      1455
+    ],
+    "foot_alignment_translation_y": 1,
+    "visible_points": {
+      "screen_left_pupil": [
+        482,
+        348
+      ],
+      "screen_right_pupil": [
+        571,
+        348
+      ],
+      "mouth_center": [
+        529,
+        401
+      ],
+      "chin": [
+        530,
+        446
+      ],
+      "clothing_collar_center": [
+        533,
+        515
+      ]
+    },
+    "estimated_error_px": 10,
+    "eye_line_angle_deg": 0.0,
+    "composition": "未承認：目視概算、襟は衣装位置であり人体関節ではない。肩・腰・髪の重なり・専用ベース未確認"
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "runtime_id": "furn662-1",
+    "name": "丸いサイドテーブル",
+    "correspondence_candidate": "SHEET-FURN-647/01",
+    "external_identity_verified": false,
+    "sha256": "978f5479196a6cbe0614cf9ec35e5aa4cb232bda57900d32f81cdbcd182de784",
+    "bbox": [
+      12,
+      12,
+      345,
+      385
+    ],
+    "size": [
+      357,
+      397
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-2",
+    "name": "天蓋ベッド",
+    "correspondence_candidate": "SHEET-FURN-647/02",
+    "external_identity_verified": false,
+    "sha256": "eaf24a3d95f3d251962b0b1f2bcfcfa49bff8981c26a9e2e82c42c10c7ba3a92",
+    "bbox": [
+      12,
+      12,
+      450,
+      486
+    ],
+    "size": [
+      462,
+      498
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-3",
+    "name": "窓辺ベンチ",
+    "correspondence_candidate": "SHEET-FURN-647/03",
+    "external_identity_verified": false,
+    "sha256": "e6d0b251122fca032a54e8e7f8b8949968b1f78f7766a5ca9f3470add360c19b",
+    "bbox": [
+      12,
+      12,
+      398,
+      465
+    ],
+    "size": [
+      410,
+      477
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-4",
+    "name": "ぬいぐるみ棚",
+    "correspondence_candidate": "SHEET-FURN-647/04",
+    "external_identity_verified": false,
+    "sha256": "1cd628576de755bd8d6bd7071c45d8a4681a08b45096aa33d28dd41e427f4d9b",
+    "bbox": [
+      12,
+      12,
+      350,
+      468
+    ],
+    "size": [
+      362,
+      480
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-5",
+    "name": "花瓶台",
+    "correspondence_candidate": "SHEET-FURN-647/05",
+    "external_identity_verified": false,
+    "sha256": "54a1238dd40c954333eddab007b6ecca7a5c313563cbb0f69bf082fd2711612d",
+    "bbox": [
+      12,
+      12,
+      257,
+      468
+    ],
+    "size": [
+      269,
+      480
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-6",
+    "name": "宝石時計",
+    "correspondence_candidate": "SHEET-FURN-647/06",
+    "external_identity_verified": false,
+    "sha256": "726df7989b9143de387f6858f6d3df875ce657922697d6f5fb459908c1d6ee15",
+    "bbox": [
+      12,
+      12,
+      223,
+      492
+    ],
+    "size": [
+      235,
+      504
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-7",
+    "name": "ピアノ",
+    "correspondence_candidate": "SHEET-FURN-647/07",
+    "external_identity_verified": false,
+    "sha256": "3eb06c072bdf9dfc8ad8e1db4ebacfb1a8fd1a53a1ac47cf2d62638499337591",
+    "bbox": [
+      12,
+      12,
+      466,
+      501
+    ],
+    "size": [
+      478,
+      513
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "furn662-8",
+    "name": "ティーワゴン",
+    "correspondence_candidate": "SHEET-FURN-647/08",
+    "external_identity_verified": false,
+    "sha256": "a3ea5b3e18461babf7e1d37114c40781220441f3cccea29be6795bf8fda2c73b",
+    "bbox": [
+      12,
+      12,
+      428,
+      433
+    ],
+    "size": [
+      440,
+      445
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-1",
+    "name": "散歩服",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/01",
+    "external_identity_verified": false,
+    "sha256": "10f04f446deedd229c09fd2f4c1225f76dd850589c16b03650815e10ab296007",
+    "bbox": [
+      12,
+      12,
+      332,
+      509
+    ],
+    "size": [
+      344,
+      521
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-2",
+    "name": "パジャマ",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/02",
+    "external_identity_verified": false,
+    "sha256": "8a753fd139b123d054ea4b7d6f2c71881252c7fe8d13904dd0c985ece2159aec",
+    "bbox": [
+      12,
+      12,
+      332,
+      502
+    ],
+    "size": [
+      344,
+      514
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-3",
+    "name": "姫ドレス",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/03",
+    "external_identity_verified": false,
+    "sha256": "d90851733de728304a331882de284ddd2dd9614fbe8c9deca0279d94997e9d30",
+    "bbox": [
+      12,
+      12,
+      475,
+      494
+    ],
+    "size": [
+      487,
+      506
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-4",
+    "name": "冬服",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/04",
+    "external_identity_verified": false,
+    "sha256": "0cb93ec60c31d10b553e7f7513563cae4d90403d3ceb9e64f43559c3ece5d716",
+    "bbox": [
+      12,
+      12,
+      332,
+      524
+    ],
+    "size": [
+      344,
+      536
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-5",
+    "name": "夏服",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/05",
+    "external_identity_verified": false,
+    "sha256": "65bb7d92430fa04d1f08d41313796ad0de36d1c72d7daef2261caf876089b1b2",
+    "bbox": [
+      12,
+      12,
+      337,
+      527
+    ],
+    "size": [
+      349,
+      539
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  },
+  {
+    "runtime_id": "flora663-6",
+    "name": "お茶会服",
+    "correspondence_candidate": "SHEET-DRESS-FLORA-647/06",
+    "external_identity_verified": false,
+    "sha256": "ecb8b9ad5a1b70e2cec1cda2042d86f1e149df9c72a643e6c77ec3b7ab9f5daf",
+    "bbox": [
+      12,
+      12,
+      357,
+      533
+    ],
+    "size": [
+      369,
+      545
+    ],
+    "decision": "現行個別画像と用途の目視照合で採用・再生成禁止。外部納品ID由来は未照合"
+  }
+]

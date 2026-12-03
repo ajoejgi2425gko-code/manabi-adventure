@@ -1,0 +1,3 @@
+/* Standing reaction portraits must touch the floor rather than the chair seat.
+   Limit the adjustment to newly delivered full-body reaction art; seated originals stay intact. */
+.teaStage622.seating688>img:nth-child(2):is([src^="assets/art729-"],[src^="assets/art730-"]):not(.seat688){bottom:1.5%;right:0.5%;height:73%;width:30%;object-position:center bottom}

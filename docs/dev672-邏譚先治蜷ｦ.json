@@ -1,0 +1,338 @@
+[
+  {
+    "id": "SHEET-DRESS-AQUA-647/01",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 232
+  },
+  {
+    "id": "SHEET-DRESS-AQUA-647/02",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 327
+  },
+  {
+    "id": "SHEET-DRESS-AQUA-647/03",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 338
+  },
+  {
+    "id": "SHEET-DRESS-AQUA-647/04",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 153
+  },
+  {
+    "id": "SHEET-DRESS-AQUA-647/05",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 221
+  },
+  {
+    "id": "SHEET-DRESS-AQUA-647/06",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 231
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/01",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 71
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/02",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 58
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/03",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 94
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/04",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 72
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/05",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 55
+  },
+  {
+    "id": "SHEET-DRESS-FLARE-647/06",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 103
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/01",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 60
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/02",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 104
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/03",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 103
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/04",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 77
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/05",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 124
+  },
+  {
+    "id": "SHEET-DRESS-FLORA-647/06",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 117
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/01",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/02",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/03",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/04",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/05",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-LUNA-647/06",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/01",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 182
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/02",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 209
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/03",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 304
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/04",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 130
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/05",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 176
+  },
+  {
+    "id": "SHEET-DRESS-STELLA-647/06",
+    "status": "現行シートの等分割納品不合格・修正発注",
+    "reason": "既存絵柄を保持して個別分離・透明余白を追加。欠損時のみ該当箇所修復。",
+    "edge_gt16": 213
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/01",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/02",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/03",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/04",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/05",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-DRESS-RIBBON-647/06",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-FURN-647/01",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 279
+  },
+  {
+    "id": "SHEET-FURN-647/02",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 387
+  },
+  {
+    "id": "SHEET-FURN-647/03",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 160
+  },
+  {
+    "id": "SHEET-FURN-647/04",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 0
+  },
+  {
+    "id": "SHEET-FURN-647/05",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 84
+  },
+  {
+    "id": "SHEET-FURN-647/06",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 455
+  },
+  {
+    "id": "SHEET-FURN-647/07",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 573
+  },
+  {
+    "id": "SHEET-FURN-647/08",
+    "status": "暫定実装維持・正式ID照合待ち",
+    "reason": "既存切出しを維持、ID対応表を提出。再生成不要",
+    "edge_gt16": 156
+  },
+  {
+    "id": "SHEET-ACC-647/01",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/02",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/03",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/04",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/05",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/06",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/07",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/08",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/09",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/10",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/11",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  },
+  {
+    "id": "SHEET-ACC-647/12",
+    "status": "現物未受領・採否不能・再生成禁止",
+    "reason": "既納原画とID対応表を再送（生成不要）",
+    "edge_gt16": null
+  }
+]

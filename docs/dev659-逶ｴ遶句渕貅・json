@@ -1,0 +1,140 @@
+[
+  {
+    "character": "ribbon",
+    "reference": "assets/ch-ribbon-casual.webp",
+    "sha256": "dde642ae3c03bfb397e5f583d9095391d9a735f03d1d0cc0561410b76213c2d8",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "source_alpha_bbox": [
+      4,
+      2,
+      989,
+      1526
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  },
+  {
+    "character": "aqua",
+    "reference": "assets/ch-aqua-casual.webp",
+    "sha256": "54dbc11ad3fb39d800d0620aa8b5a2a3015c0684648bf40cdb5ff5e66110d224",
+    "source_size": [
+      1088,
+      1600
+    ],
+    "source_alpha_bbox": [
+      97,
+      32,
+      978,
+      1568
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  },
+  {
+    "character": "flare",
+    "reference": "assets/ch-flare-casual.webp",
+    "sha256": "fe51f3e098cbfe91880b97299578d8928361fdf499443073c0dd7403cf308842",
+    "source_size": [
+      1088,
+      1600
+    ],
+    "source_alpha_bbox": [
+      47,
+      32,
+      1044,
+      1568
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  },
+  {
+    "character": "flora",
+    "reference": "assets/ch-flora-casual.webp",
+    "sha256": "0ecb86e3a15397f9c897836ef1e13c521dcffedfc1da2f99f83f6866f84945b4",
+    "source_size": [
+      1088,
+      1600
+    ],
+    "source_alpha_bbox": [
+      32,
+      32,
+      1056,
+      1568
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  },
+  {
+    "character": "luna",
+    "reference": "assets/ch-luna-casual.webp",
+    "sha256": "e840173c69cb37b164fae3faf01c40aab953dc4690321d6fe8c4d0feee7c24cc",
+    "source_size": [
+      1088,
+      1600
+    ],
+    "source_alpha_bbox": [
+      32,
+      32,
+      1056,
+      1568
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  },
+  {
+    "character": "stella",
+    "reference": "assets/ch-stella-casual.webp",
+    "sha256": "df926adc06b08864b98c47ce84d0e51c80d79cd94b9a1002dcfee4fac741e011",
+    "source_size": [
+      1088,
+      1600
+    ],
+    "source_alpha_bbox": [
+      32,
+      32,
+      1055,
+      1568
+    ],
+    "target_size": [
+      1024,
+      1536
+    ],
+    "target_center_x": 512,
+    "target_sole_y": 1456,
+    "anchors": null,
+    "status": "正式発注・直立原画受領後実測"
+  }
+]

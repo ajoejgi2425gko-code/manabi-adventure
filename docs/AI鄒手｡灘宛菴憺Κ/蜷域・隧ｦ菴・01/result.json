@@ -1,0 +1,71 @@
+{
+  "method": "RGBA pixel replacement on shared canvas; only existing colours, not shapes",
+  "slots": {
+    "top": {
+      "pixels": 119206,
+      "bbox": [
+        166,
+        453,
+        857,
+        829
+      ]
+    },
+    "skirt": {
+      "pixels": 78223,
+      "bbox": [
+        195,
+        692,
+        812,
+        981
+      ]
+    },
+    "shoes": {
+      "pixels": 57745,
+      "bbox": [
+        320,
+        1144,
+        649,
+        1526
+      ]
+    }
+  },
+  "combinations": {
+    "ppp": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "ppb": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "pbp": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "pbb": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "bpp": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "bpb": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "bbp": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    },
+    "bbb": {
+      "visible_rgba_diff_pixels": 0,
+      "alpha_diff_pixels": 0
+    }
+  },
+  "overlap": [
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "size": [
+    1024,
+    1536
+  ],
+  "bbox": [
+    78,
+    40,
+    946,
+    1457
+  ],
+  "errors": [],
+  "geometry_pass": true,
+  "adopted": false,
+  "manual_required": [
+    "face and body landmarks",
+    "pose",
+    "identity",
+    "halo",
+    "sole",
+    "layer compatibility"
+  ],
+  "source_sha256": "3ce626230b7ba41e2faa500b69adb870218b81fe08b9280351b1315930d87447",
+  "normalized_sha256": "87b4f4abb2b674efcd258db115a700d373c5f97628a9bdd65664e9d65f84b413",
+  "decision": "単独立ち絵の意匠承認・合成基準は未承認",
+  "reason": "私服・瞳・装飾は概ね一致。髪の輪郭・顔角度・腕と脚の姿勢が変化。低alpha外縁と実測アンカー未確認。"
+}

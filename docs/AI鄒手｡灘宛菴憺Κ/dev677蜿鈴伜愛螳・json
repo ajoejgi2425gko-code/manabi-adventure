@@ -1,0 +1,52 @@
+[
+  {
+    "name": "aqua",
+    "source": "空色髪の笑顔の少女.webp",
+    "source_bbox": [
+      0,
+      0,
+      1016,
+      1536
+    ],
+    "source_size": [
+      1024,
+      1536
+    ],
+    "normalized_bbox": [
+      43,
+      40,
+      980,
+      1456
+    ],
+    "decision": "単独意匠承認・合成未承認",
+    "files": [
+      "docs/AI美術制作部/参照原画/aqua677.png",
+      "docs/AI美術制作部/参照原画/aqua677-source.webp"
+    ]
+  },
+  {
+    "name": "flora",
+    "source": "file_000000006ae08209b70c316032510251.webp",
+    "source_bbox": [
+      0,
+      0,
+      994,
+      1536
+    ],
+    "source_size": [
+      1024,
+      1536
+    ],
+    "normalized_bbox": [
+      54,
+      40,
+      970,
+      1456
+    ],
+    "decision": "単独意匠承認・合成未承認",
+    "files": [
+      "docs/AI美術制作部/参照原画/flora677.png",
+      "docs/AI美術制作部/参照原画/flora677-source.webp"
+    ]
+  }
+]
