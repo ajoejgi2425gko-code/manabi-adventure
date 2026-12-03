@@ -1,0 +1,6 @@
+/mnt/data/dev750/docs/dev750-ui-test.py:11: SyntaxWarning: invalid escape sequence '\/'
+  html=re.sub(r'<script src="([^"]+)"[^>]*></script>',lambda m:'<script>'+ (p/m[1]).read_text().replace('</script>','<\/script>')+'</script>',html)
+PASS 844 390 5 CGs unlocked, school/shop/room completed, story progression and gallery
+PASS 667 375 5 CGs unlocked, school/shop/room completed, story progression and gallery
+PASS 1366 768 5 CGs unlocked, school/shop/room completed, story progression and gallery
+errors []

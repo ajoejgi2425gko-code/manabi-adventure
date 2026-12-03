@@ -1,0 +1,18 @@
+/* Separate academy activities into four compact views without changing lesson handlers. */
+(()=>{
+ const base=gradeMenu45;let view='quick',owner=null;
+ const button=(text,fn)=>Object.assign(document.createElement('button'),{type:'button',textContent:text,onclick:fn});
+ gradeMenu45=function(...args){base(...args);const c=app.querySelector('.academyControls718');if(!c)return;if(owner!==s){owner=s;view='quick'}
+ const nodes=[...c.children];const fixed=document.createElement('div');fixed.className='academyFixed746';const tabs=document.createElement('nav');tabs.className='academyTabs746';tabs.setAttribute('aria-label','れんしゅうの えらびかた');const body=document.createElement('div');body.className='academyBody746';const panels={};for(const key of ['quick','units','games','books']){const p=document.createElement('section');p.dataset.view746=key;panels[key]=p;body.append(p)}
+ for(const n of nodes){if(n.matches('.grades711,.gradeTabs100')||n.tagName==='H3'&&/^[12]\./.test(n.textContent)){fixed.append(n);continue}if(n.matches('.count620,.difficulty691,.free691,.levelNote711')){panels.quick.append(n);continue}if(n.matches('.subjectGames142,.studyActivities630')){panels.games.append(n);continue}if(n.matches('.book711')){panels.books.append(n);continue}panels.units.append(n)}
+ const quick=panels.quick;const go=button('たんげんを えらぶ',()=>select('units'));quick.append(go);const games=button('あそびながら まなぶ',()=>select('games'));if(panels.games.children.length)quick.append(games);
+ const labels={quick:'れんしゅう',units:'たんげん',games:'あそび',books:'きょうかしょ'};function select(key){view=key;for(const [k,p] of Object.entries(panels))p.hidden=k!==key;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.key===key));body.scrollTop=0}
+ for(const [k,label] of Object.entries(labels)){const b=button(label,()=>select(k));b.dataset.key=k;b.disabled=!panels[k].children.length;tabs.append(b)}
+ if(!panels.books.children.length&&view==='books')view='quick';if(!panels.games.children.length&&view==='games')view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);
+ };
+ const book=bookMenu78;bookMenu78=function(...a){view='books';owner=s;book(...a)};
+ const renderBook=bookRender78;bookRender78=function(...a){view='books';owner=s;renderBook(...a)};
+ // Keep exploration reachable through the existing gift activity, not a duplicate global directory.
+ const club=hmFriendClub;hmFriendClub=function(...a){club(...a);for(const b of app.querySelectorAll('.roster734 > button:not([data-friend734])'))if(/地図|王国の\s*くらし|宝物ノート|クエスト手帳/.test(b.textContent))b.remove()};
+ const homeBase=home;home=function(...a){homeBase(...a);for(const b of app.querySelectorAll('.homeExtra728 button'))if(/王国の\s*地図|クエスト手帳|宝物ノート/.test(b.textContent))b.remove()};
+})();

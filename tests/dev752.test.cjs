@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),E=require('../engine/dev752.js');
+const fit=v=>({...v,x:Math.max(0,Math.min(100,v.x)),scale:Math.max(.5,Math.min(2,v.scale))});
+test('shared furniture operations preserve independent inputs and position limits',()=>{const a=[{id:'bed',x:30,y:70,scale:1}],b=[{id:'bed',x:50,y:80,scale:1}];let c=E.move(a,'bed',{x:120},fit);assert.equal(c[0].x,100);assert.equal(a[0].x,30);assert.equal(b[0].x,50);c=E.place(c,'bed',{x:40,y:60},fit);assert.equal(c.length,1);c=E.place(c,'lamp',{x:50,y:30},fit);assert.equal(c.length,2);c=E.resize(c,'lamp',5,fit);assert.equal(c[1].scale,2);assert.equal(E.remove(c,'bed').length,1);assert.equal(c.length,2)});
