@@ -1,5 +1,6 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
+ 'cg780-c5e4.webp':["黒薔薇の歌・いっしょに 歌おう", 'ものがたり'],
 
  'cg757-c2e5.webp':["星明かりのダンス", 'ものがたり'],
  'cg757-c3e1.webp':["森からの手紙", 'ものがたり'],

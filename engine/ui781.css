@@ -1,0 +1,42 @@
+/* v781: retain readable opaque text and real controls. */
+#app .travel781{background:#f9e9ef url('../assets/english781.webp') center/cover no-repeat!important;color:#56364e;padding:12px!important;box-sizing:border-box}
+#app .travel781>:is(h2,h3,p){background:#fff8f1f5!important;border-radius:12px;padding:6px 10px!important;color:#56364e!important;margin:5px 0!important}
+#app .travel781 .grid>.panel{background:#fff8f1f5!important;padding:5px!important}
+#app .travel781 button{min-height:44px!important}
+#app .practice712.post781{background:linear-gradient(#39223c33,#39223c33),url('../assets/post781.webp') center/cover no-repeat!important}
+#app .post781 .rehearsal712{background:transparent!important}
+#app .success781 .rehearsal712::after{content:'';position:absolute;inset:0;background:url('../assets/success781.webp') center/100% 100% no-repeat;pointer-events:none;z-index:2}
+@media(orientation:landscape) and (min-width:560px){
+ main:has(.travel781),#app:has(.travel781){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ main:has(.travel781)>header{display:none!important}
+ #app .travel781{min-height:100svh!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;display:flex;flex-direction:column;gap:4px;align-items:center;padding:6px!important}
+ #app .travel781>.grid{width:min(94%,800px);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;margin:0!important}
+ #app .travel781>.grid button{margin:0!important}
+ #app .travel781>button{width:min(92%,350px)!important;margin:0!important;padding:4px 8px!important}
+ #app .travel781 h2{font-size:clamp(16px,4.5svh,24px)!important}
+ #app .travel781 h3{font-size:clamp(20px,7svh,36px)!important}
+ #app .travel781 p{font-size:clamp(12px,3.8svh,18px)!important}
+ #app .travel781 .grid>.panel span{font-size:clamp(22px,8svh,42px)!important}
+}
+
+@media(orientation:landscape) and (min-width:560px){
+ #app .travelQuiz781{gap:3px!important;justify-content:flex-start!important}
+ #app .travelQuiz781>:is(h2,h3,p){margin:0!important;padding:3px 8px!important;line-height:1.2!important}
+ #app .travelQuiz781>h3{font-size:clamp(20px,6svh,30px)!important}
+ #app .travelQuiz781 .grid button{min-height:48px!important;padding:3px!important;font-size:clamp(12px,3.5svh,17px)!important;line-height:1.1!important}
+ #app .travelQuiz781 .grid button span{font-size:25px!important}
+ #app .travelQuiz781 .grid button img{width:38px!important;height:38px!important;object-fit:contain!important}
+ #app .travelQuiz781>button{min-height:34px!important;font-size:clamp(12px,3.2svh,16px)!important;line-height:1.15!important}
+ #app .travelQuiz781 .activityBuddy691{display:none!important}
+ #app .travelQuiz781 [role=status]{min-height:0!important}
+ #app .travelQuiz781 .grid button:disabled{opacity:1!important;background:#fff6ed!important;color:#633653!important}
+}
+
+#app .travelActions781{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:100%}
+#app .travelActions781 button{flex:1;max-width:330px;margin:0!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .travelQuiz781 .activityProgress691{margin:0!important}
+ #app .travelQuiz781 .travelActions781 button{min-height:36px!important;padding:3px 8px!important;font-size:14px!important}
+ #app .travelQuiz781 .grid button img{width:32px!important;height:32px!important}
+ #app .travelQuiz781 .grid button{padding:2px!important}
+}

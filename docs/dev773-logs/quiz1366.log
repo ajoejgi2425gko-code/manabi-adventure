@@ -1,0 +1,14 @@
+PASS 1366 prep math count wrong correct next
+PASS 1366 prep lang word wrong correct next
+PASS 1366 1 math count wrong correct next
+PASS 1366 1 lang kanji wrong correct next
+PASS 1366 2 math add43 wrong correct next
+PASS 1366 2 lang kanji47_2 wrong correct next
+PASS 1366 3 math div45 wrong correct next
+PASS 1366 3 lang kanji47_3 wrong correct next
+PASS 1366 4 math area45 wrong correct next
+PASS 1366 4 lang kanji47_4 wrong correct next
+PASS 1366 5 math avg45 wrong correct next
+PASS 1366 5 lang kanji47_5 wrong correct next
+PASS 1366 6 math ratio45 wrong correct next
+PASS 1366 6 lang kanji47_6 wrong correct next

@@ -1,0 +1,14 @@
+PASS 667 prep math count wrong correct next
+PASS 667 prep lang word wrong correct next
+PASS 667 1 math count wrong correct next
+PASS 667 1 lang kanji wrong correct next
+PASS 667 2 math add43 wrong correct next
+PASS 667 2 lang kanji47_2 wrong correct next
+PASS 667 3 math div45 wrong correct next
+PASS 667 3 lang kanji47_3 wrong correct next
+PASS 667 4 math area45 wrong correct next
+PASS 667 4 lang kanji47_4 wrong correct next
+PASS 667 5 math avg45 wrong correct next
+PASS 667 5 lang kanji47_5 wrong correct next
+PASS 667 6 math ratio45 wrong correct next
+PASS 667 6 lang kanji47_6 wrong correct next

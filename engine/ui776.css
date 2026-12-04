@@ -1,0 +1,60 @@
+/* Real approved frame and candidate button, with text rendered by the game (not baked into art). */
+#app :is(.academy776,.hands763,.study772,.writing773,.clock765,.heartShop766,.heartFriends766) .frame776,
+#app :is(.hands763,.clock765) :is(.activityBuddy691.dialog759,.clockTeacher762.dialog759),
+#app :is(.shopWelcome735.dialog759,.friendReply512.dialog759){background:#fff8ed!important;color:#683550!important;border:0!important;border-radius:13px!important;box-shadow:inset 0 0 0 2px #d7ae70!important;text-shadow:none!important;position:relative;isolation:isolate;}
+#app :is(.hands763,.clock765) :is(.activityBuddy691.dialog759,.clockTeacher762.dialog759)::after,
+#app :is(.shopWelcome735.dialog759,.friendReply512.dialog759)::after,
+#app .academy776 .frame776::after{content:'';position:absolute;inset:-3px -4px;pointer-events:none;z-index:-1;background:url('../assets/dialog-frame775.webp') center/100% 100% no-repeat}
+#app .academy776 .gradePicker776,#app .academy776 .studySettings776{background:#fff7edec;border:1px solid #d2a46b;border-radius:12px;padding:4px 8px;color:#673755}
+#app .academy776 :is(.gradePicker776,.studySettings776)>summary{cursor:pointer;font-weight:bold;padding:5px 2px;line-height:1.2}
+#app .academy776 .artButton776,#app .storyClear775 .clearNext775{background:transparent url('../assets/button776.webp') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#632344!important;text-shadow:none!important;font-weight:800!important;padding:8px 12%!important;min-height:48px!important}
+#app .academy776 .artButton776:focus-visible,#app .storyClear775 .clearNext775:focus-visible{outline:3px solid #6d3260!important;outline-offset:2px}
+#app .academy776 .artButton776:active,#app .storyClear775 .clearNext775:active{filter:brightness(.92)}
+#app .academy776 .lessonTile776{background:#fff9eeeF!important;color:#683652!important;border:1px solid #d6af75!important;border-radius:12px!important;box-shadow:0 2px 3px #65365630!important;min-height:44px!important;line-height:1.35!important}
+#app .academy776 .schoolTitle776{display:none}
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy776.academy718{grid-template-columns:minmax(0,43%) minmax(0,57%)!important;gap:8px!important;padding:8px!important}
+ #app .academy776 .academyHero291{overflow:visible!important;padding:0!important}
+ #app .academy776 .teacher737>img{object-position:center 5%!important;inset:35px 0 0!important;height:calc(100% - 88px)!important}
+ #app .academy776 .schoolTitle776{display:block!important;position:absolute!important;top:4px;left:100px;right:2px;z-index:3;background:#77375ee8;border:1px solid #edc686;border-radius:20px;text-align:center;color:#fff7ed!important}
+ #app .academy776 .schoolTitle776 h2{display:block!important;background:none!important;margin:2px!important;padding:4px!important;color:#fff7ed!important;font-size:clamp(13px,2.1vw,22px)!important;text-shadow:none!important}
+ #app .academy776 .teacher737>div.welcome735.frame776{display:block!important;position:absolute!important;inset:auto 7px 8px!important;max-width:none!important;min-height:52px!important;padding:8px 15px!important;color:#683550!important;background:#fff8ed!important;border:0!important;text-shadow:none!important;font-size:clamp(12px,1.7vw,17px)!important;line-height:1.45!important;box-shadow:none!important}
+ #app .academy776 .welcome735 .dialogName759{display:block!important;width:max-content;max-width:100%;margin-bottom:2px!important;font-size:12px!important;padding:1px 8px!important}
+ #app .academy776 .academyControls718.academy746{background:linear-gradient(160deg,#fff9eddf,#f8e4f1e8)!important;padding:7px!important;gap:6px!important;overflow:hidden!important;min-height:0!important}
+ #app .academy776 .academyFixed746{display:flex!important;flex-direction:column;gap:5px;flex:none;max-height:48%;overflow:auto;min-height:0}
+ #app .academy776 .gradePicker776:not([open]) .grades711{display:none!important}
+ #app .academy776 .gradeTabs100{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;margin:0!important}
+ #app .academy776 .gradeTabs100 button{min-height:38px!important;line-height:1.15!important;font-size:clamp(12px,1.6vw,18px)!important;padding:3px!important}
+ #app .academy776 .academyTabs746{flex:none;gap:4px!important}
+ #app .academy776 .academyTabs746 button{min-height:38px!important;background:#fff8ee!important;color:#683550!important;font-size:clamp(12px,1.6vw,17px)!important;padding:4px!important}
+ #app .academy776 .academyTabs746 button[aria-pressed=true]{background:linear-gradient(#a95385,#79325e)!important;color:#fff8ed!important}
+ #app .academy776 .academyBody746{display:block!important;flex:1;min-height:0!important;overflow:auto!important;scrollbar-width:thin;padding:2px 2px 4px}
+ #app .academy776 .academyBody746 section[hidden]{display:none!important}
+ #app .academy776 .quick776{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:3px 2px!important;text-align:center}
+ #app .academy776 .quick776 p{margin:2px 0!important;color:#683550!important;text-shadow:none!important}
+ #app .academy776 .quick776 strong{color:#683550!important;text-shadow:none!important}
+ #app .academy776 .academyBody746 .artButton776{display:block!important;width:min(100%,440px)!important;margin:3px auto!important;min-height:48px!important;line-height:1.2!important;font-size:clamp(12px,1.7vw,18px)!important}
+ #app .academy776 .academyBody746 .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ #app .academy776 .academyBody746 .lessonTile776{min-height:54px!important;padding:5px 8px!important;text-align:left;font-size:clamp(12px,1.6vw,17px)!important}
+ #app .academy776 .academyBody746 :is(h3,h4){color:#683550!important;font-size:clamp(12px,1.6vw,17px)!important;margin:4px 0!important;line-height:1.3!important}
+ #app .academy776 .academyBody746 .subjectGames142>h4{margin:5px 0 2px!important}
+ #app .academy776 .academyBody746 .studySettings776{margin-top:3px}
+ #app .academy776 .studySettings776 .count620,#app .academy776 .studySettings776 .difficulty691{margin:3px 0!important;padding:3px!important}
+ #app .hands763 .activityBuddy691.dialog759{padding:5px 12px!important;margin:4px 4px 5px!important;line-height:1.3!important}
+}
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy776.academy718 .teacher737>div.schoolTitle776{position:absolute!important;inset:5px 4px auto 118px!important;width:auto!important;max-width:none!important;height:auto!important;display:block!important;margin:0!important;padding:0!important;z-index:6!important}
+ #app .academy776.academy718 .teacher737>img.npc737{inset:29px 0 0!important;height:calc(100% - 36px)!important}
+ #app .academy776 .academyBody746 .artButton776{min-height:43px!important;margin:2px auto!important;padding:6px 12%!important}
+ #app .academy776 .quick776 p{font-size:12px!important}
+ #app .study772 .rehearsal712 .teacher739{left:10px!important;right:auto!important;bottom:8px!important;width:calc(44% - 20px)!important;box-sizing:border-box;color:#683550!important;background:#fff8ed!important;border:1px solid #d7ae70!important;font-size:clamp(11px,1.6vw,17px)!important;line-height:1.3!important;padding:7px 12px!important;isolation:isolate;text-shadow:none!important}
+ #app .study772 .rehearsal712 .teacher739::after{content:'';position:absolute;inset:-3px -4px;z-index:-1;pointer-events:none;background:url('../assets/dialog-frame775.webp') center/100% 100% no-repeat}
+ #app .study772 .rehearsal712:has(.teacher739) .rehearsalSpeech712{bottom:78px!important;left:9px!important;max-width:41%!important;line-height:1.25!important}
+}
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy776.academy718 .teacher737>div.schoolTitle776{background:#77375eee!important;border:1px solid #edc686!important;box-shadow:0 2px 6px #62325166!important}
+ #app .academy776 .academyBody746>[data-view746=quick]:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:start}
+ #app .academy776 .academyBody746>[data-view746=quick]>:not(button){grid-column:1/-1}
+ #app .academy776 .academyBody746>[data-view746=quick]>button.artButton776{width:100%!important;min-height:47px!important;padding:7px 10%!important;font-size:clamp(11px,1.5vw,17px)!important;margin:0!important}
+ #app .academy776 .quick776 .artButton776{width:min(100%,310px)!important;min-height:55px!important}
+}

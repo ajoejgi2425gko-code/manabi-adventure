@@ -1,0 +1,35 @@
+/* Let the illustrated classroom remain visible between individual controls. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy776 .academyControls718.academy746{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px!important;gap:5px!important}
+ #app .academy776 .academyFixed746{background:none!important;box-shadow:none!important;border:0!important}
+ #app .academy776 .academyBody746{background:none!important;box-shadow:none!important;border:0!important}
+ #app .academy776 .quick776{background:#fff6e8ed!important;border:1px solid #d7ac71!important;border-radius:13px!important;padding:5px!important}
+ #app .academy776 .academyTabs746 button{background:#fff7eff5!important}
+ #app .academy776 .academyTabs746 button[aria-pressed=true]{background:linear-gradient(#a95385,#79325e)!important;color:#fff8ed!important}
+ #app .academy776 .academyBody746 :is(h3,h4){background:#fff5e8ed!important;border-radius:7px;padding:3px 6px!important;width:fit-content}
+ #app .academy776 .studySettings776[open]{background:#fff8eff8!important}
+ #app .academy776 .academyBody746 .lessonTile776{background:#fff8f0ed!important}
+ #app .academy776 .academyBody746 .artButton776{filter:drop-shadow(0 2px 3px #60395866)}
+ #app .academy776 .academyBody746 .levelNote711{background:#fff6edeb!important;border-radius:8px;padding:3px 5px!important}
+ main:has(.bakery779){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ main:has(.bakery779)>header{display:none!important}
+ #app .bakery779{position:relative!important;width:100%!important;max-width:none!important;height:100svh!important;min-height:0!important;box-sizing:border-box!important;margin:0!important;padding:6px!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#e5c4de url('../assets/bakery779.webp') center/cover no-repeat!important;display:grid!important;grid-template-columns:minmax(0,42%) minmax(0,58%)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:4px!important}
+ #app .bakery779>.bakeryTitle779{grid-column:1/-1!important;width:max-content!important;max-width:100%!important;margin:0 auto!important;padding:3px 20px!important;color:#fff8ec!important;background:#783b65ee!important;border:1px solid #e9c585!important;border-radius:20px!important;font-size:clamp(16px,2.3vw,24px)!important;line-height:1.4!important}
+ #app .bakery779>.hmScene{position:relative!important;grid-column:1!important;grid-row:2!important;background:transparent!important;border:0!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;box-shadow:none!important;margin:0!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
+ #app .bakery779>.hmScene img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important}
+ #app .bakery779 .bakeryActions779{grid-column:2!important;grid-row:2!important;align-self:end!important;min-height:0!important;max-height:100%!important;overflow:auto!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:8px!important;display:flex!important;flex-direction:column!important;gap:5px!important;background:#fff7eaeF!important;color:#683550!important;border:2px solid #d5a76b!important;border-radius:15px!important;box-shadow:0 3px 10px #54325338!important;text-align:center!important}
+ #app .bakery779 .bakeryActions779 :is(h3,p){margin:0!important;color:#683550!important;font-size:clamp(12px,1.8vw,18px)!important;line-height:1.4!important;text-shadow:none!important}
+ #app .bakery779 .teaGuests357{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important}
+ #app .bakery779 .bakeryActions779 button{min-width:0!important;min-height:38px!important;padding:4px 5px!important;font-size:clamp(12px,1.7vw,17px)!important;line-height:1.3!important;margin:0!important}
+ #app .bakery779 .teaGuests357 button{background:#fffbf5!important;color:#71375b!important;border:1px solid #d6a66b!important;border-radius:10px!important}
+ #app .bakery779 .teaGuests357 button:disabled{opacity:.48!important}
+ #app .bakery779 .teaGuests357 img{display:block!important;width:100%!important;max-width:55px!important;height:55px!important;object-fit:contain!important;margin:auto!important}
+ #app .bakery779 .bakeDone696{display:block!important;height:clamp(60px,20vh,150px)!important;max-width:100%!important;width:auto!important;object-fit:contain!important;margin:0 auto!important}
+ #app .bakery779 .hmNav[hidden]{display:none!important}
+}
+#app .bakery779 .hmNav[hidden]{display:none!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .bakery779>.status299,#app .bakery779>.hmStatus299,#app .bakery779>.nav301{display:none!important}
+ #app .bakery779>.bakeryTitle779{grid-row:1!important;align-self:start!important}
+ #app .bakery779>.hmScene{clip-path:inset(0 0 42% 0);}
+}

@@ -1,0 +1,20 @@
+/* One fitted window layer. Curtain is foreground of the fixed frame and behind floor furniture. */
+#app :is(.roomEditor755,.roomVisit756) .roomFree499>.windowCurtain772{position:absolute!important;left:11.961722%!important;top:11.961722%!important;width:40.271132%!important;height:41.467305%!important;transform:none!important;z-index:1!important;overflow:visible!important;filter:drop-shadow(0 1px 1px #67405b44);border-radius:0!important;min-width:0!important;min-height:0!important}
+#app :is(.roomEditor755,.roomVisit756) .roomFree499>.windowCurtain772[hidden]{display:none!important}
+#app :is(.roomEditor755,.roomVisit756) .roomFree499>.windowCurtain772.selected499{z-index:1!important;outline:none!important;filter:drop-shadow(0 0 2px #f5cce7)}
+#app :is(.roomEditor755,.roomVisit756) .roomFree499>.windowCurtain772 img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important}
+#app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomPiece499.windowCurtain772{left:0.119617%!important;top:7.651435%!important;width:23.744019%!important;height:49.415515%!important;transform:none!important}
+@media(orientation:landscape) and (min-width:560px){@container (min-aspect-ratio: 2352/941){#app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomPiece499.windowCurtain772{left:3.571429%!important;top:7.651435%!important;width:16.879252%!important;height:49.415515%!important;transform:none!important}}}
+@media(orientation:landscape) and (min-width:560px){@container (min-aspect-ratio: 2823/941){#app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomPiece499.windowCurtain772{left:4.959263%!important;top:7.651435%!important;width:14.062%!important;height:49.415515%!important;transform:none!important}}}
+/* Common visual language for all thirteen hands-on activities and ordinary quizzes. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .hands763 .handsHeader763{background:linear-gradient(90deg,#fff3dfeb,#f6c4deee,#fff3dfeb)!important;border:2px solid #d5a76b!important;border-radius:16px!important}
+ #app .hands763 .handsView763{background:#fff8eddb!important;border:2px solid #d5a76b!important;box-shadow:inset 0 0 0 1px #fff5d6}
+ #app .hands763 .handsSide763{background:transparent!important;border:0!important;padding:3px!important;gap:3px!important}
+ #app .hands763 .handsActions763 button{background:linear-gradient(#d68ab9,#8d427a)!important;border:2px solid #e2bf7a!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px #ffe9bd}
+ #app .hands763 .handsSide763 .activityBuddy691{display:flex!important;align-items:center;min-height:60px!important;gap:4px!important;flex:none;padding:3px!important}
+ #app .hands763 .handsSide763 .activityBuddy691 img{width:62px!important;height:76px!important;object-fit:contain!important;object-position:bottom!important}
+ #app .study772 .studyProgress687{background:linear-gradient(90deg,#fff8e9,#f6d9ec)!important;border:2px solid #d5a76b!important}
+ #app .study772 .choices button{border:2px solid #dfb777!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px #fff0c4}
+ #app .study772 .learningQuestion292{border:2px solid #d5a76b!important;border-radius:16px!important}
+}

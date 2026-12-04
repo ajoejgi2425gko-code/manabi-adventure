@@ -1,0 +1,18 @@
+/* Classroom art is a facility background, not a story CG. Keep venue-specific game art and events intact. */
+#app .academy776.academy718{background:#e6d4ed url('../assets/classroom778.webp') center/cover no-repeat!important}
+#app .academy776 .academyHero291{background:transparent!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy776.academy718{grid-template-columns:minmax(0,48%) minmax(0,52%)!important;gap:6px!important;padding:6px!important}
+ #app .academy776 .academyControls718.academy746{background:linear-gradient(160deg,#fff6eaee,#f7e2f1e8)!important;border:2px solid #d5ac70!important;padding:6px!important;gap:4px!important}
+ #app .academy776 .academyTabs746 button{min-height:35px!important}
+ #app .academy776 .gradeTabs100 button{min-height:35px!important}
+ #app .academy776 .quick776 .artButton776{width:min(100%,340px)!important;max-width:100%!important;padding:7px 8%!important;min-height:53px!important;line-height:1.2!important;font-size:clamp(12px,1.65vw,18px)!important}
+ #app .academy776 .quick776 .artButton776 ruby{white-space:nowrap}
+ #app .academy776 .academyBody746 .lessonTile776{min-height:44px!important}
+ #app .academy776 .teacher737>img.npc737{object-position:44% 4%!important}
+ /* Shared activities: retain opaque text areas, reveal the background around diagrams and controls. */
+ #app .hands763 .handsHeader763{background:linear-gradient(90deg,#fff3dfec,#f6c4deec,#fff3dfec)!important}
+ #app .hands763 .handsView763{background:#fff8edeb!important;border:2px solid #d5a76b!important;box-shadow:0 3px 10px #54325338,inset 0 0 0 2px #fff6df!important}
+ #app .hands763 .handsActions763 button:focus-visible,#app .writing773 .writingActions773 button:focus-visible{outline:3px solid #653057!important;outline-offset:2px}
+ #app .writing773{background:#e6d4ed url('../assets/classroom778.webp') center/cover no-repeat!important}
+}
