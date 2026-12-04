@@ -21,3 +21,31 @@ main:has(#app .storyClear775)>header{display:none!important}
 @media(orientation:landscape){#app .hmPanel.story707{position:relative!important;padding:0!important}#app .story707 .story285Frame{position:absolute!important;inset:0!important;top:0!important;margin:0!important}}
 #app .storyClear775 .clearCard775{position:relative;isolation:isolate;border:0!important;padding:16px 28px;background:#fff8edf0!important}
 #app .storyClear775 .clearCard775:before{content:'';position:absolute;inset:-7px -9px;pointer-events:none;z-index:-1;background:url('../assets/dialog-frame775.webp') center/100% 100% no-repeat}
+
+/* dev790: the five-petal close-up must show all five luminous petals. Compact the same dialogue frame, not its controls. */
+@media(orientation:landscape) and (max-height:500px){
+ #app .story707 .story285Frame:has(img[src="assets/cg790-c5e5.webp"]) .cgScene749>img:only-child,
+ #app .replay759 .replayArt759>img[src="assets/cg790-c5e5.webp"]{object-position:center 100%!important}
+ #app .story707 .story285Frame:has(img[src="assets/cg790-c5e5.webp"]) .hmDialog.dialog759,
+ #app .replay759:has(img[src="assets/cg790-c5e5.webp"]) .replayDialog759{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 18px!important
+ }
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg790-c5e5.webp"]) .dialog759>.dialogName759{grid-column:1;grid-row:1;justify-self:start}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg790-c5e5.webp"]) .dialog759>p{grid-column:1;grid-row:2}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg790-c5e5.webp"]) .dialog759>.dialogControls759{grid-column:2;grid-row:1/span 2;display:flex!important;align-items:center;gap:3px;margin:0!important}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg790-c5e5.webp"]) .dialog759>.dialogControls759 button{width:auto!important;min-width:48px!important;margin:0!important}
+}
+
+/* dev794: all six stones must remain visible. */
+@media(orientation:landscape) and (max-height:500px){
+ #app .story707 .story285Frame:has(img[src="assets/cg794-c6e5.webp"]) .cgScene749>img:only-child,
+ #app .replay759 .replayArt759>img[src="assets/cg794-c6e5.webp"]{object-position:center 47%!important}
+ #app .story707 .story285Frame:has(img[src="assets/cg794-c6e5.webp"]) .hmDialog.dialog759,
+ #app .replay759:has(img[src="assets/cg794-c6e5.webp"]) .replayDialog759{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 18px!important
+ }
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg794-c6e5.webp"]) .dialog759>.dialogName759{grid-column:1;grid-row:1;justify-self:start}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg794-c6e5.webp"]) .dialog759>p{grid-column:1;grid-row:2}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg794-c6e5.webp"]) .dialog759>.dialogControls759{grid-column:2;grid-row:1/span 2;display:flex!important;align-items:center;gap:3px;margin:0!important}
+ #app :is(.story285Frame,.replay759):has(img[src="assets/cg794-c6e5.webp"]) .dialog759>.dialogControls759 button{width:auto!important;min-width:48px!important;margin:0!important}
+}

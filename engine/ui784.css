@@ -41,3 +41,50 @@
  #app .teacher784 .portraits784 img{max-height:none!important;height:100%!important}
  #app .teacher784 .talk784{flex:0 0 auto}
 }
+
+/* dev789: separate optional guidance from always-visible feedback, preserving the original controls. */
+#app .lesson789 .talk784 [hidden]{display:none!important}
+#app .lesson789 .talk784:not(.hintOpen789) .teacherName784{display:none}
+#app .lesson789 .talk784 .hint784{background:#fff3dd!important;color:#693956!important;border:1px solid #c99b58!important;box-shadow:inset 0 0 0 1px #fffaf0;border-radius:20px}
+#app .lesson789 .talk784 .hint784[aria-expanded=true]{background:#a65386!important;color:white!important}
+#app .lesson789 .talk784 .activityBuddy691{border-bottom:0!important;padding:0!important;margin:0!important}
+#app .lesson789 .talk784 .teacherMessage784{font-size:clamp(12px,1.6vw,18px);line-height:1.4}
+@media(orientation:landscape) and (min-width:560px){
+ #app .lesson789.classroom789{background:linear-gradient(#39223b20,#59345b22),url('../assets/classroom778.webp') center/cover no-repeat!important}
+ #app .lesson789 .handsHeader763{background:linear-gradient(90deg,#60314de8,#944f7fe8,#60314de8)!important;color:#fff8e9!important;border:1px solid #e2bd7a!important;border-radius:16px!important}
+ #app .lesson789 .handsHeader763 h2,#app .lesson789 .handsHeader763 .studyProgress687 strong{color:#fff8e9!important}
+ #app .lesson789 .handsBody763{grid-template-columns:minmax(0,31fr) minmax(0,36fr) minmax(0,33fr);gap:6px}
+ #app .lesson789 .portraits784{min-height:70px;align-items:flex-end}
+ #app .lesson789 .portraits784 .ribbon784{width:58%!important}
+ #app .lesson789 .portraits784 .teacherPortrait784{width:42%!important}
+ #app .lesson789 .handsVisual763>svg{background:#fff9edee!important;border:2px solid #d4ad6b!important;box-shadow:inset 0 0 0 3px #fff9e7,0 3px 9px #4f305e44;border-radius:16px!important}
+ #app .lesson789 .handsActions763 button{background:linear-gradient(#c975a6,#8b416e)!important;border:2px solid #f1cf8c!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px #fff1c866,0 2px 4px #4b254e44}
+ #app .lesson789 .handsActions763 button:disabled{background:#e8dce2!important;color:#674459!important;box-shadow:none}
+ #app .lesson789 .handsActions763 button[aria-pressed=true]{outline:3px solid #fff0b1;outline-offset:-5px}
+}
+
+#app .legacy789 .handsVisual763>.oldFinish789{background:#fff5e7e8;border:2px solid #d7ae74;border-radius:18px;padding:24px;color:#894b7b;font-size:clamp(18px,4vw,32px);font-weight:bold}
+@media(orientation:landscape) and (min-width:560px){
+ #app .legacy789 .handsVisual763>.window95{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:min(100%,240px);margin:auto}
+ #app .legacy789 .handsVisual763>.window95 button{aspect-ratio:1;min-height:34px;margin:0!important;padding:0!important}
+ #app .legacy789 .handsVisual763>div[aria-label="10個の枠"]{width:100%;margin:auto;background:#fff7e9e8;border-radius:12px;padding:4px}
+ #app .legacy789 .handsVisual763 .letterPaper99{background:#fff9ed;color:#613654;padding:12px;border:2px solid #d4ae70;border-radius:12px}
+ #app .legacy789 .handsActions763>:is(.cakeButtons94,.clockControls96,.letterDeck99){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #app .legacy789 .handsActions763>div:not(.grid){min-width:0}
+ #app .legacy789 .handsActions763>p{font-size:clamp(12px,1.65vw,18px)!important}
+ #app .legacy789.hands-share109763 .handsVisual763>.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:auto;margin:0!important}
+ #app .legacy789.hands-share109763 .handsVisual763>.grid>.panel{background:#fff8ed!important;color:#613654;padding:4px!important;margin:0!important;min-width:0}
+ #app .legacy789.hands-share109763 .handsVisual763>.grid>.panel>div{font-size:20px!important}
+ #app .legacy789.hands-share109763 .handsVisual763>.grid button{font-size:12px!important;min-height:34px!important;padding:2px!important;margin:2px 0!important}
+ #app .legacy789.hands-share109763 .handsVisual763>.grid p{font-size:12px!important;margin:2px!important}
+}
+
+/* dev791: game-piece illustrations retain the exact number of sections/cells. */
+#app .lesson789 :is(.cakePicture94,svg[aria-label*="等分のうち"]){background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #58304d55)}
+#app .legacy789 .window95{padding:7px;box-sizing:border-box;background:linear-gradient(140deg,#fff1bf,#b78348,#fce2a1);border:2px solid #a87a42;border-radius:10px;box-shadow:0 3px 8px #58304d66}
+#app .legacy789 .window95 button{color:#79556a!important;background:#fff7e8!important;border:1px solid #b79570!important;box-shadow:inset 0 0 0 1px #fff!important}
+#app .legacy789 .window95 button[aria-pressed=true]{color:#235777!important;background:linear-gradient(135deg,#e4f8ff 0%,#98d4f5 55%,#72b4dc 56%,#bfeaff 100%)!important;border:2px solid #4d85ac!important}
+#app .legacy789 .gem791{width:100%;height:clamp(20px,6svh,48px);display:block;margin:auto}
+#app .legacy789 .handsVisual763>div[aria-label="10個の枠"]>span{padding:3px!important;min-height:35px;display:grid;place-items:center;background:#fffaf1;border:1px solid #c5a26b!important}
+
+#app .lesson789 .pizzaEquation791{background:#fff8e9f5;color:#63394f!important;border:1px solid #d2ad70;border-radius:12px;padding:3px 6px;box-sizing:border-box}

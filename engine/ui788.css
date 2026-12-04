@@ -7,3 +7,54 @@
 .successStage788>.success788{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;z-index:7!important;pointer-events:none!important;animation:success788 .7s .65s both}
 @keyframes success788{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.successStage788>.success788{animation:none!important}}
+
+/* dev793: square legacy finishes keep their full original artwork. Use the otherwise
+   empty horizontal space for the catalogue instead of sacrificing stage height. */
+@media (orientation:landscape) and (min-width:560px){
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomBody755{
+   grid-template-columns:minmax(0,1fr) minmax(245px,43%)!important;
+   grid-template-rows:minmax(0,1fr)!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomControls755{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:auto auto minmax(0,1fr) auto!important;
+   max-height:none!important;min-height:0!important;overflow:hidden!important;
+   border-radius:14px 0 0 14px!important;align-content:stretch!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomTabs755{
+   grid-column:1!important;grid-row:1!important;display:grid!important;
+   grid-template-columns:repeat(3,minmax(0,1fr));gap:3px!important;overflow:visible!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomTabs755 button{
+   width:100%!important;min-height:30px!important;justify-content:center;white-space:normal!important;
+   font-size:clamp(10px,1.45vw,14px)!important;line-height:1.15!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomStatus755{
+   position:static!important;grid-column:1!important;grid-row:2!important;
+   min-height:0!important;line-height:1.2!important;padding:3px!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomShelf755{
+   grid-column:1!important;grid-row:3!important;min-height:0!important;overflow:hidden!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomItems755{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;
+   align-content:start!important;overflow-x:hidden!important;overflow-y:auto!important;
+   min-height:0!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomItems755>button{
+   width:100%!important;min-width:0!important;max-width:none!important;min-height:52px!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomArrow755{display:none!important}
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomActions755{
+   grid-column:1!important;grid-row:4!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+ #app .roomEditor755:not(.roomWide755):not(.roomView755) .roomActions755 button{
+   min-height:28px!important;font-size:11px!important;
+ }
+ #app .roomVisit762 .roomVisitActions762 button{white-space:nowrap!important;line-height:1.2!important}
+}
+
+/* dev795: undo is local to the existing colour preview. Keep the original art visible. */
+.coord795 .coordTools795{display:flex;gap:5px;margin:4px 0}
+.coord795 .coordTools795>button{flex:1;min-width:0;font-size:clamp(11px,1.6vw,15px);padding:6px 3px}
+.coord795 .coordTools795>button:disabled{opacity:.48}

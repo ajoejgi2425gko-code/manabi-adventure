@@ -1,5 +1,6 @@
 /* Shared practice scene: preserve the existing canvas/SVG nodes and event bindings. */
 (()=>{
+ let writingOrigin=null;
  const make=(tag,cls,text)=>Object.assign(document.createElement(tag),{className:cls,...(text?{textContent:text}:{})});
  function writing(kind){
   const p=app.querySelector(':scope > .panel:has(.traceWrap17),:scope > .panel:has(svg[aria-label])');
@@ -8,6 +9,10 @@
   const nav=p.querySelector(':scope > .writingNav682'), buddy=p.querySelector(':scope > .writingCompanion573');
   const header=make('div','writingHead773'),body=make('div','writingBody773'),left=make('div','writingCast773'),stage=make('div','writingStage773'),side=make('div','writingSide773'),actions=make('div','writingActions773'),extra=make('details','writingExtra773');
   if(nav)header.append(nav);else{const back=make('button','secondary','‹ もどる');back.onclick=()=>kind==='kana'?atelier18():kind==='number'?home():gradeMenu45('1','lang');header.append(back)}
+  if(writingOrigin?.owner===s){
+   const back=header.querySelector('button');if(back){back.removeAttribute('onclick');back.onclick=()=>leaveStudy630();back.textContent='‹ もどる'}
+   for(const old of p.querySelectorAll('button[onclick="home()"],button[onclick="atelier18()"],button[onclick="gradeMenu45(\'1\')"]'))old.hidden=true;
+  }
   header.append(title);const art=make('img','writingPortrait773');art.src=learningPortrait292(outfit240(),'ready');art.alt='リボン';left.append(art);
   if(buddy){buddy.querySelector('img')?.setAttribute('hidden','');left.append(buddy)}else{const msg=make('p','writingBubble773','ゆっくり かいてみよう！');left.append(msg)}
   stage.append(visual);extra.append(make('summary','','もじ・おてほん・せつめい'));
@@ -20,12 +25,13 @@
   side.append(notes,actions,extra);body.append(left,stage,side);p.append(header,body);p.classList.add('writing773','writing-'+kind+'773');
  }
  const wrap=(f,after)=>function(...a){const r=f.apply(this,a);after();return r};
- writingOpen59=wrap(writingOpen59,()=>writing('kanji'));
- traceOpen122=wrap(traceOpen122,()=>writing('stroke'));
- strokeRender113=wrap(strokeRender113,()=>writing('guide'));
- kataRender126=wrap(kataRender126,()=>writing('kata'));
- kanaTrace19=wrap(kanaTrace19,()=>writing('kana'));
- traceOpen17=wrap(traceOpen17,()=>writing('number'));
+ const practice=(f,kind)=>function(...a){if(!app.querySelector('.writing773'))writingOrigin=app.querySelector('.academy291,.academy718,.academy776')?{owner:s}:null;const r=f.apply(this,a);writing(kind);return r};
+ writingOpen59=practice(writingOpen59,'kanji');
+ traceOpen122=practice(traceOpen122,'stroke');
+ strokeRender113=practice(strokeRender113,'guide');
+ kataRender126=practice(kataRender126,'kata');
+ kanaTrace19=practice(kanaTrace19,'kana');
+ traceOpen17=practice(traceOpen17,'number');
  // Upper-grade and language activities already decorated by dev691; connect to same existing layout.
  const apply=(kind,selector)=>HMStudyLayout763.layout(kind,selector);
  libraryRender55=wrap(libraryRender55,()=>apply('library','.libraryShelf55,h3'));

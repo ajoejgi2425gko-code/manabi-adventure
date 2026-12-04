@@ -17,3 +17,17 @@
  #app .roomEditScene715,#app .roomScene715{background:linear-gradient(145deg,#f4d7e9,#b894c9 65%,#785a91)!important}.roomEditScene715 .roomHint499{font-size:13px!important;padding:4px!important}.roomEditScene715 .roomSpace719 small{display:block}.roomEditScene715 .roomSpace719 button{min-height:40px!important}.roomEditScene715 .sceneControls715>button{min-height:44px!important}
 }
 @media (orientation:landscape) and (min-width:560px){#app .coord719 .roomCoord638.coord704 .coordRow704:not(.partActive719){display:none!important}#app .coord719 .roomCoord638.coord704 .coordRow704.partActive719{display:grid!important}}
+
+/* dev795: compact colour selection; existing approved art only. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .coord795 .sceneBody715{grid-template-columns:minmax(0,55%) minmax(0,45%)!important}
+ #app .coord795 .sceneControls715{padding:6px!important;gap:4px!important}
+ #app .coord795 .coordScroll715{min-height:0;overflow:auto;padding:3px!important}
+ #app .coord795 .partTabs719 button{min-height:38px!important;border:1px solid #d7b579!important;border-radius:12px!important}
+ #app .coord795 .partTabs719 button[aria-pressed=true]{background:linear-gradient(#c974ab,#914575)!important}
+ #app .coord795 .coordRow704 button{min-height:76px!important;border-radius:12px!important;border:1px solid #d5b27b!important}
+ #app .coord795 .partThumb719{height:clamp(38px,15svh,94px)!important;max-height:none!important}
+ #app .coord795 .coordCommit715{min-height:42px!important;border:2px solid #e3bd7c!important;border-radius:18px!important;background:linear-gradient(#bd68a4,#8d4279)!important}
+ #app .coord795 .coordCommit715:disabled{opacity:.55}
+ #app .coord795 .coordNote795{margin:2px 0 5px;color:#763b64;font-size:13px;text-align:center;background:#fff8ed;border-radius:9px;padding:4px}
+}
