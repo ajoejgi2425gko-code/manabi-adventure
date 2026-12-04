@@ -1,0 +1,4 @@
+room edit stage 844 {'x': 87.5, 'y': 42, 'width': 669, 'height': 223}
+room backgrounds ['url("https://hm766.test/assets/room-viewport768-2823.webp")', 'url("https://hm766.test/assets/room-trim768-2823.svg")']
+image slot 844 {'x': 14, 'y': 118.390625, 'width': 260, 'height': 167.21875}
+PASS 844 390 six rooms drag+undo / independent storage / wardrobe selection and jewel / album view

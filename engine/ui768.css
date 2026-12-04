@@ -1,0 +1,49 @@
+/* dev768: a wider native-coordinate room canvas only where the viewport permits it.
+   All existing placement percentages, fit constraints and save schema remain unchanged.
+   Square painted finishes retain their original artwork and coordinate mapping. */
+#app :is(.roomEditor755,.roomVisit756) .roomSurface755{
+ background:radial-gradient(ellipse at 50% 15%,#fff4df 0%,#efd1d8 44%,#cc88b2 100%)!important;
+}
+@media (orientation:landscape) and (min-width:560px){
+ #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url('../assets/room-ornament771-1672.webp') center/100% 100% no-repeat;
+ }
+ #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724{
+  --viewportRatio768:1.77683;
+ }
+ /* Expand only the center and side wall of the original illustration, without scaling the window. */
+ @container (min-aspect-ratio: 2352/941){
+  #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724{
+   --viewportRatio768:2.49947;
+   width:min(100cqw,249.9469cqh)!important;height:min(40.0085cqw,100cqh)!important;
+   aspect-ratio:2352/941!important;background-image:url('../assets/room-viewport768-2352.webp')!important;
+  }
+  #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724::after{background-image:url('../assets/room-ornament771-2352.webp')}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724 .roomPiece499{width:calc(var(--widePiece724) * .710884)!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomFigure755{width:12.085%!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomMity755{width:6.398%!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724[data-wide-wall725^="wallpattern"] .finishWall643{mask-image:url('../assets/room-viewport768-mask-2352.png')!important;mask-size:100% 100%!important;background-size:13.5% auto!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724[data-wide-floor725^="floorpattern"] .finishFloor643{clip-path:polygon(0 70.5%,3.486% 70.5%,23.974% 59.4%,92.607% 59.4%,100% 66.5%,100% 100%,0 100%)!important;background-size:15.64% 25%!important}
+ }
+ @container (min-aspect-ratio: 3/1){
+  #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724{
+   --viewportRatio768:3;
+   width:min(100cqw,300cqh)!important;height:min(33.333333cqw,100cqh)!important;
+   aspect-ratio:3!important;background-image:url('../assets/room-viewport768-2823.webp')!important;
+  }
+  #app :is(.roomEditor755,.roomVisit756) .roomSurface755>.panoramaStage724::after{background-image:url('../assets/room-ornament771-2823.webp')}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724 .roomPiece499{width:calc(var(--widePiece724) * .592278)!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomFigure755{width:10.069%!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724>.roomMity755{width:5.331%!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724[data-wide-wall725^="wallpattern"] .finishWall643{mask-image:url('../assets/room-viewport768-mask-2823.png')!important;background-size:11.25% auto!important}
+  #app :is(.roomEditor755,.roomVisit756) .panoramaStage724[data-wide-floor725^="floorpattern"] .finishFloor643{clip-path:polygon(0 70.5%,4.888% 70.5%,22.501% 59.4%,93.84% 59.4%,100% 66.5%,100% 100%,0 100%)!important;background-size:13.03% 25%!important}
+ }
+ /* Make the catalog feel like one cabinet, keeping readable buttons and the existing controls. */
+ #app .roomEditor755 .roomControls755{padding:3px 7px!important;gap:2px 6px!important;background:linear-gradient(#fff9ed,#f5d8e8)!important;border:3px double #c99858!important;border-radius:14px 14px 0 0!important}
+ #app .roomEditor755 .roomTabs755 button{min-height:28px!important}
+ #app .roomEditor755 .roomItems755>button{min-height:60px!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px #fffdf4!important}
+ #app .roomEditor755 .roomItems755>button img{height:36px!important}
+ #app .roomEditor755 .roomActions755 .place721:not(:disabled){background:linear-gradient(#fa9ac8,#ce508e)!important;color:white!important;font-weight:800!important}
+ #app .roomEditor755 .roomActions755 .roomDone498{font-weight:800!important;border:2px solid #e1b56c!important}
+}

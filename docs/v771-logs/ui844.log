@@ -1,0 +1,6 @@
+room edit stage 844 {'x': 59, 'y': 36, 'width': 726, 'height': 242}
+room backgrounds ['url("https://hm766.test/assets/room-viewport768-2823.webp")', 'url("https://hm766.test/assets/room-ornament771-2823.webp")']
+resident ratio 844 0.549974173553719
+wardrobe rail 844 {'x': 454.09375, 'y': 49, 'width': 64.140625, 'height': 180.296875} {'x': 522.234375, 'y': 49, 'width': 310.765625, 'height': 330}
+image slot 844 {'x': 14, 'y': 118.390625, 'width': 260, 'height': 167.21875}
+PASS 844 390 six rooms drag+undo / independent storage / wardrobe selection and jewel / album view

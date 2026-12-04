@@ -1,0 +1,78 @@
+
+/* dev767: Reference-led stage and catalog arrangement. The room coordinate system is unchanged. */
+#app .roomSurface755{background:radial-gradient(ellipse at 50% 30%,#fff2df,#e3a8ca 75%,#bd75a7)!important}
+#app :is(.roomEditor755,.roomVisit756) .roomSurface755>.roomFree499{box-shadow:0 0 0 2px #d4a66c,0 0 0 5px #fff1d7,0 5px 18px #71365b55!important}
+#app .roomVisit762 .roomVisitActions762{position:absolute;bottom:5px;right:8px;z-index:130;display:flex;flex-direction:column;gap:7px;padding:0;background:transparent;border:0;align-items:flex-end}
+#app .roomVisit762 .roomVisitActions762 button{display:flex!important;flex-direction:column;justify-content:center;gap:1px;width:75px!important;min-height:63px!important;padding:4px!important;background:radial-gradient(ellipse at top,#fffdf1,#f2c1db)!important;border:3px double #bf9058!important;border-radius:23px!important;color:#71365f!important;font-size:11px!important;box-shadow:0 2px 6px #73365f55!important}
+#app .roomVisit762 .roomVisitActions762 img{width:33px;height:34px;object-fit:contain}
+#app .roomVisit762 .guestOpen756{right:auto;left:7px;bottom:48px}
+#app .roomVisit762 .invite756{right:auto;left:7px;bottom:82px}
+#app .roomEditor755 .roomControls755{box-shadow:0 -2px 7px #71345b36!important;border:2px solid #d5ad72!important;border-radius:15px 15px 0 0!important}
+#app .roomEditor755 .roomTabs755 button{background:linear-gradient(#fffaf0,#f8d9e9)!important;border-radius:10px 10px 4px 4px!important}
+#app .roomEditor755 .roomTabs755 button[aria-pressed=true]{background:var(--hm766-ribbon)!important;color:#fff!important;outline:1px solid #f8d78e}
+#app .roomEditor755 .roomItems755>button{background:radial-gradient(ellipse at top,#fffdf3,#f9e2e9)!important;border:1px solid #d9ac6b!important}
+#app .roomEditor755 .roomItems755>button[aria-pressed=true]{background:#ffe0ef!important;outline:2px solid #b9518b}
+#app .closet761 .sceneControls715{padding:6px!important;background:linear-gradient(135deg,#fff7ebe8,#f7cfe9f5)!important;border:3px double #d5a46a!important;box-shadow:0 3px 12px #6b315d55}
+#app .closet761 .closetTabs761{background:linear-gradient(#fff6e9,#ecc3dc);border:1px solid #d2a469;gap:3px}
+#app .closet761 .dressGrid284 button,#app .closet761 .accessory312>div:has(button[onclick^="hmAccessoryChoose312"]) button{background:radial-gradient(ellipse at top,#fffdf9,#fff1ef)!important;border:1px solid #c994a9!important;box-shadow:inset 0 0 0 1px #fff7dc,0 2px 3px #8e53752c!important;padding:3px!important;gap:1px!important}
+#app .closet761 .dressGrid284 button[aria-pressed=true]{border:2px solid #bb568d!important;box-shadow:inset 0 0 0 2px #f5d28c!important;background:#ffe0ef!important}
+#app .closet761 .dressGrid284 button span{font-size:clamp(10px,1.5vw,15px)!important;line-height:1.25!important}
+#app .closet761 .dressGrid284 button small{font-size:clamp(9px,1.2vw,12px)!important;color:#8c456c!important}
+#app .closet761 .dressCaption284{background:linear-gradient(90deg,#fff7e7ee,#f7d8e9ee)!important;color:#74365f!important;border:2px solid #d2a56a!important;border-radius:12px!important;padding:4px 8px!important;box-shadow:0 2px 8px #75426555!important}
+#app .closet761 .dressCaption284 *{color:#74365f!important}
+#app .closet761 .wardrobeNote705{font-size:12px!important}
+#app .albumList759{background:linear-gradient(#5d315c38,#69366166),url('../assets/magic-library.webp') center/cover no-repeat!important}
+#app .albumList759 .albumHead759{padding:3px 8px;border-radius:14px;border:1px solid #edc988}
+#app .albumList759 .albumCount759,#app .albumList759 .albumFoot759>span{color:#fff7e8!important;background:#73365ee8;border:1px solid #edc988;padding:4px 9px;border-radius:13px}
+#app .albumList759 .albumCard759{border:3px double #dbad68!important;border-radius:12px!important;background:linear-gradient(#fff9e9,#f5d7e8)!important;box-shadow:0 3px 8px #5b285c66!important;padding:3px!important;position:relative}
+#app .albumList759 .albumCard759 img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;min-height:0!important}
+#app .albumList759 .cardLabel759{background:#fff6e8ee;color:#71365f!important;border-radius:6px;font-weight:700;line-height:1.2;padding:3px 4px!important}
+#app .albumList759 .albumCard759:disabled{opacity:1!important;background:radial-gradient(ellipse,#fce4ef,#d8a8cf)!important}
+#app .albumList759 .secret759{color:#9b558c!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .roomVisit762 .roomBody755{grid-template-rows:minmax(0,1fr)!important}
+ #app .roomEditor755 .roomBody755{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
+ #app .roomEditor755 .roomControls755{grid-template-columns:minmax(0,1fr) minmax(144px,23%);grid-template-rows:auto auto;gap:3px 6px!important;padding:4px 6px!important;max-height:128px;overflow:visible!important}
+ #app .roomEditor755 .roomTabs755{grid-column:1/-1;grid-row:1;overflow-x:auto;min-height:27px}
+ #app .roomEditor755 .roomTabs755 button{min-height:27px!important;padding:2px 5px!important}
+ #app .roomEditor755 .roomTabs755 img{width:20px;height:20px}
+ #app .roomEditor755 .roomStatus755{position:absolute;top:5px;left:8px;z-index:124;background:#fff8e8ee;padding:3px 7px;border-radius:10px;border:1px solid #d9af74;pointer-events:none}
+ #app .roomEditor755 .roomShelf755{grid-column:1;grid-row:2;min-height:0;align-items:stretch}
+ #app .roomEditor755 .roomItems755{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:stretch;align-content:normal}
+ #app .roomEditor755 .roomArrow755{display:block!important;flex:0 0 23px;padding:0!important}
+ #app .roomEditor755 .roomItems755>button{flex:0 0 clamp(64px,10vw,106px);width:auto!important;min-width:64px!important;min-height:66px!important}
+ #app .roomEditor755 .roomItems755>button img{height:38px!important}
+ #app .roomEditor755 .roomActions755{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #app .roomEditor755 .roomActions755 button{font-size:10px!important;min-height:25px!important;padding:2px!important;white-space:normal}
+ #app .roomEditor755 .roomActions755 .roomDone498{grid-column:2/-1}
+ #app .roomEditor755.roomView755 .roomBody755{grid-template-rows:minmax(0,1fr)!important}
+ #app .roomVisit762 .roomSurface755{padding:3px 84px 3px 5px;box-sizing:border-box}
+ #app .closet761 .sceneBody715{grid-template-columns:minmax(0,1fr) minmax(0,43%)!important;gap:6px!important;padding:5px!important}
+ #app .closet761 .sceneControls715 .closetTabs761 button{min-height:36px!important}
+ #app .closet761 .dressGrid284 button img{height:clamp(76px,22svh,170px)!important}
+ #app .closet761 .dressCaption284>span{font-size:11px!important}
+ #app .albumList759{grid-template-rows:38px 36px minmax(0,1fr) 34px!important;gap:4px;padding:5px 8px!important}
+ #app .albumList759 .albumTabs759 button,#app .albumList759 .albumFoot759 button{min-height:32px!important}
+ #app .albumList759 .albumGrid759{gap:6px!important}
+}
+@media(orientation:portrait){
+ #app .roomVisit762 .roomVisitActions762{position:relative;flex-direction:row;bottom:auto;right:auto;justify-content:center}
+ #app .roomVisit762 .roomBody755{grid-template-rows:minmax(0,1fr) auto!important}
+}
+
+@media(orientation:landscape) and (min-width:560px){
+ #app .closet761 .sceneTop715{min-height:38px!important;padding:2px 6px!important}
+ #app .closet761 .sceneTop715>button{min-height:32px!important;padding:3px 7px!important}
+ #app .closet761 .wardrobeTabs705{margin:0!important;padding:0!important;gap:3px!important}
+ #app .closet761 .wardrobeTabs705 button{min-height:34px!important;padding:3px!important;font-size:clamp(11px,1.55vw,16px)!important;line-height:1.2!important}
+ #app .closet761 .closetPage761{gap:3px!important}
+ #app .closet761 .dressGrid284{margin:0!important;gap:4px!important}
+ #app .closet761 .dressGrid284 button img{height:clamp(63px,18svh,145px)!important}
+ #app .closet761 .dressGrid284 button{min-height:0!important}
+}
+
+/* A landscape page has three large illustrations, not six undersized thumbnails. */
+#app .albumList759 .albumGrid759[data-page-size="3"]{grid-template-rows:minmax(0,1fr)!important;align-items:center!important}
+#app .albumList759 .albumGrid759[data-page-size="3"] .albumCard759{width:100%!important;aspect-ratio:1.3;max-height:100%;min-height:0!important;grid-template-rows:minmax(0,1fr) auto!important}
+#app .albumList759 .albumGrid759[data-page-size="3"] .albumCard759 img{object-fit:contain!important;align-self:stretch}
+#app .albumList759 .albumGrid759[data-page-size="3"] .cardLabel759{white-space:normal!important;min-height:30px;display:block;text-align:center;font-size:clamp(12px,1.8vw,19px)!important}

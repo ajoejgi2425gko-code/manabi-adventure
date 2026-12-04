@@ -1,0 +1,16 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+room edit stage 667 {'x': 49.8125, 'y': 36, 'width': 567.375, 'height': 227}
+room backgrounds ['url("https://hm766.test/assets/room-viewport768-2352.webp")', 'url("https://hm766.test/assets/room-trim768-2352.svg")']
+resident ratio 667 0.5499724669603524
+wardrobe rail 667 {'x': 360.28125, 'y': 49, 'width': 53, 'height': 173.5} {'x': 417.28125, 'y': 49, 'width': 238.71875, 'height': 315}
+image slot 667 {'x': 14, 'y': 133.578125, 'width': 201, 'height': 121.84375}
+PASS 667 375 six rooms drag+undo / independent storage / wardrobe selection and jewel / album view

@@ -1,0 +1,4 @@
+room edit stage 667 {'x': 49.8125, 'y': 36, 'width': 567.375, 'height': 227}
+room backgrounds ['url("https://hm766.test/assets/room-viewport768-2352.webp")', 'url("https://hm766.test/assets/room-ornament771-2352.webp")']
+resident ratio 667 0.5499724669603524
+wardrobe rail 667 {'x': 360.28125, 'y': 49, 'width': 53, 'height': 173.5} {'x': 417.28125, 'y': 49, 'width': 238.71875, 'height': 315}

@@ -1,0 +1,40 @@
+/* Shared room chrome: gallery first, catalog only in edit mode. Stage geometry unchanged. */
+#app :is(.roomEditor755,.roomVisit756){background:radial-gradient(ellipse at top,#fff4e9,#db9fc5)!important}
+#app :is(.roomEditor755,.roomVisit756) .roomTop755{background:linear-gradient(100deg,#763c70,#ad6595)!important;border-bottom:2px solid #e7c68b;min-height:42px;padding:4px 8px!important}
+#app .roomTop755 h2{color:#fff7e7!important;text-shadow:0 1px 2px #52254e}
+#app :is(.roomEditor755,.roomVisit756) button:not(.roomPiece499){border:1px solid #bc945e!important;border-radius:14px!important;background:linear-gradient(#fffaf0,#f6d7e8)!important;box-shadow:inset 0 0 0 1px #fff6e4,0 2px 3px #67305a30!important}
+#app :is(.roomEditor755,.roomVisit756) .roomDone498,#app .roomVisitActions762 button:first-child{background:linear-gradient(#eaa5ca,#aa5389)!important;color:#fff!important;border-color:#f4cf90!important}
+#app .roomEditor755 .roomControls755{background:linear-gradient(145deg,#fff8ec,#f4d3e5)!important;border-color:#c9a36c!important;padding:6px!important}
+#app .roomEditor755 .roomItems755>button{border-radius:12px!important;background:#fff9f3!important}
+#app .roomEditor755 .roomItems755>button[aria-pressed=true],#app .roomEditor755 .roomTabs755>button[aria-pressed=true]{background:#f9d4e8!important}
+#app .roomVisit762 .roomBody755{grid-template-rows:minmax(0,1fr) auto!important;grid-template-columns:minmax(0,1fr)!important}
+.roomVisitActions762{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:4px 8px;background:linear-gradient(90deg,#f5d8e7,#fff5e5);border-top:1px solid #d9b579}
+#app .roomVisitActions762 button{display:flex!important;align-items:center;gap:5px;min-height:38px!important;padding:3px 10px!important;white-space:nowrap}
+.roomVisitActions762 img{width:28px;height:30px;object-fit:contain;pointer-events:none}
+#app .roomVisit762 .roomSurface755{background:radial-gradient(ellipse,#fff1e5,#dbaacb)!important}
+#app .roomVisit762 .guestOpen756,#app .roomVisit762 .roomGrowth756{bottom:6px}
+.clock761 .clockFriends762 img.guidePortrait762{width:38px;height:38px;object-fit:contain}
+.clock761 .clockFriends762{display:flex;gap:5px;align-items:center}
+.clock761 .clockHands762{flex:none;margin:0!important;padding:2px!important;background:#fff8e9ee;border:1px solid #d6b477;border-radius:10px;max-width:100%}
+.clock761 .clockHands762 p{font-size:11px!important;margin:0!important;line-height:1.2}
+.clock761 .clockHands762 button{font-size:12px!important;min-height:32px!important;margin:2px!important;padding:2px 8px!important}
+#app .clock761 .clockTeacher762{display:flex;align-items:center;gap:5px;padding:4px!important;flex:none}
+.clockTeacher762 img{width:40px;height:52px;object-fit:contain;flex:none}
+.clockTeacher762 .guideText762{min-width:0}
+#app .clockTeacher762 .dialogName759{font-size:11px!important;padding:2px 7px!important}
+#app .clockTeacher762 p{font-size:12px!important;margin:2px 0!important;line-height:1.3!important}
+#app .clock761 .clockView761 .clock96{max-height:calc(100% - 85px)!important;aspect-ratio:1;flex:0 1 auto}
+#app .dialog762 .dialogName759{margin-right:4px}
+@media(orientation:landscape) and (min-width:560px){#app .roomVisit762 .roomTop755{min-height:36px;padding:2px 8px!important}#app .roomVisitActions762 button{min-height:36px!important}.clock761 .clockView761>p{font-size:10px;margin:2px 0;padding:2px 5px}}
+@media(orientation:landscape) and (max-height:430px){
+ #app .clock761 .clockSide761{gap:3px!important;padding:4px!important}
+ #app .clock761 .clockFriends762{min-height:0!important;padding:3px 5px!important;gap:4px!important}
+ #app .clock761 .clockFriends762 img{height:31px!important;width:28px!important}
+ #app .clock761 .clockFriends762 p{font-size:11px!important;line-height:1.2!important}
+ #app .clock761 .clockFriends762 strong{font-size:12px!important}
+ #app .clock761 .clockControls96 button,#app .clock761 .clockSide761>button{min-height:38px!important;padding:3px!important;line-height:1.2!important}
+ #app .clock761 .clockQuestion761{font-size:15px!important;line-height:1.3!important}
+ #app .clock761 .clockSide761>p{font-size:12px!important;line-height:1.25!important}
+ #app .clock761 .clockTeacher762 img{width:28px;height:38px}
+ #app .clock761 .clockTeacher762 p{font-size:11px!important;line-height:1.2!important}
+}

@@ -1,0 +1,17 @@
+/* Landscape visual controls, with local scrolling for longer feedback. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .hands764 .handsVisual763>.panel{margin:0!important;padding:6px!important;min-height:0;max-width:none!important;width:100%!important;box-sizing:border-box}
+ #app .hands764 .handsVisual763 p,#app .hands764 .handsVisual763 h3{margin:2px 0!important;font-size:clamp(13px,2vw,19px)!important;line-height:1.25!important}
+ #app .hands764 .handsVisual763 button{min-height:42px!important;padding:4px!important;margin:0!important;min-width:0!important;line-height:1.1!important}
+ #app .hands764 .handsVisual763 .ten143{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;margin:0!important}
+ #app .hands764 .handsVisual763 .ten143 button{font-size:20px!important;min-height:36px!important}
+ #app .hands764 .handsVisual763 .ten143 img,#app .hands764 .handsVisual763 .fruitGraph692 img{max-width:24px!important;max-height:24px!important;object-fit:contain}
+ #app .hands764 .handsVisual763 .fruitGraph692{margin:0!important;padding:5px!important}
+ #app .hands764 .handsVisual763 .fruitRow692{grid-template-columns:minmax(48px,1.5fr) repeat(7,minmax(0,1fr))!important;gap:2px!important;margin:2px 0!important;font-size:12px!important}
+ #app .hands764 .handsVisual763 .fruitRow692 span{min-height:24px!important}
+ #app .hands764 .handsVisual763 .tenBox144{flex:none}
+ #app .hands764 .handsActions763 .grid button{min-width:0!important}
+ #app .hands764 .handsActions763>button.secondary{background:#fff5e9!important;color:#75436a!important}
+ #app .hands764 .handsSide763{justify-content:flex-start}
+ #app .hands764 .handsSide763>.activityBuddy691{margin-top:auto!important}
+}

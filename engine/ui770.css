@@ -1,0 +1,28 @@
+/* dev770: Reference-led wardrobe rail and shared dialogue ornament; no changes to stored selections. */
+#app .closet761 .closetTabs761 button .wardrobeIcon770{display:block;width:32px;height:32px;object-fit:contain;margin:auto;pointer-events:none}
+#app .closet761 .closetTabs761 button span{display:block;white-space:nowrap;line-height:1.25}
+#app .dialog759{border:3px double #b9844c!important;background:linear-gradient(120deg,#fffdf5f5,#fff0e3f5)!important;box-shadow:inset 0 0 0 2px #fff9d6,0 3px 9px #4a24474d!important}
+#app .dialog759 .dialogName759{border:2px solid #d5a45d!important;background:linear-gradient(#bc679a,#853f77)!important;box-shadow:inset 0 0 0 1px #ffe7bb,0 1px 3px #6b386340!important}
+#app .dialog759 ruby{display:inline-ruby!important}
+#app .dialog759 .dialogControls759 button{border:1px solid #c99b60!important}
+@media (orientation:landscape) and (min-width:560px){
+ #app .closet761 .sceneBody715{grid-template-columns:minmax(0,1fr) minmax(0,47%)!important;gap:4px!important;padding:4px!important}
+ #app .closet761 .sceneControls715{display:grid!important;grid-template-columns:clamp(53px,7.6vw,84px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:4px!important;overflow:hidden!important;padding:4px!important;background:linear-gradient(145deg,#f0c8e8ef,#fce3f0f5)!important}
+ #app .closet761 .closetTabs761{display:flex!important;flex-direction:column;position:relative;top:auto;grid-column:1;grid-row:1;align-self:start;padding:0!important;gap:5px!important;border:0!important;background:none!important}
+ #app .closet761 .closetTabs761 button{min-height:59px!important;min-width:0;padding:4px 1px!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;font-size:clamp(10px,1.4vw,14px)!important}
+ #app .closet761 .closetPage761:not([hidden]){grid-column:2;grid-row:1;overflow:auto;overscroll-behavior:contain;min-height:0;align-self:stretch;scrollbar-width:thin;padding:1px 1px 5px}
+ #app .closet761 .wardrobeTabs705 button{min-height:30px!important;font-size:clamp(10px,1.4vw,14px)!important}
+ #app .closet761 .dressGrid284 button{padding:2px!important;gap:1px!important}
+ #app .closet761 .dressGrid284 button img{height:clamp(58px,19svh,150px)!important;width:100%!important}
+ #app .closet761 .dressGrid284 button span{font-size:clamp(10px,1.4vw,15px)!important;line-height:1.2!important}
+ #app .closet761 .dressGrid284 button small{font-size:clamp(9px,1.15vw,12px)!important;line-height:1.2!important}
+ #app .closet761 .dressCaption284{padding:3px 6px!important;bottom:3px!important}
+ #app .closet761 .dressCaption284>span{font-size:10px!important;line-height:1.15!important}
+ #app .closet761 .dressCaption284>strong{font-size:clamp(12px,2vw,19px)!important}
+ #app .roomEditor755 .roomActions755 button{border-radius:12px!important;font-weight:700!important}
+ #app .roomEditor755 .roomActions755 .place721:not(:disabled),#app .roomEditor755 .roomActions755 .roomDone498{background:linear-gradient(#ffadd3,#d9559b)!important;color:#fff!important;border:2px solid #f2cb83!important;box-shadow:inset 0 0 0 1px #ffe9ba!important}
+ #app .roomEditor755 .roomItems755>button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff5b4,0 0 0 1px #c79958!important;outline:2px solid #d1a04f!important;outline-offset:-2px;background:linear-gradient(#fff8d7,#ffe2ef)!important}
+}
+
+/* Match the stronger legacy school selector; keep its positioning and layout. */
+#app .heartSchool766.academy718 .teacher737>div.welcome735.dialog759{border:3px double #b9844c!important;background:linear-gradient(120deg,#fffdf5f5,#fff0e3f5)!important;box-shadow:inset 0 0 0 2px #fff9d6,0 3px 9px #4a24474d!important}

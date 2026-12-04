@@ -1,0 +1,63 @@
+/* One art direction, reference-led: gilded magenta ribbons, cream reading surfaces,
+   jewel medallions and full scene art. No decorative element intercepts game input. */
+:root{--hm766-gold:#e9c384;--hm766-ink:#703451;--hm766-rose:#ad4c80;--hm766-cream:#fff6e7;--hm766-plum:#73315d;--hm766-ribbon:linear-gradient(180deg,#b96b9b 0%,#98487d 47%,#71305c 100%);--hm766-gilt:0 0 0 1px #9c673e,inset 0 0 0 1px #fff1c9,0 3px 7px #54234455}
+#app :is(.screen734,.roomVisit756,.roomEditor755,.closet761,.albumList759,.clock765,.heartSchool766) :is(.top734,.roomTop755,.albumHead759,.clockTop761){border-bottom:2px solid var(--hm766-gold)!important;box-shadow:0 2px 8px #53244866!important;background:linear-gradient(90deg,#71325eeb,#b45a8ced,#74355ff0)!important;color:#fff7e7!important}
+#app :is(.screen734,.roomVisit756,.roomEditor755,.closet761,.albumList759,.clock765) :is(.top734,.roomTop755,.albumHead759,.clockTop761) h2{color:#fff8ed!important;text-shadow:0 1px 3px #562047;font-weight:800;letter-spacing:.035em}
+#app :is(.screen734,.roomVisit756,.roomEditor755,.closet761,.albumList759,.clock765) :is(.top734,.roomTop755,.albumHead759,.clockTop761) button{background:var(--hm766-ribbon)!important;color:#fff7ed!important;border:1px solid var(--hm766-gold)!important;border-radius:24px!important;box-shadow:var(--hm766-gilt)!important}
+#app :is(.screen734,.heartSchool766,.albumList759,.closet761) :is(.card734,.friendDetail734>button,.shopButtons734>button,.storySide734>button,.academyTabs746>button,.albumTabs759>button){border:1px solid var(--hm766-gold)!important;box-shadow:var(--hm766-gilt)!important}
+#app :is(.friendDetail734,.storySide734) >button,#app .shopButtons734>button{background:var(--hm766-ribbon)!important;color:#fff9f0!important;border-radius:24px!important;font-weight:bold}
+#app :is(.dialog759,.dialog762):not(.clockFriends762){border-color:#d7ad69!important;box-shadow:inset 0 0 0 2px #fff3d1,0 2px 6px #632e5540!important}
+#app .dialogName759{background:var(--hm766-ribbon)!important;color:#fff9e8!important;border:1px solid var(--hm766-gold)!important;border-radius:14px!important}
+#app .heartHome766 .homeNav728 .medal766{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:3px double #fff1c4;background:radial-gradient(ellipse at 35% 25%,#fffaf0,#eec3dd 65%,#ad5a91);box-shadow:0 0 0 1px #ab7543,0 3px 7px #542e5c80;overflow:hidden;position:relative;flex:none}
+#app .heartHome766 .homeNav728 .medal766 img{width:100%!important;height:100%!important;border-radius:50%;object-fit:cover;max-width:none!important;max-height:none!important}
+#app .heartHome766 .homeNav728 [data-home728=friends] img{object-position:50% 16%}
+@media(orientation:landscape) and (min-width:560px){
+ #app .heartHome766 .homeNav728{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;inset:auto 8% 8px!important;gap:clamp(4px,1.2vw,18px)!important;align-items:end;overflow:visible}
+ #app .heartHome766 .homeNav728 button,#app .heartHome766 .homeNav728 [data-home728=school]{position:relative!important;inset:auto!important;width:100%!important;min-height:0!important;max-height:none!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;gap:4px!important;transform:none!important}
+ #app .heartHome766 .medal766{width:clamp(45px,11vh,90px)}
+ #app .heartHome766 .homeNav728 button>span:not(.medal766){display:block;background:var(--hm766-ribbon);color:#fff7eb;border:1px solid #f0c77d;border-radius:20px;box-shadow:var(--hm766-gilt);width:100%;padding:3px 2px;box-sizing:border-box;font-size:clamp(11px,1.65vw,19px)!important;white-space:nowrap;text-align:center}
+ #app .heartHome766 .homeNav728 button:focus-visible .medal766{outline:3px solid #fff4c3}
+ #app .heartHome766 .stage231 .portrait230{inset:1% auto auto 17%!important;width:66%!important;height:105%!important}
+ #app .heartHome766 .greeting290{bottom:95px!important;background:#70325fd4!important;border:1px solid #f4c980!important}
+ #app .heartFriends766 .body734{gap:8px;padding:8px;align-items:stretch}
+ #app .heartFriends766 .roster734{width:34%;flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-content:start;background:#fff3e7e8;border:2px solid #d9af72;padding:6px;box-shadow:var(--hm766-gilt);box-sizing:border-box}
+ #app .heartFriends766 .rosterTitle766{grid-column:1/-1;color:var(--hm766-ink);font-size:clamp(11px,1.55vw,17px);margin:1px 0;text-align:center}
+ #app .heartFriends766 .roster734 .card734{height:clamp(65px,22vh,140px)!important;min-height:0!important;padding:3px!important;gap:1px!important;justify-content:flex-start}
+ #app .heartFriends766 .roster734 .card734 img{height:calc(100% - 20px)!important;max-height:none!important;object-fit:cover!important;object-position:center 12%!important;border-radius:10px;min-height:0}
+ #app .heartFriends766 .roster734>button:not(.card734){grid-column:1/-1;border:1px solid #d8ad71;border-radius:16px;background:var(--hm766-ribbon)!important;color:#fff8ee!important}
+ #app .heartFriends766 .portrait734 img{filter:drop-shadow(0 4px 6px #53265366);object-position:center bottom}
+ #app .heartFriends766 .friendDetail734{width:35%;flex:none;box-sizing:border-box;background:linear-gradient(#fff9efed,#f9dcebf0);border:2px solid #d7ae72;box-shadow:var(--hm766-gilt);gap:5px;padding:7px}
+ #app .heartFriends766 .friendDetail734 h3{border-bottom:1px solid #dbb97d;font-size:clamp(16px,2.8vw,26px);color:#873f6e;padding:3px 4px}
+ #app .heartFriends766 .friendDetail734>p{margin:0;font-size:clamp(12px,1.5vw,17px);color:#9c477a}
+ #app .heartFriends766 .friendDetail734>button{min-height:36px!important;padding:4px 6px!important;flex:none}
+ #app .heartShop766 .shopLayout737>.npc737{width:28%;height:94%;align-self:end}
+ #app .heartShop766 .shopActions737{width:68%;gap:12px}
+ #app .heartShop766 .shopButtons734{gap:clamp(8px,2vw,25px)}
+ #app .heartShop766 .shopButtons734>button{min-height:clamp(52px,16vh,110px)!important;border:4px double #f7d89a!important;position:relative;box-shadow:0 4px 9px #66315077,inset 0 0 0 1px #a86d51!important}
+ #app .heartShop766 .shopButtons734>button:before,#app .heartShop766 .shopButtons734>button:after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);color:#f6d696;font-size:15px;pointer-events:none}
+ #app .heartShop766 .shopButtons734>button:before{left:6px}#app .heartShop766 .shopButtons734>button:after{right:6px}
+ #app .heartShop766 .shopWelcome735{background:#fff7e9ee!important;color:#74365e!important;border:2px solid #d9b170!important;border-radius:16px!important}
+ #app .heartLife766 .card734{width:28%;height:70%;background:linear-gradient(180deg,#fff1df30,#f3c4df50)!important;border:3px double #f3ce8d!important;border-radius:24px!important;box-shadow:0 4px 14px #55254b66!important}
+ #app .heartLife766 .card734 img{height:80%;filter:drop-shadow(0 4px 5px #743e6b55)}
+ #app .heartLife766 .card734 span{width:100%;box-sizing:border-box;background:var(--hm766-ribbon);color:#fff8ee!important;border:1px solid var(--hm766-gold);border-radius:18px;padding:6px}
+ #app .heartStory766 .storySide734{display:flex;flex-direction:column;align-items:center;width:27%;height:100%;box-sizing:border-box;gap:5px;background:linear-gradient(#fff6e7bc,#f7d5e7e9);border:2px solid #d9af72;box-shadow:var(--hm766-gilt);padding:7px}
+ #app .heartStory766 .storyCast766{width:100%;min-height:0;flex:1;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #793d6666)}
+ #app .heartStory766 .storySide734 h3{font-size:clamp(13px,2vw,23px);margin:0;text-align:center;color:#75345f}
+ #app .heartStory766 .storySide734 button{width:100%;min-height:36px!important;flex:none;margin:0!important;padding:5px!important;font-size:clamp(12px,1.6vw,19px)!important}
+ #app .heartStory766 .list734{background:#fff1e8d8;border:2px solid #dfb878;box-shadow:var(--hm766-gilt);padding:6px;min-width:0}
+ #app .heartStory766 .chapter285 summary{display:flex!important;align-items:center;gap:8px;padding:4px!important;border:1px solid #dfb878;border-radius:12px;background:linear-gradient(#fffaf0,#f7d6e8)!important;overflow:hidden}
+ #app .heartStory766 .chapterArt766{width:32%;height:clamp(48px,15vh,100px);object-fit:cover;border:1px solid #d4aa6c;border-radius:8px;flex:none}
+ #app .heartSchool766 .academyControls718{border:2px solid #dfb878!important;border-radius:16px!important;background:linear-gradient(#fff9efeb,#f4d7e9ed)!important;box-shadow:var(--hm766-gilt)!important}
+ #app .heartSchool766 .academyTabs746 button[aria-pressed=true]{background:var(--hm766-ribbon)!important;color:#fff9ed!important}
+ #app .heartSchool766 .teacher737 .welcome735{background:#fff8ebed!important;color:#74365e!important;border:2px solid #d7ae70!important}
+}
+@media(orientation:portrait){#app .heartHome766 .medal766{width:34px}#app .heartStory766 .chapterArt766{width:60px;height:44px;object-fit:cover;border-radius:6px}#app .heartStory766 .storyCast766{width:100%;max-height:180px;object-fit:contain}}
+/* Readability and touch target corrections after actual scene review. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .heartHome766 .medal766{width:clamp(52px,15vh,100px)}
+ #app .heartHome766 .greeting290{bottom:110px!important}
+ #app .heartFriends766 .friendDetail734{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px}
+ #app .heartFriends766 .friendDetail734>h3,#app .heartFriends766 .friendDetail734>p,#app .heartFriends766 .friendDetail734>button:first-of-type{grid-column:1/-1}
+ #app .heartFriends766 .friendDetail734>button{font-size:clamp(11px,1.5vw,17px)!important;min-height:44px!important;white-space:normal!important;line-height:1.25!important}
+ #app .heartSchool766.academy718 .teacher737>div.welcome735{background:linear-gradient(#fffdf1f5,#ffe8dbf5)!important;color:#71365e!important;border:2px solid #dfb879!important;box-shadow:var(--hm766-gilt)!important;text-shadow:none!important}
+}

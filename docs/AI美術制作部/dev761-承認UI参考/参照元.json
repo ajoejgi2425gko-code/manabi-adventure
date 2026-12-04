@@ -1,0 +1,9 @@
+{
+  "archive": "heart-mineral-v760-art-archive.zip",
+  "sha256": "06aa15fea3d38b281cf286f38a8a0e7064e9a51ce55aecbec6b42621c15b6e7c",
+  "files": {
+    "学習UI提案.webp": "dev759追加保管/docs/AI美術制作部/参照原画/dev753-理想UI/8e79ce00-6a63-4aed-b089-c5cc97b6f601.webp",
+    "UIリデザイン提案.webp": "dev759追加保管/docs/AI美術制作部/参照原画/dev753-理想UI/c79cadd7-f76d-4f11-bc82-b568e31aece7.webp"
+  },
+  "note": "原画・制作資料の本体はv760美術保管ZIPに保持。重複生成しない。"
+}

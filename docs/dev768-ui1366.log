@@ -1,0 +1,4 @@
+room edit stage 1366 {'x': 145.515625, 'y': 42, 'width': 1074.96875, 'height': 605}
+room backgrounds ['url("https://hm766.test/assets/room-wide724.webp")', 'url("https://hm766.test/assets/room-trim768-1672.svg")']
+image slot 1366 {'x': 14, 'y': 240.46875, 'width': 434, 'height': 294.265625}
+PASS 1366 768 six rooms drag+undo / independent storage / wardrobe selection and jewel / album view

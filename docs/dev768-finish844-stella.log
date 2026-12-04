@@ -1,0 +1,3 @@
+844 stella pattern curtain ['url("https://hm766.test/assets/room-viewport768-2823.webp")', 'url("https://hm766.test/assets/room-trim768-2823.svg")', 'url("https://hm766.test/assets/room-viewport768-mask-2823.png")']
+PASS finish operations 844 stella
+PASS 844 wall/floor pattern, curtain anchor, square fallback, undo, other rooms unchanged

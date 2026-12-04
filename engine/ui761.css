@@ -1,0 +1,61 @@
+/* dev761: image-first wardrobe and clock activity. */
+#app .closet761{background:linear-gradient(90deg,#44294b16,#44294b66),url('../assets/ribbon-room.webp') center/cover no-repeat!important}
+#app .closet761 .sceneTop715{background:linear-gradient(100deg,#763d72eb,#a3598dec)!important;border-bottom:1px solid #f7d99a}
+#app .closet761 .sceneControls715{background:#fff3f5e8!important;border:2px solid #e8c18c!important;gap:5px!important}
+.closet761 .closetTabs761{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff4f1;padding:3px;border-radius:12px}
+.closet761 .closetTabs761 button{min-width:0;margin:0!important;padding:3px!important;font-size:13px!important;background:linear-gradient(#fffaf0,#f8dce9)!important;color:#713a69!important;border:1px solid #dba8bb!important;border-radius:12px}
+.closet761 .closetTabs761 button[aria-pressed=true]{background:linear-gradient(#ba639a,#84457e)!important;color:white!important;border-color:#f4ce89!important}
+.closet761 .closetPage761[hidden],.closet761 .jewelHelp506[hidden]{display:none!important}
+.closet761 .closetPage761{display:flex;flex-direction:column;gap:6px;min-width:0}
+.closet761 .dressGrid284,.closet761 .accessory312>div:has(button[onclick^="hmAccessoryChoose312"]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+.closet761 .dressGrid284 button,.closet761 .accessory312>div:has(button[onclick^="hmAccessoryChoose312"]) button{min-width:0!important;width:100%!important;margin:0!important;padding:5px!important;background:#fffaf6!important;color:#61355c!important;border:1px solid #d9acc8!important;border-radius:12px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.closet761 .dressGrid284 button[aria-pressed=true],.closet761 .accessory312 button[aria-pressed=true]{outline:2px solid #b65e99!important;outline-offset:-2px;background:#fce2f0!important}
+.closet761 .dressGrid284 button:disabled,.closet761 .accessory312 button:disabled{opacity:.62!important}
+.closet761 .dressGrid284 button img,.closet761 .accessory312 button span img{width:100%!important;height:clamp(48px,14svh,100px)!important;max-width:100%!important;object-fit:contain!important}
+.closet761 .accessory312 button span{width:100%!important;height:auto!important;display:block!important}
+.closet761 .accessory312 button small,.closet761 .dressGrid284 button small{font-size:11px!important}
+.closet761 .dressStage284 .fit506 .jewel313{display:block!important;visibility:visible!important;opacity:1!important;max-width:none!important;pointer-events:auto!important}
+.closet761 .dressStage284 .fit506 .jewel313 img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important}
+.closet761 .dressStage284 .dressCaption284{z-index:3!important;pointer-events:none!important}
+.closet761 .accessoryPreview687{display:none!important}
+#app .clock761{background:linear-gradient(#49335355,#49335388),url('../assets/bg-tea-623.webp') center/cover no-repeat!important}
+.clock761 .clockQuestion761{font-size:clamp(16px,2.4vw,23px)!important;font-weight:700;color:#6f3b75;margin:0!important}
+.clock761 .clockSide761 p{line-height:1.4}
+.clock761 .clockView761{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.clock761 .clockView761>p{color:#563454;background:#fff8e9e8;border-radius:10px;padding:4px 8px;margin:4px 0;font-size:12px}
+.clock761 .clockSide761{background:#fff7e9ef;color:#65375d;border:1px solid #eac88f;border-radius:14px;padding:8px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px}
+.clock761 .clockControls96{display:grid!important;grid-template-columns:1fr 1fr;gap:5px;margin:0!important}
+.clock761 .clockControls96 button{min-height:44px!important;font-size:14px!important;padding:4px!important;margin:0!important}
+.clock761 .clockSide761>button{min-height:44px!important;margin:0!important}
+.clock761 .clockSide761 .activityBuddy691{margin:0!important;padding:4px 6px!important}
+.clock761 .clockSide761 .activityBuddy691 img{width:44px;height:52px}
+.clock761 .clockSide761 .activityBuddy691 p{margin:0!important;font-size:12px}
+.clock761 .clockTop761 h2{color:#fff9e7!important;text-shadow:0 1px 4px #512b53;margin:0!important}
+.clock761 .clockTop761 .studyProgress687{background:#fff5e6e8;padding:3px 8px;border-radius:10px;margin:0!important}
+.clock761 .clockTop761 .studyNav630{margin:0!important}
+.clock761 .clockBody761{display:grid;gap:8px}
+.dialog761{background:#fff7e7!important;border:1px solid #dbb477!important;border-radius:14px!important;color:#61395f!important;padding:8px!important}
+@media (orientation:landscape) and (min-width:560px){
+ main:has(.clock761 .clockBody761){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ main:has(.clock761 .clockBody761)>header{display:none!important}
+ #app .clock761:has(.clockBody761){display:flex!important;flex-direction:column;gap:5px;height:100svh!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:5px 8px!important;box-sizing:border-box;overflow:hidden;border:0!important;border-radius:0!important}
+ .clock761 .clockTop761{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(100px,25%);align-items:center;gap:6px;flex:none}
+ .clock761 .clockTop761 h2{font-size:clamp(15px,2.5vw,23px)!important;text-align:center}
+ .clock761 .clockTop761 .studyNav630 button{font-size:11px!important;padding:3px 6px!important;min-height:40px!important;margin:0!important}
+ .clock761 .clockTop761 .studyProgress687 strong{font-size:11px!important}
+ .clock761 .clockBody761{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .clock761 .clockView761 .clock96{width:auto!important;height:min(100%,46vw)!important;max-height:calc(100% - 30px)!important;max-width:100%!important;flex:1;min-height:0}
+ .clock761 .clockSide761{overflow:auto;overscroll-behavior:contain;gap:4px;padding:5px}
+ .clock761 .clockSide761 .activityBuddy691 img{height:40px;width:36px}
+ .clock761 .clockSide761>p{font-size:13px!important;margin:0!important}
+ .clock761 .clockSide761 .clockQuestion761{font-size:17px!important}
+ .clock761 .clockSide761>button[onclick="subjectOpen71(0)"]{display:none!important}
+}
+
+@media (orientation:landscape) and (min-width:560px){#app .closet761 .sceneBody715{grid-template-rows:minmax(0,1fr)!important;grid-template-columns:minmax(0,1fr) minmax(260px,43%)!important}}
+
+.closet761 .accessory312{padding:6px!important;margin:0!important;border:0!important;background:transparent!important}
+.closet761 .accessory312 h3{font-size:14px!important;margin:0 0 3px!important}
+.closet761 .accessory312 p,.closet761 .accessoryStatus686{font-size:12px!important;margin:3px 0!important;padding:3px!important}
+.closet761 .accessory312 button{font-size:12px!important;line-height:1.25!important}
+.closet761 .jewelHelp506{padding:6px;border:1px solid #dfb8cf;border-radius:12px;background:#fff8f3}

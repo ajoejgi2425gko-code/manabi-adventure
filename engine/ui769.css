@@ -1,0 +1,44 @@
+/* dev769: maximize the actual illustration and keep the furniture tray touchable. */
+@media (orientation:landscape) and (min-width:560px){
+ #app :is(.roomEditor755,.roomVisit756) .roomTop755{
+  min-height:34px!important;padding:2px 5px!important;
+  background:linear-gradient(90deg,#fff3df,#f6c4de 48%,#fff3df)!important;
+  border-bottom:2px solid #d5a76b!important;
+ }
+ #app :is(.roomEditor755,.roomVisit756) .roomTop755 button{
+  min-height:30px!important;padding:3px 8px!important;
+  background:linear-gradient(#fffef7,#f3c7df)!important;color:#79395f!important;
+  border:2px solid #c69c65!important;border-radius:15px!important;
+ }
+ #app :is(.roomEditor755,.roomVisit756) .roomTop755 h2{color:#79395f!important}
+ #app .roomEditor755 .roomControls755{
+  padding:2px 5px!important;gap:2px 5px!important;max-height:112px!important;
+  border-width:2px!important;
+ }
+ #app .roomEditor755 .roomTabs755{min-height:25px!important}
+ #app .roomEditor755 .roomTabs755 button{min-height:25px!important;padding:1px 4px!important}
+ #app .roomEditor755 .roomTabs755 img{height:18px;width:18px}
+ #app .roomEditor755 .roomItems755>button{
+  min-height:57px!important;flex-basis:clamp(61px,9.4vw,100px);
+  padding:2px!important;
+ }
+ #app .roomEditor755 .roomItems755>button img{height:35px!important}
+ #app .roomEditor755 .roomActions755 button{min-height:24px!important}
+ #app .roomEditor755 .roomActions755 .roomDone498{min-height:27px!important}
+ #app :is(.roomEditor755,.roomVisit756) .panoramaStage724 .roomPiece499[data-room-perspective769]{
+  transform:translate(-50%,-50%) scale(calc(var(--roomScale769,1) * var(--roomPerspective769,1)))!important;
+ }
+ #app :is(.roomEditor755,.roomVisit756) .roomFree499.panoramaStage724>.roomFigure755{
+  width:calc(60% / var(--viewportRatio768,1.77683))!important;height:55%!important;
+  bottom:12%!important;
+ }
+ #app :is(.roomEditor755,.roomVisit756) .roomFree499.panoramaStage724>.roomMity755{
+  width:calc(24% / var(--viewportRatio768,1.77683))!important;height:23%!important;
+  bottom:13%!important;
+ }
+ #app .roomVisit762 .roomVisitActions762 button{
+  width:66px!important;min-height:57px!important;border-radius:21px!important;
+ }
+ #app .roomVisit762 .roomVisitActions762 img{height:29px;width:29px}
+ #app .roomVisit762 .roomSurface755{padding-right:75px!important}
+}

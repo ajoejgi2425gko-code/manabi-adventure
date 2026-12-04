@@ -1,0 +1,12 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+fixture perspective [{'name': 'お姫さま ベッド', 'factor': 1, 'x': '32%', 'y': '78.5%'}, {'name': 'お花の 本だな', 'factor': 1.1603, 'x': '49%', 'y': '74.6%'}, {'name': 'ハートの ソファ', 'factor': 1, 'x': '21%', 'y': '86.2%'}, {'name': 'ハートの カーペット', 'factor': 1, 'x': '55%', 'y': '86.2%'}, {'name': 'お花の サイドテーブル', 'factor': 1.1900000000000002, 'x': '55%', 'y': '80%'}, {'name': 'リボンの いす', 'factor': 1.2, 'x': '65%', 'y': '85%'}, {'name': 'お花の 花びん台', 'factor': 1.157, 'x': '79%', 'y': '74%'}, {'name': 'ミティの ベッド', 'factor': 1.2065000000000001, 'x': '87%', 'y': '83%'}, {'name': 'リボンの カーテン', 'factor': 1, 'x': '12%', 'y': '26%'}]
+PASS 844 wall/floor pattern, curtain anchor, square fallback, undo, other rooms unchanged
