@@ -1,0 +1,1450 @@
+{
+  "docs/dev783-receipt-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-receipt-667.png",
+    "sha256": "776361a1fa48af30815d4333567a66ebd144180a336e0338ba32d42b8f230a5b"
+  },
+  "docs/dev785-confirm-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-confirm-667.png",
+    "sha256": "556a24c0e729dc7c758d6a980a25c62a3ad93313eeba67f8460eee809712e699"
+  },
+  "docs/dev776-shape-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-shape-844.png",
+    "sha256": "305c67496cc711de283e10ad2369e6a3869f2682af758000c3c48b08de4bf011"
+  },
+  "docs/dev786-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-sequence.png",
+    "sha256": "70ed77d554747ad8bc2cf926231fc92af56995cdbc3312698ef6aa378f8cae3d"
+  },
+  "docs/v781-success-844.png": {
+    "archive_path": "v788検証画像移管/docs/v781-success-844.png",
+    "sha256": "95b3445cacd04f72561aefd8d9c9a2650597b6819f60679cc1277fc71def8fde"
+  },
+  "docs/v781-post-390.png": {
+    "archive_path": "v788検証画像移管/docs/v781-post-390.png",
+    "sha256": "43f0cef0bf78169230fb1dfcc2afd31ee773dd76b52530a599a62b4e796d7fde"
+  },
+  "docs/dev782-gift-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-gift-844.png",
+    "sha256": "ab960a2568959775e16c48ad1e72baf2e637f529a4ee10a36abd4dea34cd810c"
+  },
+  "docs/dev785-confirm-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-confirm-1366.png",
+    "sha256": "b40157d9dc3e0660003bc93696eb4338c10421df62f3f908295612cdcec5f069"
+  },
+  "docs/v781-english-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v781-english-1366.png",
+    "sha256": "3e99e3730fc8e01cdf1c7159789bf5526703b2ca7613812f25ba800291565349"
+  },
+  "docs/dev784-reading.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reading.png",
+    "sha256": "1a1d18213b61da8d2a5c0e3ed678be65ea79e2da401bb064bfb0a7d047913cb4"
+  },
+  "docs/dev786-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-shape.png",
+    "sha256": "d1b466a8d0b8ef1be664babd1ae3160cda4b6b8dadf7d79530550ed02908860c"
+  },
+  "docs/dev787-choose-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-choose-667.png",
+    "sha256": "64775d5bb70c548c8c2399f9229c96e7856a79cad6bc181ab29d37e6aa60044b"
+  },
+  "docs/before-victory.png": {
+    "archive_path": "v788検証画像移管/docs/before-victory.png",
+    "sha256": "33d8c0eca4826104d7acdaa76d65173448ec6b27a7ad3ae7d147b990bd355da6"
+  },
+  "docs/dev763-area.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-area.png",
+    "sha256": "f39da607a945d6df2069b856505eb936104b79df95374ec4efa0422f781adae2"
+  },
+  "docs/dev780-study-area.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-study-area.png",
+    "sha256": "4eeb817d787e81d6ea9bd695bcc8bc6b929cf7f18341b7e59f0d5431bf7875f1"
+  },
+  "docs/dev770-edit-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev770-edit-844.png",
+    "sha256": "1f1ddfd21538676715e201258c296fd18bd8f60552d60837e73e2855835b3876"
+  },
+  "docs/dev780-guide.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-guide.png",
+    "sha256": "da449714fb8d4d8429f01dc896b789c9c4ae713376cb47045f4ff14299b5f482"
+  },
+  "docs/dev782-ui-board.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev782-ui-board.jpg",
+    "sha256": "0ed52dca0eab4aa04c3bbc31e0acee70a92008cd746b4b055bb8d1afef53f7bd"
+  },
+  "docs/v781-success-390.png": {
+    "archive_path": "v788検証画像移管/docs/v781-success-390.png",
+    "sha256": "cb496096242ee305b5107b4a9391f2072bddc9ea5d8d8dfd005072860e79a1ee"
+  },
+  "docs/dev767-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev767-room-667.png",
+    "sha256": "671aa98f92d66de9273d0bca959d4d8cb35630014661494e947baa8d04c61da3"
+  },
+  "docs/dev775-window-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev775-window-667.png",
+    "sha256": "ed06ba60543da120775d48792de91bb249c00fcd631d81ca4e2b2cd4b4c2faf6"
+  },
+  "docs/dev780-study-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-study-ribbon.png",
+    "sha256": "81c182e4c0847b8876292e7183097dcfcb143ce41be9238532cd2bdd7615a88f"
+  },
+  "docs/dev776-reg-carry.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-carry.png",
+    "sha256": "25efaff1e80c4d1ab047d5062e77c91bb7e2932be53f174f36945fc8e7538f18"
+  },
+  "docs/dev785-root-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-root-844.png",
+    "sha256": "6da15d4d4b91c575bb574ed9a094f133d76b11519dcee0ce5c38a980a55b3136"
+  },
+  "docs/dev786-reading.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-reading.png",
+    "sha256": "e4e5c8687bd7b8cfd4168baeb70521c00735b72be73bd303b547e45cf09a3818"
+  },
+  "docs/dev780-stroke.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-stroke.png",
+    "sha256": "4653ae113f918df4f8e9b063a3d52223917f771b38b8a37dd1284a653f2896df"
+  },
+  "docs/dev776-reg-water.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-water.png",
+    "sha256": "4a5cdb217b7e414048c18bc4b216676ffea9d5a82f41aeed1b8390c708294ddd"
+  },
+  "docs/dev783-dress-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-dress-1366.png",
+    "sha256": "97e0ec4052b9b15be37af21cdf8632abd130d94fba4bc5b94f7986337b3ce425"
+  },
+  "docs/dev773-activity-castle.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-castle.png",
+    "sha256": "abb373fb902b556ab4a3ab160fea703a8b30c101e70f177819bd9297654d5806"
+  },
+  "docs/dev780-study-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-study-shape.png",
+    "sha256": "e6eec7ade3010c5ee6b0c3d3749250fae01aeac5939b416d88617ebb58dc5813"
+  },
+  "docs/dev782-gift-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-gift-1366.png",
+    "sha256": "3d92e536646141960dc7ebe6b4205758c4769fcd8e6624bd8a3db643c6471ce6"
+  },
+  "docs/dev787-victory-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-victory-1366.png",
+    "sha256": "f72ccdd252f9f633345a0ffc71e2726f51a43eceed27f8867dab5f71a27e599e"
+  },
+  "docs/dev785-receipt-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-receipt-1366.png",
+    "sha256": "887b778df8a7332e9ed6e2568440f373ea5c403d45d29874535ca4c3d2201c2a"
+  },
+  "docs/dev784-reg-parade.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-parade.png",
+    "sha256": "75f1929f0f89d62617673266afee54d3d396d7d5302e309747f6583e57f6f621"
+  },
+  "docs/dev778-activity-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-potion.png",
+    "sha256": "9db7503d7ea39cb5bafba88055df59ee52bd78acf45039422f95e89db9d18815"
+  },
+  "docs/dev785-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev785-ideal-review.jpg",
+    "sha256": "9a0621f4c99107e4df78fb10202faee8faa6403c63f9e85bbafa81d3402818ee"
+  },
+  "docs/dev764-ten.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-ten.png",
+    "sha256": "747ff48e6d49aab24525ef9c1c8d7d4d6f4b778c22a5a28f6a3f5b9b248db8b7"
+  },
+  "docs/dev786-aqua.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-aqua.png",
+    "sha256": "85fd55adb05a60370b33b5cd18a7f01c7dd88c3e140a00f03b90449f9e0a2b11"
+  },
+  "docs/dev783-regression-title-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-regression-title-844.png",
+    "sha256": "489ee0f9b4100bdb3966fdad388be6c0b17951683947a72b14df069ff1be0a07"
+  },
+  "docs/dev783-ui-board.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev783-ui-board.jpg",
+    "sha256": "bd29abf7e94d388c8bafa4cbc648f36677eb57506def95968bf7ff9df37eb658"
+  },
+  "docs/dev778-guide.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-guide.png",
+    "sha256": "4dd6ce75f14f2a5ba0ea37dcab7ea5ed148ba6828cc5be7ef4713c27b6e936d2"
+  },
+  "docs/dev785-comparison.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev785-comparison.jpg",
+    "sha256": "41babfaa7e4c116c3da82cb1dc9e93b9b2e0708073fcea18274e16b69ab289aa"
+  },
+  "docs/dev778-shape-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-shape-667.png",
+    "sha256": "6e0f095d449b887bc5335c764a250e769b498f9520df947f776e8086ee90e43b"
+  },
+  "docs/dev784-reg-area.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-area.png",
+    "sha256": "bf67c24384663cdecc63c21c2b27953f7e53b81113d17dffefcc432bbe057c2c"
+  },
+  "docs/dev786-wardrobe-aqua-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-wardrobe-aqua-844.png",
+    "sha256": "6b08d836f5fcf1c5dd55828b936e461b3849694a43dd84f3895bd4151003f810"
+  },
+  "docs/dev783-treasure-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-treasure-1366.png",
+    "sha256": "2fd63266730d42969a2b455254cffc27fd11ced148a37050f5a43f0dc8b17424"
+  },
+  "docs/dev787-clue-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-clue-667.png",
+    "sha256": "8da4c15b87db17ec5b9682d2963d6e98b056170a7a7046f6cb008d449df075e4"
+  },
+  "docs/dev778-activity-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-column.png",
+    "sha256": "f28b5e04b89c31f937a7b8b43b051d929259c2c8783b85c69443a53d807849bb"
+  },
+  "docs/dev783-treasure-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-treasure-844.png",
+    "sha256": "591162044b23f4395ff126bfbd138912036eaca5c14725bc8176ba76ee5df06a"
+  },
+  "docs/dev776-reg773-activity-sentence.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-sentence.png",
+    "sha256": "a6de7135ef558e655f7173319845e3d093d245fa2b92b5e4ded01daa1f2e3db6"
+  },
+  "docs/dev773-reg-carry.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-carry.png",
+    "sha256": "6e38e13d0be068f83e26a1dc17187b7d358266435cc0f55d98b5d4dd5ec40f92"
+  },
+  "docs/dev772-square-760.png": {
+    "archive_path": "v788検証画像移管/docs/dev772-square-760.png",
+    "sha256": "7b4322658a1a275bb0ebd154e2eccb2a03e6ba3a6488c09f710ce78d40c302c7"
+  },
+  "docs/dev787-combat-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-combat-667.png",
+    "sha256": "79fd005a6e8ac2234b6906214e672c39462eca0edca3fb57658896af33d9987f"
+  },
+  "docs/dev785-receipt-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-receipt-844.png",
+    "sha256": "9aa0e36e36ff82db6082115b1720af07617c697466cc4533fe3e397076552587"
+  },
+  "docs/dev763-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-ribbon.png",
+    "sha256": "4c7a534ddfb4a3712af9b49b37a622a56424ec166ed62b2b6e12fabd9c375cea"
+  },
+  "docs/dev787-english-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-english-844.png",
+    "sha256": "cfd40ad24ae9db94d4da86bf724bc95d640a74b4715a9e421649c32fe3bab3eb"
+  },
+  "docs/dev763-borrow.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-borrow.png",
+    "sha256": "8d8b0d431990364cfe0380e4f57c1d3ae9f4498ca54730b2cfd31b4ab615fe94"
+  },
+  "docs/dev776-reg-exchange.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-exchange.png",
+    "sha256": "1275dd5a6321fbfb612c8bf0527347183e830fa192934e59bc87318315556eb1"
+  },
+  "docs/dev783-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-room-667.png",
+    "sha256": "cc2cdfe1539e6061459fc7f8ed893a198bc5607a9d0e052bdc424eccc193da0c"
+  },
+  "docs/dev776-reg773-activity-reading.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-reading.png",
+    "sha256": "ba1afdf26ca3295b405f65cd765e8f53f9651b4d62499c4af1aeb772be6f61c0"
+  },
+  "docs/dev782-title-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-title-667.png",
+    "sha256": "e6e9aff8872548f15b3494c5a738db8b7fd0d98a28cdbace608a3d9b6eee1698"
+  },
+  "docs/dev773-activity-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-sequence.png",
+    "sha256": "950ea19c9796c3c911d5be33730369cc4a46f963e8643bc7256eb5317e03366d"
+  },
+  "docs/dev776-reg-borrow.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-borrow.png",
+    "sha256": "1de3e3d17b685e2b14aa4bd31d5840e948e367f287657519ce8ecb9af399c5d8"
+  },
+  "docs/dev785-root-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-root-667.png",
+    "sha256": "dab236eedb7305a7294230b87b51215448b72fd1a5955f8d1842cebf9e9b02b4"
+  },
+  "docs/dev778-quiz-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-quiz-667.png",
+    "sha256": "0afd3d19ca68a0f18da4cad3131cd0b6cb78e46298d6f7aef2796ca6ea03ad0a"
+  },
+  "docs/dev776-shape-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-shape-667.png",
+    "sha256": "a424199031ab7c20e21b92438e6b4a83951acad214192c3bc15456bb71a1e8a4"
+  },
+  "docs/dev778-number.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-number.png",
+    "sha256": "7bf46fdfa8e999a5902c22ae6132e3549f0213ae40d215cab759af40a04b3cc0"
+  },
+  "docs/dev764-scene.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-scene.png",
+    "sha256": "6e7232b1f5073eed38895568fe41dc5963f295a4236e8ce1394cbd476fd05b7b"
+  },
+  "docs/dev787-finish-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-finish-1366.png",
+    "sha256": "fe8ac722ee58c96d4904096ec92dfc1ff9242652cde9e5ac7cd8198c9e1f5e03"
+  },
+  "docs/dev768-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev768-room-844.png",
+    "sha256": "55c79d103bb5bfab85c60d43554e59c5a898be550e6ac3e7f3f304d99512c6cc"
+  },
+  "docs/dev764-fruit.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-fruit.png",
+    "sha256": "39ab2c63720768693c1d70301e39cfcbb06f2c121a3aed09273c2872428894d4"
+  },
+  "docs/dev783-magic-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-magic-667.png",
+    "sha256": "1ee7d7758979618ca79254e1cf37f8ce269525e1f0ae51677058b150d1c550e1"
+  },
+  "docs/dev783-receipt-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-receipt-844.png",
+    "sha256": "9aa0e36e36ff82db6082115b1720af07617c697466cc4533fe3e397076552587"
+  },
+  "docs/dev766-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev766-ideal-review.jpg",
+    "sha256": "676aabe18b2c846f784f484b32170dd709822096e824a7616a65197b05c4dcce"
+  },
+  "docs/dev776-quiz-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-quiz-667.png",
+    "sha256": "bc57c579daee05c512dcb007e55c797fb08d06822519b1e55f7adbb7bda44bb2"
+  },
+  "docs/dev786-ear-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev786-ear-review.jpg",
+    "sha256": "ec81819419a8424e2705462edc55ea6959c90978bb2428335ffd474351202272"
+  },
+  "docs/dev783-confirm-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-confirm-844.png",
+    "sha256": "44cd1e0758789daea650e2373b914e0565b34e1a627f40382449b8d865fe0e51"
+  },
+  "docs/dev783-preview-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-preview-667.png",
+    "sha256": "523bac7e297a8c4099545dd168f00e30568a401e04509deea123c13cf5cc9151"
+  },
+  "docs/dev772-square-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev772-square-844.png",
+    "sha256": "872a7ea624ebe76bf0abd2b62bc42d914b1a6b73dfb2a257ef9456539584baf6"
+  },
+  "docs/dev787-hub-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-hub-1366.png",
+    "sha256": "c1c93c0ae0fc87438f38a94691d3a8800104f8f8f1c662fe724ae53490ca009a"
+  },
+  "docs/dev782-hint-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-hint-667.png",
+    "sha256": "ce43f537b59b4fd92ae418dee0132a64bc04780c7e38a113f0f9654b7bd7eed5"
+  },
+  "docs/dev786-wardrobe-ribbon-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-wardrobe-ribbon-844.png",
+    "sha256": "2e964f7d4e0953de03b38b697a2cbd6603688c134e64b62f1cf878a863010a14"
+  },
+  "docs/dev783-trial-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-trial-1366.png",
+    "sha256": "2ce97ff6acf11f44484763e905d27f32f72d7fc087ca454a040698b9535d33a6"
+  },
+  "docs/dev772-ユーザー指摘カーテン.webp": {
+    "archive_path": "v788検証画像移管/docs/dev772-ユーザー指摘カーテン.webp",
+    "sha256": "6ee9c3898be293034763ce88d57b67c34840df45533f1be74b4e4b2c66eeb7c9"
+  },
+  "docs/dev786-fruit.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-fruit.png",
+    "sha256": "06608281b294b1fcbe555ac28ebf826e5dccf7e50bfd159971e03c23a74f7539"
+  },
+  "docs/v781-post-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v781-post-1366.png",
+    "sha256": "eac450c3c043939309c0b932d4754882efaf3d95f928be4a89ac512167934837"
+  },
+  "docs/dev784-reg-bus.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-bus.png",
+    "sha256": "081f6c14967b5856b46ead17a3af0fda3b8c2764028119a7a501cf891e1539ad"
+  },
+  "docs/v781-post-667.png": {
+    "archive_path": "v788検証画像移管/docs/v781-post-667.png",
+    "sha256": "b440f084f310a76b8359f02ab360d93fbb89f0c8fcbd39b8357832e5d12f91d9"
+  },
+  "docs/dev787-clue-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-clue-1366.png",
+    "sha256": "c0bceb8452b352a543e8f7087044b514e64309f5ebe29916ab772b63f9d20dbd"
+  },
+  "docs/dev786-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-column.png",
+    "sha256": "c189da2704883a78d8957ce426899f3098eff5b38088d6a2c765ddd12d6e67f8"
+  },
+  "docs/dev783-preview-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-preview-844.png",
+    "sha256": "e385745cddc7e2fa9e3e6525e6b5fe94ef8ca5bdca482e60450f6a561292c0c7"
+  },
+  "docs/dev785-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-potion.png",
+    "sha256": "c4bbac35b1034b957ae66b6dac823115be6449a2815b7945f97af9bb014d4e9f"
+  },
+  "docs/dev780-kanji.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-kanji.png",
+    "sha256": "02c10743919629f512d7b0c77e658cd8867323bf74ae8cfafa93dade95a4c61f"
+  },
+  "docs/dev776-reg773-activity-castle.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-castle.png",
+    "sha256": "17fa30acc548f98b253212b4a7ad7ed47cd2529eda7f0ffa628969edb7ac0a4d"
+  },
+  "docs/dev783-treasure-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-treasure-667.png",
+    "sha256": "a88aa94fc70e93d7f01776d74bd4c5c64b0b9366cbadfd02b862dbe8be148e14"
+  },
+  "docs/dev787-hub-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-hub-667.png",
+    "sha256": "4411e88735ab001a17cdf390ead09e4a2eb6b5074b5c13df42cd38bb4860e76b"
+  },
+  "docs/dev773-reg-water.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-water.png",
+    "sha256": "6d064a206f06868d71e245a25c73de390927d6fd0fa02adfdb31d0dd7c529077"
+  },
+  "docs/dev782-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev782-ideal-review.jpg",
+    "sha256": "1354efe71102e0026271d67b935c4e5f3d49f532d4decacd3a7a25c892601888"
+  },
+  "docs/dev780-activity-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-activity-sequence.png",
+    "sha256": "8295dcb24e8dec859201da19ebcf29a3ac00b6f040f3e7502447554e4fb5bc39"
+  },
+  "docs/dev785-preview-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-preview-1366.png",
+    "sha256": "c2867454497d5863d2fe22a2b9cca7ae4db4e3aa224289c5a582dbebf300b93f"
+  },
+  "docs/dev787-hub-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-hub-844.png",
+    "sha256": "8d4c2a4a333269a4a022c8cf7793bc7f1b37db2595d93208f6f23ece1e7236db"
+  },
+  "docs/dev786-window-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-window-844.png",
+    "sha256": "3ad1ccfeae7bba09062df17ea113132d7a8c40af4cc76919b9eab7ac66eab7ae"
+  },
+  "docs/dev773-reg-borrow.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-borrow.png",
+    "sha256": "f21978b520c76f132a9a90010a1f111d8fd6200a9a1fbc3c45c46a1a03d9aae4"
+  },
+  "docs/dev773-reg-bus.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-bus.png",
+    "sha256": "e6a30fbeb8844c1d609e5bed24765e889dc1d67ea93ffd115985e30df6943f2d"
+  },
+  "docs/dev768-edit-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev768-edit-844.png",
+    "sha256": "e029d48dc210fe3be51af3359837092672fa48fb21768a1cb1ce70e07f432303"
+  },
+  "docs/dev776-reg-bus.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-bus.png",
+    "sha256": "4d9b208c74a0c425c8df66e6670feb7e067becb0d4f3c9047d5862422f0ce542"
+  },
+  "docs/dev782-title-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-title-1366.png",
+    "sha256": "b2ef2caf49fa811563f3438fc5df327f2fd7b3dd692d6373fdf0339074a489d0"
+  },
+  "docs/dev769-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev769-room-667.png",
+    "sha256": "b0acd1137224bd33e7d69b7c735085660e352430753a96aa13f37f175d804032"
+  },
+  "docs/dev783-dress-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-dress-667.png",
+    "sha256": "798d1daaca70d21f579fcb70965b39d387b557dd108bcb9eb6ac29c802d4ffc3"
+  },
+  "docs/dev785-treasure-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-treasure-1366.png",
+    "sha256": "2fd63266730d42969a2b455254cffc27fd11ced148a37050f5a43f0dc8b17424"
+  },
+  "docs/dev783-magic-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-magic-1366.png",
+    "sha256": "20e1d448d16bf5b4a26a42b36af3d00f2fa9ce7f983df7fbb8792b89906512f0"
+  },
+  "docs/dev775-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev775-ideal-review.jpg",
+    "sha256": "47b45e62f77a00dc68bf643b1ba0c853dadef9b90a5305d851c68e08f6595697"
+  },
+  "docs/dev784-reg-carry.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-carry.png",
+    "sha256": "05908dde1ad1ad1ab7e9d95d4985b2e161a71f3147ffa1ea3a18766071a7bc57"
+  },
+  "docs/dev784-fruit.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-fruit.png",
+    "sha256": "488a1e84c6ab44bfb3c939df40e3d3863b0c60b4808187c88ea4c99d7e439e93"
+  },
+  "docs/dev776-reg773-activity-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-potion.png",
+    "sha256": "fdc854988542c293ed0ccf04989414c1472efbd013c2eb1f6c1b657c7c84ae2c"
+  },
+  "docs/dev782-hint-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-hint-1366.png",
+    "sha256": "a07940e694d5c8847d7461cd5eeecc7c9297a5e69d13f1768b0e7b1c2fd0c8e6"
+  },
+  "docs/dev776-reg-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-ribbon.png",
+    "sha256": "429d5bb99bb77d5f84936e38c14a5ec489d8c37d2bb0fd9e6328c2f729f23d06"
+  },
+  "docs/dev770-closet-comparison.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev770-closet-comparison.jpg",
+    "sha256": "1d809c0532b0cfeefca5bb28287928be185df3a109549327b365ffc24aae2b4e"
+  },
+  "docs/dev778-activity-feeling.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-feeling.png",
+    "sha256": "9128ec6658ad9280eacff9c6232acefc5903d95f780ea6aad14e13cedcc60f23"
+  },
+  "docs/dev783-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev783-ideal-review.jpg",
+    "sha256": "ad1aaa2da28c41b12f0a98f3f641ef2ebacfbca0d54c1d15fe41580eb4ae0c0a"
+  },
+  "docs/dev766-school-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev766-school-667.png",
+    "sha256": "e2723e753198a530feec3a8b08782636ee4837de0727268e9b89412393855558"
+  },
+  "docs/dev778-activity-particle.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-particle.png",
+    "sha256": "4c20567193245b2ef2f50ec881c5b4c3327bb7174450d8a50d4cc3fb7e8398f3"
+  },
+  "docs/dev773-ui-board.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev773-ui-board.jpg",
+    "sha256": "6f9cc25ef9c2bc176ca115915951d44381c341c1dbff739cdba250849bf699d6"
+  },
+  "docs/dev785-preview-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-preview-667.png",
+    "sha256": "523bac7e297a8c4099545dd168f00e30568a401e04509deea123c13cf5cc9151"
+  },
+  "docs/dev777-victory-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev777-victory-844.png",
+    "sha256": "e53f1a04093bc00fd17c6c400d48b1c88500760e878eb0522cf04bc77a4e93ff"
+  },
+  "docs/dev784-ui-board.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev784-ui-board.jpg",
+    "sha256": "b187ccc2e365e6167599c99f1119e20d3b5c5725573f4ae2e55f966215c5e347"
+  },
+  "docs/dev783-confirm-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-confirm-1366.png",
+    "sha256": "b40157d9dc3e0660003bc93696eb4338c10421df62f3f908295612cdcec5f069"
+  },
+  "docs/dev778-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev778-ideal-review.jpg",
+    "sha256": "f285d9399b9e932702779a2e026ce93b698512f65f78ab621e1faf93379db016"
+  },
+  "docs/v781-success-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v781-success-1366.png",
+    "sha256": "57dfab76d7c9978db5ee9bb23219b36d9d35140097b6992f6d1fd1ce756bc254"
+  },
+  "docs/dev764-parade.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-parade.png",
+    "sha256": "b6e01f58321d83e6e895c44a52b83c960c7b11bc7614faec1eb04c42db21399a"
+  },
+  "docs/dev785-dress-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-dress-844.png",
+    "sha256": "91dda2d967ab54b146a7c94dd6c39986d2c66c9529a1e4476a01025b379d9a11"
+  },
+  "docs/dev775-square-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev775-square-667.png",
+    "sha256": "2867a4a19ad0024d165dec6f3c8d8dc9e97af0d3dd2bcb7f5423e48d1dbce397"
+  },
+  "docs/dev772-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev772-shape.png",
+    "sha256": "70841061e44bd2cb3d00c501b9848d05ebf2381c8f74de889ee73bfcd23cc491"
+  },
+  "docs/dev768-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev768-room-667.png",
+    "sha256": "4da702e3fe180953b5ba9002785495b0d92f16a9a8b8e725c7ea210b9c1d1118"
+  },
+  "docs/dev784-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-sequence.png",
+    "sha256": "030b96f1497cd04ac6b5b6b576eae52a0143152d007163e910479a3c18ee3189"
+  },
+  "docs/dev787-ui-board.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev787-ui-board.jpg",
+    "sha256": "fe696e7f5ef77da66bf23598bc1d26913f2434ab46c87ec490dd35a952c24fac"
+  },
+  "docs/dev772-window-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev772-window-667.png",
+    "sha256": "51f7fd3d9228c73570966be6648036c4d73154059cd0017fced671638ead0a73"
+  },
+  "docs/dev785-wardrobe-aqua-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-wardrobe-aqua-844.png",
+    "sha256": "9e6eebc96e8fdb8738725bc0a088507e466c4b136739c4d26592d436d2ed74d4"
+  },
+  "docs/dev785-fruit.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-fruit.png",
+    "sha256": "2e346de95005f914fa30995f16c74dc55b1c3bb31983f1566213c7f264943b87"
+  },
+  "docs/dev783-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-room-844.png",
+    "sha256": "6894c8a66aa560ae53085f4c1c1ae8c9670e796f6ef854106f0301dd952b6dba"
+  },
+  "docs/dev785-room-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-room-1366.png",
+    "sha256": "702ce1ac7c12131969d0b35ca412f73f3a4cce1978640db1d0fe7dbd64b3b7df"
+  },
+  "docs/dev783-trial-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-trial-667.png",
+    "sha256": "138b2f07461bb4fe2d45e53acdb7a7e3d1d1ae5e21f5e6871e1195097d6802e6"
+  },
+  "docs/dev773-activity-money.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-money.png",
+    "sha256": "b84c079b545f2f2b96299bd05aefc582b411765956e8282397622fa93e455f36"
+  },
+  "docs/dev778-kanji.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-kanji.png",
+    "sha256": "02c10743919629f512d7b0c77e658cd8867323bf74ae8cfafa93dade95a4c61f"
+  },
+  "docs/dev769-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev769-room-844.png",
+    "sha256": "06973442bb1fa9a66b9b73894d72d1ae1c76be871b14e86ef381bf00113794cd"
+  },
+  "docs/dev779-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev779-ideal-review.jpg",
+    "sha256": "13e8612443decb6180255a995d9aa963bbcd95f72928309aa26660b60ac02762"
+  },
+  "docs/v771-edit-667.png": {
+    "archive_path": "v788検証画像移管/docs/v771-edit-667.png",
+    "sha256": "faf391ae78e5a291adb800ee244502d88b60658e844a0f288dc3deffac12eb2e"
+  },
+  "docs/dev786-stella.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-stella.png",
+    "sha256": "ade87fb957da9a6da59d697f964e2658e4a99d492a7044f76a2011404940385e"
+  },
+  "docs/dev785-root-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-root-1366.png",
+    "sha256": "ddcfb0f2da0c385bde7bb670fc8c2a6841666bef650951babd431a9dc251132e"
+  },
+  "docs/dev776-reg773-activity-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-sequence.png",
+    "sha256": "795c6c4c2c9a5f860c3f55cfb8e5cb9720e939a372b5d4fabd4c0ddb2027d817"
+  },
+  "docs/dev769-room-comparison.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev769-room-comparison.jpg",
+    "sha256": "fe6cc7104133e161e3da2749a1cee2e9660b9264169ab250ae748a9a33ceb2d9"
+  },
+  "docs/dev787-choose-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-choose-844.png",
+    "sha256": "22fc92b7ae186d93245be59dcfa78584e70da9d0be123151bb3c4bb5a0d53a07"
+  },
+  "docs/dev780-number.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-number.png",
+    "sha256": "7bf46fdfa8e999a5902c22ae6132e3549f0213ae40d215cab759af40a04b3cc0"
+  },
+  "docs/dev778-activity-castle.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-castle.png",
+    "sha256": "c97f0a2f41001e2e0d7275efbceca8e55564797e97faf6891eb711e3f6dd14c1"
+  },
+  "docs/dev784-reg-scene.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-scene.png",
+    "sha256": "93c329d20c6a0d2b6ccbc060070a4fbeeec77174dd313213a0b6206c2c00fa6a"
+  },
+  "docs/dev772-square-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev772-square-667.png",
+    "sha256": "6b929948a0f4998bbf1de5a9ad1bc02c4eec2f2dc33a73a3230c7f48190c57a7"
+  },
+  "docs/dev766-story-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev766-story-667.png",
+    "sha256": "1e20fadbaf5eff32f829d41bddbd89ed22e519dac23476924c0bd4db4a5c758d"
+  },
+  "docs/dev785-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-sequence.png",
+    "sha256": "52f4e9ef1e23b0b1001967f1db5c208dfdc04e34067ce6bfd0026a72b6e8db55"
+  },
+  "docs/dev769-edit-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev769-edit-667.png",
+    "sha256": "11e4701ecc68fa3958cc12adab54dac94a12537def12f5b045df9a242c680732"
+  },
+  "docs/dev778-activity-kana.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-kana.png",
+    "sha256": "e1421a8299436fc3a4b03bd645e97bba2659dd4b69fd3fa955b1b1c3c58b6dfc"
+  },
+  "docs/dev784-reg-exchange.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-exchange.png",
+    "sha256": "408db8bddb3521dbcbfcfb8074f93b1ad3b9423fd01b73f11e3b8e54f58b0e3e"
+  },
+  "docs/dev776-reg773-activity-particle.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-particle.png",
+    "sha256": "a20fb0ea8dd48b9be9adf3de5570e742ffbdb2814dfe35acea4d0bb9d6e340c7"
+  },
+  "docs/dev778-stroke.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-stroke.png",
+    "sha256": "4653ae113f918df4f8e9b063a3d52223917f771b38b8a37dd1284a653f2896df"
+  },
+  "docs/dev784-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev784-ideal-review.jpg",
+    "sha256": "297c2a1194bcf9a70247b2bc12c3554641c62bd0deea6a45397c7d5546ccd54b"
+  },
+  "docs/dev763-carry.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-carry.png",
+    "sha256": "8b64c50c604a37f50050b4467cb528a1dfd0430597fa5f790a8cb944cde4e2a6"
+  },
+  "docs/before-battle.png": {
+    "archive_path": "v788検証画像移管/docs/before-battle.png",
+    "sha256": "1c6095f951dfcfb19bb62f73d6a215ae2be5bd57847bc98f19410685f052a7a2"
+  },
+  "docs/dev787-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev787-ideal-review.jpg",
+    "sha256": "00795c1a38d3ad38d5b1575787bf3af0596777aa50efd4960e83a430f9732518"
+  },
+  "docs/dev787-english-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-english-667.png",
+    "sha256": "b92c9b668766e6e6fcb9fc14b64be21107d265fb3e4a4d11338bec953a698867"
+  },
+  "docs/dev776-reg-area.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-area.png",
+    "sha256": "68c4f0c85feb5c4cb35a4b78350360b8da442e391eaa0db04facdcb3668c4bfc"
+  },
+  "docs/dev763-water.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-water.png",
+    "sha256": "12b7659090ce27e64d7565792a3773fa30a08ecd8d8ca648971f8a720dee3e75"
+  },
+  "docs/dev778-kata.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-kata.png",
+    "sha256": "5c79b7b318727ca056cb542593fd7bf488f89e76bd736329942d873ed93e43ac"
+  },
+  "docs/dev786-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-potion.png",
+    "sha256": "77cfb5d9e1f7a0d7ded3326efc982be9ad87f7a6ffbe966163351acc5557573f"
+  },
+  "docs/dev785-reading.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-reading.png",
+    "sha256": "f1080fd366c17dab3cd198c759815969f4997fd0dd215af81e148d21c163565c"
+  },
+  "docs/dev773-activity-kana.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-kana.png",
+    "sha256": "c0232a229c791dc925325b265a1aea2efb792920c2b1efc2359f704780500032"
+  },
+  "docs/dev785-magic-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-magic-667.png",
+    "sha256": "1ee7d7758979618ca79254e1cf37f8ce269525e1f0ae51677058b150d1c550e1"
+  },
+  "docs/v781-english-667.png": {
+    "archive_path": "v788検証画像移管/docs/v781-english-667.png",
+    "sha256": "fc3fbd745712c9e040a85d5c92225aa1057a6d896f1aabbe96719904e7306774"
+  },
+  "docs/dev783-preview-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-preview-1366.png",
+    "sha256": "c2867454497d5863d2fe22a2b9cca7ae4db4e3aa224289c5a582dbebf300b93f"
+  },
+  "docs/dev770-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev770-room-667.png",
+    "sha256": "6af26808a0c761108acbfd15bbcdf1464ad8643b7784cefca67cabaa8cf01d93"
+  },
+  "docs/dev783-root-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-root-667.png",
+    "sha256": "dab236eedb7305a7294230b87b51215448b72fd1a5955f8d1842cebf9e9b02b4"
+  },
+  "docs/dev785-treasure-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-treasure-844.png",
+    "sha256": "591162044b23f4395ff126bfbd138912036eaca5c14725bc8176ba76ee5df06a"
+  },
+  "docs/dev783-regression-dress-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-regression-dress-844.png",
+    "sha256": "5528088841ba6512dd47c60173f8731304c1af9b70d6ce2559f58b3842f24aa2"
+  },
+  "docs/dev787-studyfinish-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-studyfinish-844.png",
+    "sha256": "1c4a1aed81b99d51955bc25b5ae9cac0990fdaf00a54ff99535e2568d8e2fb1b"
+  },
+  "docs/dev785-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-column.png",
+    "sha256": "8ab394951dce643cade02f01d05c6c089b587397e0506af41e497cf886f3e10a"
+  },
+  "docs/v771-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/v771-room-667.png",
+    "sha256": "4c9d5033c7925f70e12f1c29fb98c1857d5b828d78c016a36f2ca5b27bd76bff"
+  },
+  "docs/dev767-edit-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev767-edit-844.png",
+    "sha256": "94024c35f609a85dc0c6286fef7e83810a1a59408218174bc09a8440dcff0fa4"
+  },
+  "docs/dev785-dress-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-dress-667.png",
+    "sha256": "798d1daaca70d21f579fcb70965b39d387b557dd108bcb9eb6ac29c802d4ffc3"
+  },
+  "docs/dev763-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev763-shape.png",
+    "sha256": "dd39a8b09d43f9bd7dd5a3e36a5b07b672161ce405c079922dc3164195bc9b20"
+  },
+  "docs/dev775-cg-art-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev775-cg-art-review.jpg",
+    "sha256": "002c2577a5671e8b6715b59c14180b4bc952c25ecb8e1602e71aa9ba98e004e6"
+  },
+  "docs/dev778-kana.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-kana.png",
+    "sha256": "17736e66ef5b2718bfc3eef463e81e6c3e2543ffa44bf6c9412dd7c8ec3de107"
+  },
+  "docs/dev785-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-shape.png",
+    "sha256": "aea70896457986af2ac2ea002ffd0c8621bca3d6a9f990794d84b62317972d30"
+  },
+  "docs/dev766-story-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev766-story-844.png",
+    "sha256": "eb86e28e2cadf32d4ac17fa3a72ad42bf4dc13ba34062bf03de69063961f9aa7"
+  },
+  "docs/dev786-flora.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-flora.png",
+    "sha256": "3f25d708347c2a3ee54e357c96273898e6c6fd1cc39529d4e3f39a3b4aec4dc4"
+  },
+  "docs/dev773-reg-exchange.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-exchange.png",
+    "sha256": "88fcb4192a7966257828c5036a8c240411c8d4ff275a8cbd6d4f46d0ec92d861"
+  },
+  "docs/dev787-combat-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-combat-844.png",
+    "sha256": "5dfb42d7841763010267bebdbdbf56446eb36388545d0736506d6f902829c4f7"
+  },
+  "docs/dev778-activity-money.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-money.png",
+    "sha256": "2f3bf42a8a94ef259c03aeb10dffb8fda1fb5bd46abac040d0b157c906ed775f"
+  },
+  "docs/dev780-activity-money.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-activity-money.png",
+    "sha256": "0946b6b701549de13c7be7aed4ac9935170a1f63952565f47170dea62dcbdded"
+  },
+  "docs/dev786-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev786-ideal-review.jpg",
+    "sha256": "a43658597dd4d3a58c4a8fea71d315809fdd2a8352f6a0c737ab7e7b33f28100"
+  },
+  "docs/dev778-units-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-units-667.png",
+    "sha256": "95fc8ba042075d52f5a53ec0cc48bbf7680c731c0b0a85caf54a2ee5a98e1acd"
+  },
+  "docs/dev784-reg-borrow.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-borrow.png",
+    "sha256": "aea641f9d0caf49dc218a27542bf23daa8f99dab4929ee30099b4badc83383bf"
+  },
+  "docs/dev773-reg-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-shape.png",
+    "sha256": "55a237beb540cdd1967682261e39a187990d55eba87df41a000165df49321e7b"
+  },
+  "docs/v781-english-390.png": {
+    "archive_path": "v788検証画像移管/docs/v781-english-390.png",
+    "sha256": "e5cdd95029a79bd21b0fd5f4739fdf5d1d5c6aac4367637f12bbcd05d75ad63a"
+  },
+  "docs/dev783-root-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-root-844.png",
+    "sha256": "6da15d4d4b91c575bb574ed9a094f133d76b11519dcee0ce5c38a980a55b3136"
+  },
+  "docs/dev786-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-ribbon.png",
+    "sha256": "0e7381a5a71b5b60a1242d94050f46168e5f9b213f6c05463c2565674b9a9871"
+  },
+  "docs/dev778-games-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-games-667.png",
+    "sha256": "eed1f99ef06b7594d143637fd8471d836eb70883ae9eaad6469eacfe82a24140"
+  },
+  "docs/dev784-reg-place.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-place.png",
+    "sha256": "b539ca5cbcc8cd07df704da405ce11aff2dbedcfc3ad86e1b260e7c714d40b16"
+  },
+  "docs/dev776-reg-place.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-place.png",
+    "sha256": "74e329329900cd30f76fd2ee7218d6a04319d3498441dbccad538fc08e589197"
+  },
+  "docs/dev785-confirm-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-confirm-844.png",
+    "sha256": "44cd1e0758789daea650e2373b914e0565b34e1a627f40382449b8d865fe0e51"
+  },
+  "docs/dev764-place.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-place.png",
+    "sha256": "6ae441e982f3ba0e8823e7359d00d073777cd3b96dd000f47a739c77b591aa73"
+  },
+  "docs/dev768-room-comparison.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev768-room-comparison.jpg",
+    "sha256": "4887e4f4a18665a6a98a3afa2bbc6b9b1a0adf106f4d3d3c6db9e813e2f540ae"
+  },
+  "docs/dev786-luna.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-luna.png",
+    "sha256": "99204fe982c88dc7f4db2a5936f717aa98fe36e5bb75cc15232784bcfcba55ca"
+  },
+  "docs/v781-english-844.png": {
+    "archive_path": "v788検証画像移管/docs/v781-english-844.png",
+    "sha256": "4fd6c5f01309b2ee6c0e6a65068923883374ea630a7b61a5a715e885ec2ffa1d"
+  },
+  "docs/dev778-activity-sequence.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-sequence.png",
+    "sha256": "c0fae6b62b2cb5962692aad8fb2dbb1a81746feb578f5eb0fd0bd0d90f0860b5"
+  },
+  "docs/dev767-edit-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev767-edit-667.png",
+    "sha256": "700132b0774cb172d50dea4dcb2ba0e662c316778a697ee043d34a1710589c4d"
+  },
+  "docs/dev786-flare.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-flare.png",
+    "sha256": "0ecf1eb826ba7feb9d5584af26f0a66485766387af64ae5a8b01ac251df411da"
+  },
+  "docs/v781-success-667.png": {
+    "archive_path": "v788検証画像移管/docs/v781-success-667.png",
+    "sha256": "559464cdaca2071728303e3ef40e38fdadb7b1b59a188807634b7a2ca592ed54"
+  },
+  "docs/dev773-activity-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-column.png",
+    "sha256": "b8894ab7fc572fbb0dc38b315098ff16b74ffe8a1ffaf5dd98443becfddbb2f9"
+  },
+  "docs/dev770-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev770-room-844.png",
+    "sha256": "ac7b4a2b74fbf4da74bc1fcca87a485af55729c259fde3b8e92217197753110e"
+  },
+  "docs/dev778-activity-reading.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-reading.png",
+    "sha256": "7bf851285e27538a1868cc8ecfc3fd3ac413bcc6bb28b65be42da2c4874c931c"
+  },
+  "docs/dev787-english-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-english-1366.png",
+    "sha256": "3a4a02720aa4d92273d62c0dbce3cb31c12dd0e6d493be670609f0dda4fbcfeb"
+  },
+  "docs/dev777-victory-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev777-victory-667.png",
+    "sha256": "c3184a0b973c72c9525668228bf186df7978909d95774fa47c8b678dca9ebbe0"
+  },
+  "docs/dev785-receipt-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-receipt-667.png",
+    "sha256": "776361a1fa48af30815d4333567a66ebd144180a336e0338ba32d42b8f230a5b"
+  },
+  "docs/dev784-reg-ten.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-ten.png",
+    "sha256": "efdc0f1504bd09c2c9f48cd7b5b9fe5baa8520c5382528cab70b492a911103d9"
+  },
+  "docs/dev782-dress-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-dress-1366.png",
+    "sha256": "cceadeebfb123a74857e1e7b877296378daf1b7c1a51279c39966a4cf34b6755"
+  },
+  "docs/dev787-victory-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-victory-844.png",
+    "sha256": "5531b183191628746810a1e11861d5114abb80c07cc442ce71ec6160c4e94605"
+  },
+  "docs/before-start.png": {
+    "archive_path": "v788検証画像移管/docs/before-start.png",
+    "sha256": "e4b2ec2e825d5f1b4f77353e4163034c82649293df16dbff099dcac801da9fee"
+  },
+  "docs/dev783-room-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-room-1366.png",
+    "sha256": "702ce1ac7c12131969d0b35ca412f73f3a4cce1978640db1d0fe7dbd64b3b7df"
+  },
+  "docs/dev782-hint-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-hint-844.png",
+    "sha256": "3a360fb7d8e5592b059b744901cb88a915fd03a65a13267378c6f01f680e0b6d"
+  },
+  "docs/dev785-trial-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-trial-667.png",
+    "sha256": "138b2f07461bb4fe2d45e53acdb7a7e3d1d1ae5e21f5e6871e1195097d6802e6"
+  },
+  "docs/dev783-regression-gift-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-regression-gift-844.png",
+    "sha256": "3e5d53772fa656ebc2d9c5a34a2adce20870952db3f0f8b99efed6064730eea8"
+  },
+  "docs/dev786-square-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev786-square-844.png",
+    "sha256": "b39e05ba8a4b17ebed8ee4c204f154b3bc70fe180c565e357fa5a142244d6499"
+  },
+  "docs/dev787-studyfinish-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-studyfinish-667.png",
+    "sha256": "1bf2fd177a6de34001a6c651e3567ef18984a26e23f70abd3538b9fefb618660"
+  },
+  "docs/dev783-regression-hint-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-regression-hint-844.png",
+    "sha256": "78ea30fd7099b71e91e85b30f46c6d0f878d8d042dd861b78117651b27cc5759"
+  },
+  "docs/dev787-combat-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-combat-1366.png",
+    "sha256": "616af5e7055f3e261ee6ef9e0eadaac6ecbe590eb60e1f72ac1fc2d8eba9a6d8"
+  },
+  "docs/dev780-activity-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-activity-potion.png",
+    "sha256": "25db9c54c224679a535c3377c144ec26839fa63febd27e726e61700974bb243a"
+  },
+  "docs/dev776-reg-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg-shape.png",
+    "sha256": "305c67496cc711de283e10ad2369e6a3869f2682af758000c3c48b08de4bf011"
+  },
+  "docs/dev784-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-column.png",
+    "sha256": "503ea67409ea34a254d7d373257f6b0d5cd41416780ccdc86c878c99e16f0974"
+  },
+  "docs/dev785-room-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-room-667.png",
+    "sha256": "cc2cdfe1539e6061459fc7f8ed893a198bc5607a9d0e052bdc424eccc193da0c"
+  },
+  "docs/dev782-dress-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-dress-844.png",
+    "sha256": "4ab25484a59c42ec23f60999a80e41711befcab2aad5c071fad87cfb72b00d83"
+  },
+  "docs/dev778-activity-sentence.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-activity-sentence.png",
+    "sha256": "451af8e49298112c3a6c7d0fc15c80be4074e5e918aafb58081f44d65b845f3a"
+  },
+  "docs/dev776-reg773-activity-money.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-money.png",
+    "sha256": "fc01a97e4b878cf5ce3db0a36836d7bdd08db03d865009b0996d5a0e70222c17"
+  },
+  "docs/before-hub.png": {
+    "archive_path": "v788検証画像移管/docs/before-hub.png",
+    "sha256": "a04eabf09ab9c4a75eedbdb00b0b6c15ee98b79d9becafd20072647db4649656"
+  },
+  "docs/dev783-root-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-root-1366.png",
+    "sha256": "ddcfb0f2da0c385bde7bb670fc8c2a6841666bef650951babd431a9dc251132e"
+  },
+  "docs/dev769-room-art-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev769-room-art-review.jpg",
+    "sha256": "7fd3edef7808a07afbd22683fab78fff97c160e5e796a84a6603a696f99dbfba"
+  },
+  "docs/dev776-ideal-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev776-ideal-review.jpg",
+    "sha256": "32e5fa4e42f605fb96ee692ac3120219f4a73576715c554e072cd80e00d93a6d"
+  },
+  "docs/dev782-gift-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-gift-667.png",
+    "sha256": "1c89182afd0b2fee211c9b2b9dcd6e9bfd18bd093024c53309d478f2270a4e49"
+  },
+  "docs/dev785-dress-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-dress-1366.png",
+    "sha256": "99c35471380e8464177e4c32ccfafdc726ca0b3d7efcabd7b6e52d41c8550bbb"
+  },
+  "docs/dev784-reg-water.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-water.png",
+    "sha256": "94fe56fcbabf75681c75e988ce368ad21d7b47daacb9f6ecac009a67be796288"
+  },
+  "docs/before-finish.png": {
+    "archive_path": "v788検証画像移管/docs/before-finish.png",
+    "sha256": "336ba23904e6563a316fc0c80dd81bda433768bddc6cdd451b869a9696775570"
+  },
+  "docs/dev770-edit-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev770-edit-667.png",
+    "sha256": "ed29c572a3c2af395b364f26f7494dc5034dcffb7153072d70954e1a662075c1"
+  },
+  "docs/dev767-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev767-room-844.png",
+    "sha256": "cc42a8ef2a95a1d708e4ca77953f7ad5f2652e6a77a2fa446511996afb4019a5"
+  },
+  "docs/dev784-reg-fruit.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-fruit.png",
+    "sha256": "70985747388cdb12c46b89b085400382437936d4b72a4bb07e6920831d0f6f84"
+  },
+  "docs/dev783-receipt-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-receipt-1366.png",
+    "sha256": "887b778df8a7332e9ed6e2568440f373ea5c403d45d29874535ca4c3d2201c2a"
+  },
+  "docs/dev785-magic-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-magic-844.png",
+    "sha256": "c11aaccd61939a02608df6214ba769f3e4546fdc711fc5fcd8c2a5b897801981"
+  },
+  "docs/dev785-treasure-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-treasure-667.png",
+    "sha256": "a88aa94fc70e93d7f01776d74bd4c5c64b0b9366cbadfd02b862dbe8be148e14"
+  },
+  "docs/dev784-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-potion.png",
+    "sha256": "71f35d464649d15540315e08b6413a7169ca5426a94cb7f905f4b6ce74ac616d"
+  },
+  "docs/dev783-dress-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-dress-844.png",
+    "sha256": "91dda2d967ab54b146a7c94dd6c39986d2c66c9529a1e4476a01025b379d9a11"
+  },
+  "docs/dev773-reg-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-ribbon.png",
+    "sha256": "74fd225c71572c877da0ef5eec65e77bedce6efa58288f6ff255dcccaaa7a58b"
+  },
+  "docs/dev780-study-water.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-study-water.png",
+    "sha256": "3fa6217c278a8780c79b6a43c1c1034a94303e2299e58a2c1515cb854ceab558"
+  },
+  "docs/dev775-square-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev775-square-844.png",
+    "sha256": "f1922e3a19703a00b6433e431b659cdc8ce67807277d2217d7e9e67a29c4957f"
+  },
+  "docs/dev787-choose-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-choose-1366.png",
+    "sha256": "1ad39562e64a75965c98075515d2bd908770b211f984b6eb6d9f5effc0373abd"
+  },
+  "docs/dev777-combat-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev777-combat-667.png",
+    "sha256": "ab808e84ef48063bfa5d311ea23ce13e0a8b5595ec08b343a5de7fc22380632d"
+  },
+  "docs/dev773-activity-potion.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-activity-potion.png",
+    "sha256": "81ebf576fa8c6ec72eb5f2a570956dd62dc8f7c20f50a9cf900d43306a00f0b5"
+  },
+  "docs/dev773-reg-area.png": {
+    "archive_path": "v788検証画像移管/docs/dev773-reg-area.png",
+    "sha256": "e2a94eefb86991681351468352bba28b4abbad769157ec2e943ea70bdbaef73b"
+  },
+  "docs/dev783-magic-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-magic-844.png",
+    "sha256": "c11aaccd61939a02608df6214ba769f3e4546fdc711fc5fcd8c2a5b897801981"
+  },
+  "docs/dev785-magic-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-magic-1366.png",
+    "sha256": "20e1d448d16bf5b4a26a42b36af3d00f2fa9ce7f983df7fbb8792b89906512f0"
+  },
+  "docs/dev787-studyfinish-1366.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-studyfinish-1366.png",
+    "sha256": "347d7cf90162f8502ea7291fa63ea4bcabe071158fac2bf2674355eafdf54797"
+  },
+  "docs/dev782-title-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-title-844.png",
+    "sha256": "489ee0f9b4100bdb3966fdad388be6c0b17951683947a72b14df069ff1be0a07"
+  },
+  "docs/dev785-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-room-844.png",
+    "sha256": "6894c8a66aa560ae53085f4c1c1ae8c9670e796f6ef854106f0301dd952b6dba"
+  },
+  "docs/dev787-clue-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-clue-844.png",
+    "sha256": "9b9c44e58e8a435690b66e5e4ac0e906876f0944569d78711d064e73ce604ffc"
+  },
+  "docs/dev784-reg-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-shape.png",
+    "sha256": "755dbdd96dea047adc7538a56e16d6f2e3c61323f5dd2a94635879fda5d081ba"
+  },
+  "docs/dev776-reg773-activity-column.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-reg773-activity-column.png",
+    "sha256": "0dd5db0432a6503181ed4fd9672b25721784f86f2fcc989865a1c8ca449fccbc"
+  },
+  "docs/dev769-edit-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev769-edit-844.png",
+    "sha256": "745ac3f2a04595ee814c60327ad38010d2bedcbc32713c4584f6a982ba1c93ee"
+  },
+  "docs/dev780-kana.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-kana.png",
+    "sha256": "17736e66ef5b2718bfc3eef463e81e6c3e2543ffa44bf6c9412dd7c8ec3de107"
+  },
+  "docs/dev783-trial-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-trial-844.png",
+    "sha256": "99864176fbb106a77fa60f237df383287fd1903284af89acbe347ff0a93026af"
+  },
+  "docs/v771-edit-844.png": {
+    "archive_path": "v788検証画像移管/docs/v771-edit-844.png",
+    "sha256": "a7249885f46480d7e87fbfce3eddd6ac4e619b5c9f59712ff585384c8683895c"
+  },
+  "docs/dev768-edit-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev768-edit-667.png",
+    "sha256": "1b16987d857e4a2602ff3cc65b5948ddb399da46f4ea57215c654426495e71eb"
+  },
+  "docs/dev764-bus.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-bus.png",
+    "sha256": "b452513c93a95356f651df868d29ae4d60e682d309aca4e99274c35bf84ecfc0"
+  },
+  "docs/dev785-trial-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-trial-844.png",
+    "sha256": "6f04724a940b1d2395b2dc113e51b726d2eebaf545dc9414199949d3357ee41e"
+  },
+  "docs/dev785-wardrobe-ribbon-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-wardrobe-ribbon-844.png",
+    "sha256": "a8d64026b287b697a5c8c356d95e91b554705f0a7495e749a6c32f028e08a3b1"
+  },
+  "docs/dev778-shape-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-shape-844.png",
+    "sha256": "3bd6217c92ebbcc69d2c03013072b0fd8da12ccc65e5121d0ea19a15c22d1e06"
+  },
+  "docs/v781-post-844.png": {
+    "archive_path": "v788検証画像移管/docs/v781-post-844.png",
+    "sha256": "f8f28358c642990817d3c573d4463edef6dfbb140a6ef4d190f9285c685fb446"
+  },
+  "docs/dev784-shape.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-shape.png",
+    "sha256": "8c09082eec12d28c07cec3c8667551a6b4bb7625268795ec23f1d2d26a50b9df"
+  },
+  "docs/dev772-背景原画比較.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev772-背景原画比較.jpg",
+    "sha256": "6405ac8bd83fda98357f1f2d64242ad54d1b90b09aef070eb8f3733553ad66b5"
+  },
+  "docs/dev776-units-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-units-667.png",
+    "sha256": "0daca1cb0a0c0eab6be1a1b89f78ca7b5d8963c80c3e9b797d57902cb40e813d"
+  },
+  "docs/dev779-bakery-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev779-bakery-667.png",
+    "sha256": "3abb410b13c70641afcfe8914c1e37dd6db23712afc9499e89beeec70b5f4a3a"
+  },
+  "docs/dev783-confirm-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev783-confirm-667.png",
+    "sha256": "556a24c0e729dc7c758d6a980a25c62a3ad93313eeba67f8460eee809712e699"
+  },
+  "docs/dev764-exchange.png": {
+    "archive_path": "v788検証画像移管/docs/dev764-exchange.png",
+    "sha256": "bf3fcbdc0e0fa86903e804b38e880df5628ee421d911349692f1111d70d025b3"
+  },
+  "docs/dev787-victory-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-victory-667.png",
+    "sha256": "2e8fcfcf17c61a93a0d81322c4f3f262b962870d7911d385feb648bde693f925"
+  },
+  "docs/dev784-reg-ribbon.png": {
+    "archive_path": "v788検証画像移管/docs/dev784-reg-ribbon.png",
+    "sha256": "b8c4852964aec698d0df7d615c72d347317a51050976f62ac71e3aca916b2862"
+  },
+  "docs/dev787-finish-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-finish-667.png",
+    "sha256": "0629c09260d891e3799025e667c9f5225f6951ab78feaf76877df8b8f85555f5"
+  },
+  "docs/dev785-preview-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev785-preview-844.png",
+    "sha256": "e385745cddc7e2fa9e3e6525e6b5fe94ef8ca5bdca482e60450f6a561292c0c7"
+  },
+  "docs/dev787-finish-844.png": {
+    "archive_path": "v788検証画像移管/docs/dev787-finish-844.png",
+    "sha256": "93811ff8c9d9df04fa0f6973bb6fa8950e8130153edbf6841e5badb687d8c649"
+  },
+  "docs/dev782-dress-667.png": {
+    "archive_path": "v788検証画像移管/docs/dev782-dress-667.png",
+    "sha256": "8e4e19f02454f3e0bbf97d42ce3e4b08b881e68d7cff0907a47182aec006b5b3"
+  },
+  "docs/dev780-kata.png": {
+    "archive_path": "v788検証画像移管/docs/dev780-kata.png",
+    "sha256": "7cc4379283ea91dcfd26537016b3daf77094dbeb1127133af9dd3777468e563b"
+  },
+  "docs/v788-square-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-square-844.png",
+    "sha256": "05e518d8d94a9422ce0f512af0d6a1396ced69f51edafcdf8212d759374b9bdf"
+  },
+  "docs/v788-choose-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-choose-1366.png",
+    "sha256": "1ad39562e64a75965c98075515d2bd908770b211f984b6eb6d9f5effc0373abd"
+  },
+  "docs/v788-victory-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-victory-1366.png",
+    "sha256": "20a4bc6f0bbb9d1d792fa12be6bed4242427af8294dd432fb939db14c950dd18"
+  },
+  "docs/v788-treasure-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-treasure-844.png",
+    "sha256": "591162044b23f4395ff126bfbd138912036eaca5c14725bc8176ba76ee5df06a"
+  },
+  "docs/v788-clue-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-clue-667.png",
+    "sha256": "0c8ddc875f679323781e8dad2e407fab632d4f09fa813fd23dbff7d7c30b5187"
+  },
+  "docs/v788-finish-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-finish-1366.png",
+    "sha256": "fe8ac722ee58c96d4904096ec92dfc1ff9242652cde9e5ac7cd8198c9e1f5e03"
+  },
+  "docs/v788-studyfinish-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-studyfinish-667.png",
+    "sha256": "aaa2f7a8d47e74fd66baaf146a4e667f13e633a79de48d3b59bda297d4403776"
+  },
+  "docs/v788-trial-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-trial-844.png",
+    "sha256": "049230302aa2511f9a7568dd022235858bc240ced89bedb7ea5776bc0283ff21"
+  },
+  "docs/v788-dress-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-dress-844.png",
+    "sha256": "17a04711217ad97adaf451738a2bda2789163561c8a5e1f2804b94880fa95f21"
+  },
+  "docs/v788-confirm-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-confirm-844.png",
+    "sha256": "44cd1e0758789daea650e2373b914e0565b34e1a627f40382449b8d865fe0e51"
+  },
+  "docs/v788-hint-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-hint-844.png",
+    "sha256": "0365f5305443e60b2588139d2e43e5b70cbe9964a78718229aa5d6fbfc2da7ad"
+  },
+  "docs/v788-clue-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-clue-844.png",
+    "sha256": "af74ceadcf50a7eae3ec292536791bdd5929d4444feabe74d669630f54077076"
+  },
+  "docs/v788-hub-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-hub-667.png",
+    "sha256": "4411e88735ab001a17cdf390ead09e4a2eb6b5074b5c13df42cd38bb4860e76b"
+  },
+  "docs/v788-hub-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-hub-1366.png",
+    "sha256": "1dffe283cd1c3d5c4ca0ce7cebc7cb878834d3e199611d95c1ccf3eb198cac21"
+  },
+  "docs/v788-receipt-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-receipt-844.png",
+    "sha256": "9aa0e36e36ff82db6082115b1720af07617c697466cc4533fe3e397076552587"
+  },
+  "docs/v788-preview-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-preview-844.png",
+    "sha256": "e385745cddc7e2fa9e3e6525e6b5fe94ef8ca5bdca482e60450f6a561292c0c7"
+  },
+  "docs/v788-room-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-room-844.png",
+    "sha256": "6894c8a66aa560ae53085f4c1c1ae8c9670e796f6ef854106f0301dd952b6dba"
+  },
+  "docs/v788-studyfinish-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-studyfinish-844.png",
+    "sha256": "99b468c889e143c16a49c6045ac40ab665a2e35a65cf661bc6acc2ac88ed268b"
+  },
+  "docs/v788-victory-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-victory-667.png",
+    "sha256": "5196ac0985516eb2daade43230be508b5eefe264ecff5b2350604d3415af8b1c"
+  },
+  "docs/v788-wardrobe-ribbon-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-wardrobe-ribbon-844.png",
+    "sha256": "de57afa73ab87d258a6dd6b295c91052b46243ffc61c3117b594b8379cc2d5f3"
+  },
+  "docs/v788-choose-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-choose-667.png",
+    "sha256": "64775d5bb70c548c8c2399f9229c96e7856a79cad6bc181ab29d37e6aa60044b"
+  },
+  "docs/v788-gift-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-gift-844.png",
+    "sha256": "ab960a2568959775e16c48ad1e72baf2e637f529a4ee10a36abd4dea34cd810c"
+  },
+  "docs/v788-hub-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-hub-844.png",
+    "sha256": "8d4c2a4a333269a4a022c8cf7793bc7f1b37db2595d93208f6f23ece1e7236db"
+  },
+  "docs/v788-magic-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-magic-844.png",
+    "sha256": "c11aaccd61939a02608df6214ba769f3e4546fdc711fc5fcd8c2a5b897801981"
+  },
+  "docs/v788-combat-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-combat-667.png",
+    "sha256": "4a2fa2860a413a05e49b386dd3ab5b7f80c2d30877d8e70f35181cebae26b4d0"
+  },
+  "docs/v788-combat-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-combat-1366.png",
+    "sha256": "ac49d2606977247f50fc1c20516e78073f1952a218fdfb25bc44af2580444441"
+  },
+  "docs/v788-choose-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-choose-844.png",
+    "sha256": "a24fd93f7e79007750e6ba7641c3fc70a89b4e3ec74630de643b25bd292da8e9"
+  },
+  "docs/v788-clue-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-clue-1366.png",
+    "sha256": "d1b0c786e035b471c5f39e09345d4f876f28c185dce546e43bfcd5cc81804b0d"
+  },
+  "docs/v788-window-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-window-844.png",
+    "sha256": "3ad1ccfeae7bba09062df17ea113132d7a8c40af4cc76919b9eab7ac66eab7ae"
+  },
+  "docs/v788-finish-667.png": {
+    "archive_path": "v788検証画像移管/docs/v788-finish-667.png",
+    "sha256": "0629c09260d891e3799025e667c9f5225f6951ab78feaf76877df8b8f85555f5"
+  },
+  "docs/v788-wardrobe-aqua-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-wardrobe-aqua-844.png",
+    "sha256": "ecf348913fffac73024a93f9f60857cef8f71ffe77fac38cfbf3d602527c3bcd"
+  },
+  "docs/v788-finish-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-finish-844.png",
+    "sha256": "93811ff8c9d9df04fa0f6973bb6fa8950e8130153edbf6841e5badb687d8c649"
+  },
+  "docs/v788-studyfinish-1366.png": {
+    "archive_path": "v788検証画像移管/docs/v788-studyfinish-1366.png",
+    "sha256": "f372734176932ab7f1666f141bbf6ec4d46d2297435d6daa8bd0279199edba0c"
+  },
+  "docs/v788-title-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-title-844.png",
+    "sha256": "489ee0f9b4100bdb3966fdad388be6c0b17951683947a72b14df069ff1be0a07"
+  },
+  "docs/v788-victory-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-victory-844.png",
+    "sha256": "e748a34244dfdf05ba3a10934d8cb7a9b2b32319037ebc223c55d068b20a0a69"
+  },
+  "docs/v788-root-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-root-844.png",
+    "sha256": "6da15d4d4b91c575bb574ed9a094f133d76b11519dcee0ce5c38a980a55b3136"
+  },
+  "docs/v788-english-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-english-844.png",
+    "sha256": "71f2e545c714e277cc79930c5781c7139f055f79b8da62e986799ec30839a008"
+  },
+  "docs/v788-combat-844.png": {
+    "archive_path": "v788検証画像移管/docs/v788-combat-844.png",
+    "sha256": "81fc58aedbc8e80780d6dff28c9456d28adc595ffa3696f461d45c60c68e063f"
+  },
+  "docs/dev774-dialog-candidate/dialog-original.png": {
+    "archive_path": "v788検証画像移管/docs/dev774-dialog-candidate/dialog-original.png",
+    "sha256": "af6c9fd866650aff83a8c8e065aaebaf44474f121503b239e1cdfd9a838c2374"
+  },
+  "docs/dev774-dialog-candidate/UI772-DIALOG-FRAME-preview.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev774-dialog-candidate/UI772-DIALOG-FRAME-preview.jpg",
+    "sha256": "4aca743774e7c3eafedf2daf1e76eedefc20229df796bbb503bfaa4f5bb1640d"
+  },
+  "docs/dev774-dialog-candidate/UI772-DIALOG-FRAME-candidate.png": {
+    "archive_path": "v788検証画像移管/docs/dev774-dialog-candidate/UI772-DIALOG-FRAME-candidate.png",
+    "sha256": "ddf4e70b0fb58ade1be4380dabc79bdef408d1d689c0e9fd6bbdbf10960e4057"
+  },
+  "docs/dev777-c5e4-candidate/reference/ch-viola.webp": {
+    "archive_path": "v788検証画像移管/docs/dev777-c5e4-candidate/reference/ch-viola.webp",
+    "sha256": "1daf6e99933cc82a3b45e1810dcf6a450a83dc8d8e6742548633b3d89e1fb8ea"
+  },
+  "docs/dev777-c5e4-candidate/candidate/c5e4-recovered.webp": {
+    "archive_path": "v788検証画像移管/docs/dev777-c5e4-candidate/candidate/c5e4-recovered.webp",
+    "sha256": "624674dd1af03d96b930c1fa3fdf2a4a2812a67560c5c5ffc6e8d74445971322"
+  },
+  "docs/dev777-c5e4-candidate/original/c5e4-source.png": {
+    "archive_path": "v788検証画像移管/docs/dev777-c5e4-candidate/original/c5e4-source.png",
+    "sha256": "dd5acc9ce25f5f5f3704159e1966a571abc1efd355d4fdb12a123e98b462fece"
+  },
+  "docs/dev779-bakery-candidate/candidate/BG776-BAKERY-candidate.webp": {
+    "archive_path": "v788検証画像移管/docs/dev779-bakery-candidate/candidate/BG776-BAKERY-candidate.webp",
+    "sha256": "52e808ff7332ce1674b81b9ade3f43c47d4d76467b92ec6ba5a50ec1ba7053da"
+  },
+  "docs/dev779-bakery-candidate/original/BG776-BAKERY.png": {
+    "archive_path": "v788検証画像移管/docs/dev779-bakery-candidate/original/BG776-BAKERY.png",
+    "sha256": "bfa0508430448d6be59cc0d1562ec119250ca0dfb01742eb3adedf070bc24af0"
+  },
+  "docs/dev779-bakery-candidate/review/comparison.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev779-bakery-candidate/review/comparison.jpg",
+    "sha256": "8d656ede9ad1dbce0013481ca8a7aadf64ed7f7ad12647e45c15ebe169577a52"
+  },
+  "docs/dev776-button-candidate/candidate/UI772-BUTTON-candidate.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-button-candidate/candidate/UI772-BUTTON-candidate.png",
+    "sha256": "c1c2b350a15c92a1f0a423307fcc881e2736b2a4fb61b0d33e78ef925a36aab8"
+  },
+  "docs/dev776-button-candidate/candidate/UI772-BUTTON-preview.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev776-button-candidate/candidate/UI772-BUTTON-preview.jpg",
+    "sha256": "257188a45a36694948f9487b7897fd9758205295bd703ba50225b41334d37a34"
+  },
+  "docs/dev776-button-candidate/original/a_transparent_png_decorative_ui_button_a_long_hor.png": {
+    "archive_path": "v788検証画像移管/docs/dev776-button-candidate/original/a_transparent_png_decorative_ui_button_a_long_hor.png",
+    "sha256": "4fa5e9938b675b7e9dbbae0cc1129fc97983f96a8fba1605e23d765423f2c5ab"
+  },
+  "docs/dev778-classroom-candidate/candidate/BG776-CLASSROOM-candidate.webp": {
+    "archive_path": "v788検証画像移管/docs/dev778-classroom-candidate/candidate/BG776-CLASSROOM-candidate.webp",
+    "sha256": "66d866a2bfff4fa398ff57d41783e877c837a0eaf15963fc04330488a4a380bb"
+  },
+  "docs/dev778-classroom-candidate/original/classroom.png": {
+    "archive_path": "v788検証画像移管/docs/dev778-classroom-candidate/original/classroom.png",
+    "sha256": "297819a6d1db60d5f866ee042f32abe9361cce496f80c3111d1dfe4ac0a60557"
+  },
+  "docs/dev778-classroom-candidate/review/dev776-classroom-review.jpg": {
+    "archive_path": "v788検証画像移管/docs/dev778-classroom-candidate/review/dev776-classroom-review.jpg",
+    "sha256": "6d0c4cb26f98bed7e88346d2ad8371575857bed4101ed2098d54254305376d0c"
+  },
+  "docs/AI美術制作部/dev786背景候補/candidate-01.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev786背景候補/candidate-01.webp",
+    "sha256": "8f178dd763d9299f60243906e52e2132abb273b979e21675f496abef1a741eb6"
+  },
+  "docs/AI美術制作部/dev786背景候補/candidate-05.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev786背景候補/candidate-05.webp",
+    "sha256": "5633d40907f2027ccf561c8f996602c483c4cccc4416bd3bc152eb17599d45f6"
+  },
+  "docs/AI美術制作部/dev786背景候補/candidate-04.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev786背景候補/candidate-04.webp",
+    "sha256": "c48586bc4e30a80b57f6cd0f626d1ed999463a2432dccfed20037589019d84eb"
+  },
+  "docs/AI美術制作部/dev786背景候補/candidate-03.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev786背景候補/candidate-03.webp",
+    "sha256": "1538fcef7ecec01d0a969b0f64e36457631b8964811c6d83da08143cf4b5ad57"
+  },
+  "docs/AI美術制作部/dev786背景候補/candidate-02.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev786背景候補/candidate-02.webp",
+    "sha256": "a1a29dd42cf2fbb2da3148095d6858116b0919bc35e7150f18658db2d24fabe5"
+  },
+  "docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION-delivery.zip": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION-delivery.zip",
+    "sha256": "fb5c921a76d45ad44037d3950e74a2f318d95fede24feeb2a9b135a88d44a47f"
+  },
+  "docs/AI美術制作部/dev787効果候補/crystal-frame-candidate.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev787効果候補/crystal-frame-candidate.webp",
+    "sha256": "069973ee6779e34baae396284dea276b084b3934a450822e4b946eabd6f3f954"
+  },
+  "docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION.webp",
+    "sha256": "a4c3a758dcce34ea8935d72da4b8c6ee038c1ca0357702371ecc276d3c0c3888"
+  },
+  "docs/AI美術制作部/dev787効果候補/comet-candidate.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev787効果候補/comet-candidate.webp",
+    "sha256": "8f2d53b4198744f65d677c7a7e9491e81027211bc3967051c6091afde1716e2f"
+  },
+  "docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION-original.png": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev787効果候補/FX785-PURIFICATION-original.png",
+    "sha256": "b17019dced65ecb52ca2a30b4dc9859ffe7305fb03b36d8ba5bca08e01858a26"
+  },
+  "docs/AI美術制作部/v771受領/ピンクと金の王宮窓飾りフレーム.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/v771受領/ピンクと金の王宮窓飾りフレーム.webp",
+    "sha256": "2ced638a2aa8039b05b039e67dc38df7c74990677dd09f5e29df67b36bdecd14"
+  },
+  "docs/AI美術制作部/dev769-ROOM-ORNAMENT参照/ribbon-room-画風参照.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev769-ROOM-ORNAMENT参照/ribbon-room-画風参照.webp",
+    "sha256": "5a293a252e6a06929972918e35645c191e9b83c65ea8ee16af9eb7ed28e56cee"
+  },
+  "docs/AI美術制作部/dev769-ROOM-ORNAMENT参照/理想-プリンセスルーム.png": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev769-ROOM-ORNAMENT参照/理想-プリンセスルーム.png",
+    "sha256": "23fc488e829df52f1e1025f112cfa6ee0c7a6ae00567ca6496cc32cd2ae8d114"
+  },
+  "docs/AI美術制作部/dev761-承認UI参考/学習UI提案.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev761-承認UI参考/学習UI提案.webp",
+    "sha256": "b903ec1cbd5701cfa8bb51a84667d106bc5ea2266ca1b6e6c1f5ca1f7d1bc830"
+  },
+  "docs/AI美術制作部/dev761-承認UI参考/UIリデザイン提案.webp": {
+    "archive_path": "v788検証画像移管/docs/AI美術制作部/dev761-承認UI参考/UIリデザイン提案.webp",
+    "sha256": "d442f0aac22c1ff86f78389f2fdbd284ebb6f5c50ed7bc00367345cdfc083045"
+  }
+}

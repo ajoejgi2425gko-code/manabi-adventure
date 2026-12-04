@@ -1,0 +1,102 @@
+/* dev783: one context-aware store flow. Existing purchase and save functions are authoritative. */
+(()=>{
+ const node=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+ const button=(label,fn,cls='')=>Object.assign(node('button',cls,label),{type:'button',onclick:fn});
+ const image=(src,alt='')=>Object.assign(node('img'),{src,alt,draggable:false});
+ const current=()=>app.querySelector('.hmPanel');
+ const inShop=()=>!!current()?.dataset.shop783;
+ let flow=null;
+ function caller(){
+  const ward=app.querySelector('[data-wardrobe774]'),room=app.querySelector('[data-room-editor755],[data-room-visit756]');
+  if(ward){const f=ward.dataset.wardrobe774;return ()=>f==='ribbon'?playRoom():friendDress552(f)}
+  if(room){const f=room.dataset.roomEditor755||room.dataset.roomVisit756||'ribbon',edit=room.hasAttribute('data-room-editor755');return ()=>edit?(f==='ribbon'?roomEdit348():friendRoom551(f)):roomVisit756(f)}
+  return null
+ }
+ function enter(kind){
+  if(!inShop()||flow?.owner!==s){const back=caller();flow={owner:s,rootBack:back||(()=>home()),categoryBack:back||(()=>hmShop()),kind};}
+  else if(current().dataset.shop783==='root'){flow.categoryBack=()=>hmShop();flow.kind=kind;}
+ }
+ function leaveRoot(){const back=flow?.owner===s?flow.rootBack:null;flow=null;(back||home)()}
+ function leaveCategory(){const back=flow?.owner===s?flow.categoryBack:null;(back||hmShop)()}
+ function backTo(fn){return ()=>{if(flow?.owner===s)fn();else hmShop()}}
+ function top(p,title,back){
+  let h=p.querySelector(':scope > .sceneTop715,:scope > .top734,:scope > .shopHead782,:scope > .head783');
+  if(!h){h=node('header','head783');p.prepend(h)}h.classList.add('head783');
+  let b=h.querySelector('button:not(.growthLink304)');
+  if(!b){b=button('‹ もどる',back);h.prepend(b)}
+  b.removeAttribute('onclick');b.onclick=back;b.textContent='‹ もどる';b.dataset.return782='yes';
+  let t=h.querySelector('h2');if(!t){t=node('h2');h.append(t)}t.textContent=title;
+  h.querySelector('.status299')?.remove();
+  h.querySelector('.wallet783')?.remove();h.append(node('span','wallet783','💎 '+hmWallet295().jewels+' ジュエル'));
+ }
+ function mark(kind,title,back){
+  const p=current();if(!p)return;p.dataset.shop783=kind;p.classList.add('store783');top(p,title,back);for(const old of p.querySelectorAll(':scope > h2,:scope > .status299'))old.remove();
+  for(const b of p.querySelectorAll('button')){if(b.closest('.head783'))continue;const a=b.getAttribute('onclick')||'',t=b.textContent.replace(/\s/g,'');
+   if(/^(お店(へ|のいりぐち|みせのいりぐち|へもどる)|おへやへ(もどる)?|クローゼットへ|コレクションへ)$/.test(t)||a==='hmPersonalRoom()')b.remove()
+  }
+  return p
+ }
+ const root=hmShop;
+ hmShop=function(...args){
+  if(!inShop()||flow?.owner!==s){const back=caller();flow={owner:s,rootBack:back||(()=>home()),categoryBack:()=>hmShop(),kind:'root'}}
+  const r=root.apply(this,args);const p=current();if(!p?.querySelector('.shop734'))return r;
+  mark('root','星の 宝物店',leaveRoot);
+  const grid=p.querySelector('.shopButtons734');
+  if(grid){const defs=[['宝物・かざり','assets/room-lamp.png',()=>treasures()],['かべ・ゆか・家具','assets/room-free.webp',()=>roomShop690()],['ドレス','assets/dress644-1.webp',()=>dressRoom644()],['まほうの ドレス',sprites240[4],()=>hmDressShop314()]];
+   grid.replaceChildren(...defs.map(([label,src,go])=>{const b=button('',go,'category783');b.append(image(src),node('span','',label));return b}))
+  }
+  return r
+ };
+ function treasures(){
+  enter('treasure');hmPage('宝物・かざり','');const p=current();p.replaceChildren();mark('treasure','宝物・かざり',leaveCategory);
+  const body=node('div','catalogBody783'),cast=node('div','catalogCast783'),list=node('div','catalogList783');cast.append(image('assets/npc737-clerk-guide.webp','きらら'),node('p','shopTalk783','きらら：すてきな 宝物を えらんでね！'));
+  const n=hmState(),w=hmWallet295().jewels;
+  for(const [id,d] of Object.entries(HMKingdomData.shop)){
+   const card=node('article','product783'),cost=HMEconomy.prices[id],owned=n.kingdom.owned.includes(id);
+   card.append(image('assets/room-'+id+'.png',d.name),node('strong','',d.name),node('small','',owned?'もっている':cost+' ジュエル'));
+   if(!owned)card.append(button(w>=cost?'かう':'これが ほしい',()=>w>=cost?hmConfirm297(id):hmSetGoal297(id),'main783'));
+   card.append(button('おためし',()=>roomPreview347(id),'sub783'));list.append(card)
+  }
+  body.append(cast,list);p.append(body)
+ }
+ const magic=hmDressShop314,dress=dressRoom644,room=roomStyle349,preview=dressPreview346,treasurePreview=roomPreview347;
+ hmDressShop314=function(...a){enter('magic');const r=magic.apply(this,a);mark('magic','まほうの ドレス',leaveCategory);return r};
+ dressRoom644=function(...a){enter('dress');const r=dress.apply(this,a);mark('dress','ドレス',leaveCategory);return r};
+ roomStyle349=function(...a){enter('room');const r=room.apply(this,a);const p=mark('room','かべ・ゆか・家具',leaveCategory),tabs=p?.querySelector('.tabs350'),grid=p?.querySelector('.choices349');if(tabs&&grid&&!grid.contains(tabs))tabs.after(grid);return r};
+ function previewLayout(kind,title,back,scopeSelector,stageSelector){
+  const p=mark(kind,title,back),scope=p?.querySelector(scopeSelector),stage=scope?.querySelector(stageSelector);if(!stage)return;
+  p.querySelector(':scope > .status299')?.remove();const body=node('div','previewBody783'),view=node('div','previewView783'),controls=node('div','previewControls783');
+  for(const ch of [...scope.children])if(ch!==stage)controls.append(ch);view.append(stage);body.append(view,controls);scope.replaceWith(body);pinPreview(controls);
+ }
+ dressPreview346=function(...a){enter('magic');const r=preview.apply(this,a);previewLayout('trial','ドレスの しちゃく',backTo(()=>hmDressShop314()),'.preview346','.dressStage284');return r};
+ roomPreview347=function(id){enter('treasure');const r=treasurePreview(id);previewLayout('treasureTrial','宝物の おためし',backTo(treasures),'.preview347','.stage347');return r};
+ function pinPreview(controls){const actions=[...controls.children].filter(x=>x.matches('button'));if(!actions.length)return;const scroll=node('div','previewScroll783'),bar=node('div','previewActions783');for(const ch of [...controls.children])if(actions.includes(ch))bar.append(ch);else scroll.append(ch);controls.append(scroll,bar)}
+ function confirmPurchase(name,cost,act){
+  const p=current();if(!p?.dataset.shop783||flow?.owner!==s||p.querySelector('.confirm783'))return false;
+  const owner=s,dialog=node('div','confirm783'),card=node('div','confirmCard783');
+  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','こうにゅうの かくにん');
+  const prior=document.activeElement;const close=()=>{dialog.remove();if(prior?.isConnected)prior.focus()};const cancel=button('やめる',close,'sub783');
+  const ok=button('うん、かう！',()=>{if(owner!==s||!dialog.isConnected)return;close();if(hmWallet295().jewels>=cost)act()},'main783');
+  card.append(node('h3','','これを かう？'),node('strong','',name),node('p','',cost+' ジュエル'),node('p','','のこり '+(hmWallet295().jewels-cost)+' ジュエル'),ok,cancel);dialog.append(card);p.append(dialog);dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===cancel?ok:cancel).focus()}});cancel.focus();return true
+ }
+ const oldMagicConfirm=hmDressConfirm314,oldTreasureConfirm=hmConfirm297;
+ hmDressConfirm314=function(){if(current()?.querySelector('.confirm783'))return;if(!dressOwned314()&&hmWallet295().jewels>=HMDress314.price&&confirmPurchase(names240[4],HMDress314.price,()=>hmDressBuy314()))return;return oldMagicConfirm()};
+ hmConfirm297=function(id){if(current()?.querySelector('.confirm783'))return;const cost=HMEconomy.prices[id];if(cost!==undefined&&!hmState().kingdom.owned.includes(id)&&hmWallet295().jewels>=cost&&confirmPurchase(HMKingdomData.shop[id].name,cost,()=>hmJewelBuy295(id)))return;return oldTreasureConfirm(id)};
+ app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!inShop()||flow?.owner!==s)return;const modal=current()?.querySelector('.confirm783');if(modal&&!modal.contains(b)){e.preventDefault();e.stopImmediatePropagation();return}
+  const a=b.getAttribute('onclick')||'';let mat=a.match(/^buy349\('([^']+)'\)$/),item=mat&&HMCatalog349.items[mat[1]],act=mat&&(()=>buy349(mat[1]));
+  if(!item){const md=a.match(/^dressBuy644\((\d+)\)$/);if(md){item=HMDress644.items.find(x=>x.id===Number(md[1]));act=()=>dressBuy644(Number(md[1]))}}
+  if(item&&hmWallet295().jewels>=item.price&&confirmPurchase(item.name,item.price,act)){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ // Keep the existing purchase actions, but replace obsolete navigation on the receipt.
+ function receipt(kind,again){const p=current(),scope=p?.querySelector('.purchase360');if(!scope)return false;
+  const back=flow?.owner===s?flow.categoryBack:null;
+  mark('receipt','おかいもの できたよ！',()=>{if(back){back()}else hmShop()});
+  const stage=scope.querySelector('.dressStage284,.stage349,.hmScene');if(stage){const body=node('div','previewBody783'),view=node('div','previewView783'),controls=node('div','previewControls783');for(const ch of [...scope.children])if(ch!==stage){if(ch.matches('.spark360,button[onclick^="hmShop"],button[onclick^="hmDressShop314"],button[onclick^="roomStyle349"]'))ch.remove();else controls.append(ch)}view.append(stage);controls.append(button('おかいものを つづける',again,'main783'));body.append(view,controls);scope.replaceWith(body);pinPreview(controls)}return true
+ }
+ const magicBuy=hmDressBuy314,treasureBuy=hmJewelBuy295,roomBuy=buy349,ordinaryBuy=dressBuy644;
+ hmDressBuy314=function(...a){const active=inShop()&&flow?.owner===s,before=dressOwned314(),r=magicBuy.apply(this,a);if(active&&!before&&dressOwned314())receipt('magic',()=>hmDressShop314());return r};
+ hmJewelBuy295=function(id){const active=inShop()&&flow?.owner===s,before=hmState().kingdom.owned.includes(id),r=treasureBuy(id);if(active&&!before&&hmState().kingdom.owned.includes(id))receipt('treasure',treasures);return r};
+ dressBuy644=function(id){const item=HMDress644.items.find(x=>x.id===id),before=HMDress644.read(s.hmDressOwned644).includes(id),active=inShop()&&flow?.owner===s,r=ordinaryBuy(id);if(active&&item&&!before&&HMDress644.read(s.hmDressOwned644).includes(id)){purchase360(item.name,item.price,`<div class="dressStage284"><img src="${item.art}" alt=""></div>`,'');receipt('dress',()=>dressRoom644(id))}return r};
+ buy349=function(id){const active=inShop()&&flow?.owner===s,before=HMCatalog349.read(s.hmCatalog349).owned.includes(id),r=roomBuy(id);if(active&&!before&&HMCatalog349.read(s.hmCatalog349).owned.includes(id))receipt('room',()=>roomStyle349(id));return r};
+})();

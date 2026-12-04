@@ -1,0 +1,52 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+PASS 844 ribbon 0 anchor, adjust, rerender, reset
+PASS 844 ribbon 1 anchor, adjust, rerender, reset
+PASS 844 ribbon 2 anchor, adjust, rerender, reset
+PASS 844 ribbon 3 anchor, adjust, rerender, reset
+PASS 844 aqua 0 anchor, adjust, rerender, reset
+PASS 844 aqua 1 anchor, adjust, rerender, reset
+PASS 844 aqua 2 anchor, adjust, rerender, reset
+PASS 844 aqua 3 anchor, adjust, rerender, reset
+PASS 844 aqua 4 anchor, adjust, rerender, reset
+PASS 844 aqua 5 anchor, adjust, rerender, reset
+PASS 844 aqua 6 anchor, adjust, rerender, reset
+PASS 844 aqua 7 anchor, adjust, rerender, reset
+PASS 844 flare 0 anchor, adjust, rerender, reset
+PASS 844 flare 1 anchor, adjust, rerender, reset
+PASS 844 flare 2 anchor, adjust, rerender, reset
+PASS 844 flare 3 anchor, adjust, rerender, reset
+PASS 844 flare 4 anchor, adjust, rerender, reset
+PASS 844 flare 5 anchor, adjust, rerender, reset
+PASS 844 flare 6 anchor, adjust, rerender, reset
+PASS 844 flare 7 anchor, adjust, rerender, reset
+PASS 844 flora 0 anchor, adjust, rerender, reset
+PASS 844 flora 1 anchor, adjust, rerender, reset
+PASS 844 flora 2 anchor, adjust, rerender, reset
+PASS 844 flora 3 anchor, adjust, rerender, reset
+PASS 844 flora 4 anchor, adjust, rerender, reset
+PASS 844 flora 5 anchor, adjust, rerender, reset
+PASS 844 flora 6 anchor, adjust, rerender, reset
+PASS 844 flora 7 anchor, adjust, rerender, reset
+PASS 844 luna 0 anchor, adjust, rerender, reset
+PASS 844 luna 1 anchor, adjust, rerender, reset
+PASS 844 luna 2 anchor, adjust, rerender, reset
+PASS 844 luna 3 anchor, adjust, rerender, reset
+PASS 844 luna 4 anchor, adjust, rerender, reset
+PASS 844 luna 5 anchor, adjust, rerender, reset
+PASS 844 luna 6 anchor, adjust, rerender, reset
+PASS 844 luna 7 anchor, adjust, rerender, reset
+PASS 844 stella 0 anchor, adjust, rerender, reset
+PASS 844 stella 1 anchor, adjust, rerender, reset
+PASS 844 stella 2 anchor, adjust, rerender, reset
+PASS 844 stella 3 anchor, adjust, rerender, reset
+PASS 844 stella 4 anchor, adjust, rerender, reset
+PASS 844 stella 5 anchor, adjust, rerender, reset

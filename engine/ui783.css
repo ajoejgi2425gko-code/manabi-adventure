@@ -1,0 +1,65 @@
+
+#app .store783 .head783{display:flex!important;align-items:center;gap:9px;position:relative!important;inset:auto!important;flex:none!important;min-height:42px;background:linear-gradient(90deg,#703552,#ad5d87,#743758)!important;border-bottom:2px solid #e4be78!important;color:#fff7e5;padding:4px 9px!important;box-sizing:border-box}
+#app .store783 .head783 h2{color:#fff7e5!important;margin:0!important;font-size:clamp(15px,2.1vw,25px)!important;flex:1;line-height:1.25}
+#app .store783 .head783 button{background:linear-gradient(#b6709a,#793a63)!important;border:1px solid #edcc8d!important;border-radius:22px!important;color:#fff7e5!important;width:auto!important;min-height:38px!important;margin:0!important;padding:5px 12px!important}
+.wallet783{color:#fff7e5;font-weight:bold;font-size:clamp(12px,1.6vw,19px);white-space:nowrap}
+#app .store783 .category783{display:flex!important;align-items:center;justify-content:center;gap:8px;padding:4px 10px!important}
+#app .store783 .category783 img{height:clamp(33px,10vh,75px);width:clamp(33px,10vh,75px);object-fit:contain;filter:drop-shadow(0 1px 3px #6e2d56);flex:none}
+#app .store783 .category783 span{font-size:clamp(12px,1.7vw,21px);line-height:1.3}
+#app .store783:is([data-shop783=treasure],[data-shop783=trial],[data-shop783=treasureTrial],[data-shop783=receipt]){width:100%!important;max-width:none!important;min-height:100svh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:url('../assets/bg-shop.webp') center/cover!important;box-sizing:border-box}
+main:has(.store783),#app:has(.store783){max-width:none!important;width:100%!important;margin:0!important;padding:0!important}main:has(.store783)>header{display:none!important}
+.catalogBody783,.previewBody783{display:grid;gap:9px;padding:8px;min-width:0;box-sizing:border-box}
+.catalogCast783,.previewView783{position:relative;min-height:0;min-width:0;display:flex;justify-content:center;align-items:end;overflow:hidden}
+.catalogCast783>img{width:90%;height:100%;object-fit:contain;object-position:center bottom}
+.shopTalk783{position:absolute;bottom:2%;left:3%;right:3%;padding:8px;background:#fff6e9f5;border:2px solid #d6ac70;border-radius:13px;color:#733655;font-size:clamp(12px,1.6vw,18px);margin:0}
+.catalogList783{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start;overflow:auto;min-height:0}
+.product783{background:linear-gradient(#fff9f2ee,#f8e0ebed);border:2px solid #d8b077;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;min-width:0;color:#733655;text-align:center}
+.product783>img{width:100%;height:clamp(48px,20vh,140px);object-fit:contain}
+.product783 strong,.product783 small{font-size:clamp(11px,1.5vw,18px);line-height:1.2}
+#app .store783 :is(.main783,.sub783,.sceneControls715>button,.shopAction716,.finishAction687 button,.previewControls783>button){background:linear-gradient(#bd78a2,#80406a)!important;border:1px solid #d8b077!important;border-radius:14px!important;color:#fff8ed!important;min-height:38px!important;margin:0!important;padding:5px 7px!important;line-height:1.3!important}
+#app .store783 .sub783{background:#fff4e6!important;color:#733655!important}
+#app .store783 .product783 button{width:100%;font-size:clamp(11px,1.4vw,17px)}
+#app .store783 .sceneControls715{background:transparent!important;border:none!important;box-shadow:none!important;gap:5px!important;align-content:start!important}
+#app .store783 .sceneControls715 :is(h3,p,progress,.finishAction687){background:#fff5e8ed!important;color:#743655!important;border-radius:8px!important;padding:5px!important;margin:2px 0!important}
+#app .store783 .sceneControls715 :is(.previewChoices346,.finishGrid687){gap:5px!important}
+#app .store783 .sceneControls715 .previewChoices346 button img{height:clamp(46px,16vh,125px)!important;width:100%!important;object-fit:contain!important}
+#app .store783 .sceneControls715 .previewChoices346 button{padding:3px!important;min-height:0!important}
+.previewControls783{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px;align-items:stretch;color:#713551}
+.previewControls783 :is(h2,h3,p){background:#fff7ebed;border:1px solid #d8b077;border-radius:9px;margin:0!important;padding:6px!important;color:#713551!important}
+.previewControls783 .previewChoices346{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important}
+.previewControls783 .previewChoices346 button{min-height:0!important;padding:3px!important;margin:0!important;background:#fff5ebed!important;color:#733655!important;border:1px solid #d8b077!important}
+.previewControls783 .previewChoices346 img{height:clamp(45px,18vh,120px)!important;width:100%!important;object-fit:contain!important}
+#app .previewView783 .dressStage284{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;background:transparent!important;border:0!important;margin:0!important}
+#app .previewView783 .dressStage284 img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;position:static!important}
+#app .previewView783 :is(.stage347,.stage349,.hmScene){width:100%!important;max-width:none!important;margin:0!important;min-height:0!important}
+.confirm783{position:fixed;inset:0;z-index:9999;background:#3b214b99;display:grid;place-items:center;padding:12px}
+.confirmCard783{width:min(360px,95%);max-height:95%;overflow:auto;background:#fff6e8;border:4px double #d5ad6f;border-radius:20px;padding:16px;text-align:center;color:#733655;display:grid;gap:7px;box-sizing:border-box;box-shadow:0 6px 30px #42204488}
+.confirmCard783 :is(h3,p){margin:0}
+@media(orientation:landscape) and (min-width:560px){
+ #app .store783:is([data-shop783=treasure],[data-shop783=trial],[data-shop783=treasureTrial],[data-shop783=receipt]){height:100svh!important;display:flex!important;flex-direction:column;overflow:hidden}
+ .catalogBody783,.previewBody783{flex:1;min-height:0;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+ #app .store783 .sceneControls715{height:auto!important;max-height:100%!important;align-self:start}
+ #app .store783 .sceneBody715{min-height:0}
+}
+@media(orientation:portrait){.catalogCast783{height:220px}.previewView783{height:300px}.catalogList783{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.previewControls783{overflow:hidden}
+.previewScroll783{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px;flex:1}
+.previewActions783{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+#app .store783 .previewActions783 button{flex:1 1 42%;width:auto!important;background:linear-gradient(#bd78a2,#80406a)!important;color:#fff8ed!important;border:1px solid #d8b077!important;border-radius:14px!important;min-height:42px!important;padding:4px 7px!important;margin:0!important}
+#app .store783 .confirmCard783 .sub783{background:#fff4e6!important;color:#733655!important}
+#app .store783 .shopHelp690{display:none!important}
+#app .store783 .tabs350 button{min-height:32px!important;padding:3px!important;line-height:1.2!important;font-size:clamp(11px,1.3vw,17px)!important}
+#app .store783 .finishGrid687 .finishCard687{min-height:0!important;padding:3px!important}
+#app .store783 .finishGrid687 .finishCard687 img{height:clamp(38px,13vh,100px)!important;object-fit:contain!important}
+
+#app .store783 .shopPinned716 .shopScroll716 .tabs350{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;align-items:center!important;padding:2px 0!important}
+#app .store783 .shopPinned716 .shopScroll716 .tabs350 button{flex:0 0 auto!important;width:auto!important;min-width:64px!important;white-space:nowrap!important;padding:5px 7px!important;font-size:clamp(12px,1.35vw,18px)!important}
+#app .store783 .shopScroll716 .finishGrid687{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app .store783 .shopPinned716{height:100%!important;min-height:0!important}
+#app .store783 .shopScroll716 .finishCard687{background:#fff5ebed!important;color:#733655!important}
+
+#app .store783 .choices349{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+#app .store783 .finishCard687 .sample687{height:clamp(40px,14vh,110px)!important;min-height:0!important}
+#app .store783 .finishCard687 strong,#app .store783 .finishCard687 small{font-size:clamp(10px,1.25vw,15px)!important;line-height:1.2!important}
+#app .store783 button[onclick^="roomOriginal548"]{min-height:36px!important;font-size:clamp(12px,1.3vw,16px)!important;padding:4px!important}

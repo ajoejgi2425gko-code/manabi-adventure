@@ -1,0 +1,10 @@
+{
+  "base_sha256": "98249178f5f81bff09ff5b7b57f30efa85f6dc1c685fa5ecccdef9535336790b",
+  "delta_sha256": "bc217008515d1e7b37f64a4f7652563ecf0363a2b7c55a0f273705299f5f6fef",
+  "diff_count": 268,
+  "target_count": 4416,
+  "target_match": true,
+  "assets_retained": 425,
+  "old_art_count": 752,
+  "old_art_match": true
+}

@@ -17,3 +17,14 @@
 #app .wardrobe774 .jewelCard774{height:auto!important;min-height:clamp(84px,23svh,144px)!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;justify-content:center!important}
 #app .wardrobe774 .jewelThumb774{height:clamp(32px,10svh,76px)!important;min-height:0!important;max-height:none!important}
 #app .wardrobe774 .jewelLabel774,#app .wardrobe774 .jewelCard774 small{flex:none;display:block;max-width:100%;height:auto!important;margin:0!important;line-height:1.15!important}
+
+/* dev786: retain compact thumbnails and give selected accessories a clear keyboard focus. */
+#app .wardrobe774 .jewelCard774:focus-visible,#app .wardrobe774 .jewelAdjust774 button:focus-visible{outline:3px solid #a15b8a!important;outline-offset:-3px}
+#app .wardrobe774 .jewelAdjust774:not([hidden]){box-shadow:0 -2px 8px #713a5930}
+
+@media(orientation:landscape) and (min-width:800px){
+#app .wardrobe774 .jewelGrid774{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#app .wardrobe774 .jewelCard774{min-height:clamp(70px,20svh,135px)!important;padding:2px!important}
+#app .wardrobe774 .jewelThumb774{height:clamp(29px,9svh,68px)!important}
+#app .wardrobe774 .jewelLabel774{font-size:clamp(10px,1.3vw,13px)!important}
+}

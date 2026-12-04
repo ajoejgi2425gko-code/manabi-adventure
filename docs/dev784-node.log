@@ -1,0 +1,1286 @@
+TAP version 13
+# accessory selection OK
+# Subtest: /tmp/hm784/tests/accessory312.test.cjs
+ok 1 - /tmp/hm784/tests/accessory312.test.cjs
+  ---
+  duration_ms: 49.635418
+  type: 'test'
+  ...
+# adventure unlock, transform, partner, retry, rewards, persistence passed
+# Subtest: /tmp/hm784/tests/adventure.test.cjs
+ok 2 - /tmp/hm784/tests/adventure.test.cjs
+  ---
+  duration_ms: 53.457177
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/adventure474.test.cjs
+ok 3 - /tmp/hm784/tests/adventure474.test.cjs
+  ---
+  duration_ms: 64.355736
+  type: 'test'
+  ...
+# affinity reward: 14 checks OK
+# Subtest: /tmp/hm784/tests/affinity309.test.cjs
+ok 4 - /tmp/hm784/tests/affinity309.test.cjs
+  ---
+  duration_ms: 53.109375
+  type: 'test'
+  ...
+# art registry and scene markup passed
+# Subtest: /tmp/hm784/tests/art259.test.cjs
+ok 5 - /tmp/hm784/tests/art259.test.cjs
+  ---
+  duration_ms: 53.60586
+  type: 'test'
+  ...
+# art440 PASS
+# Subtest: /tmp/hm784/tests/art440.test.cjs
+ok 6 - /tmp/hm784/tests/art440.test.cjs
+  ---
+  duration_ms: 33.023588
+  type: 'test'
+  ...
+# art441 active battle portraits PASS
+# Subtest: /tmp/hm784/tests/art441.test.cjs
+ok 7 - /tmp/hm784/tests/art441.test.cjs
+  ---
+  duration_ms: 38.843489
+  type: 'test'
+  ...
+# All five shadow variants and prototype isolation PASS
+# Subtest: /tmp/hm784/tests/art443.test.cjs
+ok 8 - /tmp/hm784/tests/art443.test.cjs
+  ---
+  duration_ms: 40.126507
+  type: 'test'
+  ...
+# Subtest: v444 production integrity and reference isolation
+ok 9 - v444 production integrity and reference isolation
+  ---
+  duration_ms: 7.456409
+  type: 'test'
+  ...
+# Subtest: v444 archived original hash: TEST-A
+ok 10 - v444 archived original hash: TEST-A # SKIP original archive not supplied
+  ---
+  duration_ms: 0.103406
+  type: 'test'
+  ...
+# Subtest: v444 archived original hash: TEST-B
+ok 11 - v444 archived original hash: TEST-B # SKIP original archive not supplied
+  ---
+  duration_ms: 0.074662
+  type: 'test'
+  ...
+# audio opt-in, replacement, mute passed
+# Subtest: /tmp/hm784/tests/audio.test.cjs
+ok 10 - /tmp/hm784/tests/audio.test.cjs
+  ---
+  duration_ms: 30.582246
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/background465.test.cjs
+ok 11 - /tmp/hm784/tests/background465.test.cjs
+  ---
+  duration_ms: 46.487465
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/background466.test.cjs
+ok 12 - /tmp/hm784/tests/background466.test.cjs
+  ---
+  duration_ms: 32.878294
+  type: 'test'
+  ...
+# battle321 OK
+# Subtest: /tmp/hm784/tests/battle321.test.cjs
+ok 13 - /tmp/hm784/tests/battle321.test.cjs
+  ---
+  duration_ms: 30.659608
+  type: 'test'
+  ...
+# battle322 OK
+# Subtest: /tmp/hm784/tests/battle322.test.cjs
+ok 14 - /tmp/hm784/tests/battle322.test.cjs
+  ---
+  duration_ms: 33.662587
+  type: 'test'
+  ...
+# 5 enemy rules, matching/healing/guard preserved, bounds OK
+# Subtest: /tmp/hm784/tests/battle324.test.cjs
+ok 15 - /tmp/hm784/tests/battle324.test.cjs
+  ---
+  duration_ms: 27.540403
+  type: 'test'
+  ...
+# battle338 OK
+# Subtest: /tmp/hm784/tests/battle338.test.cjs
+ok 16 - /tmp/hm784/tests/battle338.test.cjs
+  ---
+  duration_ms: 24.525655
+  type: 'test'
+  ...
+# 6 assertions passed
+# Subtest: /tmp/hm784/tests/bouquet.test.cjs
+ok 17 - /tmp/hm784/tests/bouquet.test.cjs
+  ---
+  duration_ms: 33.199392
+  type: 'test'
+  ...
+# bouquet stock, consumption, repeat and invalid recipe checks OK
+# Subtest: /tmp/hm784/tests/bouquet303.test.cjs
+ok 18 - /tmp/hm784/tests/bouquet303.test.cjs
+  ---
+  duration_ms: 27.659432
+  type: 'test'
+  ...
+# campaign tests passed
+# Subtest: /tmp/hm784/tests/campaign.test.cjs
+ok 19 - /tmp/hm784/tests/campaign.test.cjs
+  ---
+  duration_ms: 38.255956
+  type: 'test'
+  ...
+# catalog349 PASS
+# Subtest: /tmp/hm784/tests/catalog349.test.cjs
+ok 20 - /tmp/hm784/tests/catalog349.test.cjs
+  ---
+  duration_ms: 29.404643
+  type: 'test'
+  ...
+# catalog350 PASS
+# Subtest: /tmp/hm784/tests/catalog350.test.cjs
+ok 21 - /tmp/hm784/tests/catalog350.test.cjs
+  ---
+  duration_ms: 36.138356
+  type: 'test'
+  ...
+# Subtest: all ten new finishes purchase, equip, restore and reject duplicate
+ok 24 - all ten new finishes purchase, equip, restore and reject duplicate
+  ---
+  duration_ms: 3.00278
+  type: 'test'
+  ...
+# Subtest: 16 pattern items purchase, save, equip and cache
+ok 25 - 16 pattern items purchase, save, equip and cache
+  ---
+  duration_ms: 6.284739
+  type: 'test'
+  ...
+# five clues valid
+# Subtest: /tmp/hm784/tests/clue398.test.cjs
+ok 24 - /tmp/hm784/tests/clue398.test.cjs
+  ---
+  duration_ms: 56.283702
+  type: 'test'
+  ...
+# companion tests passed
+# Subtest: /tmp/hm784/tests/companion.test.cjs
+ok 25 - /tmp/hm784/tests/companion.test.cjs
+  ---
+  duration_ms: 35.511991
+  type: 'test'
+  ...
+# Subtest: 27 unique combinations, old ids preserved, each part independently selectable, all files match manifest
+ok 28 - 27 unique combinations, old ids preserved, each part independently selectable, all files match manifest
+  ---
+  duration_ms: 329.266266
+  type: 'test'
+  ...
+# Subtest: all 27 aligned variants, both legacy key formats and manifest hashes
+ok 29 - all 27 aligned variants, both legacy key formats and manifest hashes
+  ---
+  duration_ms: 381.731223
+  type: 'test'
+  ...
+# daily expression mapping OK
+# Subtest: /tmp/hm784/tests/daily289.test.cjs
+ok 28 - /tmp/hm784/tests/daily289.test.cjs
+  ---
+  duration_ms: 280.208751
+  type: 'test'
+  ...
+# dance checks OK
+# Subtest: /tmp/hm784/tests/dance316.test.cjs
+ok 29 - /tmp/hm784/tests/dance316.test.cjs
+  ---
+  duration_ms: 60.13756
+  type: 'test'
+  ...
+# Subtest: story mission accepts fullwidth numeric input
+ok 32 - story mission accepts fullwidth numeric input
+  ---
+  duration_ms: 2.367616
+  type: 'test'
+  ...
+# Subtest: story numeric blank is not a mistake; wrong answer clears input
+ok 33 - story numeric blank is not a mistake; wrong answer clears input
+  ---
+  duration_ms: 2.706605
+  type: 'test'
+  ...
+# Subtest: all 90 seeds both modes have nonnegative reachable integer answers
+ok 34 - all 90 seeds both modes have nonnegative reachable integer answers
+  ---
+  duration_ms: 1.872522
+  type: 'test'
+  ...
+# Subtest: grade prep and 4-6 arithmetic: 720 deterministic cases
+ok 35 - grade prep and 4-6 arithmetic: 720 deterministic cases
+  ---
+  duration_ms: 3.823813
+  type: 'test'
+  ...
+# Subtest: shared furniture operations preserve independent inputs and position limits
+ok 36 - shared furniture operations preserve independent inputs and position limits
+  ---
+  duration_ms: 5.760152
+  type: 'test'
+  ...
+# Subtest: wall floor furniture one chronological undo stack
+ok 37 - wall floor furniture one chronological undo stack
+  ---
+  duration_ms: 2.316529
+  type: 'test'
+  ...
+# Subtest: six rooms and profiles history isolated
+ok 38 - six rooms and profiles history isolated
+  ---
+  duration_ms: 0.664558
+  type: 'test'
+  ...
+# Subtest: unknown unowned and wrong-slot data rejected
+ok 39 - unknown unowned and wrong-slot data rejected
+  ---
+  duration_ms: 0.388774
+  type: 'test'
+  ...
+# Subtest: undo transaction failed save does not change history
+ok 40 - undo transaction failed save does not change history
+  ---
+  duration_ms: 1.291429
+  type: 'test'
+  ...
+# Subtest: original finish reset is reversible and no-op does not create history
+ok 41 - original finish reset is reversible and no-op does not create history
+  ---
+  duration_ms: 0.517156
+  type: 'test'
+  ...
+# Subtest: finish purchase retains earlier finishes before reversible application
+ok 42 - finish purchase retains earlier finishes before reversible application
+  ---
+  duration_ms: 1.142096
+  type: 'test'
+  ...
+# Subtest: finish choices are limited to owned items in the selected slot
+ok 43 - finish choices are limited to owned items in the selected slot
+  ---
+  duration_ms: 0.264888
+  type: 'test'
+  ...
+# Subtest: six explicit room keys, no fallback for unknown key
+ok 44 - six explicit room keys, no fallback for unknown key
+  ---
+  duration_ms: 1.87736
+  type: 'test'
+  ...
+# Subtest: auto placement does not duplicate or modify existing position array
+ok 45 - auto placement does not duplicate or modify existing position array
+  ---
+  duration_ms: 0.639921
+  type: 'test'
+  ...
+# Subtest: window placement is limited to curtains and preserves other furniture
+ok 46 - window placement is limited to curtains and preserves other furniture
+  ---
+  duration_ms: 0.24665
+  type: 'test'
+  ...
+# Subtest: compact returns new positions and respects minimum size
+ok 47 - compact returns new positions and respects minimum size
+  ---
+  duration_ms: 0.329525
+  type: 'test'
+  ...
+# Subtest: perspective increases only floor furniture, not wall/rugs/tea
+ok 48 - perspective increases only floor furniture, not wall/rugs/tea
+  ---
+  duration_ms: 0.780623
+  type: 'test'
+  ...
+# Subtest: perspective cannot exceed fitted bounds; no change for edge cases
+ok 49 - perspective cannot exceed fitted bounds; no change for edge cases
+  ---
+  duration_ms: 0.324057
+  type: 'test'
+  ...
+# Subtest: window bounds track the native background expansion and square geometry
+ok 50 - window bounds track the native background expansion and square geometry
+  ---
+  duration_ms: 1.317568
+  type: 'test'
+  ...
+# Subtest: one visible curtain, selected legacy curtain takes precedence, no mutation
+ok 51 - one visible curtain, selected legacy curtain takes precedence, no mutation
+  ---
+  duration_ms: 0.192739
+  type: 'test'
+  ...
+# Subtest: new curtain replaces only the window occupant, not other furniture; compact preserves curtain
+ok 52 - new curtain replaces only the window occupant, not other furniture; compact preserves curtain
+  ---
+  duration_ms: 0.244537
+  type: 'test'
+  ...
+# display passed
+# Subtest: /tmp/hm784/tests/display.test.cjs
+ok 40 - /tmp/hm784/tests/display.test.cjs
+  ---
+  duration_ms: 45.759176
+  type: 'test'
+  ...
+# display ownership, capacity, removal OK
+# Subtest: /tmp/hm784/tests/display311.test.cjs
+ok 41 - /tmp/hm784/tests/display311.test.cjs
+  ---
+  duration_ms: 41.642203
+  type: 'test'
+  ...
+# dress purchase: 5 checks OK
+# Subtest: /tmp/hm784/tests/dress314.test.cjs
+ok 42 - /tmp/hm784/tests/dress314.test.cjs
+  ---
+  duration_ms: 38.039562
+  type: 'test'
+  ...
+# Subtest: room outfits and furniture purchase and persistence
+ok 56 - room outfits and furniture purchase and persistence
+  ---
+  duration_ms: 2.564211
+  type: 'test'
+  ...
+# economy295 OK
+# Subtest: /tmp/hm784/tests/economy295.test.cjs
+ok 44 - /tmp/hm784/tests/economy295.test.cjs
+  ---
+  duration_ms: 33.146403
+  type: 'test'
+  ...
+# magic stage markup and motion safeguards passed
+# Subtest: /tmp/hm784/tests/effects.test.cjs
+ok 45 - /tmp/hm784/tests/effects.test.cjs
+  ---
+  duration_ms: 27.415215
+  type: 'test'
+  ...
+# exploration tests passed
+# Subtest: /tmp/hm784/tests/exploration.test.cjs
+ok 46 - /tmp/hm784/tests/exploration.test.cjs
+  ---
+  duration_ms: 34.224517
+  type: 'test'
+  ...
+# light delta pass
+# Subtest: /tmp/hm784/tests/feedback399.test.cjs
+ok 47 - /tmp/hm784/tests/feedback399.test.cjs
+  ---
+  duration_ms: 32.388089
+  type: 'test'
+  ...
+# finale question structure PASS
+# Subtest: /tmp/hm784/tests/finale411.test.cjs
+ok 48 - /tmp/hm784/tests/finale411.test.cjs
+  ---
+  duration_ms: 26.968154
+  type: 'test'
+  ...
+# grade-specific finale progress PASS
+# Subtest: /tmp/hm784/tests/finale413.test.cjs
+ok 49 - /tmp/hm784/tests/finale413.test.cjs
+  ---
+  duration_ms: 31.076183
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/flare474b.test.cjs
+ok 50 - /tmp/hm784/tests/flare474b.test.cjs
+  ---
+  duration_ms: 28.008896
+  type: 'test'
+  ...
+# Subtest: flower learning moods
+ok 64 - flower learning moods
+  ---
+  duration_ms: 1.627233
+  type: 'test'
+  ...
+# friend story choice, commit, duplicate and profile guard passed
+# Subtest: /tmp/hm784/tests/friend-story.test.cjs
+ok 52 - /tmp/hm784/tests/friend-story.test.cjs
+  ---
+  duration_ms: 32.302125
+  type: 'test'
+  ...
+# friend unlock and rotation PASS
+# Subtest: /tmp/hm784/tests/friends421.test.cjs
+ok 53 - /tmp/hm784/tests/friends421.test.cjs
+  ---
+  duration_ms: 24.863292
+  type: 'test'
+  ...
+# friend variation PASS
+# Subtest: /tmp/hm784/tests/friends422.test.cjs
+ok 54 - /tmp/hm784/tests/friends422.test.cjs
+  ---
+  duration_ms: 31.458148
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/fx453.test.cjs
+ok 55 - /tmp/hm784/tests/fx453.test.cjs
+  ---
+  duration_ms: 31.38607
+  type: 'test'
+  ...
+# garden lifecycle, invalid inputs, duplicate harvest OK
+# Subtest: /tmp/hm784/tests/garden300.test.cjs
+ok 56 - /tmp/hm784/tests/garden300.test.cjs
+  ---
+  duration_ms: 31.166879
+  type: 'test'
+  ...
+# gift recipient and empty inventory guidance OK
+# Subtest: /tmp/hm784/tests/gift483.test.cjs
+ok 57 - /tmp/hm784/tests/gift483.test.cjs
+  ---
+  duration_ms: 30.720819
+  type: 'test'
+  ...
+# grade goal subjects PASS
+# Subtest: /tmp/hm784/tests/goal414.test.cjs
+ok 58 - /tmp/hm784/tests/goal414.test.cjs
+  ---
+  duration_ms: 37.634924
+  type: 'test'
+  ...
+# 4000 arithmetic checks passed
+# Subtest: /tmp/hm784/tests/grade401.test.cjs
+ok 59 - /tmp/hm784/tests/grade401.test.cjs
+  ---
+  duration_ms: 48.71175
+  type: 'test'
+  ...
+# growth milestone eligibility and duplicate protection OK
+# Subtest: /tmp/hm784/tests/growth304.test.cjs
+ok 60 - /tmp/hm784/tests/growth304.test.cjs
+  ---
+  duration_ms: 40.83485
+  type: 'test'
+  ...
+# growth boundaries PASS
+# Subtest: /tmp/hm784/tests/growth417.test.cjs
+ok 61 - /tmp/hm784/tests/growth417.test.cjs
+  ---
+  duration_ms: 34.17005
+  type: 'test'
+  ...
+# Subtest: spell thresholds, power and HP estimate
+ok 75 - spell thresholds, power and HP estimate
+  ---
+  duration_ms: 1.02592
+  type: 'test'
+  ...
+# Subtest: grade 3/5/6 new integer arithmetic fits existing checkpoint and keypad
+ok 76 - grade 3/5/6 new integer arithmetic fits existing checkpoint and keypad
+  ---
+  duration_ms: 1.974075
+  type: 'test'
+  ...
+# Subtest: retry hints use operands without exposing the answer
+ok 77 - retry hints use operands without exposing the answer
+  ---
+  duration_ms: 1.31832
+  type: 'test'
+  ...
+# hide OK
+# Subtest: /tmp/hm784/tests/hide.test.cjs
+ok 64 - /tmp/hm784/tests/hide.test.cjs
+  ---
+  duration_ms: 25.321039
+  type: 'test'
+  ...
+# 8 hint types PASS
+# Subtest: /tmp/hm784/tests/hints432.test.cjs
+ok 65 - /tmp/hm784/tests/hints432.test.cjs
+  ---
+  duration_ms: 28.48372
+  type: 'test'
+  ...
+# 7 units, 8 hint variants PASS
+# Subtest: /tmp/hm784/tests/hints433.test.cjs
+ok 66 - /tmp/hm784/tests/hints433.test.cjs
+  ---
+  duration_ms: 30.649733
+  type: 'test'
+  ...
+# room ownership, toggle, persistence passed
+# Subtest: /tmp/hm784/tests/home.test.cjs
+ok 67 - /tmp/hm784/tests/home.test.cjs
+  ---
+  duration_ms: 32.008834
+  type: 'test'
+  ...
+# kanji366 PASS
+# Subtest: /tmp/hm784/tests/kanji366.test.cjs
+ok 68 - /tmp/hm784/tests/kanji366.test.cjs
+  ---
+  duration_ms: 29.30295
+  type: 'test'
+  ...
+# keepsakes passed
+# Subtest: /tmp/hm784/tests/keepsakes.test.cjs
+ok 69 - /tmp/hm784/tests/keepsakes.test.cjs
+  ---
+  duration_ms: 27.283237
+  type: 'test'
+  ...
+# kingdom migration, exploration, gifts, friendship events, shop passed
+# Subtest: /tmp/hm784/tests/kingdom.test.cjs
+ok 70 - /tmp/hm784/tests/kingdom.test.cjs
+  ---
+  duration_ms: 32.007432
+  type: 'test'
+  ...
+# Subtest: knight appears early, reveals name in chapter six, preserves all 35 episodes
+ok 85 - knight appears early, reveals name in chapter six, preserves all 35 episodes
+  ---
+  duration_ms: 3.666126
+  type: 'test'
+  ...
+# Subtest: knight dialogue shows Ribbon listening with the assigned knight portrait
+ok 86 - knight dialogue shows Ribbon listening with the assigned knight portrait
+  ---
+  duration_ms: 1.673143
+  type: 'test'
+  ...
+# Subtest: knight listening expressions use approved magic portraits
+ok 87 - knight listening expressions use approved magic portraits
+  ---
+  duration_ms: 2.019363
+  type: 'test'
+  ...
+# learning hints PASS
+# Subtest: /tmp/hm784/tests/learning363.test.cjs
+ok 74 - /tmp/hm784/tests/learning363.test.cjs
+  ---
+  duration_ms: 28.423429
+  type: 'test'
+  ...
+# four place-value hints PASS
+# Subtest: /tmp/hm784/tests/learning364.test.cjs
+ok 75 - /tmp/hm784/tests/learning364.test.cjs
+  ---
+  duration_ms: 29.095829
+  type: 'test'
+  ...
+# 18 letter questions PASS
+# Subtest: /tmp/hm784/tests/letter395.test.cjs
+ok 76 - /tmp/hm784/tests/letter395.test.cjs
+  ---
+  duration_ms: 26.264958
+  type: 'test'
+  ...
+# letter unlock gates PASS
+# Subtest: /tmp/hm784/tests/letter397.test.cjs
+ok 77 - /tmp/hm784/tests/letter397.test.cjs
+  ---
+  duration_ms: 27.021934
+  type: 'test'
+  ...
+# letters passed
+# Subtest: /tmp/hm784/tests/letters.test.cjs
+ok 78 - /tmp/hm784/tests/letters.test.cjs
+  ---
+  duration_ms: 30.30839
+  type: 'test'
+  ...
+# life and 35-episode progression passed
+# Subtest: /tmp/hm784/tests/life.test.cjs
+ok 79 - /tmp/hm784/tests/life.test.cjs
+  ---
+  duration_ms: 34.753786
+  type: 'test'
+  ...
+# look355 OK
+# Subtest: /tmp/hm784/tests/look355.test.cjs
+ok 80 - /tmp/hm784/tests/look355.test.cjs
+  ---
+  duration_ms: 25.02186
+  type: 'test'
+  ...
+# Subtest: Luna story expressions preserve fallback
+ok 95 - Luna story expressions preserve fallback
+  ---
+  duration_ms: 2.048096
+  type: 'test'
+  ...
+# magic339 pass
+# Subtest: /tmp/hm784/tests/magic339.test.cjs
+ok 82 - /tmp/hm784/tests/magic339.test.cjs
+  ---
+  duration_ms: 29.636051
+  type: 'test'
+  ...
+# automatic spell thresholds pass
+# Subtest: /tmp/hm784/tests/magic340.test.cjs
+ok 83 - /tmp/hm784/tests/magic340.test.cjs
+  ---
+  duration_ms: 25.539368
+  type: 'test'
+  ...
+# magic tiers PASS
+# Subtest: /tmp/hm784/tests/magic418.test.cjs
+ok 84 - /tmp/hm784/tests/magic418.test.cjs
+  ---
+  duration_ms: 27.861175
+  type: 'test'
+  ...
+# retired map renderer; legacy map metadata retained
+# Subtest: /tmp/hm784/tests/map.test.cjs
+ok 85 - /tmp/hm784/tests/map.test.cjs
+  ---
+  duration_ms: 29.143972
+  type: 'test'
+  ...
+# mastery thresholds and normalization OK
+# Subtest: /tmp/hm784/tests/mastery325.test.cjs
+ok 86 - /tmp/hm784/tests/mastery325.test.cjs
+  ---
+  duration_ms: 28.748187
+  type: 'test'
+  ...
+# melody335 OK
+# Subtest: /tmp/hm784/tests/melody335.test.cjs
+ok 87 - /tmp/hm784/tests/melody335.test.cjs
+  ---
+  duration_ms: 27.869006
+  type: 'test'
+  ...
+# dance album validation and deduplication OK
+# Subtest: /tmp/hm784/tests/memory319.test.cjs
+ok 88 - /tmp/hm784/tests/memory319.test.cjs
+  ---
+  duration_ms: 27.365155
+  type: 'test'
+  ...
+# tea memory PASS
+# Subtest: /tmp/hm784/tests/memory361.test.cjs
+ok 89 - /tmp/hm784/tests/memory361.test.cjs
+  ---
+  duration_ms: 33.215627
+  type: 'test'
+  ...
+# study memory PASS
+# Subtest: /tmp/hm784/tests/memory423.test.cjs
+ok 90 - /tmp/hm784/tests/memory423.test.cjs
+  ---
+  duration_ms: 33.49731
+  type: 'test'
+  ...
+# memory424 PASS
+# Subtest: /tmp/hm784/tests/memory424.test.cjs
+ok 91 - /tmp/hm784/tests/memory424.test.cjs
+  ---
+  duration_ms: 41.590901
+  type: 'test'
+  ...
+# mity album OK
+# Subtest: /tmp/hm784/tests/mity-album.test.cjs
+ok 92 - /tmp/hm784/tests/mity-album.test.cjs
+  ---
+  duration_ms: 38.01236
+  type: 'test'
+  ...
+# mity life OK
+# Subtest: /tmp/hm784/tests/mity-life.test.cjs
+ok 93 - /tmp/hm784/tests/mity-life.test.cjs
+  ---
+  duration_ms: 32.066972
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/mity271.test.cjs
+ok 94 - /tmp/hm784/tests/mity271.test.cjs
+  ---
+  duration_ms: 32.030297
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/mity274.test.cjs
+ok 95 - /tmp/hm784/tests/mity274.test.cjs
+  ---
+  duration_ms: 33.518892
+  type: 'test'
+  ...
+# mity growth OK
+# Subtest: /tmp/hm784/tests/mity333.test.cjs
+ok 96 - /tmp/hm784/tests/mity333.test.cjs
+  ---
+  duration_ms: 31.11429
+  type: 'test'
+  ...
+# Mity unlock and sequence OK
+# Subtest: /tmp/hm784/tests/mity334.test.cjs
+ok 97 - /tmp/hm784/tests/mity334.test.cjs
+  ---
+  duration_ms: 27.122656
+  type: 'test'
+  ...
+# Mity support OK
+# Subtest: /tmp/hm784/tests/mity336.test.cjs
+ok 98 - /tmp/hm784/tests/mity336.test.cjs
+  ---
+  duration_ms: 29.145904
+  type: 'test'
+  ...
+# music opt-in, scene switch, mute passed
+# Subtest: /tmp/hm784/tests/music.test.cjs
+ok 99 - /tmp/hm784/tests/music.test.cjs
+  ---
+  duration_ms: 31.992169
+  type: 'test'
+  ...
+# partner unlock, one-time memory, normalization OK
+# Subtest: /tmp/hm784/tests/partner318.test.cjs
+ok 100 - /tmp/hm784/tests/partner318.test.cjs
+  ---
+  duration_ms: 26.842334
+  type: 'test'
+  ...
+# 8 combinations, order and invalid input OK
+# Subtest: /tmp/hm784/tests/parts595.test.cjs
+ok 101 - /tmp/hm784/tests/parts595.test.cjs
+  ---
+  duration_ms: 29.264553
+  type: 'test'
+  ...
+# 8 combinations and invalid save fallback OK
+# purchase transaction, ownership and duplicate charge tests OK
+# Subtest: /tmp/hm784/tests/parts626.test.cjs
+ok 102 - /tmp/hm784/tests/parts626.test.cjs
+  ---
+  duration_ms: 32.658855
+  type: 'test'
+  ...
+# pet351 PASS
+# Subtest: /tmp/hm784/tests/pet351.test.cjs
+ok 103 - /tmp/hm784/tests/pet351.test.cjs
+  ---
+  duration_ms: 28.807481
+  type: 'test'
+  ...
+# portrait prototype fallback, compatibility and geometry PASS
+# Subtest: /tmp/hm784/tests/portrait437.test.cjs
+ok 104 - /tmp/hm784/tests/portrait437.test.cjs
+  ---
+  duration_ms: 28.556674
+  type: 'test'
+  ...
+# Subtest: service worker install, scope cleanup, offline fallback (mock)
+ok 119 - service worker install, scope cleanup, offline fallback (mock)
+  ---
+  duration_ms: 141.293639
+  type: 'test'
+  ...
+# 630 contextual questions OK
+# Subtest: /tmp/hm784/tests/quest307.test.cjs
+ok 106 - /tmp/hm784/tests/quest307.test.cjs
+  ---
+  duration_ms: 28.478932
+  type: 'test'
+  ...
+# 16 reading items and unlock gates PASS
+# Subtest: /tmp/hm784/tests/reading409.test.cjs
+ok 107 - /tmp/hm784/tests/reading409.test.cjs
+  ---
+  duration_ms: 26.345638
+  type: 'test'
+  ...
+# 28 grade-specific questions, unique IDs and initial gates PASS
+# Subtest: /tmp/hm784/tests/reading410.test.cjs
+ok 108 - /tmp/hm784/tests/reading410.test.cjs
+  ---
+  duration_ms: 32.410633
+  type: 'test'
+  ...
+# six restored approved expressions
+# Subtest: /tmp/hm784/tests/restore329.test.cjs
+ok 109 - /tmp/hm784/tests/restore329.test.cjs
+  ---
+  duration_ms: 31.694788
+  type: 'test'
+  ...
+# 35 restoration states OK
+# Subtest: /tmp/hm784/tests/restore388.test.cjs
+ok 110 - /tmp/hm784/tests/restore388.test.cjs
+  ---
+  duration_ms: 32.084208
+  type: 'test'
+  ...
+# Subtest: magic never lowers same-mode battle jewel totals, no overkill or wrong-answer payout
+ok 125 - magic never lowers same-mode battle jewel totals, no overkill or wrong-answer payout
+  ---
+  duration_ms: 0.837699
+  type: 'test'
+  ...
+# adventure keepsakes migration and uniqueness OK
+# Subtest: /tmp/hm784/tests/rewards310.test.cjs
+ok 112 - /tmp/hm784/tests/rewards310.test.cjs
+  ---
+  duration_ms: 30.27485
+  type: 'test'
+  ...
+# directed ribbon lines [33m55[39m
+# Subtest: /tmp/hm784/tests/ribbon-direction.test.cjs
+ok 113 - /tmp/hm784/tests/ribbon-direction.test.cjs
+  ---
+  duration_ms: 37.535194
+  type: 'test'
+  ...
+# ribbon expression routing passed
+# Subtest: /tmp/hm784/tests/ribbon-expression.test.cjs
+ok 114 - /tmp/hm784/tests/ribbon-expression.test.cjs
+  ---
+  duration_ms: 53.656777
+  type: 'test'
+  ...
+# 15 magic paths, cache and routing PASS
+# Subtest: /tmp/hm784/tests/ribbon278.test.cjs
+ok 115 - /tmp/hm784/tests/ribbon278.test.cjs
+  ---
+  duration_ms: 46.596284
+  type: 'test'
+  ...
+# casual paths, cache, outfit guard and fallback PASS
+# Subtest: /tmp/hm784/tests/ribbon288.test.cjs
+ok 116 - /tmp/hm784/tests/ribbon288.test.cjs
+  ---
+  duration_ms: 38.478631
+  type: 'test'
+  ...
+# room guests passed
+# Subtest: /tmp/hm784/tests/room-guests.test.cjs
+ok 117 - /tmp/hm784/tests/room-guests.test.cjs
+  ---
+  duration_ms: 29.978565
+  type: 'test'
+  ...
+# room356 OK
+# Subtest: /tmp/hm784/tests/room356.test.cjs
+ok 118 - /tmp/hm784/tests/room356.test.cjs
+  ---
+  duration_ms: 38.063508
+  type: 'test'
+  ...
+# Subtest: wall and floor furniture remain inside stage at all scales
+ok 133 - wall and floor furniture remain inside stage at all scales
+  ---
+  duration_ms: 5.489725
+  type: 'test'
+  ...
+# Subtest: all catalog sizes stay within both horizontal edges
+ok 134 - all catalog sizes stay within both horizontal edges
+  ---
+  duration_ms: 3.333536
+  type: 'test'
+  ...
+# routine passed
+# Subtest: /tmp/hm784/tests/routine.test.cjs
+ok 120 - /tmp/hm784/tests/routine.test.cjs
+  ---
+  duration_ms: 28.486705
+  type: 'test'
+  ...
+# ruby dictionary segmentation OK
+# Subtest: /tmp/hm784/tests/ruby332.test.cjs
+ok 121 - /tmp/hm784/tests/ruby332.test.cjs
+  ---
+  duration_ms: 46.121511
+  type: 'test'
+  ...
+# 35 episodes, 315 dialogue lines: coverage and original text PASS
+# Subtest: /tmp/hm784/tests/ruby419.test.cjs
+ok 122 - /tmp/hm784/tests/ruby419.test.cjs
+  ---
+  duration_ms: 38.295756
+  type: 'test'
+  ...
+# 13 contextual readings PASS
+# Subtest: /tmp/hm784/tests/ruby420.test.cjs
+ok 123 - /tmp/hm784/tests/ruby420.test.cjs
+  ---
+  duration_ms: 35.317348
+  type: 'test'
+  ...
+# school progress PASS
+# Subtest: /tmp/hm784/tests/school400.test.cjs
+ok 124 - /tmp/hm784/tests/school400.test.cjs
+  ---
+  duration_ms: 26.071321
+  type: 'test'
+  ...
+# grade kanji keys PASS
+# Subtest: /tmp/hm784/tests/school415.test.cjs
+ok 125 - /tmp/hm784/tests/school415.test.cjs
+  ---
+  duration_ms: 28.490705
+  type: 'test'
+  ...
+# school grouping PASS
+# Subtest: /tmp/hm784/tests/school416.test.cjs
+ok 126 - /tmp/hm784/tests/school416.test.cjs
+  ---
+  duration_ms: 27.489236
+  type: 'test'
+  ...
+# existing grade 2 shortcuts PASS
+# Subtest: /tmp/hm784/tests/school434.test.cjs
+ok 127 - /tmp/hm784/tests/school434.test.cjs
+  ---
+  duration_ms: 27.304729
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/school435.test.cjs
+ok 128 - /tmp/hm784/tests/school435.test.cjs
+  ---
+  duration_ms: 32.081524
+  type: 'test'
+  ...
+# shop asset, layout, cache OK
+# Subtest: /tmp/hm784/tests/shop449.test.cjs
+ok 129 - /tmp/hm784/tests/shop449.test.cjs
+  ---
+  duration_ms: 29.521348
+  type: 'test'
+  ...
+# skill thresholds OK
+# Subtest: /tmp/hm784/tests/skill305.test.cjs
+ok 130 - /tmp/hm784/tests/skill305.test.cjs
+  ---
+  duration_ms: 30.285646
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/stella470.test.cjs
+ok 131 - /tmp/hm784/tests/stella470.test.cjs
+  ---
+  duration_ms: 28.647756
+  type: 'test'
+  ...
+# story depth passed
+# Subtest: /tmp/hm784/tests/story-depth.test.cjs
+ok 132 - /tmp/hm784/tests/story-depth.test.cjs
+  ---
+  duration_ms: 30.446998
+  type: 'test'
+  ...
+# 20 episodes and 40 unique choice replies passed
+# Subtest: /tmp/hm784/tests/story268.test.cjs
+ok 133 - /tmp/hm784/tests/story268.test.cjs
+  ---
+  duration_ms: 30.872157
+  type: 'test'
+  ...
+# story route: fresh, mission, cleared, legacy save OK
+# Subtest: /tmp/hm784/tests/story382.test.cjs
+ok 134 - /tmp/hm784/tests/story382.test.cjs
+  ---
+  duration_ms: 32.055966
+  type: 'test'
+  ...
+# opening and contextual arithmetic OK
+# Subtest: /tmp/hm784/tests/story383.test.cjs
+ok 135 - /tmp/hm784/tests/story383.test.cjs
+  ---
+  duration_ms: 30.666398
+  type: 'test'
+  ...
+# chapter one ending OK
+# Subtest: /tmp/hm784/tests/story384.test.cjs
+ok 136 - /tmp/hm784/tests/story384.test.cjs
+  ---
+  duration_ms: 26.028062
+  type: 'test'
+  ...
+# chapter 2 dialogue and scope OK
+# Subtest: /tmp/hm784/tests/story386.test.cjs
+ok 137 - /tmp/hm784/tests/story386.test.cjs
+  ---
+  duration_ms: 34.504532
+  type: 'test'
+  ...
+# forest 5 episodes and 2100 contextual questions OK
+# Subtest: /tmp/hm784/tests/story387.test.cjs
+ok 138 - /tmp/hm784/tests/story387.test.cjs
+  ---
+  duration_ms: 39.180155
+  type: 'test'
+  ...
+# Chapter 4: 5 episodes, 40 dialogue lines, structural checks OK
+# Subtest: /tmp/hm784/tests/story389.test.cjs
+ok 139 - /tmp/hm784/tests/story389.test.cjs
+  ---
+  duration_ms: 27.51209
+  type: 'test'
+  ...
+# chapter 5 structure and ending OK
+# Subtest: /tmp/hm784/tests/story390.test.cjs
+ok 140 - /tmp/hm784/tests/story390.test.cjs
+  ---
+  duration_ms: 29.03692
+  type: 'test'
+  ...
+# chapter 6 structure and continuity markers OK
+# Subtest: /tmp/hm784/tests/story391.test.cjs
+ok 141 - /tmp/hm784/tests/story391.test.cjs
+  ---
+  duration_ms: 30.004604
+  type: 'test'
+  ...
+# ending structure OK [33m40[39m
+# Subtest: /tmp/hm784/tests/story392.test.cjs
+ok 142 - /tmp/hm784/tests/story392.test.cjs
+  ---
+  duration_ms: 25.882072
+  type: 'test'
+  ...
+# chapter 1 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story402.test.cjs
+ok 143 - /tmp/hm784/tests/story402.test.cjs
+  ---
+  duration_ms: 31.533941
+  type: 'test'
+  ...
+# chapter 2 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story403.test.cjs
+ok 144 - /tmp/hm784/tests/story403.test.cjs
+  ---
+  duration_ms: 30.410253
+  type: 'test'
+  ...
+# chapter 3 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story404.test.cjs
+ok 145 - /tmp/hm784/tests/story404.test.cjs
+  ---
+  duration_ms: 26.306871
+  type: 'test'
+  ...
+# chapter 4 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story405.test.cjs
+ok 146 - /tmp/hm784/tests/story405.test.cjs
+  ---
+  duration_ms: 31.933321
+  type: 'test'
+  ...
+# chapter 5 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story406.test.cjs
+ok 147 - /tmp/hm784/tests/story406.test.cjs
+  ---
+  duration_ms: 27.256186
+  type: 'test'
+  ...
+# chapter 6 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story407.test.cjs
+ok 148 - /tmp/hm784/tests/story407.test.cjs
+  ---
+  duration_ms: 28.476349
+  type: 'test'
+  ...
+# chapter 7 revised dialogue structure PASS
+# Subtest: /tmp/hm784/tests/story408.test.cjs
+ok 149 - /tmp/hm784/tests/story408.test.cjs
+  ---
+  duration_ms: 28.33673
+  type: 'test'
+  ...
+# strategy choices OK
+# Subtest: /tmp/hm784/tests/strategy308.test.cjs
+ok 150 - /tmp/hm784/tests/strategy308.test.cjs
+  ---
+  duration_ms: 28.170689
+  type: 'test'
+  ...
+# Subtest: five grade-specific units, three levels, 300 samples per combination
+ok 166 - five grade-specific units, three levels, 300 samples per combination
+  ---
+  duration_ms: 8.687238
+  type: 'test'
+  ...
+# Subtest: due-first mixed order, full unique initial batch, no boundary repeat
+ok 167 - due-first mixed order, full unique initial batch, no boundary repeat
+  ---
+  duration_ms: 0.830457
+  type: 'test'
+  ...
+# Subtest: adaptive promotion/demotion and limits
+ok 168 - adaptive promotion/demotion and limits
+  ---
+  duration_ms: 0.301162
+  type: 'test'
+  ...
+# Subtest: seven existing units: 6300 independent answer / choice checks
+ok 169 - seven existing units: 6300 independent answer / choice checks
+  ---
+  duration_ms: 14.681961
+  type: 'test'
+  ...
+# tea357 OK
+# Subtest: /tmp/hm784/tests/tea357.test.cjs
+ok 153 - /tmp/hm784/tests/tea357.test.cjs
+  ---
+  duration_ms: 26.787953
+  type: 'test'
+  ...
+# tea358 OK
+# Subtest: /tmp/hm784/tests/tea358.test.cjs
+ok 154 - /tmp/hm784/tests/tea358.test.cjs
+  ---
+  duration_ms: 27.909813
+  type: 'test'
+  ...
+# baking guards PASS
+# Subtest: /tmp/hm784/tests/tea359.test.cjs
+ok 155 - /tmp/hm784/tests/tea359.test.cjs
+  ---
+  duration_ms: 34.905745
+  type: 'test'
+  ...
+# six guest dialogue sets OK
+# Subtest: /tmp/hm784/tests/tea379.test.cjs
+ok 156 - /tmp/hm784/tests/tea379.test.cjs
+  ---
+  duration_ms: 31.707221
+  type: 'test'
+  ...
+# card game OK
+# Subtest: /tmp/hm784/tests/tea380.test.cjs
+ok 157 - /tmp/hm784/tests/tea380.test.cjs
+  ---
+  duration_ms: 27.391053
+  type: 'test'
+  ...
+# 200 memory games OK
+# Subtest: /tmp/hm784/tests/tea381.test.cjs
+ok 158 - /tmp/hm784/tests/tea381.test.cjs
+  ---
+  duration_ms: 34.608308
+  type: 'test'
+  ...
+# Subtest: /tmp/hm784/tests/tea631.test.cjs
+ok 159 - /tmp/hm784/tests/tea631.test.cjs
+  ---
+  duration_ms: 35.779211
+  type: 'test'
+  ...
+# Subtest: exact
+ok 177 - exact
+  ---
+  duration_ms: 4.319217
+  type: 'test'
+  ...
+# Subtest: slight offset
+ok 178 - slight offset
+  ---
+  duration_ms: 1.856589
+  type: 'test'
+  ...
+# Subtest: tap
+ok 179 - tap
+  ---
+  duration_ms: 0.165569
+  type: 'test'
+  ...
+# Subtest: reverse
+ok 180 - reverse
+  ---
+  duration_ms: 0.205098
+  type: 'test'
+  ...
+# Subtest: off guide
+ok 181 - off guide
+  ---
+  duration_ms: 1.639132
+  type: 'test'
+  ...
+# Subtest: partial
+ok 182 - partial
+  ---
+  duration_ms: 0.211988
+  type: 'test'
+  ...
+# Subtest: bend
+ok 183 - bend
+  ---
+  duration_ms: 1.407814
+  type: 'test'
+  ...
+# Subtest: shortcut
+ok 184 - shortcut
+  ---
+  duration_ms: 0.440251
+  type: 'test'
+  ...
+# Subtest: scribble
+ok 185 - scribble
+  ---
+  duration_ms: 0.4464
+  type: 'test'
+  ...
+# Subtest: handakuten closed loop
+ok 186 - handakuten closed loop
+  ---
+  duration_ms: 5.445749
+  type: 'test'
+  ...
+# Subtest: handakuten reverse
+ok 187 - handakuten reverse
+  ---
+  duration_ms: 1.341595
+  type: 'test'
+  ...
+# Subtest: handakuten incomplete
+ok 188 - handakuten incomplete
+  ---
+  duration_ms: 0.237817
+  type: 'test'
+  ...
+# ultimate327 OK
+# Subtest: /tmp/hm784/tests/ultimate327.test.cjs
+ok 161 - /tmp/hm784/tests/ultimate327.test.cjs
+  ---
+  duration_ms: 31.681788
+  type: 'test'
+  ...
+# visits passed
+# Subtest: /tmp/hm784/tests/visits.test.cjs
+ok 162 - /tmp/hm784/tests/visits.test.cjs
+  ---
+  duration_ms: 31.394967
+  type: 'test'
+  ...
+# Subtest: Japanese female label and explicit selection
+ok 191 - Japanese female label and explicit selection
+  ---
+  duration_ms: 2.275788
+  type: 'test'
+  ...
+# Subtest: speech uses Japanese voice or stays silent instead of wrong language
+ok 192 - speech uses Japanese voice or stays silent instead of wrong language
+  ---
+  duration_ms: 1.730949
+  type: 'test'
+  ...
+1..192
+# tests 192
+# suites 0
+# pass 190
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 2458.440735

@@ -1,0 +1,9 @@
+/* Only effect layers; never change hit areas or saved state. */
+.projectile609.attack788{width:clamp(84px,20vw,180px)!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none!important;line-height:0!important}
+.projectile609.attack788>img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;pointer-events:none!important}
+.lastArt708>.purify788{position:absolute!important;z-index:12!important;height:auto!important;max-height:none!important;max-width:none!important;transform:translate(-50%,-50%);pointer-events:none!important;animation:purify788 .65s .4s ease-out both}
+@keyframes purify788{0%{opacity:0;scale:.75}35%,70%{opacity:.95;scale:1}100%{opacity:0;scale:1.15}}
+.successStage788{position:relative;isolation:isolate}
+.successStage788>.success788{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;z-index:7!important;pointer-events:none!important;animation:success788 .7s .65s both}
+@keyframes success788{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.successStage788>.success788{animation:none!important}}

@@ -1,0 +1,60 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+Traceback (most recent call last):
+  File [35m"/mnt/data/v788-work/tests/v788-effects.py"[0m, line [35m37[0m, in [35m<module>[0m
+    assert [31mp.locator('.attack788 img').first.evaluate[0m[1;31m("e=>e.decode().then(()=>e.naturalWidth>0)")[0m
+           [31m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py"[0m, line [35m15843[0m, in [35mevaluate[0m
+    [31mself._sync[0m[1;31m([0m
+    [31m~~~~~~~~~~[0m[1;31m^[0m
+        [1;31mself._impl_obj.evaluate([0m
+        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+            [1;31mexpression=expression, arg=mapping.to_impl(arg), timeout=timeout[0m
+            [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+        [1;31m)[0m
+        [1;31m^[0m
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py"[0m, line [35m115[0m, in [35m_sync[0m
+    return [31mtask.result[0m[1;31m()[0m
+           [31m~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_locator.py"[0m, line [35m191[0m, in [35mevaluate[0m
+    return [1;31mawait self._with_element([0m
+           [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    ...<2 lines>...
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_locator.py"[0m, line [35m113[0m, in [35m_with_element[0m
+    handle = [1;31mawait self.element_handle(timeout=timeout)[0m
+             [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_locator.py"[0m, line [35m319[0m, in [35melement_handle[0m
+    handle = [1;31mawait self._frame.wait_for_selector([0m
+             [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+        [1;31mself._selector, strict=True, state="attached", **params[0m
+        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py"[0m, line [35m369[0m, in [35mwait_for_selector[0m
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py"[0m, line [35m69[0m, in [35msend[0m
+    return [1;31mawait self._connection.wrap_api_call([0m
+           [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    ...<3 lines>...
+    [1;31m)[0m
+    [1;31m^[0m
+  File [35m"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py"[0m, line [35m559[0m, in [35mwrap_api_call[0m
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+[1;35mplaywright._impl._errors.TimeoutError[0m: [35mLocator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".attack788 img").first
+[0m
