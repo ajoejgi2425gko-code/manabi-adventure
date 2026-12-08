@@ -1,0 +1,25 @@
+/* Match the wardrobe reference: full-body portrait, narrow category rail, image catalogue. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .coord806 .sceneBody715{grid-template-columns:minmax(0,52%) minmax(0,48%)!important}
+ #app .coord806 .coordControls704{display:grid!important;grid-template-columns:clamp(68px,10vw,100px) minmax(0,1fr);align-items:start;gap:6px!important;min-width:0}
+ #app .coord806 .partTabs719{display:grid!important;grid-template-columns:1fr!important;gap:5px;align-content:start}
+ #app .coord806 .partTabs719 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(58px,19svh,100px)!important;padding:3px!important;line-height:1.15;font-size:12px!important}
+ #app .coord806 .partTabs719 img{width:100%;height:clamp(29px,9svh,55px);object-fit:contain;pointer-events:none}
+ #app .coord806 .coordShelf806{display:grid;align-content:start;gap:6px;min-width:0}
+ #app .coord806 .coordNote806{margin:0;padding:4px 2px;font-size:12px;color:#73385e;text-align:center}
+ #app .coord806 .coordRow704{gap:4px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0!important}
+ #app .coord806 .coordRow704 button{min-width:0;min-height:clamp(82px,27svh,150px)!important;white-space:normal;line-height:1.2;font-size:clamp(11px,1.65vw,15px)!important}
+ #app .coord806 .partThumb719{height:clamp(44px,18svh,110px)!important;object-fit:contain}
+ #app .coord806 .coordTools795{display:grid!important;grid-template-columns:1fr;gap:5px;margin:0!important}
+ #app .coord806 .coordTools795 button{min-height:38px!important;font-size:12px!important;white-space:normal}
+}
+@media(orientation:portrait),(max-width:559px){.coord806 .partTabs719 img{display:none}.coord806 .coordNote806{display:none}}
+@media(orientation:landscape) and (min-width:560px){
+ #app .coord806 .partTabs719 button{min-height:clamp(52px,15svh,95px)!important;margin:0!important}
+ #app .coord806 .coordTools795{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .coord806 .coordTools795 button{margin:0!important;padding:3px!important;font-size:11px!important}
+ #app .coord806 .coordRow704 button{min-height:clamp(73px,24svh,145px)!important;margin:0!important}
+}
+
+/* Keep errors visible without changing the wardrobe's scroll/selection state. */
+#app .wardrobeFailure815{position:absolute;z-index:50;top:48px;left:50%;transform:translateX(-50%);margin:0;padding:5px 12px;max-width:85%;width:max-content;border:1px solid #b96f7a;border-radius:12px;background:#fff6e8;color:#78334f;font-weight:bold;font-size:12px;pointer-events:none;box-shadow:0 2px 8px #51304a30}

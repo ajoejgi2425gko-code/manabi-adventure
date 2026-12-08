@@ -1,0 +1,17 @@
+/* Only Ribbon's ordinary room visit. Keep the existing action shelf and furniture editor unchanged. */
+.roomVisitActions762 .sprite878{position:relative;min-width:0;flex:0 0 auto;align-self:center;z-index:12;color:#744663}
+.sprite878 summary{list-style:none;cursor:pointer;padding:9px 12px;border:1px solid #d0a075;border-radius:12px;background:#fff5ea;font-weight:700;white-space:nowrap;min-height:42px;box-sizing:border-box}
+.sprite878 summary::-webkit-details-marker{display:none}
+.sprite878 .spriteChoices878{position:absolute;bottom:calc(100% + 8px);right:0;display:grid;grid-template-columns:repeat(2,minmax(100px,1fr));gap:6px;width:min(260px,85vw);padding:10px;background:#fff9f1;border:1px solid #c89479;border-radius:12px;box-shadow:0 4px 14px #70425b40}
+.sprite878:not([open]) .spriteChoices878{display:none}
+.sprite878 .spriteChoices878 button{min-height:42px;font-size:13px;padding:5px;white-space:normal}
+.sprite878 .spriteStatus878{position:absolute;bottom:calc(100% + 5px);right:0;white-space:nowrap;font-size:12px;background:#fff9f1;border-radius:8px;padding:3px 6px;pointer-events:none}
+.sprite878 .spriteStatus878:empty,.sprite878[open] .spriteStatus878{display:none}
+
+/* dev882: keep feedback visible in the closed summary; fit choices to the viewport. */
+.sprite878 summary{position:relative}
+.sprite878 .spriteChoices878{box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(100vw - 16px);max-height:min(50vh,290px);overflow:auto;overscroll-behavior:contain}
+#app .sprite878 .spriteChoices878 button{white-space:normal;min-width:0;justify-content:center}
+.sprite878 .spriteNote878{grid-column:1/-1;margin:0;font-size:12px;line-height:1.45}
+.sprite878 .spriteNote878[hidden]{display:none}
+.sprite878 .spriteStatus878{white-space:normal;width:max-content;max-width:min(220px,60vw);line-height:1.4}

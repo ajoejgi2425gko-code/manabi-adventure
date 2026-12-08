@@ -1,0 +1,76 @@
+/* v890: reuse existing fire/flower art, preserve adventure state and victory art. */
+(()=>{
+ 'use strict';
+ const specs=Object.freeze({
+  aqua:{base:'assets/ch-aqua-magic.webp',pose:'assets/sprite888/aqua-cast.webp'},
+  flare:{base:'assets/ch-flare-normal.webp',pose:'assets/ch-flare.webp'},
+  flora:{base:'assets/ch-flora-normal.webp',pose:'assets/ch-flora.webp'},
+  stella:{base:'assets/ch-stella.webp',pose:'assets/sprite890/stella-cast.webp'}
+ });
+ const limit=600, duration=1350, cached=new Map();
+ const oldKey=hmAdventureFriendKey;
+ hmAdventureFriendKey=function(friend,phase){
+  if(phase==='cast'&&friend==='flare')return 'flareNormal';
+  if(phase==='cast'&&friend==='flora')return 'floraNormal';
+  return oldKey.apply(this,arguments);
+ };
+ function preload(path){
+  if(cached.has(path))return cached.get(path);
+  const pending=new Promise((resolve,reject)=>{
+   const im=new Image();let timer=setTimeout(()=>reject(Error('timeout')),8000);
+   im.onload=()=>{clearTimeout(timer);im.naturalWidth===1024&&im.naturalHeight===1536?resolve():reject(Error('size'))};
+   im.onerror=()=>{clearTimeout(timer);reject(Error('image'))};im.src=path;
+  });
+  cached.set(path,pending);pending.catch(()=>{if(cached.get(path)===pending)cached.delete(path)});
+  return pending;
+ }
+ let active=null;
+ function stop(job=active){
+  if(!job||job.cancelled)return;
+  job.cancelled=true;clearTimeout(job.timer);job.observer?.disconnect();job.mutation?.disconnect();
+  job.im.removeEventListener('error',job.error);
+  if(job.im.getAttribute('src')===job.spec.pose)job.im.src=job.spec.base;
+  delete job.im.dataset.castPose888;
+  if(active===job)active=null;
+ }
+ function show(im,run,owner,spec){
+  const job={im,run,owner,spec,cancelled:false};active=job;
+  const live=()=>!job.cancelled&&s===owner&&hmAdventureRun===run&&im.isConnected&&app.contains(im)&&!document.hidden;
+  const size=()=>{const b=im.getBoundingClientRect();return Math.min(b.height,b.width*1.5)};
+  const update=()=>{
+   if(!live()||size()<=0||size()>limit){stop(job);return}
+   const src=im.getAttribute('src');
+   if(src!==spec.base&&src!==spec.pose){stop(job);return}
+   if(job.ready&&src!==spec.pose){im.src=spec.pose;im.dataset.castPose888='yes'}
+  };
+  job.error=()=>{if(im.getAttribute('src')===spec.pose){cached.delete(spec.pose);stop(job)}};
+  im.addEventListener('error',job.error);
+  job.observer=new ResizeObserver(update);job.observer.observe(im);
+  job.mutation=new MutationObserver(()=>{if(!live())stop(job)});job.mutation.observe(app,{childList:true,subtree:true});
+  job.timer=setTimeout(()=>stop(job),duration);
+  preload(spec.pose).then(()=>{job.ready=true;update()},()=>stop(job));
+ }
+ const render=hmAdventureRender;
+ hmAdventureRender=function(...args){
+  stop();
+  const ret=render.apply(this,args),a=hmAdventureRun;
+  const spec=specs[a?.run?.friend];
+  if(spec&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
+  return ret;
+ };
+ const old=answer338;
+ answer338=function(...args){
+  const a=hmAdventureRun,owner=s,hp=a?.simple338?.hp,spec=specs[a?.run?.friend];
+  const panel=app.querySelector('.combat708 .battle338');
+  const eligible=!!(spec&&panel&&!panel.hidden&&a?.owner===owner&&a.run.phase==='cast');
+  stop();
+  const ret=old.apply(this,args);
+  if(!eligible||ret===false||s!==owner||a!==hmAdventureRun||!(a.simple338?.hp<hp)||document.hidden)return ret;
+  const stage=app.querySelector('.combat708 .battle338art')||app.querySelector('.victory708 .lastArt708');
+  const im=[...(stage?.querySelectorAll('.hmScene img')||[])].find(e=>e.getAttribute('src')===spec.base);
+  if(im)show(im,a,owner,spec);
+  return ret;
+ };
+ addEventListener('resize',()=>stop());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+})();

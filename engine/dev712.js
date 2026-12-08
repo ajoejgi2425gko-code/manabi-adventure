@@ -10,7 +10,11 @@
   stage.querySelector('.rehearsalMeter712 strong').textContent=finish?(perfect?'まほう 大成功！':'まほう 成功！'):'まほうの れんしゅう';
   stage.querySelector('.rehearsalCount712').textContent=`${n} / ${t} もん`;
   const gems=stage.querySelector('.rehearsalGems712');for(let i=0;i<t;i++){const gem=document.createElement('i');gem.textContent='◆';if(i<n)gem.className='lit712';gems.append(gem)}
-  stage.querySelector('.rehearsalRibbon712').src=art[finish?(perfect?'great':'success'):z.locked?'success':'ready'];
+  const portrait=stage.querySelector('.rehearsalRibbon712');
+  const fallback=art[finish?(perfect?'great':'success'):z.locked?'success':'ready'];
+  const candidate=finish?(perfect?'assets/sprite879/gem.webp':null):z.locked?null:z.i===0?'assets/sprite879/guard.webp':'assets/sprite879/focus.webp';
+  portrait.addEventListener('error',()=>{if(candidate&&portrait.getAttribute('src')===candidate)portrait.src=fallback;});
+  portrait.src=candidate||fallback;
   stage.querySelector('.rehearsalSpeech712 strong').textContent=finish?(perfect?'ぜんぶ いちどで せいかい！':'さいごまで よく がんばったね！'):(z.locked?'まほうが うまく いったよ！':`あと ${t-n} もん！ いっしょに れんしゅうしよう。`);
   if(finish){stage.classList.add('finishScene712',perfect?'great712':'complete712');stage.querySelector('.rehearsalFx712').classList.add('cast712');}
   return stage;

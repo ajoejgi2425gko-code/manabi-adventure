@@ -1,0 +1,23 @@
+/* Direct wardrobe categories: the portrait remains in its existing full-body stage. */
+#app .closet854 .coordEntry854:focus-visible,#app .coord854 .partTabs719 button:focus-visible{outline:3px solid #a15b8a!important;outline-offset:-3px}
+#app .closet854 .coordEntry854{background:linear-gradient(#fff7ea,#f3d2e7)!important;color:#73385e!important;border:1px solid #d4a57f!important}
+#app .coord854 .partTabs719 button[aria-pressed=true]{border:2px solid #efc784!important;box-shadow:inset 0 0 0 1px #fff1c8!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .closet854 .closetTabs761{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #app .closet854 .closetTabs761 button{flex:none;min-height:clamp(48px,16svh,78px)!important}
+ #app .closet854 .closetTabs761 button .wardrobeIcon770{width:clamp(24px,8svh,44px);height:clamp(24px,8svh,44px)}
+ #app .coord854 .coordRow704 button[aria-pressed=true]{outline:2px solid #c99854;outline-offset:-3px;background:linear-gradient(#fff7d7,#fce2ed)!important;color:#74385e!important}
+}
+@media(orientation:portrait),(max-width:559px){
+ #app .closet854 .closetTabs761{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .closet854 .closetTabs761 button{min-height:44px!important}
+}
+#app .closet854 .wardrobeTabs705[hidden]{display:none!important}
+@media(orientation:portrait),(max-width:559px){
+ #app .coord854 .partTabs719{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}
+ #app .coord854 .partTabs719 button{min-height:44px!important;padding:3px!important;white-space:normal;font-size:12px!important}
+ #app .coord854 .partTabs719 img{display:block!important;width:100%;height:32px;object-fit:contain}
+ #app .coord854 .coordRow704:not(.partActive719){display:none!important}
+ #app .coord854 .coordRow704.partActive719{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app .coord854 .partThumb719{display:block!important;width:100%;height:46px;object-fit:contain}
+}

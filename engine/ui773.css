@@ -34,3 +34,37 @@
  #app .hands763 .handsActions763 button:disabled{opacity:.8!important;background:#e7d6e1!important;color:#674459!important;text-shadow:none!important}
  #app .hands763 .handsVisual763>h3{color:#64395e!important;text-shadow:none!important}
 }
+
+/* dev835: teacher and Ribbon share the writing cast; teacher hint remains separate from feedback. */
+.writing773 .writingNav682{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.writing773 .writingPortraits835{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;min-width:0;flex:1}
+.writing773 .writingPortraits835 .writingPortrait773,.writing773 .writingTeacher835{display:block;position:static;width:50%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.writing773 .writingGuide835{position:relative;background:#fff6e9f5;border:1px solid #d9ae70;border-radius:10px;padding:4px;display:grid;grid-template-columns:1fr;gap:3px;color:#64395e;font-size:12px;line-height:1.25;flex:none}
+.writing773 .writingGuide835 strong{font-size:12px;text-align:center}
+.writing773 .writingGuide835 button{min-height:36px!important;padding:4px!important;margin:0!important;font-size:12px!important}
+.writing773 .writingHint835{margin:0!important;font-size:12px!important;line-height:1.35!important;color:#64395e!important}
+.writing773 .writingHint835[hidden]{display:none!important}
+.writing773 .writingActions773 .tracePicker18,.writing773 .writingActions773 .kanaPick19{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+@media(orientation:landscape) and (min-width:560px){
+ #app .writingCast773{gap:3px}
+ #app .writingPortraits835{overflow:hidden}
+ #app .writingCast773 :is(.writingBubble773,.writingCompanion573){flex:none}
+ #app .writingGuide835{max-height:42%;overflow:auto}
+ #app .writingSide773 .writingActions773 label{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+ #app .writingSide773 .writingActions773 select{max-width:100%}
+}
+@media(orientation:portrait),(max-width:559px){
+ .writing773 .writingPortraits835{height:130px;flex:none}
+ .writing773 .writingGuide835{margin:4px 0}
+ .writing773 .writingStage773{margin:8px 0}
+ .writing773 .writingNav682 button{flex:1;min-height:40px}
+}
+
+/* Override the earlier full-cast absolute portrait and zero-width portrait canvas. */
+#app .writing773 .writingPortraits835 > img{position:static!important;inset:auto!important;flex:0 0 50%;width:50%!important;min-width:0;height:100%!important;object-fit:contain;object-position:center bottom}
+@media(orientation:portrait),(max-width:559px){
+ main:has(.writing773)>header{display:none!important}
+ #app .writing773 .writingStage773{display:flex;min-width:0;padding:4px;box-sizing:border-box}
+ #app .writing773 .writingStage773>:is(.traceWrap17,svg){position:relative!important;display:block!important;flex:none;width:min(100%,350px)!important;height:auto!important;aspect-ratio:1!important;max-width:100%!important;margin:0!important;box-sizing:border-box}
+ #app .writing773 .writingStage773 .traceWrap17>:is(canvas,svg){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important}
+}

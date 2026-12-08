@@ -8,7 +8,7 @@
  const quick=panels.quick;const go=button('たんげんを えらぶ',()=>select('units'));quick.append(go);const games=button('あそびながら まなぶ',()=>select('games'));if(panels.games.children.length)quick.append(games);
  const labels={quick:'れんしゅう',units:'たんげん',games:'あそび',books:'きょうかしょ'};function select(key){view=key;for(const [k,p] of Object.entries(panels))p.hidden=k!==key;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.key===key));body.scrollTop=0}
  for(const [k,label] of Object.entries(labels)){const b=button(label,()=>select(k));b.dataset.key=k;b.disabled=!panels[k].children.length;tabs.append(b)}
- if(!panels.books.children.length&&view==='books')view='quick';if(!panels.games.children.length&&view==='games')view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);
+ if(!panels[view]?.children.length)view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);
  };
  const book=bookMenu78;bookMenu78=function(...a){view='books';owner=s;book(...a)};
  const renderBook=bookRender78;bookRender78=function(...a){view='books';owner=s;renderBook(...a)};

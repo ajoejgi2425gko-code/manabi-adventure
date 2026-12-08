@@ -1,0 +1,7 @@
+/* Keep ten readable seats in the original bus window, independently of viewport size. */
+.busArt853{position:relative;width:min(100%,260px);aspect-ratio:2/1;margin:0 auto;isolation:isolate}
+.busArt853>.busFrame853{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:2}
+.busArt853>.busSeats853{position:absolute;left:26.8%;top:31%;width:60.5%;height:21%;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:1px!important;z-index:3}
+.busArt853>.busSeats853>span{display:flex;align-items:center;justify-content:center;min-height:0!important;height:auto!important;line-height:1!important;font-size:clamp(6px,1.1vw,10px)!important;background:#fff7dd!important;border:1px solid #e8b57a;border-radius:3px!important;overflow:hidden}
+.busArt853>.busSeats853>span.occupied853{background:#ffd5eb!important;border-color:#cb719d}
+.busArt853>.busSeats853>span img{width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}

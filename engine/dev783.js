@@ -9,6 +9,7 @@
  function caller(){
   const ward=app.querySelector('[data-wardrobe774]'),room=app.querySelector('[data-room-editor755],[data-room-visit756]');
   if(ward){const f=ward.dataset.wardrobe774;return ()=>f==='ribbon'?playRoom():friendDress552(f)}
+  if(room&&typeof room.roomReturn838==='function')return room.roomReturn838;
   if(room){const f=room.dataset.roomEditor755||room.dataset.roomVisit756||'ribbon',edit=room.hasAttribute('data-room-editor755');return ()=>edit?(f==='ribbon'?roomEdit348():friendRoom551(f)):roomVisit756(f)}
   return null
  }
@@ -16,13 +17,13 @@
   if(!inShop()||flow?.owner!==s){const back=caller();flow={owner:s,rootBack:back||(()=>home()),categoryBack:back||(()=>hmShop()),kind};}
   else if(current().dataset.shop783==='root'){flow.categoryBack=()=>hmShop();flow.kind=kind;}
  }
- function leaveRoot(){const back=flow?.owner===s?flow.rootBack:null;flow=null;(back||home)()}
- function leaveCategory(){const back=flow?.owner===s?flow.categoryBack:null;(back||hmShop)()}
+ function leaveRoot(){const back=flow?.owner===s?flow.rootBack:null;flow=null;friendShop556=null;(back||home)()}
+ function leaveCategory(){const back=flow?.owner===s?flow.categoryBack:null;friendShop556=null;(back||hmShop)()}
  function backTo(fn){return ()=>{if(flow?.owner===s)fn();else hmShop()}}
  function top(p,title,back){
   let h=p.querySelector(':scope > .sceneTop715,:scope > .top734,:scope > .shopHead782,:scope > .head783');
   if(!h){h=node('header','head783');p.prepend(h)}h.classList.add('head783');
-  let b=h.querySelector('button:not(.growthLink304)');
+  let b=h.querySelector('button:not(.growthLink304):not(.top797)');
   if(!b){b=button('‹ もどる',back);h.prepend(b)}
   b.removeAttribute('onclick');b.onclick=back;b.textContent='‹ もどる';b.dataset.return782='yes';
   let t=h.querySelector('h2');if(!t){t=node('h2');h.append(t)}t.textContent=title;
@@ -42,7 +43,7 @@
   const r=root.apply(this,args);const p=current();if(!p?.querySelector('.shop734'))return r;
   mark('root','星の 宝物店',leaveRoot);
   const grid=p.querySelector('.shopButtons734');
-  if(grid){const defs=[['宝物・かざり','assets/room-lamp.png',()=>treasures()],['かべ・ゆか・家具','assets/room-free.webp',()=>roomShop690()],['ドレス','assets/dress644-1.webp',()=>dressRoom644()],['まほうの ドレス',sprites240[4],()=>hmDressShop314()]];
+  if(grid){const defs=[['宝物・かざり','assets/room-lamp.png',()=>treasures()],['かべ・ゆか・家具','assets/room-free.webp',()=>roomShop690()],['ドレス','assets/ribbon818-floral.webp',()=>dressRoom644()],['まほうの ドレス',sprites240[4],()=>hmDressShop314()]];
    grid.replaceChildren(...defs.map(([label,src,go])=>{const b=button('',go,'category783');b.append(image(src),node('span','',label));return b}))
   }
   return r
@@ -98,5 +99,5 @@
  hmDressBuy314=function(...a){const active=inShop()&&flow?.owner===s,before=dressOwned314(),r=magicBuy.apply(this,a);if(active&&!before&&dressOwned314())receipt('magic',()=>hmDressShop314());return r};
  hmJewelBuy295=function(id){const active=inShop()&&flow?.owner===s,before=hmState().kingdom.owned.includes(id),r=treasureBuy(id);if(active&&!before&&hmState().kingdom.owned.includes(id))receipt('treasure',treasures);return r};
  dressBuy644=function(id){const item=HMDress644.items.find(x=>x.id===id),before=HMDress644.read(s.hmDressOwned644).includes(id),active=inShop()&&flow?.owner===s,r=ordinaryBuy(id);if(active&&item&&!before&&HMDress644.read(s.hmDressOwned644).includes(id)){purchase360(item.name,item.price,`<div class="dressStage284"><img src="${item.art}" alt=""></div>`,'');receipt('dress',()=>dressRoom644(id))}return r};
- buy349=function(id){const active=inShop()&&flow?.owner===s,before=HMCatalog349.read(s.hmCatalog349).owned.includes(id),r=roomBuy(id);if(active&&!before&&HMCatalog349.read(s.hmCatalog349).owned.includes(id))receipt('room',()=>roomStyle349(id));return r};
+ buy349=function(id){const active=inShop()&&flow?.owner===s,before=HMCatalog349.read(s.hmCatalog349).owned.includes(id),friend=friendShop556,r=roomBuy(id);if(active&&!before&&HMCatalog349.read(s.hmCatalog349).owned.includes(id)){const context=flow;friendShop556=friend;const interim=current();if(interim)interim.dataset.shop783='room';flow=context;roomStyle349(id);flow=context;const p=current();if(p?.dataset.shop783==='room'){top(p,'かべ・ゆか・家具',leaveCategory);const msg=node('p','bought797',HMCatalog349.items[id].name+' を てにいれたよ！');msg.setAttribute('role','status');p.querySelector('.head783')?.after(msg)}}return r};
 })();

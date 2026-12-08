@@ -17,19 +17,35 @@ if(typeof app!=='undefined'){
   const c={run:copy685(a.run),simple338:copy685(a.simple338),clue398:a.clue398===true};if(JSON.stringify(c)===JSON.stringify(s.hmAdventure685))return false;s.hmAdventure685=c;return true;}
  // Defer intermediate writes until wallet, checkpoint and first-clear reward are consistent.
  let transaction685=false;const save685=save;save=function(){if(transaction685)return true;return save685()};
- function atomic685(fn){if(transaction685)return fn();transaction685=true;try{return fn()}finally{transaction685=false;save685()}}
+ function atomic685(fn){
+  if(transaction685)return fn();
+  const owner=s, before=copy685(s), active=hmAdventureRun;
+  const checkpoint=active?copy685(Object.fromEntries(Object.entries(active).filter(([k])=>k!=='owner'))):null;
+  let result, error;
+  transaction685=true;
+  try{result=fn()}catch(e){error=e}finally{transaction685=false}
+  if(!error&&save685()!==false)return result;
+  // Keep the original profile identity so other active screens and guards remain valid.
+  if(s===owner){for(const k of Object.keys(owner))delete owner[k];Object.assign(owner,before);
+   hmAdventureRun=checkpoint?{...checkpoint,owner}:null;hmAdventureEffect='';
+   transaction685=true;try{if(hmAdventureRun)hmAdventureRender('ほぞん できなかったよ。もういちど やってみよう。')}finally{transaction685=false}
+   const panel=app.querySelector('.hmPanel');if(panel){const note=document.createElement('p');note.className='saveRetry856';note.setAttribute('role','alert');note.textContent='ほぞん できなかったよ。まえの きろくに もどしたよ。もういちど やってみよう。';panel.prepend(note)}
+  }
+  if(error)throw error;return false;
+ }
  const answer685=answer338;answer338=function(){if(!app.querySelector('.battle338')||app.querySelector('.battle338').hidden)return;const a=hmAdventureRun,z=a?.simple338,v=$('answer338')?.value.normalize('NFKC').trim();if(a?.owner!==s||!z||!/^\d{1,3}$/.test(v||'')||Number(v)!==Number(z.q.answer))return answer685();return atomic685(()=>answer685())};
  const finish685=hmAdventureFinish;hmAdventureFinish=function(){const a=hmAdventureRun;if(a?.owner!==s||a.run.phase!=='done')return;return atomic685(()=>{delete s.hmAdventure685;return finish685()})};
  function capture684(){if(hmAdventureRun?.owner===s){if(snapshot685())save();hmAdventureRun=null;hmAdventureEffect=''}}
  function resume684(){const a=checkpoint685();if(!a)return;hmAdventureRun=a;hmAdventureEffect='';hmAdventureRender(a.run.phase==='done'?'たすけた おもいでを のこそう！':'つづきから はじめよう！')}
  function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ おもいでを のこそう':'かげの HP '+a.simple338.hp+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
  const hub684=hmAdventureHub;hmAdventureHub=function(){capture684();hub684();app.querySelector('.hmPanel h2')?.insertAdjacentHTML('afterend',resumeCard685())};
- function discard684(){if(checkpoint685()&&confirm('とちゅうの ぼうけんを おわる？ ジュエルは のこるよ。')){hmAdventureRun=null;delete s.hmAdventure685;save();hmAdventureHub()}}
- const start684=hmAdventureStart;hmAdventureStart=function(id){if(!HMAdventure.available(hmState(),id))return;if(checkpoint685()){if(!confirm('とちゅうの ぼうけんを おわって、あたらしく はじめる？'))return;delete s.hmAdventure685;save()}start684(id)};
+ function clearCheckpoint857(){const old=s.hmAdventure685;delete s.hmAdventure685;if(save()!==false)return true;s.hmAdventure685=old;alert('ほぞん できなかったよ。ぼうけんの きろくは のこしたよ。');return false;}
+ function discard684(){if(checkpoint685()&&confirm('とちゅうの ぼうけんを おわる？ ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;hmAdventureHub()}}
+ const start684=hmAdventureStart;hmAdventureStart=function(id){if(!HMAdventure.available(hmState(),id))return;if(checkpoint685()){if(!confirm('とちゅうの ぼうけんを おわって、あたらしく はじめる？'))return;if(!clearCheckpoint857())return}start684(id)};
  const home684=home;home=function(...a){capture684();const result=home684(...a);const panel=app.querySelector('.dock231 .journey330')||app.querySelector('.dock231');if(panel&&checkpoint685())panel.insertAdjacentHTML('beforebegin',resumeCard685());return result};
  const kingdom684=hmHub;hmHub=function(...a){capture684();return kingdom684(...a)};
  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||hmAdventureRun?.owner!==s)return;if(b.closest('.hmNav,.dock299,.nav299')||b.getAttribute('onclick')?.match(/^(home|hmHub|hmWorldMap)\(/))capture684()},true);
- leaveBattle683=function(){if(!app.querySelector('.battle338'))return;if(confirm('ぼうけんを おわる？ あつめた ジュエルは のこるよ。')){hmAdventureRun=null;delete s.hmAdventure685;save();stopStoryVoice611();hmAdventureHub()}};
+ leaveBattle683=function(){if(!app.querySelector('.battle338'))return;if(confirm('ぼうけんを おわる？ あつめた ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;stopStoryVoice611();hmAdventureHub()}};
  const render684=hmAdventureRender;hmAdventureRender=function(...a){render684(...a);if(snapshot685())save();const b=app.querySelector('.battle338');if(!b)return;const pause=document.createElement('button');pause.className='secondary';pause.textContent='いったん おやすみ（つづきから あそべる）';pause.onclick=()=>hmAdventureHub();b.after(pause);const z=hmAdventureRun?.simple338;if(z){const label=b.querySelector('h2');label?.setAttribute('aria-label',z.q.text.replace('×','かける').replace('÷','わる'));}};
  const care684=hmMityLife;hmMityLife=function(...a){care684(...a);const p=app.querySelector('.care512');if(!p)return;const lv=careLevel518(),note=document.createElement('section');note.className='journey330';note.innerHTML=`<strong>なかよし レベル ${lv}</strong><p>${lv>=3?'ぼうけんで ミティが まほうを おてつだい！':'ごはん・おふろ・あそぶ・ねんねで なかよくなろう。レベル3で ぼうけんを おてつだい！'}</p>`;p.append(note)};
  // Preserve the equipped outfit: only substitute new full-body variants for the matching casual outfit.

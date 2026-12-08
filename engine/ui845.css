@@ -1,0 +1,20 @@
+/* Match the room editor's wide coordinate space and keep shop action reachable. */
+@media(orientation:landscape) and (min-width:560px){
+ #app .roomShop845 .sceneBody715{grid-template-columns:minmax(0,1fr) minmax(0,45%)!important;grid-template-rows:minmax(0,1fr)!important;}
+ #app .roomShop845 .sceneControls715{align-self:stretch!important;height:100%!important;min-height:0!important;}
+ #app .roomShop845 .shopAction716{min-height:36px!important;}
+}
+#app .roomShop845 .sceneView715>.roomFree499.flatPreview816{width:min(100cqw,177.78cqh)!important;height:min(56.25cqw,100cqh)!important;aspect-ratio:16/9!important;}
+#app .roomShop845 .choices349>button{min-width:0!important;overflow-wrap:anywhere;}
+#app .roomShop845 .sceneControls715{background:#fff3edf2!important;border:1px solid #d8b077!important;padding:5px!important;}
+#app .roomShop845 .shopScroll716>small{color:#713551!important;background:#fff9f2;border-radius:6px;padding:3px 5px;text-align:left;line-height:1.25;}
+#app .roomShop845 .shopScroll716>.roomLead686{display:none!important;}
+#app .roomShop845 .choices349>button:not(.finishCard687){display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px!important;padding:4px!important;min-height:0!important;line-height:1.2!important;}
+#app .roomShop845 .choices349>button:not(.finishCard687) img{order:-1!important;width:100%!important;height:clamp(44px,13vh,110px)!important;max-height:none!important;object-fit:contain!important;flex:none!important;}
+#app .roomShop845 .choices349>button strong,#app .roomShop845 .choices349>button small{font-size:clamp(11px,1.4vw,16px)!important;line-height:1.2!important;}
+@media(orientation:landscape) and (max-height:480px){
+ #app .roomShop845 .shopScroll716>h3{font-size:15px!important;padding:3px!important;}
+ #app .roomShop845 .shopScroll716>small{font-size:10px!important;}
+ #app .roomShop845 .choices349>button:not(.finishCard687) img{height:40px!important;}
+ #app .roomShop845 .choices349>button:not(.finishCard687){font-size:11px!important;}
+}

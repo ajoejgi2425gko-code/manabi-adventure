@@ -1,0 +1,12 @@
+#app .finish809 .finishRight805{overscroll-behavior:contain}
+#app .finish809 .finishRight805 .resultDetail809{border:1px solid #d4ac77;border-radius:8px;padding:6px;background:#fffaf5;color:#633954}
+#app .finish809 .finishRight805 .resultDetail809 summary{cursor:pointer;font-weight:bold;min-height:32px;display:list-item}
+#app .finish809 .finishRight805 .handsVisual763{max-height:none!important;overflow:visible!important;display:block!important}
+#app .finish809 .finishRight805 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#app .finish809 .finishRight805 p{margin:3px 0}
+#app .finish809 .finishRight805 .redundantBack763{display:block!important}
+/* dev812: make the next action visible without scrolling through the review. */
+#app .finish809 .finishNext812{display:flex;flex-direction:column;gap:5px;flex:none}
+#app .finish809 .finishRight805 .finishNext812 button{flex:none;min-height:42px}
+#app .finish809 .finishRight805 .resultDetail809:not([open]){flex:none}
+#app .finish809 .finishRight805 .resultDetail809 .handsVisual763{min-height:0!important}

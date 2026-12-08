@@ -1,0 +1,21 @@
+/* Visible failure feedback in the existing status row, no overlay on room. */
+#app .roomStatus755.roomSaveFailure811{color:#8d2944!important;background:#fff1ed!important;font-weight:700!important;border-radius:5px;padding:1px 4px;overflow-wrap:anywhere}
+
+/* Do not let the duplicate global message push the full-height room below the viewport. */
+main:has(.roomEditor755 .roomSaveFailure811)>#notice.roomSaveNotice811{display:none!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .roomEditor755.roomWide755 .roomControls755{max-height:132px!important;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr)!important}
+ #app .roomEditor755.roomWide755 .roomActions755{min-width:0;align-self:start}
+}
+
+/* dev864: empty global notice must not consume room viewport height. */
+body:has(.roomShell756){margin:0!important;padding:0!important;}
+main:has(.roomShell756)>#notice:empty{display:none!important;}
+@media(orientation:landscape) and (min-width:560px){
+ body:has(.roomShell756){overflow:hidden!important;}
+ main:has(.roomShell756),#app:has(.roomShell756){height:100svh!important;overflow:hidden!important;}
+ /* Retain other global warnings in view without pushing the furniture tray down. */
+ main:has(.roomShell756)>#notice:not(:empty):not(.roomSaveNotice811){position:fixed!important;inset:0 0 auto!important;z-index:200!important;margin:0!important;max-height:25vh;overflow:auto;}
+}
+
+.friendSave865{margin:.25rem 0;padding:.4rem .6rem;border:1px solid #c98ba7;border-radius:9px;background:#fff3f4;color:#79264d;font-weight:700;line-height:1.35;overflow-wrap:anywhere}

@@ -14,5 +14,8 @@
  #app .hands763 .handsHeader763{background:linear-gradient(90deg,#fff3dfec,#f6c4deec,#fff3dfec)!important}
  #app .hands763 .handsView763{background:#fff8edeb!important;border:2px solid #d5a76b!important;box-shadow:0 3px 10px #54325338,inset 0 0 0 2px #fff6df!important}
  #app .hands763 .handsActions763 button:focus-visible,#app .writing773 .writingActions773 button:focus-visible{outline:3px solid #653057!important;outline-offset:2px}
- #app .writing773{background:#e6d4ed url('../assets/classroom778.webp') center/cover no-repeat!important}
+ #app .writing773{background:#e6d4ed url('../assets/writing839-workshop.webp') center/cover no-repeat!important}
 }
+
+/* dev839: writing workshop, including narrow/portrait mode; preserve readable controls. */
+#app .writing773{background:#e6d4ed url('../assets/writing839-workshop.webp') center/cover no-repeat!important}

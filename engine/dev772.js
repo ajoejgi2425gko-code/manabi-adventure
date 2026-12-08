@@ -1,6 +1,6 @@
 /* Measured window coordinates in native artwork pixels; saved coordinates remain unchanged. */
 const HMRoomWindow772=Object.freeze({
- isCurtain:id=>id==='curtainrose'||id==='curtainstar',
+ isCurtain:id=>['curtainrose','curtainstar','curtain826-lavender'].includes(id),
  // x,y,width,height in the visible alpha-trimmed art, not the old transparent 560px tile.
  bounds(width){if(width===1254)return [150,150,505,520];const pad=Math.round((width-1672)*.12);return [2+pad,72,397,465]},
  active(list,selected){return list.includes(selected)?selected:list.at(-1)}

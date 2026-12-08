@@ -1,0 +1,9 @@
+.study687 .objects .solid842{display:block!important;width:auto!important;height:clamp(76px,25vh,180px)!important;max-width:100%!important;object-fit:contain;margin:0 auto!important}
+.study687 .objects .solidFigure842{display:grid;justify-items:center;gap:3px;margin:0;max-width:100%;min-width:0}
+.study687 .objects .solidFigure842 figcaption{font-size:12px;line-height:1.35;color:#694160;text-align:center}
+@media (orientation:landscape) and (max-height:420px){.study687 .objects .solid842{height:clamp(66px,24vh,112px)!important}}
+@media (orientation:landscape) and (max-height:420px){
+.study687 .objects:has(.solidFigure842){padding-block:3px!important}
+.study687 .objects .solidFigure842 .solid842{height:clamp(56px,19vh,82px)!important}
+.study687 .objects .solidFigure842 figcaption{font-size:11px;line-height:1.2}
+}

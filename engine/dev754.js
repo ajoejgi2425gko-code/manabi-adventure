@@ -1,6 +1,6 @@
 /* Shared room controls, finish shop transactions and preview. No new save schema. */
 const HMRoom754=Object.freeze({
- categories:[['furniture','かぐ'],['wall','かべ'],['floor','ゆか'],['bed','ベッド'],['curtain','カーテン'],['light','あかり'],['petbed','ミティのベッド'],['pettoy','おもちゃ'],['tea','おちゃかい']],
+ categories:[['furniture','かぐ'],['wall','かべ'],['floor','ゆか'],['bed','ベッド'],['window','まど'],['curtain','カーテン'],['light','あかり'],['petbed','ミティのベッド'],['pettoy','おもちゃ'],['tea','おちゃかい']],
  slot:d=>d.slot||HMCatalog349.items[d.id]?.slot||(d.id==='chandelier565'?'light':/^tea/.test(d.id)?'tea':'furniture'),
  finishChoices:(owned,items,slot)=>['original',...owned.filter(id=>items[id]?.slot===slot)],
  purchaseState:(old,result)=>({...result.state,active:{...old.active}}),

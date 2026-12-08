@@ -28,3 +28,21 @@
 #app .wardrobe774 .jewelThumb774{height:clamp(29px,9svh,68px)!important}
 #app .wardrobe774 .jewelLabel774{font-size:clamp(10px,1.3vw,13px)!important}
 }
+
+/* dev821: show a failed save without shrinking the wardrobe or hiding controls. */
+.wardrobe774 .dressStage284{position:relative}.wardrobeFailure821{position:absolute;top:4px;left:4px;right:4px;z-index:15;margin:0!important;padding:5px 8px!important;border:1px solid #b68a69;border-radius:8px;background:#fff7e8;color:#793c5b;font-size:clamp(12px,2vw,16px);font-weight:700;text-align:center;pointer-events:none}
+
+/* dev863: select equipped items independently of tiny drag handles; touch nudges. */
+#app .wardrobe774 .jewelPicks863{display:flex;gap:4px;overflow-x:auto;width:100%;padding:2px;overscroll-behavior:contain}
+#app .wardrobe774 .jewelPicks863 button{flex:0 0 auto!important;min-width:60px!important;padding:3px 6px!important;white-space:nowrap}
+#app .wardrobe774 .jewelPicks863 button[aria-pressed=true]{background:#f7d8e9!important;outline:2px solid #a15b8a!important;outline-offset:-2px}
+#app .wardrobe774 .jewelMove863{display:flex;width:100%;flex-wrap:wrap;gap:3px}
+#app .wardrobe774 .jewelMove863 button{flex:1 0 20%!important;min-height:36px!important}
+#app .wardrobe774 .jewelMove863 button[data-move863]{font-size:17px!important}
+
+@media(orientation:landscape) and (min-width:560px){
+ body:has(.wardrobe774){margin:0!important;padding:0!important;overflow:hidden!important}
+ #app:has(>.wardrobe774){position:fixed!important;inset:0!important;z-index:2;width:100%!important;height:100svh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #app .wardrobe774{height:100svh!important;max-height:100svh!important}
+ #app .wardrobe774 .jewelAdjust774{max-height:65%;overflow-y:auto;overscroll-behavior:contain}
+}

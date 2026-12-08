@@ -1,0 +1,49 @@
+/* Flat front wall / floor: no fixed window, no corner masks. */
+#app :is(.roomEditor755,.roomVisit756) .roomSurface755>.roomFree499.flat816,#app .flatPreview816{background:#f3d8e7!important;isolation:isolate;overflow:hidden!important;}
+#app :is(.roomEditor755,.roomVisit756) .roomSurface755>.flat816::before,#app :is(.roomEditor755,.roomVisit756) .roomSurface755>.flat816::after,#app .flatPreview816::before,#app .flatPreview816::after{display:none!important;content:none!important}
+#app .roomFree499.flat816>.finishWall643,#app .roomFree499.flat816>.finishFloor643{position:absolute!important;display:block!important;left:0!important;right:0!important;width:100%!important;mask:none!important;clip-path:none!important;opacity:1!important;z-index:0!important;pointer-events:none!important;transform:none!important;box-sizing:border-box!important;}
+#app .roomFree499.flat816>.finishWall643{top:0!important;bottom:auto!important;height:57%!important;background:var(--flatwall816) center/auto 100% repeat-x!important;border-top:5px double #cda471!important;border-bottom:7px double #d2ac78!important;box-shadow:inset 0 5px 0 #fff6df99,inset 0 -4px 0 #fff3deaa!important}
+#app .roomFree499.flat816[data-flatwall816=pattern]>.finishWall643{background-size:auto 65%!important}
+#app .roomFree499.flat816>.finishFloor643{top:57%!important;bottom:0!important;height:43%!important;background:var(--flatfloor816) center/100% 100% no-repeat!important;box-shadow:inset 0 6px 9px #8955721c!important}
+#app .roomFree499.flat816[data-flatfloor816=pattern]>.finishFloor643{background-size:22% 70%!important;background-repeat:repeat!important}
+#app .flat816>.windowPiece816,#app .flat816>.linkedCurtain816{z-index:4!important;filter:none!important;box-shadow:none!important;}
+#app .flat816>.linkedCurtain816{z-index:5!important;pointer-events:none!important;}
+#app .flat816>.windowPiece816.selected499{outline:2px dashed #b05289!important;outline-offset:2px!important}
+#app .flat816>.linkedCurtain816.selected499{outline:2px dashed #b05289!important;outline-offset:3px!important}
+#app .flat816>.windowPiece816 img,#app .flat816>.linkedCurtain816 img{object-fit:fill!important;width:100%!important;height:100%!important;max-height:none!important;}
+#app .flat816>.linkedCurtain816 img{transform:scale(1.09,1.04);transform-origin:center;}
+#app .flatPreview816{position:relative!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:100%!important;}
+#app .flatPreview816 .roomPiece499{width:var(--widePiece724)!important;}
+.previewWindow816{position:absolute;left:15%;top:6%;height:44%;width:auto;z-index:5;}
+@media(orientation:portrait){#app :is(.roomEditor755,.roomVisit756) .roomSurface755>.roomFree499.flat816{width:min(100cqw,177.78cqh)!important;height:min(56.25cqw,100cqh)!important;aspect-ratio:16/9!important}#app .flat816>.roomPiece499{width:var(--widePiece724)!important}}
+
+/* Reuse only the straight ornamental strips of the previously approved room art. */
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::before,#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::after{content:'';position:absolute;left:0;right:0;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;}
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::before{top:0;height:18%;background-image:url('../assets/flat816-trim-top.webp')}
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::after{bottom:0;height:16%;background-image:url('../assets/flat816-trim-base.webp')}
+#app .scene715 .sceneView715>.roomFree499.flatPreview816{width:min(100cqw,177.78cqh)!important;height:min(56.25cqw,100cqh)!important;aspect-ratio:16/9!important;}
+
+/* v819: dedicated front-facing default surfaces, original item ID and save coordinates preserved. */
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643{background-size:cover!important;background-repeat:no-repeat!important;background-position:center!important;}
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::before,#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643::after{display:none!important;content:none!important;}
+#app .roomFree499.flat816[data-flatfloor816=original]>.finishFloor643{background-size:100% 100%!important;}
+
+/* dev820: tile the whole wallpaper vertically instead of cropping it on panoramic rooms.
+   Preserve the original pixel aspect and keep window artwork within the shared bounds. */
+#app .roomFree499.flat816[data-flatwall816=original]>.finishWall643{background-size:auto 100%!important;background-repeat:repeat-x!important;background-position:center!important;}
+#app .flat816>.windowPiece816 img,#app .flat816>.linkedCurtain816 img{object-fit:contain!important;}
+
+/* dev825: constrain the intrinsic height of tall window artwork to the placement box. */
+#app .flat816>.windowPiece816 img,#app .flat816>.linkedCurtain816 img{position:absolute!important;inset:0!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+
+/* dev826: show the art before long product labels in the compact window/curtain catalogue. */
+#app .windowShop826 .choices349>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;padding:4px!important;min-height:0!important;line-height:1.15!important;font-size:clamp(11px,1.6vw,17px)!important}
+#app .windowShop826 .choices349>button img{order:-1!important;width:100%!important;height:clamp(38px,13vh,94px)!important;max-height:none!important;object-fit:contain!important;flex:none!important}
+#app .windowShop826 .choices349>button small{font-size:clamp(10px,1.2vw,14px)!important;line-height:1.2!important}
+
+@media(orientation:landscape) and (max-height:480px){
+#app .windowShop826 .choices349>button img{height:36px!important}
+#app .windowShop826 .choices349>button strong{font-size:11px!important;line-height:1.1!important}
+#app .windowShop826 .choices349>button{font-size:11px!important;gap:2px!important;padding:3px!important}
+#app .windowShop826 .roomLead686{display:none!important}
+}

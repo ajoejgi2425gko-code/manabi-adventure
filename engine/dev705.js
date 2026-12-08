@@ -18,9 +18,9 @@
   if(selected){const looks=p.querySelector('.looks355');if(looks){const hint=looks.querySelector('p');if(hint)hint.textContent='いつもの ドレスと かざりを のこせるよ。';looks.querySelectorAll('button[onclick^="saveLook355"]').forEach(b=>{b.disabled=true;b.textContent='いつもの ドレスで のこす'})}const ball=p.querySelector('button[onclick="hmBall316()"]');if(ball)ball.textContent='舞踏会へ';}const note=document.createElement('p');note.className='wardrobeNote705';note.textContent='すきな ふくで おへやや おちゃかいへ。ものがたりと へんしんは おはなしの ふくになるよ。';tabs.after(note);
  };
  roomWardrobe682=function(){playRoom()};
- const choose=choose240;choose240=function(i){if(Number.isInteger(i)&&i>=0&&i<5&&(i!==4||dressOwned314())){clearCustom();save()}return choose(i)};
- const wearLook=wearLook355;wearLook355=function(i){if(looks355()[i]){clearCustom();save()}return wearLook(i)};
- const buy=hmDressBuy314;hmDressBuy314=function(){if(!dressOwned314()&&hmWallet295().jewels>=HMDress314.price){clearCustom();save()}return buy()};
+ const choose=choose240;choose240=function(i){if(!Number.isInteger(i)||i<0||i>4||(i===4&&!dressOwned314()))return choose(i);if(!wardrobeCommit815(["outfit240","hmRoomCoord638","hmDressActive644"],()=>{clearCustom();s.outfit240=i}))return;return playRoom()};
+ // Saved-look application clears custom clothes within its own atomic transaction.
+ // Magic dress purchase clears custom clothing atomically in ui314.js (dev808).
  const wear=dressWear644;dressWear644=function(id){if(!HMDress644.read(s.hmDressOwned644).includes(id))return;const before=app.querySelector('.dress644');if(!before)return;wear(id);if(!before.isConnected)playRoom()};
  const saveCoord=roomCoordSave638;roomCoordSave638=function(){if(!app.querySelector('.roomCoord638')||!HMRoom638.read(roomDraft638))return;const before=app.querySelector('.roomCoord638:not(.dress644)');if(!before)return;saveCoord();if(!before.isConnected)playRoom()};
  const coord=roomCoordRender638;roomCoordRender638=function(){coord();const title=app.querySelector('.hmPanel > h2');if(title)title.textContent='ふくを くみあわせる';const b=app.querySelector('button[onclick="roomCoordSave638()"]');if(b)b.textContent='この コーデを きる';};

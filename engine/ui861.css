@@ -1,0 +1,18 @@
+/* Keep the school inside the actual viewport, leaving the artwork visible. */
+@media(orientation:landscape) and (min-width:560px){
+ body:has(.academy776){margin:0!important;padding:0!important;overflow:hidden!important}
+ main:has(.academy776),#app:has(.academy776){width:100%!important;max-width:none!important;height:100svh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #app .academy776.academy718{box-sizing:border-box!important;height:100svh!important;max-height:100svh!important;grid-template-rows:minmax(0,1fr)!important;grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;padding:6px!important;gap:6px!important}
+ #app .academy776.academy718 .teacher737>img.npc737{inset:43px 0 auto!important;height:calc(100% - 105px)!important;object-position:center bottom!important}
+ #app .academy776 .academyControls718.academy746{background:transparent!important;border:0!important;padding:4px!important;gap:5px!important}
+ #app .academy776 .academyFixed746{max-height:54%!important;scrollbar-width:thin}
+ #app .academy776 .academyBody746{background:#fff8eddf!important;border:1px solid #d5ac70;border-radius:13px;padding:5px!important;scrollbar-width:thin}
+ #app .academy776 .gradePicker776 .grades711 button{min-height:38px!important}
+ #app .academy776 .academyTabs746 button{min-height:39px!important}
+ #app .academy776 .teacher737>div.welcome735.frame776{bottom:7px!important;inset-inline:7px!important;box-sizing:border-box!important;max-height:36%;overflow:auto!important}
+}
+#app .academy776 :is(.gradePicker776,.studySettings776) summary:focus-visible{outline:3px solid #78375e;outline-offset:2px;border-radius:5px}
+#app .academy776 .academyTabs746 button:disabled{opacity:.5!important;cursor:default}
+@media(orientation:landscape) and (min-width:560px){
+ #app:has(>.academy776){position:fixed!important;inset:0!important;z-index:2}
+}

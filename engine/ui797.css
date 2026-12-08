@@ -1,0 +1,29 @@
+#app button.top797{background:#fff6ed!important;color:#74385d!important;border:1px solid #d7ae70!important;border-radius:12px!important;min-height:44px;white-space:nowrap;font-weight:700;padding:6px 10px!important;flex:0 0 auto}
+#app .bought797{margin:4px 8px;padding:6px 12px;background:#fff6dc;color:#673755;border:1px solid #d7ae70;border-radius:12px;font-weight:bold;text-align:center}
+
+#app .store783 .head783{flex-wrap:wrap}
+#app .store783 .head783 h2{min-width:0;overflow-wrap:anywhere}
+#app .store783 .head783 .top797{background:#fff6ed!important;color:#74385d!important;border:1px solid #d7ae70!important}
+#app .academy718 .schoolHome739{background:#fff6ed!important;color:#74385d!important;border:1px solid #d7ae70!important;border-radius:12px!important;min-height:44px;font-weight:700}
+
+/* dev800: ideal friend layout — keep the illustration and action list independent. */
+@media (orientation:landscape) and (min-width:560px){
+#app .heartFriends766 .body734{gap:clamp(4px,.8vw,12px);padding:5px;min-height:0}
+#app .heartFriends766 .roster734{width:30%;overflow-y:auto;min-height:0;align-content:start}
+#app .heartFriends766 .portrait734{flex:1;min-width:0;min-height:0;align-self:stretch}
+#app .heartFriends766 .portrait734 img{width:100%;height:100%;object-fit:contain!important;object-position:center bottom!important}
+#app .heartFriends766 .friendDetail734{width:34%;display:flex!important;flex-direction:column;overflow-y:auto;min-height:0;gap:5px}
+#app .heartFriends766 .friendDetail734>button{width:100%;flex:none;min-height:38px!important}
+#app .heartFriends766 .roster734 .card734[aria-pressed=true]{outline:2px solid #b14d83;outline-offset:-3px;background:#fff1cf!important}
+}
+
+/* dev801: room shelf controls, preserve the stage and original furniture geometry. */
+#app .roomEditor755 .roomArrow755:disabled{opacity:.38;cursor:default}
+@media(orientation:landscape) and (min-width:560px){
+#app .roomEditor755 .roomTop755{flex-wrap:wrap}
+#app .roomEditor755 .roomTop755 h2{flex:1 1 auto;min-width:0}
+#app .roomEditor755.roomWide755 .roomItem755 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+}
+
+/* v804: compact, non-interactive version marker */
+.version804{display:inline-block;font:600 11px/1.2 system-ui,sans-serif;white-space:nowrap;color:#624360;background:#fff4e8e8;padding:3px 7px;border:1px solid #d4af87;border-radius:9px;pointer-events:none;flex:none}

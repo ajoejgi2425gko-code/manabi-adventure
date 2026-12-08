@@ -1,0 +1,32 @@
+#app .closet866{background:linear-gradient(90deg,#48234c18,#48234c55),url('../assets/ribbon-room.webp') center/cover no-repeat!important}
+#app .closet866 .top866{background:linear-gradient(100deg,#783d73f2,#a65d90ed)!important;border:1px solid #f4d59a;min-height:44px;flex:none;justify-content:space-between;padding:4px 10px!important}
+#app .closet866 .top866 h2{flex:1;text-align:center;margin:0!important;color:#fff4dc!important;font-size:clamp(15px,2.4vw,23px)!important}
+#app .closet866 .top866 button{min-height:34px!important;margin:0!important;padding:4px 12px!important;background:#85436f!important;color:white!important;border:1px solid #f4d59a!important;font-size:12px!important}
+#app .closet866 .body866{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,47%) minmax(0,53%);gap:6px;padding:5px;overflow:hidden;box-sizing:border-box}
+#app .closet866 .stage866{min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 5px #71446860)}
+#app .closet866 .canvas866{display:block;width:100%;height:100%;object-fit:contain;max-height:100%;max-width:100%;background:transparent;border:0;margin:0}
+#app .closet866 .right866{display:grid;grid-template-columns:clamp(64px,11vw,105px) minmax(0,1fr);gap:5px;min-height:0;min-width:0;background:#fff3f4e8;border:1px solid #e8c18c;border-radius:12px;padding:5px;box-sizing:border-box;overflow:hidden;color:#61355c}
+#app .closet866 .rail866{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:1px}
+#app .closet866 .rail866 button,#app .closet866 .items866 button{background:linear-gradient(#fffaf0,#f5deed)!important;color:#713a69!important;border:1px solid #dba8bb!important;border-radius:10px!important;min-width:0!important;padding:3px!important;margin:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;font-size:clamp(10px,1.5vw,15px)!important;white-space:normal!important;box-sizing:border-box}
+#app .closet866 .rail866 button{flex:1 0 54px;min-height:54px!important}
+#app .closet866 .rail866 img{width:100%!important;height:clamp(24px,9svh,54px)!important;object-fit:contain;pointer-events:none}
+#app .closet866 .items866 button[aria-pressed=true],#app .closet866 .rail866 button[aria-pressed=true]{outline:2px solid #b9659b!important;outline-offset:-2px;background:linear-gradient(#fff1cd,#f8d2e7)!important}
+#app .closet866 .shelf866{min-height:0;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:auto}
+#app .closet866 .items866{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:5px;overflow:auto;padding:2px}
+#app .closet866 .items866 button{min-height:clamp(82px,25svh,160px)!important}
+#app .closet866 .items866 img{width:100%!important;height:clamp(42px,15svh,108px)!important;object-fit:contain;pointer-events:none}
+#app .closet866 .tools866{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:none}
+#app .closet866 .tools866 button{min-height:35px!important;font-size:clamp(10px,1.5vw,14px)!important;padding:4px!important;margin:0!important;white-space:normal;line-height:1.15;background:#fff7e8!important;color:#713a69!important;border:1px solid #cfa77b!important}
+#app .closet866 .tools866 .wear866{grid-column:1/-1;background:linear-gradient(#b56396,#854476)!important;color:white!important;border-color:#ebce91!important;min-height:40px!important;font-weight:bold}
+#app .closet866 button:disabled{opacity:.5!important;cursor:default!important}
+#app .closet866 .status866{font-size:clamp(10px,1.5vw,14px)!important;margin:0!important;padding:3px;color:#713a69;line-height:1.2;text-align:center;flex:none}
+#app .closet866 button[hidden]{display:none!important}
+#app .partsWorn866{position:relative!important}
+#app .partsWorn866>img:first-child{opacity:0!important}
+#app .partsWorn866>:not(img:first-child):not(.roomCanvas866){display:none!important}
+#app .partsWorn866>.roomCanvas866{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain;object-position:bottom center;pointer-events:none;display:block!important}
+#app .closet761 [data-parts866]{background:linear-gradient(#fff4d9,#f4cce5)!important;border:2px solid #c59a68!important}
+@media(orientation:portrait),(max-width:559px){#app .closet866 .body866{grid-template-columns:1fr;grid-template-rows:minmax(0,48%) minmax(0,52%)}#app .closet866 .right866{grid-template-columns:72px minmax(0,1fr)}#app .closet866 .rail866 button{min-height:52px!important}#app .closet866 .items866 img{height:clamp(44px,8svh,75px)!important}#app .closet866 .items866 button{min-height:84px!important}}
+
+/* dev869: five categories, stable 44px targets; avoid unnecessary scroll in landscape. */
+@media (orientation:landscape) and (max-height:480px){#app .closet866 .rail866 button{flex:1 0 44px;min-height:44px!important}#app .closet866 .rail866 img{height:clamp(20px,6svh,34px)!important}#app .closet866 .rail866{gap:3px}}

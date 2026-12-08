@@ -1,5 +1,25 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
+"cg836-friendship.webp":["仲間を 頼っても いいんだね","ものがたり"],
+"cg834-flora.webp":["花の種と 新しい水の道","ものがたり"],
+"cg834-lantern.webp":["ランタンに とらわれた火の精","ものがたり"],
+"cg815-castle.webp":["魔法の 毎日は つづくよ","ものがたり"],
+"cg814-rainbow.webp":["みんなの 力に なりたいな","ものがたり"],
+"cg813-ice.webp":["氷の門を 開く約束","ものがたり"],
+"cg813-promise.webp":["朝の 約束","ものがたり"],
+"cg810-tree.webp":["森の大樹と ふたりの魔法","ものがたり"],
+"cg809-stella.webp":["ステラと 星の光","ものがたり"],
+"cg808-luna.webp":["ルーナと 夢の庭","ものがたり"],
+"cg808-clock.webp":["花時計の復活","ものがたり"],
+"cg807-hug.webp":["ミティと おかえり","ものがたり"],
+"cg807-lantern.webp":["フレアと ランタンの光","ものがたり"],
+"cg803-c3e5.webp":["フローラからの花冠","ものがたり"],
+"cg801-c3e5.webp":["森の花冠","ものがたり"],
+"cg803-lantern.webp":["ランタンの光","ものがたり"],
+"cg803-hands.webp":["仲直りの約束","ものがたり"],
+"cg803-heart.webp":["みんなのハートミネラル","ものがたり"],
+"cg799-c7e5.webp":["お茶会への誘い","ものがたり"],
+"cg799-c7e4.webp":["七つ目の石の誕生","ものがたり"],
 "cg796-c7e2.webp":["地図に浮かぶ新しい道", "ものがたり"],
 "cg796-c7e3.webp":["二つの城を結ぶ虹", "ものがたり"],
 
@@ -58,7 +78,7 @@ hmDiary=cgAlbum710;
  const adventure=hmAdventureRender;hmAdventureRender=function(message=''){if(hmAdventureRun?.owner!==s)return;adventure(message);cgCapture710(s)};
  const friend=friendshipRender510;friendshipRender510=function(){if(friendshipRun510?.owner!==s)return;friend();cgCapture710(s)};
  const outing=hmFriendStoryRender;hmFriendStoryRender=function(){if(hmFriendRun?.owner!==s)return;outing();cgCapture710(s)};
- const kingdom=hmKingdomAction;hmKingdomAction=function(a,b,c){kingdom(a,b,c);if(a==='event')cgCapture710(s)};
+ const kingdom=hmKingdomAction;hmKingdomAction=function(a,b,c){const result=kingdom(a,b,c);if(a==='event'&&result!==false)cgCapture710(s);return result};
  const play=hmPlay301;hmPlay301=function(){play();const list=app.querySelector('.choices301');if(list&&!list.querySelector('button[onclick="hmDiary()"]')){const art=cgMigrate710()[0];list.insertAdjacentHTML('beforeend',hmChoice301('おもいで アルバム','あつめた えを みる','hmDiary()',art||'ribbon-room.webp'))}};
  const club=hmFriendClub;hmFriendClub=function(){club();const panel=app.querySelector('.hmPanel');if(!panel)return;let b=panel.querySelector('button[onclick="hmDiary()"]');if(!b){b=document.createElement('button');b.className='secondary';b.onclick=()=>hmDiary();panel.append(b)}b.textContent='おもいで アルバム'};
 })();

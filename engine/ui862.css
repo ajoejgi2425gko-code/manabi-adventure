@@ -1,0 +1,15 @@
+/* Only the writing practice: put the main drawing actions before the optional lists. */
+#app .writing-kanji773 [hidden]{display:none!important}
+#app .writing-kanji773 .writingQuick862{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:3px 0 5px}
+#app .writing-kanji773 .writingQuick862 button{width:100%;min-height:40px;margin:0!important}
+#app .writing-kanji773 .writingMode862{padding:5px 8px;background:#fff5e6;border:1px solid #d9ae70;border-radius:9px;color:#64395e}
+#app .writing-kanji773 .writingActions773>.wholeControls683:empty{display:none!important}
+#app .writing-kanji773.recall862 #writingLinks193{display:none!important}
+@media(orientation:landscape) and (min-width:560px){
+ body:has(.writing773) main,body:has(.writing773) #app{margin:0!important; padding:0!important;max-width:none!important;width:100%!important}
+ #app .writing773{height:100svh!important;max-height:100svh!important}
+}
+@media(orientation:landscape) and (min-width:560px){
+ body:has(.writing773){margin:0!important;padding:0!important;overflow:hidden!important}
+ #app:has(>.writing773){position:fixed!important;inset:0!important;z-index:2;overflow:hidden!important;height:100svh!important}
+}
