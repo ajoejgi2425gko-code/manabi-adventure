@@ -8,4 +8,4 @@ if(typeof module!=='undefined')module.exports=HMEnding408;
 if(typeof HMCore!=='undefined')HMEnding408.forEach((lines,i)=>{HMCore.episodes[30+i].lines=lines});
 
 // dev579: moonlight knight, preserving original episode and quest IDs.
-HMEnding408[2].splice(2,0,...[["セレナイト", "月の 光で 門を 支えるよ。リボン、みんなの 光を つないで！"]]);
+HMEnding408[2].splice(2,0,...[["セレナイト", "月の 光で 門を 支えるよ。もう だれも 一人に しないために。リボン、みんなの 光を つないで！"]]);

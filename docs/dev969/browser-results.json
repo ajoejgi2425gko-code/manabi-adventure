@@ -1,0 +1,9 @@
+{
+  "manual_save": true,
+  "failure_retains_screen": true,
+  "title": true,
+  "new_page_injected_snapshot": true,
+  "jewels": 1234,
+  "actual_persistent_browser_restart": false,
+  "blocker": "ERR_BLOCKED_BY_ADMINISTRATOR"
+}

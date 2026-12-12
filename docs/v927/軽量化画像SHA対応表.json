@@ -1,0 +1,1578 @@
+[
+  {
+    "path": "assets/cg815-castle.webp",
+    "old_sha256": "7c748adee09191b2ce72421ebf495ea49a4320623c35658c0710bca5d86c485a",
+    "new_sha256": "0d829d202a7f3f1146f2409e4acdc0ecef49bd44b719f073266d5c333fc8b784",
+    "old_bytes": 2864838,
+    "new_bytes": 2846170,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg814-rainbow.webp",
+    "old_sha256": "0c744cdeb2b33083debbd5febf6a891ed2d4e77461ebe80843d16e370bc5d481",
+    "new_sha256": "6417488f1606dd8788e672ef1d4f6a02782acb03e37b5b48c547e2ec70e2563e",
+    "old_bytes": 2780674,
+    "new_bytes": 2760596,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c1e2.webp",
+    "old_sha256": "8377304585965b9663ccd172fa2e197932999d20a871321545450a58416ad368",
+    "new_sha256": "34eef9333de9e84f7e8dd8b139b6e2d38c0516b7b3c3c06d9111aeb330b0c178",
+    "old_bytes": 2682372,
+    "new_bytes": 2667600,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg803-heart.webp",
+    "old_sha256": "c362620d2a7f7b474955221eb1739dde7ab9f88af592abe6f5b8d694ea1a06f6",
+    "new_sha256": "e6ac15f71451676592acf72b121b35f2492b2099780eb627d3f65a0252bc4360",
+    "old_bytes": 2586764,
+    "new_bytes": 2567828,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg760-c5e3.webp",
+    "old_sha256": "585fdd9c91ac1a3aeeb76ae12e5e756a65464e992d28653dd9852b5f10b61a09",
+    "new_sha256": "337f606c4df5c56d7a0312b5e40935188eb7be862406dcbee14153be07c59ada",
+    "old_bytes": 2584280,
+    "new_bytes": 2567676,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg792-c6e3.webp",
+    "old_sha256": "1375e931ffaeab367a32beb74dad0854e81def537c6351083eec5233adcea95c",
+    "new_sha256": "fed462cc4f01dca83fbe2ebacecd7d2164b68e72809d685eba2d335cfdeb404a",
+    "old_bytes": 2532052,
+    "new_bytes": 2514214,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c1e3.webp",
+    "old_sha256": "e7e06d68e3f4a26a09e42d8ff66bb3540ae95c8397d25c82dd25a503aba2b9de",
+    "new_sha256": "8c80effd9053eb749df03d73edb5cb069109e4e72e890b3bc9aba2cb9352ff6b",
+    "old_bytes": 2524298,
+    "new_bytes": 2504668,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg810-tree.webp",
+    "old_sha256": "986d2fb10e97dd8f6409dfa25bfab6777cbfb92437533c879daa854feed16846",
+    "new_sha256": "9e4912ff100b4ba16c7036e45314369c50caf33c28b5fe8716ae3e90a7ed2fc7",
+    "old_bytes": 2443848,
+    "new_bytes": 2425430,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg-friend-stella.webp",
+    "old_sha256": "aefeb1eeab649165a59be8249387f39eb829f85d754d35aa870628b363e5428d",
+    "new_sha256": "5ff36ab74774f690540e4c43a986368a90f607298191f26f3863c1bf284bf397",
+    "old_bytes": 2415732,
+    "new_bytes": 2415142,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg808-clock.webp",
+    "old_sha256": "924c9f1f32380abfab96f3bcf03d08411045c5094b8a7aadb985e16686de1655",
+    "new_sha256": "7853f5117a9c02b7a3810df1f615b1144c48899791437a511acc2fde63be5837",
+    "old_bytes": 2407204,
+    "new_bytes": 2390070,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg-arrival742.webp",
+    "old_sha256": "a8321c9732d4a8442ece1d6a0348b2834ad3efaa1228ba0520cb3e083181ef53",
+    "new_sha256": "bc12f772be05b9c847c5532acd6ffe6d58d2ef1d54cad278c86508456064880e",
+    "old_bytes": 2404592,
+    "new_bytes": 2386524,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg809-stella.webp",
+    "old_sha256": "72193f24e15a89013f831a2f6c184f88cd3218416074e5e89258d1253421e2b0",
+    "new_sha256": "7df212ea3cc045ba492b884cd3345dc748107800a7ff78e2d7396860475f0950",
+    "old_bytes": 2403704,
+    "new_bytes": 2383810,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg801-c3e5.webp",
+    "old_sha256": "a5151ecbb06fb7e5aac4fed08c6306f37efc908fa7967312ae60e2bf1a1d99c7",
+    "new_sha256": "41158889b5b56712a9081ed297023b680604779381b3c7a13a766385aa1646fc",
+    "old_bytes": 2398028,
+    "new_bytes": 2380170,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg807-lantern.webp",
+    "old_sha256": "84229fc5de68da672dc47afaed9dddba82acaeb8bc84f0fb1c5e549aaeb6aea7",
+    "new_sha256": "dad4d991af09f0ca446ce1651609df4fd39b699b90478c3f012a1bf2374375dc",
+    "old_bytes": 2395306,
+    "new_bytes": 2379804,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg-friend-flora.webp",
+    "old_sha256": "87b5228141af868ac8d48131f28aa2469ee7739a3b05bfcdee1f45f52643bb58",
+    "new_sha256": "ef4175ce332646f2e88d9f1663e6cb8604e3dae4fd60d0d05867427e348ba5ac",
+    "old_bytes": 2394832,
+    "new_bytes": 2394284,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg791-c6e2.webp",
+    "old_sha256": "969848573d4248dff2ddde0be9aa0efc3d858e4e175f5adbfc062bcdb3fdff55",
+    "new_sha256": "d9a438f9ee9aaeb430e41f19a4eaca53f20c9ce7800ddf1e8a7910a18c8fdde7",
+    "old_bytes": 2384896,
+    "new_bytes": 2367162,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c1e1.webp",
+    "old_sha256": "41a74fb6a31e7ede38b3c44580614fc57e31ed63efe83953e5012afa62825a1b",
+    "new_sha256": "0d69ec4122003bd0a98a22c4ed29205560f0cbc9a5c44d182ae9383435e4aee8",
+    "old_bytes": 2359122,
+    "new_bytes": 2341518,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c1e4.webp",
+    "old_sha256": "ea95e7b415688fdab095808cd2845be87cd44d3461c2ba24877aa7ce0627891e",
+    "new_sha256": "4fc218f0b14b528b536e5bb16b99ceac4b98bd1d338023b438e2fb5ca5bc5ce6",
+    "old_bytes": 2342588,
+    "new_bytes": 2326202,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c2e2.webp",
+    "old_sha256": "69a0b0bd7b3c5746651da947ce17fddc703a69777e8fb9640a786a214f37f407",
+    "new_sha256": "65e04fa7ac1183c6f71c6e06d7162417876d16abd685dbd25283d196dd005a5a",
+    "old_bytes": 2326890,
+    "new_bytes": 2306878,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg760-c5e1.webp",
+    "old_sha256": "af7afeefcb08a8acbd1410a68a70e11c2d8bda8df2c381b921d509b75b96f76c",
+    "new_sha256": "3fabfb8a5cacd17b4b5edc0f7601ca96221d8399bb0977f3b0800b7818215c5d",
+    "old_bytes": 2314594,
+    "new_bytes": 2294120,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg834-flora.webp",
+    "old_sha256": "3bf7d31234708f4b99ada76df1662840feb11664d5a2a0969df172524fca245b",
+    "new_sha256": "e4d2fc0751e5927c5aecb79d161cb913f0d69fee050340519047201f87f6d0a8",
+    "old_bytes": 2285918,
+    "new_bytes": 2267170,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg796-c7e3.webp",
+    "old_sha256": "00f944437ad2563b497aff3b043e148597b7b5217d3b80a3d5e34cad2c91a061",
+    "new_sha256": "a33aae257fcaea60fb9b7c15cd799bdfaadf9e8d157857d9db13c23d4a30797b",
+    "old_bytes": 2280548,
+    "new_bytes": 2260558,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg803-hands.webp",
+    "old_sha256": "b8ea0416a8c470508a97afbe0318038bb271b6a6b09cdc86f3e48c1b68e9178e",
+    "new_sha256": "84214d4e095dc2dd7ffcb9352e2b7df8649a045b18db94741ed80ba7f46f74ff",
+    "old_bytes": 2272494,
+    "new_bytes": 2258386,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg808-luna.webp",
+    "old_sha256": "92d22ed4a25bcc6604a2f6e97b3fb69b49716b3b89919698464073f38fb95012",
+    "new_sha256": "337eb823e2aa67f628221d238f8ab4da429284baa6ba0825caa73244b9d19e95",
+    "old_bytes": 2271496,
+    "new_bytes": 2258276,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg794-c6e4.webp",
+    "old_sha256": "9f97766b7f5e8b6ade381fdc481690af5a8692d7eac469b9d293971c871c32de",
+    "new_sha256": "e075bdbbd01886966a32141c319d56a18b065e0c6b1ddb44273a61d6df416248",
+    "old_bytes": 2267394,
+    "new_bytes": 2246234,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg757-c4e1.webp",
+    "old_sha256": "85abe067001a28b0a99c413a5e45709e8e7c288543e97488d528338ac079afd3",
+    "new_sha256": "a18ace9bf5f88feb43334265bbba17c70a812f23f7fd85265c058dc324295db1",
+    "old_bytes": 2265232,
+    "new_bytes": 2251966,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg834-lantern.webp",
+    "old_sha256": "393ec1c832db0cc719503c872b60655d5095902fa5658d1a3d20620a46a8b6b7",
+    "new_sha256": "a05154703a07c30eae2a4b1de9c8fa5290087754b79d2d9d44fdeb5eb9c8a102",
+    "old_bytes": 2254574,
+    "new_bytes": 2238082,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg803-c3e5.webp",
+    "old_sha256": "f0b95ed0157906079c01021c65c86551abe16bd38d253e977023371330113c28",
+    "new_sha256": "9ddc1489ad5e83879d42c6367d0b076354e9eb9317c902b959fab4ef34a074a7",
+    "old_bytes": 2242996,
+    "new_bytes": 2225350,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg795-c7e1.webp",
+    "old_sha256": "cfdf79241960a3cc8947442faf6f0e3f8d09a44ebae9116031f442c02ab0fa19",
+    "new_sha256": "0e408ba7c2ad38020c855b31c4e6f6f24cc05962dee9e34f5a5e2ed05aee05c9",
+    "old_bytes": 2238296,
+    "new_bytes": 2223630,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-school.webp",
+    "old_sha256": "6c7606630fefd98b9b6bd29bf6821d2ac0d94d9453ecae72922029e87cb55059",
+    "new_sha256": "9e7f806ce94aad77a78cdfa8cfc51ce441c1ee1cc08b31b468542c856b7ea0bb",
+    "old_bytes": 2236494,
+    "new_bytes": 2220156,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg757-c2e5.webp",
+    "old_sha256": "b018fd2f84b03669dbb50236b2460cd011728fd3321fd69c6bab0042f08fc16f",
+    "new_sha256": "b542d404783740d4646ee57fcf1b4e816f047e341e3c38bf895c976b4e5496ae",
+    "old_bytes": 2220594,
+    "new_bytes": 2206474,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg760-c4e3.webp",
+    "old_sha256": "d8d1c291e067b21bb6169b277712eaa6608fd7490e45fd6dc0bcfd1ec43999f0",
+    "new_sha256": "f159892f524d3025e2260752df4305353ca9b131a264aa07e4a37bceec1c61b8",
+    "old_bytes": 2213586,
+    "new_bytes": 2200204,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg757-c3e1.webp",
+    "old_sha256": "62ae15666117ed709a31a942feae7f664a571c07dca9bac9d84079ff381f7a98",
+    "new_sha256": "51cf84d56138701b834b7b854b05f606f32920121fdfedba8568e02dfdddb735",
+    "old_bytes": 2213284,
+    "new_bytes": 2198890,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg796-c7e2.webp",
+    "old_sha256": "264886c23f3d98c77245feecd7c163b6995fcecf2787c09ffa4af0b2298508a3",
+    "new_sha256": "c0e213f67ff3795497da62158b285c11356f9ebb56300dd798a9542846b1ad20",
+    "old_bytes": 2191414,
+    "new_bytes": 2177702,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg799-c7e5.webp",
+    "old_sha256": "8c6f121492fd1149571bb60abf68bbdbbae8256b1e1686025083df339f09267a",
+    "new_sha256": "1cc2d778538ef38222d74fc4331baa41e3c2f387028bcc1ef1e38cf713627e23",
+    "old_bytes": 2169926,
+    "new_bytes": 2156954,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg-friend-luna.webp",
+    "old_sha256": "a27d62cd026f7ea616044257612ccfa85c7756479fe2300821de01010bc52091",
+    "new_sha256": "9a09a299542fd5fa0dfd02bac126beb03dda890442fb52ffb02208626d4dca0b",
+    "old_bytes": 2167482,
+    "new_bytes": 2167268,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/bg-tea-623.webp",
+    "old_sha256": "070d718f43b4e56fe837f533d34f51acc0ba06b661587b37f934ec9e5620a943",
+    "new_sha256": "fdbadbf57d24c057f391879159c17fb06aebd0af35ae26ab83382b47612f2a12",
+    "old_bytes": 2164150,
+    "new_bytes": 2155192,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c1e5.webp",
+    "old_sha256": "17b865bb2334da8721ff1c99d11ccd784602602df6588e3abb45a4a12195b804",
+    "new_sha256": "a68dafa37d5eb8a2b4befb11abf00999b7cc4fc257cc1462411c2cb217cb78fd",
+    "old_bytes": 2157210,
+    "new_bytes": 2141188,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg-transform743.webp",
+    "old_sha256": "82830f543088372503aff2cde4214d9d80de68d5dfb2889f640e3697a54ac2be",
+    "new_sha256": "e09122ea7725bbcf9622da91f746ba83eb3740b7dca5cc0ed8bf9144334ae405",
+    "old_bytes": 2144580,
+    "new_bytes": 2129700,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg807-hug.webp",
+    "old_sha256": "a9f17f4bde1e3885f4c957aa493178038c19c53e2f2e708c016c46726f7e1f8c",
+    "new_sha256": "d1d05f7eff9fb0fcc4d9c5e40b2a6a2f5486b9ffff29275522d59c65d2f4e9cb",
+    "old_bytes": 2133076,
+    "new_bytes": 2117998,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg836-friendship.webp",
+    "old_sha256": "b8961c9b8bd7104bd4839596d5f803074d0a063e26f0d7ef762997dc636b0173",
+    "new_sha256": "7c7dbe5faec3dfdb3d555bbbe30a2ddd6bc0196bf8ef531cd6781e8403cd32db",
+    "old_bytes": 2122794,
+    "new_bytes": 2106192,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c2e1.webp",
+    "old_sha256": "fb7bbe8211cb4f01b87becd9f7c38f2ff864feea2f5a9aa74197415ec912926d",
+    "new_sha256": "24dffd001d9d73ebf6de77c2389f1c3b9e304dd9438d4698fcf3ac018359ff26",
+    "old_bytes": 2103060,
+    "new_bytes": 2085962,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg813-ice.webp",
+    "old_sha256": "01bd775a31e5c4cdf053dea09d75d401a12af28bfe64cad767251940c721c4e1",
+    "new_sha256": "674c38b19cb53f10835a24db95cff042b5fe4e7ff807bb17c8c412c952cb97e1",
+    "old_bytes": 2082306,
+    "new_bytes": 2066940,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg745-c2e3.webp",
+    "old_sha256": "be245653f51380bdf7662417107fd2d15580d433c4bef2fe40917a339f71a244",
+    "new_sha256": "1528a8f155766c39c9d35634e5a6c6ccd5ba2d1ee7cc7a32a07a70502e9af04d",
+    "old_bytes": 2068542,
+    "new_bytes": 2052094,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg803-lantern.webp",
+    "old_sha256": "56ef18d7744f2764e7ee3a7cc4d8597060c2af71d3cee8a8dd015431cbad4393",
+    "new_sha256": "810245f0825e0b1e86011d97a0ac0e98ade297544fdaa0c870deb1e6e5d68bb5",
+    "old_bytes": 2040556,
+    "new_bytes": 2023032,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg799-c7e4.webp",
+    "old_sha256": "ee5b7bbc0f05500f91bc24b55d016ef1055dd41a23864ddacb414d82847e6d46",
+    "new_sha256": "ed69f20dfa7514f9ca45cd593d742290766269e510b0703ddd8dfd9fecc68079",
+    "old_bytes": 2037706,
+    "new_bytes": 2021116,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg813-promise.webp",
+    "old_sha256": "618ea9194a0e4a42b76cc8ff574603ebf2fa4e3e0b0b646e0192a57c2d75fac7",
+    "new_sha256": "84dcf261d290f53a0be9690a4face45da8ec39889b823b7c18cce7109959ea65",
+    "old_bytes": 1984422,
+    "new_bytes": 1967802,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-luna-think.webp",
+    "old_sha256": "3be0d39c4fd327e18569551518a14b761de9db1ba6401719ad1c023fd296890a",
+    "new_sha256": "90d9d7aa3a3c77a6fe72a1bd5cd8c936b716cb2bb60db6115572e8344a70dea5",
+    "old_bytes": 1807752,
+    "new_bytes": 1781822,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/cg794-c6e5.webp",
+    "old_sha256": "cb6366991da6d5b00cdd14fbbea310938175e1b57d11976adeda7a98ccb14b85",
+    "new_sha256": "26b1affc6a346a167bb2c39fe36edc8f7191bd530b48129e2f36bd73af1f4ff7",
+    "old_bytes": 1799082,
+    "new_bytes": 1784242,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/sprite888/aqua-cast.webp",
+    "old_sha256": "9306ac23bdeec3393c8bae37174125689de6b68bb44c3dd341da7787408145e3",
+    "new_sha256": "85fc9cc84e7a31af043058e0643b8c22f79cb37bee4f0d42195626fe56120127",
+    "old_bytes": 1792004,
+    "new_bytes": 1773804,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-stella.webp",
+    "old_sha256": "2467894b935a379e4191dc1337151cbb8f33c76893c35b3ff056258c1653bcf8",
+    "new_sha256": "9a60769f1abaf4d0204b05a3798e2ca712c6a337e7eb4f6220fbf2a73ccbb90e",
+    "old_bytes": 1772494,
+    "new_bytes": 1749632,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/sprite890/stella-cast.webp",
+    "old_sha256": "1eebd67546e5f058f6e7ef463f5d30df3fe9196f5a11690101f6cf6f03a699d4",
+    "new_sha256": "a3213e2ab24523077d6dc01edc33e756cab07c7ab2e22e4d46b7ed4a49b0612d",
+    "old_bytes": 1744348,
+    "new_bytes": 1727046,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon818-moon.webp",
+    "old_sha256": "d2030605abd898e6a60a2fc197492365398b47563b8698c51750226cddd8f6ae",
+    "new_sha256": "9037ef55076b24554c0e59f16bf46c40a6211b355388d932e2f7f031b798c3b5",
+    "old_bytes": 1733980,
+    "new_bytes": 1732822,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-luna-joy.webp",
+    "old_sha256": "b766f60a3b8faa5aedd08f99a972c9d7997e76f6e861b85054fa08c4b3a79c32",
+    "new_sha256": "811b8b7a83bad2067f107d787bc5b2b5e574e5e82c5603a8d57f3ff4fa47e8c1",
+    "old_bytes": 1640268,
+    "new_bytes": 1615228,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-sleepy.webp",
+    "old_sha256": "9d894e81517e72350245af0f1707763125863b2d10f2ffb908165bd290ac58a8",
+    "new_sha256": "ea61f64895f9eb4966dbffdeaac9f0b1e0c1abe8c6c35ebc246e01c89ad80b32",
+    "old_bytes": 1637440,
+    "new_bytes": 1617558,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon828-ball-worried.webp",
+    "old_sha256": "5cdef2c93ece6fcef6336e6a8173e62df08c7da7611475a511e5a68e6b67d7b3",
+    "new_sha256": "b9c43e3f8af363b1f38579b2b4c148913dc4ce38f41f472077176b60ca9a176b",
+    "old_bytes": 1636098,
+    "new_bytes": 1625920,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon828-ball-think.webp",
+    "old_sha256": "0ef3dcaa3322958fd7f244ee490272da77504c44c7f00210b2949a4ad877c551",
+    "new_sha256": "635bb1095bafe7e50ed5a5a1121b383055d34d64a8a0105381061b2771063e4d",
+    "old_bytes": 1622808,
+    "new_bytes": 1604284,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/writing839-workshop.webp",
+    "old_sha256": "17ec7af7745cf263a993a83ca918e70aa75119ebc41788f9ddadb1dfbb402ebb",
+    "new_sha256": "2a3ba28f3f1b6947160b00ae283d2985c67ac2aaba15109d65f8f398f15e3166",
+    "old_bytes": 1617968,
+    "new_bytes": 1610154,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-luna-cheer.webp",
+    "old_sha256": "42cf5c04e90f3ca6301b631877a3a6db1560e806dafeae7fd850a931f7968489",
+    "new_sha256": "38216610effbd5d16ae58888ddbdb1385922aece4f52b160debc5b5eeb63b357",
+    "old_bytes": 1586346,
+    "new_bytes": 1561932,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/mity917qa2-feed.webp",
+    "old_sha256": "2ba0e8bcbdf3b2793d1ff861484a04cc211ee79f395b295acb40908e08e57d63",
+    "new_sha256": "de77726ebc0bd1f01db20e94a74e2b2fee6a935147cc8d8827bf8ae58e352c8a",
+    "old_bytes": 1582938,
+    "new_bytes": 1582860,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon818-ball.webp",
+    "old_sha256": "ba7a5b25bf984bf450fc1a1176204e38b9dd1399f5df29e1759688d1fb2801f1",
+    "new_sha256": "0bfaaf6c35c231d491930bea982cb96dca5da76164ff45d57ff266909c99b6c0",
+    "old_bytes": 1576200,
+    "new_bytes": 1574090,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon823-moon-worried.webp",
+    "old_sha256": "cf35d20574f73dd7b7806d41c647ea8675125fbaecec471d19eaee618812e7ca",
+    "new_sha256": "51a90ca606ddbac28c704dc4c0eb9ba910070b794a4275b61532b199ad1476b1",
+    "old_bytes": 1570666,
+    "new_bytes": 1559846,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-luna.webp",
+    "old_sha256": "1c4446b9fbe0075436258a5c0c67f7e7e78451bce58b88f30e3b9204ec579424",
+    "new_sha256": "c911c7cb67fe5c774fbb983967e0cbea0ec9f6f8fa6fc211e1d3748dd7c3940f",
+    "old_bytes": 1535392,
+    "new_bytes": 1513872,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-queen.webp",
+    "old_sha256": "c82eeb114a7fe6cf9cf06592be20fb2f78ae886ccd829575865086a7467e8706",
+    "new_sha256": "2df9dcde303666bf14b71a9eb57310dbc0fcc782e2e5fbbe85ab6a0eaf4c17ba",
+    "old_bytes": 1501506,
+    "new_bytes": 1500630,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon827-ball-joy.webp",
+    "old_sha256": "d1e788603db5c717463f299a3975fe69e186cf58699308b2172662b229b919ab",
+    "new_sha256": "e63a68151de485836428b98848ad5b9c7d8b4ab043f024f21ffff3d2546a2c93",
+    "old_bytes": 1493412,
+    "new_bytes": 1472232,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/mity917qa2-sleep.webp",
+    "old_sha256": "cc29fa90695153c5ecbce1d2dd03a09ca4b0b51d6823db8d7ffd7289e42a4308",
+    "new_sha256": "bddac752b9e8d6c31fe0408bfa3722b754bf5f285971387ab7042ef5a318c23f",
+    "old_bytes": 1467536,
+    "new_bytes": 1467060,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/mity917qa2-play.webp",
+    "old_sha256": "a06d5fabcd5ebbf94c33c073c93cdc4cf76599ea11a3043f7861096b789bab55",
+    "new_sha256": "fe921c3868bda6a858ade123789273deba30a277b64c85137c1610bcf9449c48",
+    "old_bytes": 1466570,
+    "new_bytes": 1464912,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/pizza848-fraction.webp",
+    "old_sha256": "ac31374a54d045826cade7b39e60957ffa56fb34194185b057254256a095e96a",
+    "new_sha256": "9a4b1417381ee976612fef8e9c3b20e9f6c377f3c7f2c5eb3f51e2ae45cc06f7",
+    "old_bytes": 1394902,
+    "new_bytes": 1377764,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-viola.webp",
+    "old_sha256": "1daf6e99933cc82a3b45e1810dcf6a450a83dc8d8e6742548633b3d89e1fb8ea",
+    "new_sha256": "810f7d549d0a858912954a3714403e93a2b36697eba2347335dac5e2d40f3658",
+    "old_bytes": 1389858,
+    "new_bytes": 1389422,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room819-heart-wall.webp",
+    "old_sha256": "bdb16c031b020c22f9b363736bd151e652b05c130eccc8d40021c4add1b6d755",
+    "new_sha256": "2c8d9faecf9014977e72753a1e2d67312eda9292c2c10179d4b015fb353d693c",
+    "old_bytes": 1370246,
+    "new_bytes": 1359772,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-resolve.webp",
+    "old_sha256": "3781c0e11d01497e37793a1c623ff951689edd3a038422e0e9ab5c6ffac7d51f",
+    "new_sha256": "67814333d11b1a4fa1b380a760e97120bb16d720322deefa45e9b62cf3aed231",
+    "old_bytes": 1368960,
+    "new_bytes": 1346838,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-joy.webp",
+    "old_sha256": "aa44875cd9c61631ae7eb09f17953610a38c6060b21782f24bac73cd6ccd70ab",
+    "new_sha256": "caffc9fe260b0ff44ddf5d81286231f070c8ba18bff0565904fa89c716b31206",
+    "old_bytes": 1312732,
+    "new_bytes": 1287056,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-selenite-mask.webp",
+    "old_sha256": "81befd97523950777bb0bd01435719ac4bfc2a58f4e6672de9eea78f2e1d5c64",
+    "new_sha256": "87566eac335ebe8a40f0b29abab856c46b2e56accbf1d1c73003b6cfc63670bd",
+    "old_bytes": 1309086,
+    "new_bytes": 1308822,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flora-casual-seat688.webp",
+    "old_sha256": "1216cf8f380a9cdb65c0b0218e3b12438e41141f56dca4ec7b4fcaab549ddb5a",
+    "new_sha256": "f7773596a65fbdb249bb1d5957f698e5d1db815f85389acd74b8b61ab49bd981",
+    "old_bytes": 1300904,
+    "new_bytes": 1296910,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-sad-strong.webp",
+    "old_sha256": "0e1192c9a04b7f7b1b7ed352a0e15ca60f42d2402bb0b0b8bba50bd7c761798c",
+    "new_sha256": "0d4058ccfe7d4667579c8efe12dd27ffbaa0f5efec1f268631d122d4597e3d65",
+    "old_bytes": 1299436,
+    "new_bytes": 1277868,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flora-casual-think684.webp",
+    "old_sha256": "d2c1ca5f0f33ed88699ed7e0f31bd5d61bc3efa5a44cdd6ed98a8c644a8509b0",
+    "new_sha256": "9d3b4590052981a6cec6f1a95e7de59a3b5a16d02d773d5d0e7b48dedb096703",
+    "old_bytes": 1256524,
+    "new_bytes": 1256232,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art729-flora-wave.webp",
+    "old_sha256": "5774ba3815bdb1a1b2f18d601dede57a9c0e5a801e92b8818e3be4460c201798",
+    "new_sha256": "4187390b350abcf9b8ab8392c10f968304b20a4ef7036a6ffd208c5e856ccf2f",
+    "old_bytes": 1218000,
+    "new_bytes": 1217266,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-ribbon-casual-seat688.webp",
+    "old_sha256": "12701da5afda28cfb615301053e5eb4b1cd3d9ecb2104b7399d06efa9b1789bb",
+    "new_sha256": "5222b0af037984a2b864ae3b2e4d0ddf2ab92a6ccda6d550558e28b983fb5f12",
+    "old_bytes": 1210872,
+    "new_bytes": 1210466,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-cheer.webp",
+    "old_sha256": "3e01fcba9f55294226bf7a72b040fd2458f8096ac3804b30e9f026bcc7034c5c",
+    "new_sha256": "703f715d47e51a3351f980bb26d086dacf3d9b4abcd1fec33955cfaa8e01df03",
+    "old_bytes": 1192742,
+    "new_bytes": 1177062,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon818-floral.webp",
+    "old_sha256": "9a1a1f78b02d62de4e05682b5459a943a60d1301b0c836e54616e49b9fa0498d",
+    "new_sha256": "9f3a1a4e0b94ff4421df13907ed6a3271163c9479d0f68eeee5d5628aebb91b0",
+    "old_bytes": 1185116,
+    "new_bytes": 1185082,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art730-flora-joy.webp",
+    "old_sha256": "36afa47e53e23cd98314013a4c48744f36aeee19584163a4d7246249c4d16b8a",
+    "new_sha256": "7228754a2b2ef47bf9da1dff5a2a2a9d5e5512d1a57c66c332ff5d32c9591022",
+    "old_bytes": 1177334,
+    "new_bytes": 1177256,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/sprite879/guard.webp",
+    "old_sha256": "6ccf417c4f07fc13b38e71cb774d6ff8b2c9c2ddab212683160abb60b155c87a",
+    "new_sha256": "ad1a5cba4925fcb888fb0c6cc8192cc2eefbb163761bbdd364664ddacd464e81",
+    "old_bytes": 1164236,
+    "new_bytes": 1162618,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-excited.webp",
+    "old_sha256": "d9d02dd5325f035039f717ce396acb4a9e3684c099b7518abf3fe72ca64c9022",
+    "new_sha256": "633ef9a73a90c54aa281d8c2f0c216a62a22026bdd628ed3b533f147cc6c1e2c",
+    "old_bytes": 1163936,
+    "new_bytes": 1140034,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-surprise-strong.webp",
+    "old_sha256": "bc588868a592490f60e8e861249770d856b3fa2e05d045a8e67cdc60fb6a61e6",
+    "new_sha256": "b696b94f550cf634555110fd2b201c5ea41712badfd7e1fc09b1baf39a69cc7a",
+    "old_bytes": 1156562,
+    "new_bytes": 1134796,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room819-pink-floor.webp",
+    "old_sha256": "5a3170c4e4deb1055512e0854d78336f6366a4a02349a71e50e58cd7b48b8dbb",
+    "new_sha256": "86c6e3526b31861cb360641e521dd97539d04c019a204ef085dfc10bd1b507de",
+    "old_bytes": 1155814,
+    "new_bytes": 1135154,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/en-water-shadow.webp",
+    "old_sha256": "c84162e409e13791bd84cd70d9919f6013caa78892717c17ec75c0acd84b6a06",
+    "new_sha256": "287700476ec03261a3611e0a99b3c1875a4f02d404fb10d29cf43b53697fa826",
+    "old_bytes": 1154852,
+    "new_bytes": 1138794,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art729-flare-joy.webp",
+    "old_sha256": "65b38b1632e3cd1edf020335739b9b6b811a52fcad008aab197ee8706440add0",
+    "new_sha256": "b8e7ce1cec7768efba60b5a6832aca662a44a07cabb9d3186c9fa927ea978507",
+    "old_bytes": 1151378,
+    "new_bytes": 1149080,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-llb.webp",
+    "old_sha256": "4eccc2fda75a3c04b30bdc81e43fad73ab0cfb97c2b73231e96575038f8f6694",
+    "new_sha256": "3328468b09bd934b31ac9c04f9ca27ce1b142eef63b0f12e6292ee9729a247d6",
+    "old_bytes": 1145568,
+    "new_bytes": 1142954,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-lbl.webp",
+    "old_sha256": "6644c6f83849f4a3fcb726052b3d4ba7f7b4dd456352735cd9e8f005d0432a9c",
+    "new_sha256": "60b6a2a5f0798949d5a5e8bdd2a510067cc5dccb36711c5074f7161369be2072",
+    "old_bytes": 1143496,
+    "new_bytes": 1143212,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-lpl.webp",
+    "old_sha256": "95b351460498f7fe2a12d0327fee30fe3ea29c6e3011862caf9b366104e799f9",
+    "new_sha256": "e2eb2394b1f4d3add2d2ba18ec353287aea447ff075f29d77b6471cbd397937d",
+    "old_bytes": 1142370,
+    "new_bytes": 1141846,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-bll.webp",
+    "old_sha256": "4d1574425fadb20c365a6791dcf789d4658c6eff72e2a49362660d028b96c281",
+    "new_sha256": "e79ee04a56093f4b1c2ac4c310a1efd55d7e5fc693437e7796c02c372539da75",
+    "old_bytes": 1141562,
+    "new_bytes": 1140786,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-pll.webp",
+    "old_sha256": "ff09bd6c49df836abe21b76f3753b27c1338ba44a6412ac03f8d240da9887c98",
+    "new_sha256": "0f42c8cfc90698919d410b2d8f4ba4360094a92589d0bedfced45936052f9c23",
+    "old_bytes": 1140674,
+    "new_bytes": 1139490,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-plead.webp",
+    "old_sha256": "6ed6a0d581d06832cac5760f5cd0c24f454e2bdd6388667d7eb49fb040fc848d",
+    "new_sha256": "163877d4f9519e23b37386f36f4f31934fc5f08230b5eadff3c2c064f5704b6a",
+    "old_bytes": 1137050,
+    "new_bytes": 1125980,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-blp.webp",
+    "old_sha256": "e0c62cb14284ce8847fe5cd43a707c7b539aa85019cba6c84a7e0fbd67a44bc9",
+    "new_sha256": "d14ddad6bfb0d2ac8aefea362f80405d9de123a7dabd6a54effafbacee1d9d8f",
+    "old_bytes": 1136854,
+    "new_bytes": 1135798,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-pbl.webp",
+    "old_sha256": "be66e4cc2cb454d00e753df5a96f9954446c8a55f474a33c7b6d0bf1b7602b03",
+    "new_sha256": "e8ae733f8abb7b9c45a6fc0b6af2a39887eec3788c0af511470df39455f3a7f8",
+    "old_bytes": 1136488,
+    "new_bytes": 1135354,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-bpl.webp",
+    "old_sha256": "baeffda8670dbeb0219dd426dd0d9c1ae1c0c66e584da8278f37136eddd8a323",
+    "new_sha256": "e62cb388f8a01b0caa46f2c3b03879da35cf35a7b8c934fa3ba6d6f725e5b5c2",
+    "old_bytes": 1135874,
+    "new_bytes": 1134560,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-plb.webp",
+    "old_sha256": "820e0db1a4fa9948468fcd84b94b444354b4e7f358c0adfef0ccb13a56af6a1d",
+    "new_sha256": "38f1c4c4511e5f52aaf5edcccddb6a45b7bae5d8647a81b655d9ac95c0505321",
+    "old_bytes": 1135478,
+    "new_bytes": 1135446,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord706-plp.webp",
+    "old_sha256": "d167814632d402b6ff6d3a23fa2c3998c209850d4ab4ab98b19a455f437e78c7",
+    "new_sha256": "d8e040a7f8eb3ec12628b40c0a7c3d537fe9161280e4451095de9ee813b9fcc3",
+    "old_bytes": 1134766,
+    "new_bytes": 1134202,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art733-flare-shy.webp",
+    "old_sha256": "eacead6952fe85a46dd9aab78d9d96f1bc717b19c023df8622beb2ef69b689de",
+    "new_sha256": "9024ec2cb4b9f8164d932a44fcf67d9dd1dd0478f580d3c2307a14b4b0647007",
+    "old_bytes": 1120842,
+    "new_bytes": 1107990,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord638-bbp.webp",
+    "old_sha256": "c49a09f0a166696ae75f65f843b6f0734c26924ec2c48cf9b6426f7027cec491",
+    "new_sha256": "c6675dac5cb65841b69b3f062ca9f1ec14c17174aeb7327389121f0619b9e1cb",
+    "old_bytes": 1105134,
+    "new_bytes": 1104526,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-coord638-bpb.webp",
+    "old_sha256": "46a3115ba45401bfd9617245a4aa0208c1026d6f6d2bddacf547357824723e2a",
+    "new_sha256": "d11a962b929691b542680740ef227e41e0feb9b0acaa3c10a9361d77d558751b",
+    "old_bytes": 1104994,
+    "new_bytes": 1104972,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/sprite879/gem.webp",
+    "old_sha256": "38798145974fd9986b74eec3a327f9658b9fc2917a1388e21539072b4eaaf44d",
+    "new_sha256": "7052b7a535d909bdbe289e8eb4c1a46a7c0c555ee818a9503ebeaea5b719ae20",
+    "old_bytes": 1078294,
+    "new_bytes": 1078248,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-wink.webp",
+    "old_sha256": "7eb1b6bb7af7dd965852230570547f1bf86c91436fb067e720b84c404713accc",
+    "new_sha256": "4a8389998b476efb96f76d06f08847c221e1a2b1a43a16c1f4085ff22f1b39fe",
+    "old_bytes": 1077410,
+    "new_bytes": 1061370,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/reward818-d9.webp",
+    "old_sha256": "f527feb5cae1346cddd66fa71ecebf992ec389cde8cac537f8b2ef5838cfce3d",
+    "new_sha256": "0d09168e13af8765421cbdd5e50c1d8c1653aaf52cf21554b2d141aba5b341f1",
+    "old_bytes": 1069646,
+    "new_bytes": 1065920,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-worried.webp",
+    "old_sha256": "7eb9a5099f92f99657446b8d815472b4c0e6f931bf1a8d0fe59bbf0b00728339",
+    "new_sha256": "78db074fe0d650f0da786107ffc40c0b9c893104a17540baac35c532af30fb97",
+    "old_bytes": 1057700,
+    "new_bytes": 1042842,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-sad.webp",
+    "old_sha256": "70a4bcccb247328da69ae70d2b574fb2f71dedd21cc7f7fbc3d0e9c5f0ad5e34",
+    "new_sha256": "b693cb5610cd6b50bf79a5ee57eee89fcb111f80a6c6c1a0d533624d4a0463ab",
+    "old_bytes": 1055958,
+    "new_bytes": 1040818,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/reward817-d15.webp",
+    "old_sha256": "82e2e9f1029093825cf40b4d1aa36bc15f972d178d4d226dad89f173d94f7bd8",
+    "new_sha256": "27c1281968ffcfbe525546effe1b9922aae335189baecdd963d6a089e9d65566",
+    "old_bytes": 1051360,
+    "new_bytes": 1032190,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-stella-casual-cheer685.webp",
+    "old_sha256": "80940f97230eeee33ecf4945e83019dc065a2e477b58189f9e871829621b93f6",
+    "new_sha256": "ddc071990a6b0062cec21f471284c175443cc544dfff1c4ae7ff645d9b5d0913",
+    "old_bytes": 1048942,
+    "new_bytes": 1042324,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-shy.webp",
+    "old_sha256": "8f916c18d55fec0f6b10cc37e24bbe23764d2d638683b2d3d4286732bd2ad8f8",
+    "new_sha256": "4a90200b30a0f94c619686c86fcac73c47360473608606e4fcfeedd11e1af679",
+    "old_bytes": 1033942,
+    "new_bytes": 1016886,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-smile.webp",
+    "old_sha256": "7ee5960aa3b8f8c8d8b54532ef563a94cb855c3ad01137040c55e7e12f1cbc7e",
+    "new_sha256": "874c11db69c0a506a480297a1a7b7721b37c9ddd473bbd1e29b0b09250154591",
+    "old_bytes": 1032096,
+    "new_bytes": 1014982,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-luna-casual-cast684.webp",
+    "old_sha256": "6a0cd7c8cd4cd6efea98c4a6ab7bacff3fc0ac456eafce1804b78e6585d5f46a",
+    "new_sha256": "498793a2dd72c83735455927869b27182266caddbf8272e61be3a1096b49a499",
+    "old_bytes": 1020006,
+    "new_bytes": 1016400,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/bus853-princess.webp",
+    "old_sha256": "9761b48a363f638b7b5d512ebcfffe79620fdd595180f6ec6a1c0ea390d437a8",
+    "new_sha256": "e9450d1e933684a758c0325e486cdbe7dc9d8ff03074ef2c2dee29febc0e5649",
+    "old_bytes": 1017380,
+    "new_bytes": 1007086,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/accessory-dream.webp",
+    "old_sha256": "6d6acf450bd170328fb24da7cff1c4efd4c343f7b25638eacd55072548c13cb7",
+    "new_sha256": "7d0d54920b7464551eb7e5d1f3bc292e2108cc3a00613e1cfe12d4948e5cc71e",
+    "old_bytes": 169560,
+    "new_bytes": 169512,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/accessory-pond.webp",
+    "old_sha256": "12e8736e6a0dd632b22eaee52a61b08d2c2dec62ed15921069d1293cdf2d08cb",
+    "new_sha256": "7046c165ceb49c56eeb0047c55fea3b726559e86b550e0a72f2e41d6668a5fe4",
+    "old_bytes": 130548,
+    "new_bytes": 130514,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art703-3099-03.webp",
+    "old_sha256": "80c170617e43eac2e88edb19f4206510b6fcab409906a5da5550078b35ccc9ef",
+    "new_sha256": "f28ccbbd1315565cbc92e0b3d868cfe7cb870c674f6efeef297fad9e1a8175b5",
+    "old_bytes": 247072,
+    "new_bytes": 246884,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art703-3100-03.webp",
+    "old_sha256": "776acb5c7852223c852f5d48c83791c3663decc287ff8625ad8d4073a2242312",
+    "new_sha256": "cfe9f1abb02d47597ef2d32d484dc57eb4693d03200246a41d34e4da8f609b12",
+    "old_bytes": 295608,
+    "new_bytes": 295012,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art703-3100-05.webp",
+    "old_sha256": "742ad4b58535fcf95eed87831a69db57f51697dee9932655e185d04b7f6c1b8d",
+    "new_sha256": "13c1296a35858c2ca73412e96d4522b6c41678e8e8fa5690a1982425c0a0875b",
+    "old_bytes": 201934,
+    "new_bytes": 201820,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art703-3101-04.webp",
+    "old_sha256": "d90188cc7452dba756c7d7834d1995d561b59225a3d0481ca60d9af4e993604a",
+    "new_sha256": "8f6eb4dc34d290f62004740fe543532863257f9e2af3b656a39ecef55b95b651",
+    "old_bytes": 185658,
+    "new_bytes": 185522,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art703-3102-03.webp",
+    "old_sha256": "c8a5f20c7b7689c2b97889d3a3d6e02ea7c86cf6b37ada6ed0efa4d559601aad",
+    "new_sha256": "507f05674ae30df9deb803138a8d337506198414cb69f0bcfcd53ee958efb9a7",
+    "old_bytes": 282454,
+    "new_bytes": 282450,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art729-aqua-cheer.webp",
+    "old_sha256": "d80d81fb18a6adc720b1b7c521458adcfeb75daa1655255d7c958bd7fc93c35f",
+    "new_sha256": "8d5c9fbb11777476b0b4c50ddc1cca5437f94e89b4782aa26c57609f0d10977b",
+    "old_bytes": 916200,
+    "new_bytes": 916024,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art729-aqua-shy.webp",
+    "old_sha256": "e192cfeb53181dd6bf8a82994fe1526114a23826b310aa46160a26c7abfa7b06",
+    "new_sha256": "8d981d9fd3851a273acffc3d3d13d913e4c420ebff1329fcf529a461c8899b08",
+    "old_bytes": 932550,
+    "new_bytes": 932528,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/art741-stella-shy.webp",
+    "old_sha256": "9fdbc9af189abb238b73c633af55aa233d007d9110b83719822ee079f094c950",
+    "new_sha256": "f64d10efd9f1c4615fe1cd116396c4c83dd008c1dfef42c89cc69465d5f53faf",
+    "old_bytes": 580922,
+    "new_bytes": 580196,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/care696-feed.webp",
+    "old_sha256": "e9d652b554abbfa6e0108523f3faf7f5d0e169d3705e6849a9d00c73fd06cb24",
+    "new_sha256": "12d7033821bd63890853528b4406a2c0d77df523be0484396bb87129b6d2c9a3",
+    "old_bytes": 180738,
+    "new_bytes": 180730,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/care696-wash.webp",
+    "old_sha256": "b8fa37c67a4e77565e9f854469e7dd528ae0b02c190b8e5d3853eb74eeaec744",
+    "new_sha256": "e7036f3a0b2a88ede9cf6f0f13d27545d23b1aa91723cc49e88c63d3a822846e",
+    "old_bytes": 160484,
+    "new_bytes": 160480,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-aqua-casual-surprise683.webp",
+    "old_sha256": "bb6bc25888ea024808e8371b36333813d6f4a37a4e62fa0bae8d269511896510",
+    "new_sha256": "e756b6b388bb95d2ad3324d11d46c4c3aa288f3c37a4b2727c673ae6cd625d09",
+    "old_bytes": 941414,
+    "new_bytes": 940222,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-aqua-casual-worried.webp",
+    "old_sha256": "8d4ec6d1b3db598796b94718aa4e9c1604109c907a820d61c80c9091b61229ac",
+    "new_sha256": "81b50a60fd1e62b918312f7b32c1a4f8e03eb11f1888dc7e455512d67c516a18",
+    "old_bytes": 450122,
+    "new_bytes": 449808,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-aqua-joy.webp",
+    "old_sha256": "788eaf03196bb58247ada9057cca3107092264fe2ff35c9ff578685d5046baa4",
+    "new_sha256": "d85d6ab61dc4948b29ed0045aa1ead2c977002f71f695e5024c0a61189d25c5d",
+    "old_bytes": 481528,
+    "new_bytes": 481288,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flare-casual-joy.webp",
+    "old_sha256": "221e5e452a9e179b57c3c2b16a0090fb6a104ae5daadec35308364235b2a743b",
+    "new_sha256": "cf31a240ec373963444e8ce3f8e3e7845b7a1a94b79f88804aacca9dd53a5875",
+    "old_bytes": 754154,
+    "new_bytes": 754086,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flare-casual-worried.webp",
+    "old_sha256": "4edda5cb91e24e39148c9f082cf8a955bd795569466efba892ff1a2fd6f33340",
+    "new_sha256": "fcf9cc79aad8d37d3f28e9ffb3450c656c3c9f6b48925b409340e1711a0c2131",
+    "old_bytes": 554608,
+    "new_bytes": 554032,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flare-determined.webp",
+    "old_sha256": "e7a6b10d41f4166a09d322bbea03e45c1e6aeba41ce1a5b6db98fdc4c64c7c51",
+    "new_sha256": "8030097857bfd924029f4e9cfbfb11f440a95c12379cb20b85ca68b245981ef8",
+    "old_bytes": 458156,
+    "new_bytes": 457864,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flora-joy.webp",
+    "old_sha256": "a0510d4995f0597d0e96c2219348ebb4989d83d795fd0f18264918a3c9560fd7",
+    "new_sha256": "02b5d93125b9c5248448db2f8d1442c4e25e808a93ddd04be094917e42fc44e3",
+    "old_bytes": 449340,
+    "new_bytes": 449276,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flora-surprised.webp",
+    "old_sha256": "5f142678eebb80be74b6006c983bf53b5bb214c18268b0a2d8382e455ad9b00d",
+    "new_sha256": "9c53104b47f0fed2723cd2c63adc018b3ee9c892c7040ffa0de2e2c2c43e12bd",
+    "old_bytes": 509070,
+    "new_bytes": 508852,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-flora-worried.webp",
+    "old_sha256": "8558ff74841d36537dbfecd6055a32390f3d8538189ddeacfdddde291eb7a5e4",
+    "new_sha256": "d447dcdedf583b85b939e3068575a07c797246e9e9a757cdde9881b5a100ad8b",
+    "old_bytes": 510410,
+    "new_bytes": 509912,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-noah.webp",
+    "old_sha256": "b13c6522d5f5b74f13dba66085739480655a9ab45e63714c9a4c1add76a34236",
+    "new_sha256": "03c3234b99ea53cf1d6c7058986d004d8582e25e2170dca0c00d4ed590301be2",
+    "old_bytes": 996870,
+    "new_bytes": 995756,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-ribbon-moon-joy.webp",
+    "old_sha256": "e40457b4a1986d70d322714a6e18b7abeeef798fbe7e61f2e97d2171e421bea9",
+    "new_sha256": "0038abec0b2795d96350f68a1a28a38927e476b34bb53fb33e0f2dfec5044dc3",
+    "old_bytes": 570240,
+    "new_bytes": 570090,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-ribbon-moon-think.webp",
+    "old_sha256": "0ac076ee52bd2f21d804dff155517897b1e5d42451ae514aa98912c4ebbbb390",
+    "new_sha256": "48a60f0527a134ea0f15f454b8831570cfaf27dcdf393cd8213e37be2640b2c8",
+    "old_bytes": 554260,
+    "new_bytes": 554030,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-ribbon-star-joy.webp",
+    "old_sha256": "6eb87a0535cb67ba32eda5ca03eca6aa4a34f7c882f697793c7c715173734c57",
+    "new_sha256": "35caca903298f3e1237047034344e83527152215a1b3921c51b211fa9c8b7a95",
+    "old_bytes": 509022,
+    "new_bytes": 507908,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-ribbon-star-think.webp",
+    "old_sha256": "c9e71fac21515ce42e1c463a04fb9cf2352c0770644c050bd2deac556e1c8042",
+    "new_sha256": "15258503627f8b7f2d8b5bfae2ad909c3c5e60cab264fd13784c5d9ffe45fd8a",
+    "old_bytes": 482870,
+    "new_bytes": 482806,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ch-stella-surprised.webp",
+    "old_sha256": "1a7891494991958cd8db61ec886796361e788b9992e91c02554647aaa27e39e6",
+    "new_sha256": "36fa0755df0f55ec0c8f481be2cbe0035d21fc4237301cada97e15d201e86d76",
+    "old_bytes": 519626,
+    "new_bytes": 519262,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/dialog-frame775.webp",
+    "old_sha256": "32793c5ba3cb1da85f3a54dad6472d3b8ca9a06fa8459c4d760b00bb47e96c82",
+    "new_sha256": "83ff73abaf8ce07a47cf15bc39c3db4ebbb5c39252255a9b4d6c279cf602ed28",
+    "old_bytes": 185494,
+    "new_bytes": 185456,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/dress644-6.webp",
+    "old_sha256": "bd14019cb1598c4cb67137bc4ad852bf09afc25e0b9a6a43c70238ce477e19b8",
+    "new_sha256": "d3e848512beb2fb7f70b4f2a703cc5b499954445af7410d081dd6f085ea93c67",
+    "old_bytes": 202410,
+    "new_bytes": 200216,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/en-lantern-shadow678.webp",
+    "old_sha256": "af7fe238fd2c764b6a35df12bc8cbe49df240bfcf12bcbd8b5196fbb19cd3eaf",
+    "new_sha256": "6891590a0e737532216f5ab7d261bebea7216d041b8d4134ce5461575814f9cf",
+    "old_bytes": 748524,
+    "new_bytes": 747276,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/en-tree-shadow679.webp",
+    "old_sha256": "56cc42c6f883d87316766027b2fd9a97bce9e735428f9d0ffe9b5da79b25ba0e",
+    "new_sha256": "27c7cf30548956d4e8bf35333bd83fadc06eab51889c383b0607937b1e1f0a67",
+    "old_bytes": 682928,
+    "new_bytes": 682662,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/flora663-1.webp",
+    "old_sha256": "10f04f446deedd229c09fd2f4c1225f76dd850589c16b03650815e10ab296007",
+    "new_sha256": "1feece466032b6166e04f3a4656fe43d96b5e1b193b04b5655915dc61cadf1f1",
+    "old_bytes": 171418,
+    "new_bytes": 171384,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/flora663-2.webp",
+    "old_sha256": "8a753fd139b123d054ea4b7d6f2c71881252c7fe8d13904dd0c985ece2159aec",
+    "new_sha256": "14702817c0592860548794bd4dfca798298ec2cf7b746885ea1e5e8a208ca7fa",
+    "old_bytes": 177880,
+    "new_bytes": 177416,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/flora663-4.webp",
+    "old_sha256": "0cb93ec60c31d10b553e7f7513563cae4d90403d3ceb9e64f43559c3ece5d716",
+    "new_sha256": "4583574ef4ebcdc958a2705df29106f1952a54dea6c7fa3c968da4e8ad0141a0",
+    "old_bytes": 192038,
+    "new_bytes": 192020,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/flora663-6.webp",
+    "old_sha256": "ecb8b9ad5a1b70e2cec1cda2042d86f1e149df9c72a643e6c77ec3b7ab9f5daf",
+    "new_sha256": "fadbf2b654586bca2e235edb0a992cfe635b994a6c3f6e703d2dfb694688d924",
+    "old_bytes": 232112,
+    "new_bytes": 232108,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn644-3.webp",
+    "old_sha256": "bbab7098a075359a4446ee1aecb4804d1b702e0c22c7a256a63da932dc9daa30",
+    "new_sha256": "c90b91b5d6366ee4440ea35b9465bb7914e05ba985d21fc44279810c7107755b",
+    "old_bytes": 267818,
+    "new_bytes": 267374,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn644-4.webp",
+    "old_sha256": "ce76f3023372edea1390f1d3a59cfa627a003b67c00a65e1e37e4e0675e5bdb2",
+    "new_sha256": "b041c3adf61874d69366b693c05037fd3cbedf2f2fcb897f202eefcb583c293e",
+    "old_bytes": 194950,
+    "new_bytes": 194784,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn662-2.webp",
+    "old_sha256": "eaf24a3d95f3d251962b0b1f2bcfcfa49bff8981c26a9e2e82c42c10c7ba3a92",
+    "new_sha256": "48059f18a67c5df1eca8d7c39afa78b4fae613a35de78940296794e9204ace24",
+    "old_bytes": 278500,
+    "new_bytes": 277710,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn662-3.webp",
+    "old_sha256": "e6d0b251122fca032a54e8e7f8b8949968b1f78f7766a5ca9f3470add360c19b",
+    "new_sha256": "08dd6d5dedde25c16b007b3d142688e88058912a71a4c54152a426c1d2e1eba8",
+    "old_bytes": 226770,
+    "new_bytes": 226592,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn662-4.webp",
+    "old_sha256": "1cd628576de755bd8d6bd7071c45d8a4681a08b45096aa33d28dd41e427f4d9b",
+    "new_sha256": "bce7744844a7eefe70065b28042cc450a338eec41fed3e22f1f5703a1909d2c5",
+    "old_bytes": 221660,
+    "new_bytes": 220944,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furn662-7.webp",
+    "old_sha256": "3eb06c072bdf9dfc8ad8e1db4ebacfb1a8fd1a53a1ac47cf2d62638499337591",
+    "new_sha256": "24f4f4d70f73d6decaf1940cb3af3789ba264da38157440ff124a90a5b255355",
+    "old_bytes": 235130,
+    "new_bytes": 235062,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-bedmoon.webp",
+    "old_sha256": "556b0a141b792de9819eb16590fecd71de7a351c18e2f791aec4f72d321fd374",
+    "new_sha256": "3c9d366968cf898368da77bdf2400efea68af8edae67d1f12aca8bce9763d65f",
+    "old_bytes": 199246,
+    "new_bytes": 198690,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-bedrose.webp",
+    "old_sha256": "c2045b0bb1b5a2d465bd98a5284770dbc26da942286ad756d1b7c830b140cb3c",
+    "new_sha256": "c6b4bc70cc56b8a100797469f5bc46d575b4ed62a81e92a1c0e2d20c3b5c75ae",
+    "old_bytes": 191414,
+    "new_bytes": 191256,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-curtainstar.webp",
+    "old_sha256": "37c62e8f8201b8b5636dd7f94d5d41fb84d40207ae0aaacb0eb4d3abfc59eb4b",
+    "new_sha256": "5519f1c614a662c1763e8f13e7fdec7edd725c84ce97e4f1f194d4552ef2de5f",
+    "old_bytes": 180774,
+    "new_bytes": 180764,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-d0.webp",
+    "old_sha256": "0a6d1be3562c0f571ef68e5b59c0a3ba687e881b9a34a47f2d9f26cba83b4292",
+    "new_sha256": "2a834560f11248b50de851e6228fbf0b92d18b65f53e0aeb12b56f76d849e02e",
+    "old_bytes": 182614,
+    "new_bytes": 182592,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-d1.webp",
+    "old_sha256": "dfb81f55ba43a40e1beff9dd036cfa121933ae3e29e17f61abdf923c16dce3ae",
+    "new_sha256": "63c1ec146ebed06033a5f2d4f700e65053b7407dc744756b35c40d71e5536556",
+    "old_bytes": 162536,
+    "new_bytes": 162384,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-d3.webp",
+    "old_sha256": "9fb39ed25ef456f2fa46937e6f8c28ab5c7b5a49b236ec62bef73cc98dba7a3e",
+    "new_sha256": "2015ac49484f282212b4bda5a01db2edf339546d9297ecbc1b185cdfb5c32da9",
+    "old_bytes": 209252,
+    "new_bytes": 209228,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-d4.webp",
+    "old_sha256": "c18943ca95f3375b09640425b179f41a9bad15afaca5c169269665cb9b74879a",
+    "new_sha256": "3958f51782f8d9e383921421268d47dd39cfaf640699aa3bec46c91fe6455de5",
+    "old_bytes": 204720,
+    "new_bytes": 204710,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-d5.webp",
+    "old_sha256": "ba9957ce955f00e766a21d5899870b7fc202556253f7d85e8d09b6da993c01d2",
+    "new_sha256": "7c66e32aa2a9abbf6117ec4c88ba80b7258d03d31d364f50a6c30384c9c42dc4",
+    "old_bytes": 202604,
+    "new_bytes": 202534,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-lightheart.webp",
+    "old_sha256": "9218a4cfd6c002bb94ebfa31cb65deb498b5019dae456ddf061e07e27600a74c",
+    "new_sha256": "e39d4383894da52c1f27a8f4965e3efea4ca207fe1a2955cfbd6ae15b3a7b66a",
+    "old_bytes": 189166,
+    "new_bytes": 188482,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-lightmoon.webp",
+    "old_sha256": "c186def3566cce6e7ff79ffaf97e02b7971eb0e0f23dae839ced238059c7cff1",
+    "new_sha256": "0acbe28fc80acdf79bbb516b2e3b4dc7b74220c3fa65a1531e9145ef8deb30d7",
+    "old_bytes": 176948,
+    "new_bytes": 176580,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/furniture-pettoy.webp",
+    "old_sha256": "7af13df23457bddb8ce31ba4a20bc93ddcd1fcc8268789f2fdc70df82a39377f",
+    "new_sha256": "f282010dcd148261d9f7b424703db71f54cf3858daf9543f343b5b46d23443e0",
+    "old_bytes": 200334,
+    "new_bytes": 200308,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/fx-heart.webp",
+    "old_sha256": "f274df50fd71c128c7c7489ef6695ebf002370d35898fafae09f074db55bdd6d",
+    "new_sha256": "ebffa436463f46492e730276766ddaf6c5d799fad522d860f6033def3531ca3a",
+    "old_bytes": 792702,
+    "new_bytes": 792530,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/fx-team.webp",
+    "old_sha256": "b14e7da2bd3ef4e3d5befc69a3fb11f6a8f164418d7168c362040737f4e3c680",
+    "new_sha256": "ffd6b2d297f748c7d57fb08cdb11346d40ee137918131f38bfc598fcd0ae1e8a",
+    "old_bytes": 818852,
+    "new_bytes": 818486,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/npc737-clerk-guide.webp",
+    "old_sha256": "0bcd042110d6981bfde21fc92b5f2c1114bd5e1425418cef2a2f3047e3833a40",
+    "new_sha256": "f4781e163d160ad6645a914b63284c96886ee750b9b59c59c45331e819b96591",
+    "old_bytes": 503156,
+    "new_bytes": 502708,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/npc737-clerk.webp",
+    "old_sha256": "dd79ce10a8b7a3a419830b0f4e8b9e7c71ae8787d48330ffc8e8423472a54b87",
+    "new_sha256": "91da40f9127a3d0cdb31b3a2c4e01c7e75d97cd8e0acf23fb7fe3a873d04e1aa",
+    "old_bytes": 476728,
+    "new_bytes": 476544,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/npc737-teacher-guide.webp",
+    "old_sha256": "42fddb4a6e7ff07aef4148aacf7c3d769d28c91aea4b6aec4af9194e512789f9",
+    "new_sha256": "94936115e80a326eeeb0497f27cb1c7955c91ea0349f12394e2182510c59c6f3",
+    "old_bytes": 579342,
+    "new_bytes": 578338,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/reward817-d11.webp",
+    "old_sha256": "db107594d839e3cbd24f8d9a1982596b1345eee60a8a6734d5b9047a900c447c",
+    "new_sha256": "b11389966251da06327c2fea8921f30185fdfa52969c563bd1fae831c14b85a4",
+    "old_bytes": 938726,
+    "new_bytes": 917456,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/reward817-d12.webp",
+    "old_sha256": "a9eb595047f683fb9831aaab69a6b6cef1b439a4d783ea675196260e858c71cf",
+    "new_sha256": "b72094e4e3f22f9ad7dcbab4a0331e826db9efb94192756feca1f37f8df44dda",
+    "old_bytes": 987582,
+    "new_bytes": 966084,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-hug.webp",
+    "old_sha256": "3ab7a77bd68f0a93963f32d9c2c0243ee43a74a9c10f5f741bf4d1254c015082",
+    "new_sha256": "b96abeedb6a714eae5afe93d6e1dcc2d8459cdcdde15b081edb36c6bee94c0e1",
+    "old_bytes": 1017050,
+    "new_bytes": 1002990,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/ribbon-casual-think.webp",
+    "old_sha256": "e8d96a6efe5a7c07093b7527c8e368aeb4048bcdd04db338720f7e225c302def",
+    "new_sha256": "455ffa02cfa070a36418ed0c95b61af2089de390c8cfc3ac7d896a93b06af901",
+    "old_bytes": 1001338,
+    "new_bytes": 983196,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-chandelier565.webp",
+    "old_sha256": "ad93edbd595362f4d6b47e01a00c66dd3c9c03f66c32b054a621202567059418",
+    "new_sha256": "c7e4709c08e1817e4e40558eb849fb4c705c38591ac8c596f960529bb6ce15b1",
+    "old_bytes": 350326,
+    "new_bytes": 350188,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-free.webp",
+    "old_sha256": "5b355db99e37cf72720943b9ad266b9c2dc59f20ab9b57ebc3e54bb17f82d521",
+    "new_sha256": "fe18ed01688bd4f1719e7dc1f29b293c5c5bea7ef8255ebf422c114d7afeeee8",
+    "old_bytes": 1015408,
+    "new_bytes": 1005538,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape703-p.webp",
+    "old_sha256": "01fdf598fea944691efc86f6ac85d3081bd3a465689c0bb04e640c720e73f69c",
+    "new_sha256": "9c3e291546e81eb23278375f362ccc4e07f868a720d64e5c434fc82cd353167e",
+    "old_bytes": 908534,
+    "new_bytes": 908464,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-bbp.webp",
+    "old_sha256": "6e60b1c73ba048d0cb7cf1bc5fdf81bf148418742728c0d36960c583a941d8bf",
+    "new_sha256": "6876db89101e7250c827b1549924bf9be231f61696074311fbafb9ad1e867c37",
+    "old_bytes": 912290,
+    "new_bytes": 912114,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-bll.webp",
+    "old_sha256": "242762bb602142561c45d9a94c96aa93545898af3d3e7cf32f2a96048f3e004f",
+    "new_sha256": "c027f6d211708df73417da814b7380f6826d6320cb2797bcfa94aeefa3085c15",
+    "old_bytes": 908162,
+    "new_bytes": 907444,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-bpp.webp",
+    "old_sha256": "1eb6e6e69efecc09c1b6885f356f2fb34c4434ebc8416708b412769f2ea72975",
+    "new_sha256": "7c9cbbff23244d689b4850be6beccb36dfd3b3cb24bdfcee1405f74ad0d80602",
+    "old_bytes": 915720,
+    "new_bytes": 915706,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-lbb.webp",
+    "old_sha256": "c57b3d1ac39cdcd83f17bd402f04804e2b1007a3780d18ccd8079cfbacc15223",
+    "new_sha256": "84eb85a25ca634f20b450b7cd582253ebcac131d78f2fb6e7b3c42931046ff66",
+    "old_bytes": 911524,
+    "new_bytes": 911278,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-lbl.webp",
+    "old_sha256": "8f297bdbd6302bd9a37725eedb3267cd42b1932fc5619b83cb7431021317d6ac",
+    "new_sha256": "9c842579ea63e1f5bf2c2dcc723d7dc8f4c847bb07a202b8f6c4d3fc46acbab0",
+    "old_bytes": 911130,
+    "new_bytes": 908050,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-llb.webp",
+    "old_sha256": "1a8793a01f1e95fb320112b4dfecb639947169c6cd971278337fba3f349e57e3",
+    "new_sha256": "b2d6ea3db1d2e66876f7adc04c47dec975b64d9ea4b8908128612117bba2c58f",
+    "old_bytes": 907940,
+    "new_bytes": 907632,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-lll.webp",
+    "old_sha256": "8c9186ae09b3638ca00e2212767818870a066ecf5b7fc4a4672a939e15ec679e",
+    "new_sha256": "45d6f34867b84ecb76a36501bc1489bad8d9cc519d8df7d18cdfd2702e586578",
+    "old_bytes": 910674,
+    "new_bytes": 910426,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-llp.webp",
+    "old_sha256": "c44764f15214678b3bccc3215a4256719894ca196d9c0186ef107f04bbf215ea",
+    "new_sha256": "03a048211769dff528e7b715844b6f5e2b1adc0336f67f4b839627c8a6fdd01c",
+    "old_bytes": 913326,
+    "new_bytes": 913240,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-pbl.webp",
+    "old_sha256": "554ae29efc13583c983e70b061aa0275409e9f2a0d320ae0a44a2f180308b8b0",
+    "new_sha256": "acbf7d30db464b4b24bbfe864b3aa101942c239d47277301115e373ba7ab4a9e",
+    "old_bytes": 908476,
+    "new_bytes": 908246,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-plb.webp",
+    "old_sha256": "2ca08e6b9519bad870473a054a06110e4b315405ee0c16f16522dd5394466c15",
+    "new_sha256": "256f8779d4d0b081792b8aea941b4e03e3d56ffa4a585caa0b3f646056c1b0db",
+    "old_bytes": 906916,
+    "new_bytes": 906802,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-ppb.webp",
+    "old_sha256": "25da2bc73763820d87c31ba2e6624001dd4520247db68516b2497f4f951da67c",
+    "new_sha256": "c47a6acdbcfcda5188aea0b0436a2e2ec57fd919264e0f377c8d8c08aa557a35",
+    "old_bytes": 913836,
+    "new_bytes": 913812,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/room-shape704-ppp.webp",
+    "old_sha256": "d5cd27afe3f35ca8059e34d0cdb028a5c376a2db62c472498c636d848e0647dd",
+    "new_sha256": "8fa4a8e0235e58e94f0c01800a0abee7888939783be27de9e38a1dc5e8a657a0",
+    "old_bytes": 914430,
+    "new_bytes": 914182,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/scale840-heart-balance.webp",
+    "old_sha256": "3f4676d4db7fcc7eb8920828f63060a751b12c19661be57818417685823984ca",
+    "new_sha256": "074b67f85ec634a828a2085bfd5611fc455c215f8f47e39985a6e5878e1676e6",
+    "old_bytes": 860686,
+    "new_bytes": 841658,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/study694-bear.webp",
+    "old_sha256": "7abfc41975487227f56c3b3583ea2c0d417222d7e6b29415df82e17109c33472",
+    "new_sha256": "77f6c898ec87757dbcfa08bf274ab8c9d1ea39f562c35441985d2d77268ef8bd",
+    "old_bytes": 135856,
+    "new_bytes": 135804,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/study694-dog.webp",
+    "old_sha256": "e7f29150f20d4131f6a1504bae126df6e92c464be4a2a9b5d35ca7e64f43003f",
+    "new_sha256": "cb37652becb6ac798d56a0c7377f836ea1826c39475422344e744e7cce91d45d",
+    "old_bytes": 134634,
+    "new_bytes": 134630,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/study723-bird.webp",
+    "old_sha256": "007a106165434b986604717292468d07a90bc7a4c5e9034d97b29792a06fdb71",
+    "new_sha256": "f651221e661154ea4c30cca517512e643b9a9049961983b33c83bc38ee8df4c7",
+    "old_bytes": 135066,
+    "new_bytes": 135002,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/study723-bread.webp",
+    "old_sha256": "0cb8062b16aa6615ef0c655c517cc87bf6193e06b63d429295e1a09a608bc30d",
+    "new_sha256": "748802ce92401356507f78c355823e6cccc0eb4c6456c312a4fe04dcaffc4451",
+    "old_bytes": 120290,
+    "new_bytes": 120050,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/study723-elephant.webp",
+    "old_sha256": "671fe73942c0b96621c6d5f96513f39a0b6894c695db62bbbdbf7ef517233f33",
+    "new_sha256": "2a8c22144683f39994c85bedb0000082d754bb087bda5cedce5d804475884aeb",
+    "old_bytes": 138354,
+    "new_bytes": 138348,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/success781.webp",
+    "old_sha256": "44f0a281f5c5766ef240feaa280f0944f8422a0fc51c4fcc0396d93b202688c6",
+    "new_sha256": "3421d083843e3ae839f8082875688cd2e7fa274727d7e4a8960bcc0ce3989105",
+    "old_bytes": 555930,
+    "new_bytes": 555500,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/tea695-flour.webp",
+    "old_sha256": "82a060fd3877f646764f721cd8ce46c68c57eef804db5d6283afc42aad2f3207",
+    "new_sha256": "7d42ae6a124e334caa4ea972429787df0292045d5894ce4a118acc8078c5e7d3",
+    "old_bytes": 216222,
+    "new_bytes": 216220,
+    "pixel_rgba_equal": true
+  },
+  {
+    "path": "assets/window775-curtainrose.webp",
+    "old_sha256": "cea656c0f1357fe21fbf7089013ca3957084307671c91bb87f2fc2041a3f3bd9",
+    "new_sha256": "32cfaf6949cef44fb2cf2e894caf355b713ae63d975890f61a0acd6de2ec500c",
+    "old_bytes": 214604,
+    "new_bytes": 214600,
+    "pixel_rgba_equal": true
+  }
+]

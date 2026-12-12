@@ -1,0 +1,3 @@
+exec(open('/tmp/test979.py').read().split('checks=[]')[0])
+with sync_playwright() as pw:
+ c=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.set_content(html,wait_until='domcontentloaded');a=p.evaluate('''()=>{let n=0;for(const [k,b] of Object.entries(HMDev982.banks)){let last='',seen=new Set();for(let i=0;i<500;i++){let q=question(k);let r=b.find(x=>x[0]===q.t);if(!r)throw Error(JSON.stringify(q));if(q.c!==r[1]||q.opts.length!==3||!q.opts.includes(q.c)||q.t===last)throw Error(k);last=q.t;seen.add(q.t);n++}if(seen.size!==5)throw Error(k)}return n}''');assert not errors;print(a);c.close()

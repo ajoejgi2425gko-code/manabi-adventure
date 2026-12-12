@@ -1,0 +1,7 @@
+﻿発注ID,名称,用途,優先度,状態,基準原画
+SEL940-M01,仮面あり・穏やかな微笑み,安心させる会話・救援後,最優先,仮面あり基準原画取得済み・既制作照合後に制作可,assets/ch-selenite-mask.webp
+SEL940-M02,仮面あり・真剣な警告,危険を知らせる場面,最優先,仮面あり基準原画取得済み・既制作照合後に制作可,assets/ch-selenite-mask.webp
+SEL940-M03,仮面あり・片手を差し伸べる,助ける場面・導く場面,最優先,仮面あり基準原画取得済み・既制作照合後に制作可,assets/ch-selenite-mask.webp
+SEL940-M04,仮面あり・守護の構え,仲間を守る戦闘前後,高,仮面あり基準原画取得済み・既制作照合後に制作可,assets/ch-selenite-mask.webp
+SEL940-M05,仮面あり・静かな別れ,再会を約束する場面,高,仮面あり基準原画取得済み・既制作照合後に制作可,assets/ch-selenite-mask.webp
+SEL940-U01,仮面なし・穏やかな微笑み,正体公開後の会話,条件付き,既存仮面なし採用後・重複照合後のみ,assets/ch-selenite-unmasked.webp

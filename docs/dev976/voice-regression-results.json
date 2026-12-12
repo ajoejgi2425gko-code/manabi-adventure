@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "retry warning visible",
+    "only dialogue narrated",
+    "retry successful",
+    "no page errors"
+  ],
+  "errors": []
+}

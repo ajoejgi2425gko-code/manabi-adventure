@@ -1,0 +1,12 @@
+real fail http://127.0.0.1:43297/index.html Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:43297/index.html
+Call log:
+  - navigating to "http://127.0.0.1:43297/index.html", waiting until "domcontentloaded"
+
+real fail file:///tmp/hm974/index.html Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/hm974/index.html
+Call log:
+  - navigating to "file:///tmp/hm974/index.html", waiting until "domcontentloaded"
+
+route fail Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://hm-test.invalid/
+Call log:
+  - navigating to "https://hm-test.invalid/", waiting until "load"
+

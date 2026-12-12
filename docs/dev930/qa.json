@@ -1,0 +1,65 @@
+{
+  "bed_cases": [
+    {
+      "resident": "ribbon",
+      "id": "bedrose",
+      "initial": 1.736842105263158,
+      "max": 2,
+      "top": 22,
+      "bottom": 98
+    },
+    {
+      "resident": "aqua",
+      "id": "bedaqua",
+      "initial": 1.736842105263158,
+      "max": 2,
+      "top": 22,
+      "bottom": 98
+    },
+    {
+      "resident": "flare",
+      "id": "bedflare",
+      "initial": 1.736842105263158,
+      "max": 2,
+      "top": 22,
+      "bottom": 98
+    },
+    {
+      "resident": "flora",
+      "id": "bedflora",
+      "initial": 1.736842105263158,
+      "max": 2,
+      "top": 22,
+      "bottom": 98
+    },
+    {
+      "resident": "luna",
+      "id": "bedmoon",
+      "initial": 2,
+      "max": 2,
+      "top": 41,
+      "bottom": 97
+    },
+    {
+      "resident": "stella",
+      "id": "bedstella",
+      "initial": 1.736842105263158,
+      "max": 2,
+      "top": 22,
+      "bottom": 98
+    },
+    {
+      "resident": "ribbon",
+      "id": "furn662-2",
+      "initial": 1.5714285714285714,
+      "max": 2,
+      "top": 1,
+      "bottom": 85
+    }
+  ],
+  "errors": [],
+  "asset_hashes_verified": 583,
+  "core_count": 560,
+  "ledger": 1048,
+  "base_complete_verified": true
+}

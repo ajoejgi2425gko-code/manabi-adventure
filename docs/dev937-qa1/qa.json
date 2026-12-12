@@ -1,0 +1,957 @@
+{
+  "base": "v927",
+  "integrated_deltas": [
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937
+  ],
+  "base_crc_pass": true,
+  "assets_verified": 583,
+  "core_present": 562,
+  "runtime_js_checked": 370,
+  "js_errors": [],
+  "wall_cases": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "original",
+      "src": "url(\"https://hm-test.invalid/assets/room819-heart-wall.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "aqua",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-aqua.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "lavender",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lavender.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "lemon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lemon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "mint",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-mint.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "moon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-moon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "peach",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-peach.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "pearl",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-pearl.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "rose",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-rose.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern1",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern1.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern2",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern2.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern3",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern3.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern4",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern4.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern5",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern5.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern6",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern6.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern7",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern7.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "id": "wallpattern8",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern8.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 600.5625,
+      "wallHeight": 192.65625
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "original",
+      "src": "url(\"https://hm-test.invalid/assets/room819-heart-wall.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "aqua",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-aqua.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "lavender",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lavender.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "lemon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lemon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "mint",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-mint.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "moon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-moon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "peach",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-peach.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "pearl",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-pearl.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "rose",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-rose.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern1",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern1.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern2",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern2.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern3",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern3.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern4",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern4.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern5",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern5.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern6",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern6.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern7",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern7.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "id": "wallpattern8",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern8.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 390,
+      "wallHeight": 125.03125
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "original",
+      "src": "url(\"https://hm-test.invalid/assets/room819-heart-wall.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "aqua",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-aqua.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "lavender",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lavender.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "lemon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-lemon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "mint",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-mint.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "moon",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-moon.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "peach",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-peach.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "pearl",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-pearl.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "rose",
+      "src": "url(\"https://hm-test.invalid/assets/flat816-wall-rose.webp\")",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern1",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern1.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern2",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern2.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern3",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern3.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern4",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern4.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern5",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern5.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern6",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern6.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern7",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern7.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "id": "wallpattern8",
+      "src": "url(\"https://hm-test.invalid/assets/wallpattern8.webp\")",
+      "size": "auto 50%",
+      "repeat": "round repeat",
+      "floorRepeat": "repeat",
+      "floorSize": "22% 70%",
+      "boundary": 0,
+      "wallWidth": 1040,
+      "wallHeight": 333.609375
+    }
+  ],
+  "wall_decodes": [
+    [
+      "original",
+      1672,
+      941
+    ],
+    [
+      "aqua",
+      495,
+      569
+    ],
+    [
+      "lavender",
+      495,
+      569
+    ],
+    [
+      "lemon",
+      495,
+      569
+    ],
+    [
+      "mint",
+      495,
+      569
+    ],
+    [
+      "moon",
+      495,
+      569
+    ],
+    [
+      "peach",
+      495,
+      569
+    ],
+    [
+      "pearl",
+      495,
+      569
+    ],
+    [
+      "rose",
+      495,
+      569
+    ],
+    [
+      "wallpattern1",
+      438,
+      438
+    ],
+    [
+      "wallpattern2",
+      437,
+      438
+    ],
+    [
+      "wallpattern3",
+      437,
+      438
+    ],
+    [
+      "wallpattern4",
+      438,
+      438
+    ],
+    [
+      "wallpattern5",
+      438,
+      437
+    ],
+    [
+      "wallpattern6",
+      437,
+      437
+    ],
+    [
+      "wallpattern7",
+      437,
+      437
+    ],
+    [
+      "wallpattern8",
+      438,
+      437
+    ]
+  ],
+  "six_rooms": [
+    {
+      "resident": "ribbon",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    },
+    {
+      "resident": "aqua",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    },
+    {
+      "resident": "flare",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    },
+    {
+      "resident": "flora",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    },
+    {
+      "resident": "luna",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    },
+    {
+      "resident": "stella",
+      "size": "auto 100%",
+      "repeat": "round no-repeat",
+      "wall": "original"
+    }
+  ],
+  "rendered_wall_samples": 6,
+  "placed_and_reentered": {
+    "positions": [
+      {
+        "id": "rug565",
+        "x": 27,
+        "y": 76,
+        "scale": 1
+      },
+      {
+        "id": "chandelier565",
+        "x": 75,
+        "y": 24,
+        "scale": 1
+      },
+      {
+        "id": "window816-basic",
+        "x": 25,
+        "y": 28,
+        "scale": 1
+      }
+    ],
+    "finish": {}
+  },
+  "browser_errors": [],
+  "furniture_regression": {
+    "total": 2172,
+    "placement": 180,
+    "move": 180,
+    "resize": 180,
+    "legacy": 4,
+    "crowded": 180,
+    "crowded_improved": 57,
+    "anchored": 1197,
+    "clamped": 243,
+    "legacy_resize": 8
+  },
+  "ledger_rows": 1048,
+  "limitations": [
+    "inline HTML/CSS/JS; memory-backed storage",
+    "test-profile unlock",
+    "representative wall images, not all art loaded",
+    "purchase and persistent save not tested",
+    "full regression and PWA not tested"
+  ]
+}

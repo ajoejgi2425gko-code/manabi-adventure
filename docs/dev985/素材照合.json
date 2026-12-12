@@ -1,0 +1,74 @@
+[
+  {
+    "id": 5,
+    "mood": "think",
+    "source": "ピンクロリータ少女の表情違いポーズ集-1.webp",
+    "source_sha256": "5160343f20f4a28809311a1b9af64520af132d7ded22fad46f623cf43f3ab01f",
+    "path": "assets/ribbon985-d5-think.webp",
+    "sha256": "4a9a28b441f902947684204d8287b38ee9d1b0232c52585c78071a88828c7945",
+    "size": [
+      553,
+      1034
+    ],
+    "bbox": [
+      159,
+      8,
+      688,
+      1018
+    ]
+  },
+  {
+    "id": 5,
+    "mood": "worried",
+    "source": "ピンクロリータ少女の表情違いポーズ集-1.webp",
+    "source_sha256": "5160343f20f4a28809311a1b9af64520af132d7ded22fad46f623cf43f3ab01f",
+    "path": "assets/ribbon985-d5-worried.webp",
+    "sha256": "1f37e75b2f42a4ea70b43c2be0d031a6c431ae3d07caf29af88ed538ee5e31be",
+    "size": [
+      553,
+      1034
+    ],
+    "bbox": [
+      95,
+      8,
+      624,
+      1018
+    ]
+  },
+  {
+    "id": 6,
+    "mood": "think",
+    "source": "双子プリンセスの思案と心配-2.webp",
+    "source_sha256": "e9fe70bee4c927b2287ed14c842bfca1bc21fd640bf0dee4980dd1b589f4b46b",
+    "path": "assets/ribbon985-d6-think.webp",
+    "sha256": "ddbaa0f043ac29b2b7bc9745687d3105c74257a48da0c637b394e4ac05ab30e3",
+    "size": [
+      642,
+      980
+    ],
+    "bbox": [
+      112,
+      27,
+      730,
+      983
+    ]
+  },
+  {
+    "id": 6,
+    "mood": "worried",
+    "source": "双子プリンセスの思案と心配-2.webp",
+    "source_sha256": "e9fe70bee4c927b2287ed14c842bfca1bc21fd640bf0dee4980dd1b589f4b46b",
+    "path": "assets/ribbon985-d6-worried.webp",
+    "sha256": "67bfafd3ba15e00ff56f78027b1c4f56a730fe5e7387a16674c378447f1de6d3",
+    "size": [
+      648,
+      980
+    ],
+    "bbox": [
+      18,
+      27,
+      642,
+      983
+    ]
+  }
+]

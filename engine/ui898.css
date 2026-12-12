@@ -1,0 +1,6 @@
+/* dev898: keep accessory anchors in the actual image coordinates, without changing the existing room layout. */
+#app .wardrobe774 .tryArea898{display:flex;align-items:flex-end;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+#app .wardrobe774 .tryArt898{position:relative;flex:none;isolation:isolate}
+#app .wardrobe774 .tryArt898>.tryPortrait895{display:block!important;object-fit:fill!important}
+#app .wardrobe774 .tryJewel898{pointer-events:none!important}
+#app .wardrobe774 .tryJewel898 img{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important}

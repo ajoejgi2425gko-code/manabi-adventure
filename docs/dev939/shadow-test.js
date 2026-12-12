@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+let observers=[], prior=0, path='assets/furniture-bedmoon.webp', wall=false, missing=false;
+const el={isConnected:true,clientWidth:100,clientHeight:100,dataset:{roomItem:'bedmoon'},children:[],querySelector(){return missing?null:{getAttribute:()=>path}},prepend(s){s.parentNode=this;this.children.unshift(s)}};
+global.app={};global.window={roomPerspectiveStage769(){prior++}};global.roomWall534=()=>wall;
+global.document={createElement(){return {style:{},setAttribute(){},remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(s=>s!==this);this.parentNode=null}}}}};
+global.ResizeObserver=class {constructor(cb){this.cb=cb;this.closed=false;observers.push(this)}observe(){}disconnect(){this.closed=true}};
+global.requestAnimationFrame=cb=>cb();
+const stage={classList:{contains:()=>true},querySelectorAll:()=>[el]};
+require('./dev903.js');
+for(let i=0;i<100;i++)window.roomPerspectiveStage769(stage);
+assert.equal(prior,100);assert.equal(el.children.length,1);assert.equal(observers.length,1);
+const initial=el.children[0].style.width;el.clientWidth=50;window.roomShadows903(stage);assert.notEqual(el.children[0].style.width,initial);
+path='assets/bed744-rose.webp';window.roomShadows903(stage);assert.equal(el.children.length,1);assert.equal(observers.length,2);assert(observers[0].closed);
+wall=true;window.roomShadows903(stage);assert.equal(el.children.length,0);assert(observers[1].closed);
+wall=false;window.roomShadows903(stage);assert.equal(el.children.length,1);
+missing=true;window.roomShadows903(stage);assert.equal(el.children.length,0);assert(observers[2].closed);
+missing=false;window.roomShadows903(stage);el.isConnected=false;observers[3].cb();assert(observers[3].closed);
+console.log('PASS: 100 repeated renders, resize, source switch, wall exclusion, missing image, detached observer');

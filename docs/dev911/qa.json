@@ -1,0 +1,15 @@
+{
+  "browser": {
+    "games": 2,
+    "reactions": 4,
+    "profile_unchanged": true,
+    "errors": []
+  },
+  "review_rows": 53,
+  "current": 24,
+  "archive_exact": 9,
+  "unavailable": 20,
+  "base_complete_verified": false,
+  "asset_hashes_verified": 578,
+  "core_count": 544
+}

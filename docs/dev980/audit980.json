@@ -1,0 +1,905 @@
+{
+  "grades": {
+    "1": {
+      "math": [
+        [
+          "count",
+          "かずを かぞえよう"
+        ],
+        [
+          "add",
+          "たしざん"
+        ],
+        [
+          "sub",
+          "ひきざん"
+        ],
+        [
+          "compare",
+          "おおきい かず"
+        ],
+        [
+          "clock",
+          "とけい"
+        ],
+        [
+          "shape",
+          "かたち"
+        ],
+        [
+          "book1",
+          "なかまづくりとかず"
+        ],
+        [
+          "book2",
+          "なんばんめ"
+        ],
+        [
+          "book3",
+          "あわせていくつ・ふえるといくつ"
+        ],
+        [
+          "book4",
+          "のこりはいくつ・ちがいはいくつ"
+        ],
+        [
+          "book5",
+          "どちらがながい"
+        ],
+        [
+          "book6",
+          "わかりやすくせいりしよう"
+        ],
+        [
+          "book7",
+          "10よりおおきいかず"
+        ],
+        [
+          "book8",
+          "なんじなんじはん"
+        ],
+        [
+          "book9",
+          "3つのかずのけいさん"
+        ],
+        [
+          "book10",
+          "どちらがおおい"
+        ],
+        [
+          "book11",
+          "たしざん"
+        ],
+        [
+          "book12",
+          "かたちあそび"
+        ],
+        [
+          "book13",
+          "ひきざん"
+        ],
+        [
+          "book14",
+          "おおきいかず"
+        ],
+        [
+          "book15",
+          "どちらがひろい"
+        ],
+        [
+          "book16",
+          "なんじなんぷん"
+        ],
+        [
+          "book17",
+          "たしざんとひきざん"
+        ],
+        [
+          "book18",
+          "かたちづくり"
+        ]
+      ],
+      "lang": [
+        [
+          "hira",
+          "ひらがな"
+        ],
+        [
+          "kata",
+          "カタカナ"
+        ],
+        [
+          "word",
+          "ことば"
+        ],
+        [
+          "kanji",
+          "かんじ"
+        ],
+        [
+          "read",
+          "おはなし"
+        ],
+        [
+          "trace",
+          "もじを なぞろう"
+        ],
+        [
+          "read43",
+          "かんじの よみかた"
+        ],
+        [
+          "particles",
+          "は・を・へ"
+        ],
+        [
+          "smallkana",
+          "小さい もじ"
+        ],
+        [
+          "categories",
+          "ことばの なかま"
+        ],
+        [
+          "sentence",
+          "ぶんを つくろう"
+        ],
+        [
+          "storylang",
+          "おはなし"
+        ],
+        [
+          "explainlang",
+          "せつめいぶん"
+        ],
+        [
+          "listenread",
+          "おんどく れんしゅう"
+        ],
+        [
+          "order",
+          "もじを ならべよう"
+        ],
+        [
+          "readings194",
+          "かんじの いろいろな よみ"
+        ]
+      ],
+      "play": [
+        [
+          "✏️",
+          "漢字の書き順（80字）",
+          "strokeOpen113"
+        ],
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🕰️",
+          "お茶会時計",
+          "clockStart96"
+        ],
+        [
+          "💌",
+          "お手紙づくり",
+          "letterStart99"
+        ],
+        [
+          "🌸",
+          "カタカナの書き順（46字）",
+          "kataOpen126"
+        ],
+        [
+          "🛍️",
+          "カタカナやさん",
+          "shopKanaStart130"
+        ],
+        [
+          "🛍️",
+          "ひらがなやさん",
+          "shopHiraStart134"
+        ],
+        [
+          "📖",
+          "ものがたり たんけん",
+          "readMenu136"
+        ],
+        [
+          "🏰",
+          "ことばのおしろ",
+          "partStart138"
+        ],
+        [
+          "✉️",
+          "おてがみづくり",
+          "sentStart139"
+        ],
+        [
+          "💗",
+          "きもちたんけん",
+          "feelStart140"
+        ],
+        [
+          "🍎",
+          "10の まとまり",
+          "tenStart143"
+        ],
+        [
+          "🍏",
+          "10を つくる たしざん",
+          "carryStart145"
+        ],
+        [
+          "🧺",
+          "10から ひく ひきざん",
+          "borrowStart146"
+        ],
+        [
+          "🏰",
+          "ルルの おてつだい",
+          "sceneStart147"
+        ],
+        [
+          "🎨",
+          "かたちこうぼう",
+          "shapeStart149"
+        ],
+        [
+          "🎀",
+          "リボンの ながさくらべ",
+          "ribbonStart150"
+        ],
+        [
+          "🏡",
+          "おへやの ひろさくらべ",
+          "areaStart151"
+        ],
+        [
+          "🧃",
+          "ジュースの かさくらべ",
+          "waterStart152"
+        ],
+        [
+          "🍎",
+          "くだものの えグラフ",
+          "fruitStart153"
+        ],
+        [
+          "🎈",
+          "どうぶつパレード",
+          "paradeStart156"
+        ],
+        [
+          "🚌",
+          "どうぶつバス",
+          "busStart157"
+        ],
+        [
+          "🍪",
+          "おかしの はこづめ",
+          "placeStart158"
+        ],
+        [
+          "🍪",
+          "おかしの こうかん",
+          "exchangeStart164"
+        ]
+      ],
+      "kanji": null
+    },
+    "2": {
+      "math": [
+        [
+          "add43",
+          "2けたの たしざん"
+        ],
+        [
+          "carry43",
+          "くりあがりの たしざん"
+        ],
+        [
+          "sub43",
+          "2けたの ひきざん"
+        ],
+        [
+          "borrow43",
+          "くりさがりの ひきざん"
+        ],
+        [
+          "mul44",
+          "九九・かけ算"
+        ],
+        [
+          "add344",
+          "3けたの たし算"
+        ],
+        [
+          "sub344",
+          "3けたの ひき算"
+        ],
+        [
+          "length44",
+          "長さ cm・mm"
+        ],
+        [
+          "time44",
+          "時間と分"
+        ],
+        [
+          "volume44",
+          "かさ L・dL・mL"
+        ],
+        [
+          "word44",
+          "かけ算の 文章題"
+        ],
+        [
+          "place46",
+          "1000までの数"
+        ],
+        [
+          "clock46",
+          "時刻と時間"
+        ],
+        [
+          "num79",
+          "10000までの数"
+        ],
+        [
+          "shape79",
+          "三角形と四角形"
+        ],
+        [
+          "half79",
+          "半分・4分の1"
+        ],
+        [
+          "table79",
+          "数の整理"
+        ],
+        [
+          "right93",
+          "直角・長方形・正方形"
+        ],
+        [
+          "fraction93",
+          "2分の1・4分の1"
+        ],
+        [
+          "elapsed93",
+          "何分たったかな"
+        ]
+      ],
+      "lang": [
+        [
+          "kanji47_2",
+          "漢字の読み（160字）"
+        ],
+        [
+          "reverse48_2",
+          "読みから漢字を選ぶ"
+        ],
+        [
+          "particles",
+          "は・を・へ"
+        ],
+        [
+          "smallkana",
+          "小さい もじ"
+        ],
+        [
+          "categories",
+          "ことばの なかま"
+        ],
+        [
+          "sentence",
+          "ぶんを つくろう"
+        ],
+        [
+          "storylang",
+          "おはなし"
+        ],
+        [
+          "explainlang",
+          "せつめいぶん"
+        ],
+        [
+          "listenread",
+          "おんどく れんしゅう"
+        ],
+        [
+          "order",
+          "もじを ならべよう"
+        ]
+      ],
+      "play": [
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🔑",
+          "二桁の筆算",
+          "columnStart58"
+        ],
+        [
+          "🛍️",
+          "お金と計算",
+          "shopStart53"
+        ],
+        [
+          "🏰",
+          "タイルと掛け算",
+          "castleStart56"
+        ],
+        [
+          "🍰",
+          "ケーキで分数",
+          "cakeStart94"
+        ],
+        [
+          "🏰",
+          "窓づくり",
+          "windowStart95"
+        ],
+        [
+          "🕰️",
+          "お茶会時計",
+          "clockStart96"
+        ],
+        [
+          "🎀",
+          "リボンの長さ",
+          "ribbonStart97"
+        ],
+        [
+          "🍹",
+          "ジュースのかさ",
+          "juiceStart98"
+        ],
+        [
+          "💌",
+          "お手紙づくり",
+          "letterStart99"
+        ],
+        [
+          "🎁",
+          "はこの形",
+          "boxStart105"
+        ],
+        [
+          "💎",
+          "計算のくふう",
+          "gemStart106"
+        ],
+        [
+          "🎀",
+          "長いものの長さ",
+          "longStart107"
+        ],
+        [
+          "🌷",
+          "たし算とひき算",
+          "storyStart108"
+        ]
+      ],
+      "kanji": 160
+    },
+    "3": {
+      "math": [
+        [
+          "div45",
+          "わり算"
+        ],
+        [
+          "frac45",
+          "同じ分母の分数のたし算"
+        ],
+        [
+          "rem46",
+          "あまりのあるわり算"
+        ],
+        [
+          "mul46",
+          "2けた×1けた"
+        ],
+        [
+          "dec46",
+          "小数のたし算"
+        ],
+        [
+          "weight46",
+          "重さ kg・g"
+        ],
+        [
+          "fracsub46",
+          "同じ分母の分数のひき算"
+        ]
+      ],
+      "lang": [
+        [
+          "kanji47_3",
+          "漢字の読み（200字）"
+        ],
+        [
+          "reverse48_3",
+          "読みから漢字を選ぶ"
+        ]
+      ],
+      "play": [
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🏰",
+          "タイルと掛け算",
+          "castleStart56"
+        ],
+        [
+          "🌱",
+          "植物の成長・発芽",
+          "plantStart67"
+        ],
+        [
+          "🐛",
+          "昆虫の成長と体",
+          "bugStart69"
+        ],
+        [
+          "🌍",
+          "絵と英単語",
+          "englishMenu70"
+        ],
+        [
+          "💬",
+          "英会話",
+          "dialogMenu73"
+        ],
+        [
+          "🍪",
+          "わり算とあまり",
+          "shareStart109"
+        ],
+        [
+          "🧪",
+          "小数と0.1",
+          "potionStart110"
+        ],
+        [
+          "🧁",
+          "重さ・gとkg",
+          "weighStart111"
+        ],
+        [
+          "🍕",
+          "分数のたし算・ひき算",
+          "pizzaStart112"
+        ]
+      ],
+      "kanji": 200
+    },
+    "4": {
+      "math": [
+        [
+          "area45",
+          "長方形の面積"
+        ],
+        [
+          "angle45",
+          "角度"
+        ],
+        [
+          "div46",
+          "2けたでわる計算"
+        ],
+        [
+          "decmul46",
+          "小数×整数"
+        ],
+        [
+          "decdiv46",
+          "小数÷整数"
+        ],
+        [
+          "big46",
+          "万と億"
+        ],
+        [
+          "perim46",
+          "長方形の周りの長さ"
+        ]
+      ],
+      "lang": [
+        [
+          "kanji47_4",
+          "漢字の読み（202字）"
+        ],
+        [
+          "reverse48_4",
+          "読みから漢字を選ぶ"
+        ]
+      ],
+      "play": [
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🏰",
+          "長方形の面積",
+          "castleStart56"
+        ],
+        [
+          "🗾",
+          "都道府県・地方",
+          "geoMenu65"
+        ],
+        [
+          "🌍",
+          "絵と英単語",
+          "englishMenu70"
+        ],
+        [
+          "💬",
+          "英会話",
+          "dialogMenu73"
+        ]
+      ],
+      "kanji": 202
+    },
+    "5": {
+      "math": [
+        [
+          "avg45",
+          "平均"
+        ],
+        [
+          "volume45",
+          "直方体の体積"
+        ],
+        [
+          "percent46",
+          "百分率"
+        ],
+        [
+          "unlike46",
+          "異分母の分数のたし算"
+        ],
+        [
+          "tri46",
+          "三角形の面積"
+        ],
+        [
+          "unit46",
+          "単位量あたりの大きさ"
+        ],
+        [
+          "decprod46",
+          "小数×小数"
+        ]
+      ],
+      "lang": [
+        [
+          "kanji47_5",
+          "漢字の読み（193字）"
+        ],
+        [
+          "reverse48_5",
+          "読みから漢字を選ぶ"
+        ]
+      ],
+      "play": [
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🌱",
+          "植物の成長・発芽",
+          "plantStart67"
+        ],
+        [
+          "🔬",
+          "発芽の条件を比べる",
+          "labStart68"
+        ],
+        [
+          "🌍",
+          "絵と英単語",
+          "englishMenu70"
+        ],
+        [
+          "💬",
+          "英会話",
+          "dialogMenu73"
+        ]
+      ],
+      "kanji": 193
+    },
+    "6": {
+      "math": [
+        [
+          "ratio45",
+          "比を簡単にする"
+        ],
+        [
+          "circle45",
+          "円の面積"
+        ],
+        [
+          "fm46",
+          "分数のかけ算"
+        ],
+        [
+          "fd46",
+          "分数のわり算"
+        ],
+        [
+          "prop46",
+          "比例"
+        ],
+        [
+          "speed46",
+          "速さ"
+        ],
+        [
+          "cyl46",
+          "円柱の体積"
+        ]
+      ],
+      "lang": [
+        [
+          "kanji47_6",
+          "漢字の読み（191字）"
+        ],
+        [
+          "reverse48_6",
+          "読みから漢字を選ぶ"
+        ]
+      ],
+      "play": [
+        [
+          "📚",
+          "漢字の読み",
+          "libraryStart55"
+        ],
+        [
+          "✏️",
+          "漢字を書く",
+          "writingOpen59"
+        ],
+        [
+          "🌍",
+          "絵と英単語",
+          "englishMenu70"
+        ],
+        [
+          "💬",
+          "英会話",
+          "dialogMenu73"
+        ]
+      ],
+      "kanji": 191
+    }
+  },
+  "sprites": [
+    "assets/ch-ribbon-casual.webp",
+    "assets/ch-ribbon-magic.webp",
+    "assets/art-e09316c4efec9c84.webp",
+    "assets/ribbon818-moon.webp",
+    "assets/ribbon818-ball.webp"
+  ],
+  "portraits": [
+    [
+      "assets/ribbon-casual-think.webp",
+      "assets/ribbon-casual-cheer.webp",
+      "assets/ribbon-casual-worried.webp",
+      "assets/ribbon-casual-joy.webp",
+      "assets/ribbon-casual-smile.webp"
+    ],
+    [
+      "assets/ribbon-magic-think.webp",
+      "assets/ribbon-magic-cheer.webp",
+      "assets/ribbon-magic-worried.webp",
+      "assets/ribbon-magic-joy.webp",
+      "assets/ribbon-magic-smile.webp"
+    ],
+    [
+      "assets/ch-ribbon-star-think.webp",
+      "assets/art-e09316c4efec9c84.webp",
+      "assets/ch-ribbon-star-worried.webp",
+      "assets/ch-ribbon-star-joy.webp",
+      "assets/art-e09316c4efec9c84.webp"
+    ],
+    [
+      "assets/ribbon833-moon-think.webp",
+      "assets/ribbon818-moon.webp",
+      "assets/ribbon823-moon-worried.webp",
+      "assets/ribbon833-moon-joy.webp",
+      "assets/ribbon818-moon.webp"
+    ],
+    [
+      "assets/ribbon828-ball-think.webp",
+      "assets/ribbon818-ball.webp",
+      "assets/ribbon828-ball-worried.webp",
+      "assets/ribbon827-ball-joy.webp",
+      "assets/ribbon818-ball.webp"
+    ]
+  ],
+  "dress": [
+    {
+      "id": 1,
+      "name": "花柄ワンピース",
+      "price": 90,
+      "art": "assets/ribbon818-floral.webp"
+    },
+    {
+      "id": 2,
+      "name": "青い おでかけ服",
+      "price": 100,
+      "art": "assets/dress644-2.webp"
+    },
+    {
+      "id": 3,
+      "name": "紫の おひめさまドレス",
+      "price": 150,
+      "art": "assets/dress644-3.webp"
+    },
+    {
+      "id": 4,
+      "name": "星の パジャマ",
+      "price": 80,
+      "art": "assets/dress644-4.webp"
+    },
+    {
+      "id": 5,
+      "name": "桃色の お茶会服",
+      "price": 110,
+      "art": "assets/dress644-5.webp"
+    },
+    {
+      "id": 6,
+      "name": "白金の ドレス",
+      "price": 160,
+      "art": "assets/dress644-6.webp"
+    },
+    {
+      "id": 7,
+      "name": "みつあみの ふだんぎ",
+      "price": 0,
+      "art": "assets/art729-ribbon-braid.webp"
+    }
+  ]
+}

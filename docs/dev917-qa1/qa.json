@@ -1,0 +1,73 @@
+{
+  "base": "v904 8分割から復元・CRC全件合格",
+  "applied_deltas": [
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917
+  ],
+  "runtime_tree_files": 1287,
+  "static": {
+    "assets": 579,
+    "bad": [],
+    "core": 553,
+    "missing": [],
+    "js": 366,
+    "js_errors": []
+  },
+  "browser": {
+    "844x390": {
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/hm917/index.html\nCall log:\n  - navigating to \"file:///tmp/hm917/index.html\", waiting until \"load\"\n"
+    },
+    "390x844": {
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/hm917/index.html\nCall log:\n  - navigating to \"file:///tmp/hm917/index.html\", waiting until \"load\"\n"
+    },
+    "1200x800": {
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/hm917/index.html\nCall log:\n  - navigating to \"file:///tmp/hm917/index.html\", waiting until \"load\"\n"
+    }
+  },
+  "archive_scan": {
+    "archives": 21,
+    "entries": 3764,
+    "images": 2017,
+    "read_errors": []
+  },
+  "recovered": 8,
+  "unrecovered": 12,
+  "no_path_source_identified": 4,
+  "ledger_rows": 1034,
+  "updated_ids": [
+    "SHEET-DRESS-639",
+    "SHEET-FURN-639",
+    "SHEET-WALL-639",
+    "SHEET-FLOOR-639",
+    "stella675-1.png",
+    "stella675-1-source.webp",
+    "stella675-2.png",
+    "stella675-2-source.webp",
+    "aqua677",
+    "aqua677-source",
+    "flora677",
+    "flora677-source",
+    "dev748-candidate-01",
+    "dev748-candidate-02",
+    "dev748-candidate-03",
+    "dev748-candidate-04",
+    "dev748-candidate-05",
+    "dev748-candidate-06",
+    "dev748-candidate-07",
+    "dev748-candidate-08",
+    "MITY913-FAIRY"
+  ],
+  "runtime_changes": 0,
+  "user_approved_mity": true
+}

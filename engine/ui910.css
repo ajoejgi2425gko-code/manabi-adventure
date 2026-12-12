@@ -1,0 +1,6 @@
+#app .melodyProgress910{display:block;width:100%;height:12px;accent-color:#b25b96;margin:5px 0}
+#app .melodyHelp910{font-size:clamp(12px,1.5vw,16px);margin:4px 0}
+#app .melody335 .melodyPads335 button:focus-visible{outline:3px solid #5e3884;outline-offset:3px}
+#app .melody335 .melodySeq335 .next335{border:2px solid #a94c87;border-radius:8px}
+
+#app .readingGuide910{padding:6px 9px;background:#fff8e8;color:#673c61;border:1px solid #d9bc85;border-radius:9px;font-size:clamp(12px,1.5vw,16px);line-height:1.45}

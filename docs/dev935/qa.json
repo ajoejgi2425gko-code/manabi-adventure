@@ -1,0 +1,38 @@
+{
+  "recovered_crc": 422,
+  "previous_sha_verified": 46,
+  "previous_sha_unverified": [
+    [
+      "v927-to-dev928",
+      "index.html"
+    ],
+    [
+      "v927-to-dev928",
+      "sw.js"
+    ],
+    [
+      "v927-to-dev928",
+      "engine/dev755.js"
+    ],
+    [
+      "v927-to-dev928",
+      "docs/美術制作確定指示書.md"
+    ],
+    [
+      "v927-to-dev928",
+      "docs/AI美術制作部/00_今回の確定指示.md"
+    ],
+    [
+      "dev929-to-dev930",
+      "engine/dev901.js"
+    ],
+    [
+      "dev932-to-dev933",
+      "engine/dev752.js"
+    ]
+  ],
+  "tests": 2172,
+  "anchored": 1197,
+  "clamped": 243,
+  "browser_tested": false
+}

@@ -1,0 +1,51 @@
+[
+  [
+    1200,
+    800,
+    "CG failure/retry/saved"
+  ],
+  [
+    844,
+    390,
+    "CG failure/retry/saved"
+  ],
+  [
+    390,
+    844,
+    "CG failure/retry/saved"
+  ],
+  [
+    "album replay",
+    "failure/retry/saved"
+  ],
+  [
+    "ribbon",
+    "pearl",
+    "purchase fail/rollback/success/reentry"
+  ],
+  [
+    "aqua",
+    "aqua",
+    "purchase fail/rollback/success/reentry"
+  ],
+  [
+    "flare",
+    "lemon",
+    "purchase fail/rollback/success/reentry"
+  ],
+  [
+    "flora",
+    "mint",
+    "purchase fail/rollback/success/reentry"
+  ],
+  [
+    "luna",
+    "moon",
+    "purchase fail/rollback/success/reentry"
+  ],
+  [
+    "stella",
+    "lavender",
+    "purchase fail/rollback/success/reentry"
+  ]
+]

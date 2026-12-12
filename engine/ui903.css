@@ -1,0 +1,2 @@
+#app .flat816 .roomContact903{position:absolute!important;display:block!important;pointer-events:none!important;transform:translate(-50%,-40%)!important;background:radial-gradient(ellipse,rgba(85,45,70,.27) 0%,rgba(85,45,70,.12) 48%,transparent 75%);border:0!important;box-shadow:none!important;z-index:0}
+#app .flat816 .roomPiece499:has(>.roomContact903)>img{position:relative;z-index:1}

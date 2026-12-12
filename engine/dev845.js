@@ -20,7 +20,7 @@
   stage.insertAdjacentHTML('beforeend',HMRoom753.pieces(list,catalog,'',false,roomSize526,roomDepth565,roomMark499,esc,f!=='ribbon'));
   stage.classList.add('flatPreview816');roomPaint753(stage,finish);roomGeometry753(stage,finish);window.roomWindow772(stage);stage.querySelectorAll(".roomPiece499").forEach(el=>{const v=list.find(v=>v.id===el.dataset.roomItem);if(v)window.roomPerspective769?.(el,v)});
   const sample=[...stage.querySelectorAll('[data-room-item]')].find(n=>n.dataset.roomItem===item.id);if(sample){sample.dataset.shopSample845='yes';sample.style.outline='2px dashed #ad648f';sample.style.outlineOffset='2px'}
-  old.replaceWith(stage);window.roomCast755?.(stage,f);return stage;
+  old.replaceWith(stage);window.roomShadows903?.(stage);window.roomCast755?.(stage,f);return stage;
  }
  const previous=roomStyle349;
  roomStyle349=function(id='rose'){
@@ -39,8 +39,14 @@
   const header=panel.querySelector('.head783 h2');if(header)header.textContent=(f==='ribbon'?'リボン':HMKingdomData.friends[f].name)+'の おへやの お店';
   const label=body.querySelector('small:not(.choices349 small)');if(label){const missing=item.slot==='curtain'&&!roomAdapter753(f).read().positions.some(v=>HMRoom816.isWindow(v.id));label.textContent=missing?'まどを おいた ときの おためし。さきに まどを おいてね。': 'おためしの かざりかただよ。まだ おへやは かわっていないよ。';}
   if(!finishes.includes(item.slot)){
+   if(HMCatalog349.read(s.hmCatalog349).owned.includes(id)&&!special.includes(item.slot)){
+    const placed=roomAdapter753(f).read().positions.some(v=>v.id===id);
+    const note=el('p','roomOwned906');note.setAttribute('role','status');
+    note.textContent=placed?'この おへやに かざっているよ。':'もう もっているよ。おへやで すきな ばしょに かざろう。';
+    const target=body.querySelector('.shopScroll716')||body;target.append(note);
+   }
    const action=body.querySelector(`button[onclick="equip349('${id}')"]`);
-   if(action){action.textContent='おへやで かざる';action.onclick=()=>{if(action.isConnected&&HMCatalog349.read(s.hmCatalog349).owned.includes(id)){friendShop556=null;window.roomShopPlace845(f,id)}}}
+   if(action){const placed=roomAdapter753(f).read().positions.some(v=>v.id===id);action.textContent=placed?'おへやで いちを かえる':'おへやで かざる';action.onclick=()=>{if(action.isConnected&&HMCatalog349.read(s.hmCatalog349).owned.includes(id)){friendShop556=null;window.roomShopPlace845(f,id)}}}
   }
   // Finish controls must reflect the actual resident, even when the preview is of another selection.
   if(finishes.includes(item.slot)){

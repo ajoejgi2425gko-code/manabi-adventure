@@ -1,0 +1,143 @@
+{
+  "base": "dev974",
+  "target": "dev975",
+  "chain": [
+    {
+      "file": "heart-mineral-v944-to-dev960-verified-cumulative-delta(1).zip",
+      "base": "v944",
+      "target": "dev960",
+      "sha256": "07cb6521e17dd940cb63492cb764d16ddbcf85248708c87c80ab6606aee0384e",
+      "previous_verified": 18,
+      "payload_verified": 133
+    },
+    {
+      "file": "heart-mineral-dev960-to-dev961-docs-delta(1).zip",
+      "base": "dev960",
+      "target": "dev961-docs",
+      "sha256": "5702f39e0cd08e950ac3dfbe9805e470d49b94b6537282f27b3c61dd2822b55a",
+      "previous_verified": 2,
+      "payload_verified": 9
+    },
+    {
+      "file": "heart-mineral-dev961-to-dev962-delta(1).zip",
+      "base": "dev961-docs",
+      "target": "dev962",
+      "sha256": "8ddd563ec7f313af1b0f99c4f867008fa3c96ad71f2d0e4f96e81a2a3eb14a8a",
+      "previous_verified": 7,
+      "payload_verified": 14
+    },
+    {
+      "file": "heart-mineral-dev962-to-dev963-delta(1).zip",
+      "base": "dev962",
+      "target": "dev963",
+      "sha256": "24bafa7e578402365462302851031f8c6bba61df5a61223842c7b84b99eec539",
+      "previous_verified": 7,
+      "payload_verified": 14
+    },
+    {
+      "file": "heart-mineral-dev963-to-dev964-delta(1).zip",
+      "base": "dev963",
+      "target": "dev964",
+      "sha256": "109698550dd488b1a0a8bf1bb52baa6264c2ad8be20727ed44493d4da7078933",
+      "previous_verified": 7,
+      "payload_verified": 14
+    },
+    {
+      "file": "heart-mineral-dev964-to-dev965-delta(1).zip",
+      "base": "dev964",
+      "target": "dev965",
+      "sha256": "2a396046a537d1287791c61a72aef91bccca3f1499ed60ca1a3c8764683a050e",
+      "previous_verified": 8,
+      "payload_verified": 16
+    },
+    {
+      "file": "heart-mineral-dev965-to-dev966-delta(1).zip",
+      "base": "dev965",
+      "target": "dev966",
+      "sha256": "8e482f85af4cd77810fe41b674e2f7fb8add0319c8af6d87d17a23e7ca7ce943",
+      "previous_verified": 8,
+      "payload_verified": 15
+    },
+    {
+      "file": "heart-mineral-dev966-to-dev967-delta(1).zip",
+      "base": "dev966",
+      "target": "dev967",
+      "sha256": "0943dd14ebafecf84d688a32f82bded74f0e2c074ca98d3c6bebf280339d75bc",
+      "previous_verified": 8,
+      "payload_verified": 15
+    },
+    {
+      "file": "heart-mineral-dev967-to-dev968-delta(1).zip",
+      "base": "dev967",
+      "target": "dev968",
+      "sha256": "5cab35f929ffaf15767f191cb3c4bd74ca6a1eb7dbf4bac6417db72a4e3e65b6",
+      "previous_verified": 7,
+      "payload_verified": 14
+    },
+    {
+      "file": "heart-mineral-dev968-to-dev969-delta(1).zip",
+      "base": "dev968",
+      "target": "dev969",
+      "sha256": "2e4536dceaee4f12de8ac267320852df18ccaf9506b3682d17d57dd255c021fb",
+      "previous_verified": 9,
+      "payload_verified": 17
+    },
+    {
+      "file": "heart-mineral-dev969-to-dev970-delta(1).zip",
+      "base": "dev969",
+      "target": "dev970",
+      "sha256": "14dfd71109863df410576d499e1916e55bd0c3a8c607e35dfea12f085c04a3c9",
+      "previous_verified": 9,
+      "payload_verified": 16
+    },
+    {
+      "file": "heart-mineral-dev970-to-dev971-delta(1).zip",
+      "base": "dev970",
+      "target": "dev971",
+      "sha256": "667c65a430fe3c9a56dc94d6aea075c65bf9c41bbe71f45faacead4dc5994659",
+      "previous_verified": 13,
+      "payload_verified": 21
+    },
+    {
+      "file": "heart-mineral-dev971-to-dev972-delta(1).zip",
+      "base": "dev971",
+      "target": "dev972",
+      "sha256": "b5f4bbfb588a9e894ef7100b55e51a4e5563dd5f24426be704edea35ffc1ea2b",
+      "previous_verified": 9,
+      "payload_verified": 29
+    },
+    {
+      "file": "heart-mineral-dev972-to-dev973-delta(1).zip",
+      "base": "dev972",
+      "target": "dev973",
+      "sha256": "71f3360f63f8be67b806b4790d752a86a6154d1227d3e394ecac58eb7c7644bb",
+      "previous_verified": 11,
+      "payload_verified": 38
+    },
+    {
+      "file": "heart-mineral-dev973-to-dev974-delta(1).zip",
+      "base": "dev973",
+      "target": "dev974",
+      "sha256": "1d79b92f3ea29a3bb01aee348a034fae66f7c1a42b9ecc5ac137b668f1db3eba",
+      "previous_verified": 9,
+      "payload_verified": 23
+    }
+  ],
+  "assets": 597,
+  "core": 563,
+  "js": 370,
+  "room": 6,
+  "purchase": 6,
+  "cg": 4,
+  "existing_outing_care": 50,
+  "expanded": 43,
+  "voice": 4,
+  "sw_mock_pass": true,
+  "ledger_rows": 1075,
+  "limitations": [
+    "inlined browser, simulated storage, direct unlock setup",
+    "PWA mock only",
+    "no native audio or touch",
+    "no new ideal UI review"
+  ]
+}

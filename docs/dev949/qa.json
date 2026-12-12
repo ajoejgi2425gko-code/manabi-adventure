@@ -1,0 +1,9 @@
+{
+  "base_crc": 1280,
+  "knight_lines": 8,
+  "masked": 6,
+  "unmasked": 2,
+  "early_episode_boundaries": 25,
+  "chapter6_lines": 47,
+  "browser_test": false
+}

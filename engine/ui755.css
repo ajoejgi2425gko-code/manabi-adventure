@@ -27,3 +27,20 @@ main:has(:is(.roomEditor755,.roomVisit756)){width:100%!important;max-width:none!
 .roomVisit756 .roomBody755{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}.roomVisit756 .roomSurface755{position:relative}.roomVisit756 .guestOpen756{position:absolute;bottom:8px;right:8px;z-index:135}.roomVisit756 .invite756{position:absolute;right:8px;bottom:46px;z-index:140;max-height:calc(100% - 55px);max-width:min(320px,90%);overflow:auto;background:#fff8ee;border:1px solid #cfa66e;border-radius:12px;padding:8px;color:#71365f}.roomVisit756 .invite756 .inviteList734{display:flex;flex-wrap:wrap;gap:5px}.roomVisit756 .invite756 .guestNote736{flex-basis:100%}.roomVisit756 .roomFree499 .roomPiece499{pointer-events:none}.roomVisit756 .roomSurface755>.roomFree499{pointer-events:none}
 
 .roomVisit756 .roomGrowth756{position:absolute;left:8px;bottom:8px;z-index:135}
+
+/* dev891: compact, explicitly labeled furniture movement controls. */
+#app .roomNudge891{display:flex;flex:1 0 100%;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+#app .roomNudge891 .roomNudgeLabel891{font-size:11px;color:#71365f;font-weight:700;margin-right:3px}
+#app .roomNudge891 button[data-room-nudge891]{min-width:38px!important;min-height:36px!important;font-size:18px!important;padding:2px 7px!important;line-height:1!important}
+@media(orientation:landscape) and (min-width:560px){#app .roomNudge891 .roomNudgeLabel891{flex:0 0 100%;text-align:center}}
+
+/* The existing short landscape tray is a grid; span the movement row instead of stacking it in one cell. */
+#app .roomEditor755 .roomActions755 .roomNudge891{grid-column:1/-1;min-width:0}
+@media(orientation:landscape) and (min-width:560px){
+ #app .roomEditor755 .roomActions755 .roomNudge891{flex-wrap:nowrap}
+ #app .roomEditor755 .roomActions755 .roomNudgeLabel891{flex:0 1 auto;white-space:nowrap;font-size:10px}
+ #app .roomEditor755 .roomActions755 .roomNudge891 button[data-room-nudge891]{min-width:30px!important;min-height:30px!important;font-size:16px!important;padding:2px 5px!important}
+ #app .roomEditor755.roomWide755:has(.roomNudge891) .roomControls755{grid-template-columns:minmax(0,1fr) minmax(235px,35%)!important;max-height:156px!important}
+ #app .roomEditor755.roomWide755:has(.roomNudge891) .roomActions755{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #app .roomEditor755.roomWide755:has(.roomNudge891) .roomActions755 .roomDone498{grid-column:auto!important}
+}

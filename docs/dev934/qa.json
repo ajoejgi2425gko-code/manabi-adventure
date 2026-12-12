@@ -1,0 +1,12 @@
+{
+  "direct": 180,
+  "move": 180,
+  "resize": 180,
+  "legacy": 4,
+  "crowded": 180,
+  "improved": 57,
+  "equal": 123,
+  "worse": 0,
+  "full_restore": false,
+  "browser": false
+}

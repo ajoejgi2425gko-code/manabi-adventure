@@ -1,0 +1,9 @@
+{
+  "base_entries": 1243,
+  "base_crc": "pass",
+  "room_regression": 2172,
+  "mock_render_repetitions": 100,
+  "wall_images_decoded": 18,
+  "real_browser_retested": false,
+  "asset_changes": 0
+}

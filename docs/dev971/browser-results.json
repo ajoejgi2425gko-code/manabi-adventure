@@ -1,0 +1,31 @@
+{
+  "passed": [
+    "初回タイトル",
+    "本体と予備一致",
+    "セーブ通知表示",
+    "セーブ通知自動消去",
+    "会話2回進行",
+    "新ブラウザへ模擬保存データ復元後残高",
+    "タイトルから物語再開",
+    "同一会話位置",
+    "別プロフィール独立",
+    "破損JSON復旧",
+    "復旧通知",
+    "構造破損復旧",
+    "両破損は保存停止",
+    "両破損タイトル開始抑止",
+    "保護者バックアップによる明示復旧",
+    "旧プロフィール移行",
+    "旧データ続き表示",
+    "新キーへ保存",
+    "8人選択表示",
+    "横幅内に収まる",
+    "実行例外なし"
+  ],
+  "errors": [],
+  "mode": "Chromium inline full HTML/CSS/JS; simulated Map localStorage, passed snapshots between new browser processes; no real localStorage persistence",
+  "normal_url_attempt": "ERR_BLOCKED_BY_ADMINISTRATOR for localhost HTTP and file URL",
+  "html_references": 561,
+  "linked_js_syntax": 368,
+  "dev970_regression": "PASS manual save, failure, title, profile separation, timestamp rollback, fresh-page restored snapshot"
+}

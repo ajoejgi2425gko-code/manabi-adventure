@@ -1,0 +1,15 @@
+{
+  "room_shop_return": [
+    "ribbon",
+    "aqua",
+    "flare",
+    "flora",
+    "luna",
+    "stella"
+  ],
+  "errors": [],
+  "asset_hashes_verified": 583,
+  "core_count": 560,
+  "ledger": 1048,
+  "base_complete_verified": true
+}

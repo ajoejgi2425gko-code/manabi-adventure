@@ -1,0 +1,16 @@
+﻿発注ID,名称,状態,参照
+SEL944-U00,仮面なし基準立ち絵,ユーザー基準顔承認・開発版採用済み,assets/ch-selenite-mask.webp
+WALL945-AQUA,横長壁紙 aqua,開発版採用済み,assets/flat816-wall-aqua.webp
+WALL945-ROSE,横長壁紙 rose,開発版採用済み,assets/flat816-wall-rose.webp
+WALL945-MINT,横長壁紙 mint,開発版採用済み・再生成不要,assets/flat816-wall-mint.webp
+SEL940-M01,既存仮面あり差分,開発版採用済み・再生成不要,assets/ch-selenite-mask.webp
+SEL940-M02,既存仮面あり差分,開発版採用済み・再生成不要,assets/ch-selenite-mask.webp
+SEL940-M03,既存仮面あり差分,既存基準姿で充足・追加制作不要,assets/ch-selenite-mask.webp
+SEL940-M04,既存仮面あり差分,開発版採用済み・再生成不要,assets/ch-selenite-mask.webp
+SEL940-M05,既存仮面あり差分,開発版採用済み・再生成不要,assets/ch-selenite-mask.webp
+WALL951-LAVENDER,横長壁紙 lavender,開発版採用済み・本編描画検証合格・再生成不要,assets/flat816-wall-lavender.webp
+WALL951-LEMON,横長壁紙 lemon,開発版採用済み・再生成不要,assets/flat816-wall-lemon.webp
+WALL951-MOON,横長壁紙 moon,開発版採用済み・再生成不要,assets/flat816-wall-moon.webp
+WALL951-PEACH,横長壁紙 peach,開発版採用済み・再生成不要,assets/flat816-wall-peach.webp
+WALL951-PEARL,横長壁紙 pearl,開発版採用済み・再生成不要,assets/flat816-wall-pearl.webp
+SEL944-CG01,第7章 月の門を支えるふたり,開発版採用済み・再生成不要,assets/ch-selenite-unmasked.webp;assets/ch-ribbon-magic.webp;assets/cg796-c7e3.webp;assets/cg790-c6e1.webp

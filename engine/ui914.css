@@ -1,0 +1,5 @@
+#app .mityGrowth913{padding:8px;border:1px solid #e3bdd8;border-radius:12px;background:#fff7fc;color:#71365f}
+#app .growthGrid914{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#app .growthGrid914>div{display:grid;gap:2px;min-width:0;font-size:clamp(11px,1.4vw,15px)}
+#app .mityGrowth913 progress{width:100%;accent-color:#b66ba0;height:10px}
+#app .growthTip914,#app .replay914{font-size:clamp(12px,1.5vw,16px);font-weight:bold;color:#9b4581;margin:4px 0}

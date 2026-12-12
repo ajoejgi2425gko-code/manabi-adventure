@@ -1,0 +1,13 @@
+{
+  "manual_save": true,
+  "failure_retains_screen": true,
+  "title": true,
+  "snapshot_restore": true,
+  "profile_wallets": [
+    1234,
+    567
+  ],
+  "timestamp_display": true,
+  "failure_family_unchanged": true,
+  "actual_persistent_browser_restart": false
+}

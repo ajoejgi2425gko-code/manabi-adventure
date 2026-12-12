@@ -1,10 +1,11 @@
-/* v890: reuse existing fire/flower art, preserve adventure state and victory art. */
+/* dev892: all five companions use fixed-art cast reactions; preserve state and victory art. */
 (()=>{
  'use strict';
  const specs=Object.freeze({
   aqua:{base:'assets/ch-aqua-magic.webp',pose:'assets/sprite888/aqua-cast.webp'},
   flare:{base:'assets/ch-flare-normal.webp',pose:'assets/ch-flare.webp'},
   flora:{base:'assets/ch-flora-normal.webp',pose:'assets/ch-flora.webp'},
+  luna:{base:'assets/ch-luna.webp',pose:'assets/sprite892/luna-cast.webp'},
   stella:{base:'assets/ch-stella.webp',pose:'assets/sprite890/stella-cast.webp'}
  });
  const limit=600, duration=1350, cached=new Map();

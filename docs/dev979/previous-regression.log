@@ -1,0 +1,44 @@
+/tmp/test978.py:14: SyntaxWarning: invalid escape sequence '\d'
+  check(k+' 100 questions',p.evaluate("""k=>{for(let i=0;i<100;i++){const q=question(k);let n=q.t.match(/\d+/g).map(Number),c=k==='word44'?n[0]*n[2]:k==='length44'?n[0]*10+n[1]:k==='time44'?n[0]*60+n[1]:n[0]*(q.t.includes('dL は')?100:10);if(q.c!==c||!q.answerDetail977?.includes(String(c))||!q.opts.includes(c))return false}return true}""",k))
+word44 100 questions True
+word44 hint no answer explanation True
+word44 wrong no explanation or reward True
+word44 save failure no reward True
+word44 correct explanation True
+word44 next clears explanation True
+length44 100 questions True
+length44 hint no answer explanation True
+length44 wrong no explanation or reward True
+length44 save failure no reward True
+length44 correct explanation True
+length44 next clears explanation True
+time44 100 questions True
+time44 hint no answer explanation True
+time44 wrong no explanation or reward True
+time44 save failure no reward True
+time44 correct explanation True
+time44 next clears explanation True
+volume44 100 questions True
+volume44 hint no answer explanation True
+volume44 wrong no explanation or reward True
+volume44 save failure no reward True
+volume44 correct explanation True
+volume44 next clears explanation True
+{'phase': 'cast', 'body': 'おやすみ\nなみだの 泉いずみ\nジュエル 40\n泉いずみの 光ひかり 0 / 6 \n💧\n💧\n💧\n💧\n💧\n💧\n✧ ハートの ひかり\nまほうの ちから ＋0\u3000つぎまで 160 EXP\nぼうけんの ヒント・まほう\nやさしい\nHP −1\nチャレンジ\nHP −3\n\nあと 6 もん（めやす）\n\nつぎの せいかいで ジュエル 10こ\n\n水みずの 入った コップが 30はい あるよ。15はい つかったら のこりは いくつ？\n\n30 − 15 = ?\nヒント\n\nせいかい！ たすけに いこう！\n\n1\n2\n3\nぜんぶけす\n4\n5\n6\n1つけす\n7\n8\n9\n0\nまほうを つかう！'}
+battle ready True
+844 hint visible no mutation True
+844 hint closes True
+844 reward visible True
+844 all keypad buttons >=44 True
+390 hint visible no mutation True
+390 hint closes True
+390 reward visible True
+390 all keypad buttons >=44 True
+1280 hint visible no mutation True
+1280 hint closes True
+1280 reward visible True
+1280 all keypad buttons >=44 True
+wrong leaves hp and wallet True
+failed save leaves hp and wallet True
+success changes hp and wallet True
+no page errors True

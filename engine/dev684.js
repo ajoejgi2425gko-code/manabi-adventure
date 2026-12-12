@@ -33,20 +33,32 @@ if(typeof app!=='undefined'){
   }
   if(error)throw error;return false;
  }
- const answer685=answer338;answer338=function(){if(!app.querySelector('.battle338')||app.querySelector('.battle338').hidden)return;const a=hmAdventureRun,z=a?.simple338,v=$('answer338')?.value.normalize('NFKC').trim();if(a?.owner!==s||!z||!/^\d{1,3}$/.test(v||'')||Number(v)!==Number(z.q.answer))return answer685();return atomic685(()=>answer685())};
+ const answer685=answer338;answer338=function(){if(!app.querySelector('.battle338')||app.querySelector('.battle338').hidden)return;const a=hmAdventureRun,z=a?.simple338,v=$('answer338')?.value.normalize('NFKC').trim();if(a?.owner!==s||!z||!/^\d{1,3}$/.test(v||'')||Number(v)!==Number(z.q.answer))return answer685();const result=atomic685(()=>answer685());
+ if(result===false&&s===a.owner&&hmAdventureRun?.owner===s&&hmAdventureRun.run.phase==='cast'){
+  const input=$('answer338');if(input){input.value=v;input.focus({preventScroll:true})}
+ }
+ return result};
  const finish685=hmAdventureFinish;hmAdventureFinish=function(){const a=hmAdventureRun;if(a?.owner!==s||a.run.phase!=='done')return;return atomic685(()=>{delete s.hmAdventure685;return finish685()})};
- function capture684(){if(hmAdventureRun?.owner===s){if(snapshot685())save();hmAdventureRun=null;hmAdventureEffect=''}}
+ function capture684(){
+  if(hmAdventureRun?.owner!==s)return true;
+  const old=s.hmAdventure685;
+  if(snapshot685()&&save()===false){
+   if(old===undefined)delete s.hmAdventure685;else s.hmAdventure685=old;
+   alert('ほぞん できなかったよ。もういちど おやすみを おしてね。');return false;
+  }
+  hmAdventureRun=null;hmAdventureEffect='';return true;
+ }
  function resume684(){const a=checkpoint685();if(!a)return;hmAdventureRun=a;hmAdventureEffect='';hmAdventureRender(a.run.phase==='done'?'たすけた おもいでを のこそう！':'つづきから はじめよう！')}
  function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ おもいでを のこそう':'かげの HP '+a.simple338.hp+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
- const hub684=hmAdventureHub;hmAdventureHub=function(){capture684();hub684();app.querySelector('.hmPanel h2')?.insertAdjacentHTML('afterend',resumeCard685())};
+ const hub684=hmAdventureHub;hmAdventureHub=function(){if(!capture684())return false;hub684();app.querySelector('.hmPanel h2')?.insertAdjacentHTML('afterend',resumeCard685())};
  function clearCheckpoint857(){const old=s.hmAdventure685;delete s.hmAdventure685;if(save()!==false)return true;s.hmAdventure685=old;alert('ほぞん できなかったよ。ぼうけんの きろくは のこしたよ。');return false;}
  function discard684(){if(checkpoint685()&&confirm('とちゅうの ぼうけんを おわる？ ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;hmAdventureHub()}}
  const start684=hmAdventureStart;hmAdventureStart=function(id){if(!HMAdventure.available(hmState(),id))return;if(checkpoint685()){if(!confirm('とちゅうの ぼうけんを おわって、あたらしく はじめる？'))return;if(!clearCheckpoint857())return}start684(id)};
- const home684=home;home=function(...a){capture684();const result=home684(...a);const panel=app.querySelector('.dock231 .journey330')||app.querySelector('.dock231');if(panel&&checkpoint685())panel.insertAdjacentHTML('beforebegin',resumeCard685());return result};
- const kingdom684=hmHub;hmHub=function(...a){capture684();return kingdom684(...a)};
- app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||hmAdventureRun?.owner!==s)return;if(b.closest('.hmNav,.dock299,.nav299')||b.getAttribute('onclick')?.match(/^(home|hmHub|hmWorldMap)\(/))capture684()},true);
+ const home684=home;home=function(...a){if(!capture684())return false;const result=home684(...a);const panel=app.querySelector('.dock231 .journey330')||app.querySelector('.dock231');if(panel&&checkpoint685())panel.insertAdjacentHTML('beforebegin',resumeCard685());return result};
+ const kingdom684=hmHub;hmHub=function(...a){if(!capture684())return false;return kingdom684(...a)};
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||hmAdventureRun?.owner!==s)return;if(b.closest('.hmNav,.dock299,.nav299')||b.getAttribute('onclick')?.match(/^(home|hmHub|hmWorldMap)\(/)){if(!capture684()){e.preventDefault();e.stopImmediatePropagation()}}},true);
  leaveBattle683=function(){if(!app.querySelector('.battle338'))return;if(confirm('ぼうけんを おわる？ あつめた ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;stopStoryVoice611();hmAdventureHub()}};
- const render684=hmAdventureRender;hmAdventureRender=function(...a){render684(...a);if(snapshot685())save();const b=app.querySelector('.battle338');if(!b)return;const pause=document.createElement('button');pause.className='secondary';pause.textContent='いったん おやすみ（つづきから あそべる）';pause.onclick=()=>hmAdventureHub();b.after(pause);const z=hmAdventureRun?.simple338;if(z){const label=b.querySelector('h2');label?.setAttribute('aria-label',z.q.text.replace('×','かける').replace('÷','わる'));}};
+ const render684=hmAdventureRender;hmAdventureRender=function(...a){render684(...a);const old=s.hmAdventure685;if(snapshot685()&&save()===false){if(old===undefined)delete s.hmAdventure685;else s.hmAdventure685=old;}const b=app.querySelector('.battle338');if(!b)return;const pause=document.createElement('button');pause.className='secondary';pause.textContent='いったん おやすみ（つづきから あそべる）';pause.onclick=()=>hmAdventureHub();b.after(pause);const z=hmAdventureRun?.simple338;if(z){const label=b.querySelector('h2');label?.setAttribute('aria-label',z.q.text.replace('×','かける').replace('÷','わる'));}};
  const care684=hmMityLife;hmMityLife=function(...a){care684(...a);const p=app.querySelector('.care512');if(!p)return;const lv=careLevel518(),note=document.createElement('section');note.className='journey330';note.innerHTML=`<strong>なかよし レベル ${lv}</strong><p>${lv>=3?'ぼうけんで ミティが まほうを おてつだい！':'ごはん・おふろ・あそぶ・ねんねで なかよくなろう。レベル3で ぼうけんを おてつだい！'}</p>`;p.append(note)};
  // Preserve the equipped outfit: only substitute new full-body variants for the matching casual outfit.
  const teaGuest684=teaGuest650;teaGuest650=function(f,happy=false){const base=teaGuest684(f,happy),r=teaRun357;if(r?.friend===f&&happy&&base==='assets/ch-flora-casual.webp'&&r.served.length===0)return 'assets/ch-flora-casual-think684.webp';if(r?.friend===f&&happy&&base==='assets/ch-stella-casual.webp'&&r.finished)return 'assets/ch-stella-casual-cheer685.webp';if(r?.friend===f&&happy&&base==='assets/ch-luna-casual.webp'&&r.finished)return 'assets/ch-luna-casual-cast684.webp';return base};

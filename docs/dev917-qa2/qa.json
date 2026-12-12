@@ -1,0 +1,112 @@
+{
+  "base": "dev917-qa1",
+  "deltas_verified": 14,
+  "base_entries": 1200,
+  "assets_verified": 579,
+  "core_present": 553,
+  "js_checked": 366,
+  "js_errors": [],
+  "care_cases": [
+    [
+      false,
+      "feed",
+      "assets/mity-happy.webp",
+      "assets/mity-happy.webp",
+      1
+    ],
+    [
+      false,
+      "wash",
+      "assets/mity-wink.webp",
+      "assets/mity-happy.webp",
+      1
+    ],
+    [
+      false,
+      "play",
+      "assets/mity-excited.webp",
+      "assets/mity-happy.webp",
+      1
+    ],
+    [
+      false,
+      "sleep",
+      "assets/mity-sleep.webp",
+      "assets/mity-sleep.webp",
+      1
+    ],
+    [
+      true,
+      "feed",
+      "assets/mity913-fairy.webp",
+      "assets/mity913-fairy.webp",
+      13
+    ],
+    [
+      true,
+      "wash",
+      "assets/mity913-fairy.webp",
+      "assets/mity913-fairy.webp",
+      13
+    ],
+    [
+      true,
+      "play",
+      "assets/mity913-fairy.webp",
+      "assets/mity913-fairy.webp",
+      13
+    ],
+    [
+      true,
+      "sleep",
+      "assets/mity913-fairy.webp",
+      "assets/mity913-fairy.webp",
+      13
+    ]
+  ],
+  "dialogues": [
+    "ふふん！ こんなに じょうずに とべるんだよ。",
+    "リボンが おせわしてくれたから、こんなに そだったんだよ。",
+    "こんどは ミティが リボンを たすけるばんね！"
+  ],
+  "cancel_threshold_reentry": true,
+  "browser_errors_after_patch": [],
+  "archive_scan_images": 1443,
+  "archive_hits": {
+    "SPRITE879-crop-focus": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/crops/focus.png"
+    ],
+    "SPRITE879-crop-gem": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/crops/gem.png"
+    ],
+    "SPRITE879-crop-guard": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/crops/guard.png"
+    ],
+    "SPRITE879-crop-inspect": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/crops/inspect.png"
+    ],
+    "SPRITE879-crop-sit": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/crops/sit.png"
+    ],
+    "SPRITE879-raw-sheet1": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/references/sheet1.webp"
+    ],
+    "SPRITE879-raw-sheet2": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/references/sheet2.webp"
+    ],
+    "SPRITE879-raw-sheet3": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/references/sheet3.webp"
+    ],
+    "SPRITE879-raw-sheet4": [
+      "heart-mineral-v881-development-history.zip!docs/dev879-sprite/references/sheet4.webp"
+    ]
+  },
+  "remaining_12_originals_not_required": true,
+  "limitations": [
+    "inline test memory storage",
+    "full image rendering not verified",
+    "room URL error in test environment",
+    "learning/friend/adventure full regression not performed",
+    "persistent save and PWA not tested"
+  ]
+}

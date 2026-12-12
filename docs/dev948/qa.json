@@ -1,0 +1,7 @@
+{
+  "base_crc": 1280,
+  "wall_logic_cases": 102,
+  "browser_fixture_cases": 6,
+  "full_game_test": false,
+  "adopted": 1
+}

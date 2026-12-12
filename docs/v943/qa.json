@@ -1,0 +1,104 @@
+{
+  "base": "v938",
+  "integrated": [
+    "dev939",
+    "dev940-docs",
+    "dev941",
+    "dev942-docs"
+  ],
+  "optimized": 53,
+  "bytes_saved": 38895060,
+  "assets": 583,
+  "core": 562,
+  "js_checked": 370,
+  "js_errors": [],
+  "room_cases": [
+    [
+      "ribbon",
+      "round no-repeat"
+    ],
+    [
+      "aqua",
+      "round no-repeat"
+    ],
+    [
+      "flare",
+      "round no-repeat"
+    ],
+    [
+      "flora",
+      "round no-repeat"
+    ],
+    [
+      "luna",
+      "round no-repeat"
+    ],
+    [
+      "stella",
+      "round no-repeat"
+    ]
+  ],
+  "furniture_calculation_cases": 2172,
+  "compressed_browser_decodes": [
+    [
+      "assets/room819-pink-floor.webp",
+      1672,
+      941
+    ],
+    [
+      "assets/room819-heart-wall.webp",
+      1672,
+      941
+    ],
+    [
+      "assets/writing839-workshop.webp",
+      1672,
+      941
+    ],
+    [
+      "assets/cg794-c6e5.webp",
+      1672,
+      941
+    ],
+    [
+      "assets/cg-transform743.webp",
+      1672,
+      941
+    ],
+    [
+      "assets/cg813-ice.webp",
+      1672,
+      941
+    ]
+  ],
+  "room_reentry": {
+    "positions": [
+      {
+        "id": "rug565",
+        "x": 27,
+        "y": 76,
+        "scale": 1
+      },
+      {
+        "id": "chandelier565",
+        "x": 75,
+        "y": 24,
+        "scale": 1
+      },
+      {
+        "id": "window816-basic",
+        "x": 25,
+        "y": 28,
+        "scale": 1
+      }
+    ],
+    "finish": {}
+  },
+  "browser_errors": [],
+  "ledger_rows": 1048,
+  "limitations": [
+    "inline browser test, memory storage and test unlocks",
+    "no persistent storage/PWA/full regression",
+    "visual spot checks only; bounded pixel changes are not bit-exact"
+  ]
+}

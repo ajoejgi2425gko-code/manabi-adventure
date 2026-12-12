@@ -1,0 +1,10 @@
+{
+  "base_crc": 1280,
+  "existing_fit_cases": 4410,
+  "other_preferred_cases": 4165,
+  "placement_cases": 98,
+  "resize_cases": 196,
+  "browser_fixture_cases": 9,
+  "browser_full_game": false,
+  "new_orders": 0
+}

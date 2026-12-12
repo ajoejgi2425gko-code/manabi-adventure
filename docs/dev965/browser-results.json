@@ -1,0 +1,18 @@
+{
+  "paths": [
+    "add",
+    "sub",
+    "hira",
+    "word",
+    "kanji"
+  ],
+  "generated": {
+    "add": 100,
+    "sub": 100,
+    "add43": 100,
+    "sub43": 100,
+    "carry43": 100,
+    "borrow43": 100
+  },
+  "synthetic": 29790
+}

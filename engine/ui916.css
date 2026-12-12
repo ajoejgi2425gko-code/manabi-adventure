@@ -1,0 +1,9 @@
+#app .mityScene715 .mityGrowth913{flex:none;min-width:0;max-width:100%;box-sizing:border-box}
+#app .mityScene715 .mityFlight916{animation:mityFlight916 3s ease-in-out infinite}
+@keyframes mityFlight916{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#app .mityScene715 .mityFlight916{animation:none}}
+#app .mityScene715 .careGame722 .careFaceTap722{z-index:3;min-height:0!important;max-height:100%!important}
+#app .mityScene715 .careGame722 .carePlay722{min-height:0;isolation:isolate}
+#app .mityScene715 .careGame722 .careFace722{min-width:0;max-width:100%;max-height:100%;pointer-events:none}
+#app .mityScene715 .careGame722 .careFooter722{position:relative;z-index:4}
+@media (orientation:landscape) and (max-height:500px){#app .mityScene715 .careGame722{grid-template-rows:auto minmax(0,1fr) auto auto;padding:4px;gap:2px}#app .mityScene715 .careGame722 .careHint722{font-size:11px!important}}

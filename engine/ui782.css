@@ -48,3 +48,11 @@ main:has(.title782,.gift782)>header{display:none!important}
 @media(orientation:landscape) and (min-width:560px){
  #app .shopDetail782.shopDress716 .sceneView715>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;object-fit:contain!important}
 }
+
+/* dev985: keep the worn dress entirely below the lesson meter and inside the left portrait region. */
+@media (orientation:landscape) and (min-width:560px){
+ #app .teacherHint782 .rehearsal712.wearDress985 .rehearsalRibbon712{
+ left:13.4%!important;width:25%!important;top:max(110px,20%)!important;
+ height:calc(96% - max(110px,20%))!important;object-fit:contain!important;object-position:center bottom!important;
+ }
+}

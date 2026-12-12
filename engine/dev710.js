@@ -1,5 +1,6 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
+"cg957-selenite-team.webp":["月の門を支えるふたり","ものがたり"],
 "cg836-friendship.webp":["仲間を 頼っても いいんだね","ものがたり"],
 "cg834-flora.webp":["花の種と 新しい水の道","ものがたり"],
 "cg834-lantern.webp":["ランタンに とらわれた火の精","ものがたり"],
@@ -77,8 +78,38 @@ hmDiary=cgAlbum710;
  const story=hmRender;hmRender=function(){if(hmRun?.owner!==s)return;story();cgCapture710(s)};
  const adventure=hmAdventureRender;hmAdventureRender=function(message=''){if(hmAdventureRun?.owner!==s)return;adventure(message);cgCapture710(s)};
  const friend=friendshipRender510;friendshipRender510=function(){if(friendshipRun510?.owner!==s)return;friend();cgCapture710(s)};
- const outing=hmFriendStoryRender;hmFriendStoryRender=function(){if(hmFriendRun?.owner!==s)return;outing();cgCapture710(s)};
+ const outing=hmFriendStoryRender;hmFriendStoryRender=function(){if(hmFriendRun?.owner!==s)return;outing();if(!hmFriendRun?.replay914)cgCapture710(s)};
  const kingdom=hmKingdomAction;hmKingdomAction=function(a,b,c){const result=kingdom(a,b,c);if(a==='event'&&result!==false)cgCapture710(s);return result};
  const play=hmPlay301;hmPlay301=function(){play();const list=app.querySelector('.choices301');if(list&&!list.querySelector('button[onclick="hmDiary()"]')){const art=cgMigrate710()[0];list.insertAdjacentHTML('beforeend',hmChoice301('おもいで アルバム','あつめた えを みる','hmDiary()',art||'ribbon-room.webp'))}};
  const club=hmFriendClub;hmFriendClub=function(){club();const panel=app.querySelector('.hmPanel');if(!panel)return;let b=panel.querySelector('button[onclick="hmDiary()"]');if(!b){b=document.createElement('button');b.className='secondary';b.onclick=()=>hmDiary();panel.append(b)}b.textContent='おもいで アルバム'};
 })();
+
+
+/* dev959: confirm the image is still on the active page before recording it. */
+function cgPresent959(img,scene,file,owner,valid,decorate=()=>{}){
+ let shown=false;
+ const current=()=>owner===s&&scene.isConnected&&valid();
+ const record=()=>{
+  if(!current()||!scene.contains(img))return;
+  if(cgRead710(owner.eventCG710).includes(file))return;
+  if(cgUnlock710(file,owner)){
+   scene.parentElement?.querySelector('.cgRetry959')?.remove();
+   const notice=document.getElementById('notice');
+   if(notice?.textContent==='プロフィールを保存できません。保護者画面からバックアップしてください。')notice.textContent='';
+   return;
+  }
+  if(scene.parentElement?.querySelector('.cgRetry959'))return;
+  const retry=document.createElement('button');
+  retry.type='button';retry.className='cgRetry959';
+  retry.textContent='えを もういちど ほぞん';
+  retry.onclick=()=>{if(!current()||!retry.isConnected)return;retry.remove();record()};
+  const host=scene.parentElement?.querySelector('.hmDialog,.replayDialog759');
+  if(host){retry.classList.add('cgRetry960');host.append(retry)}else scene.after(retry);
+ };
+ const ready=()=>{
+  if(shown||!current()||!img.naturalWidth)return;
+  shown=true;scene.replaceChildren(img);decorate();record();
+ };
+ img.addEventListener('load',ready,{once:true});
+ if(img.complete)queueMicrotask(ready);
+}

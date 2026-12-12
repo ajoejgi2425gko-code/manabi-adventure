@@ -1,0 +1,1 @@
+PASS scope / failed installation retains old release / digest valid / digest mismatch

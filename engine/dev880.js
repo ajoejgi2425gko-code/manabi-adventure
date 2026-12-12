@@ -1,6 +1,6 @@
 /* dev880: Aqua fixed-art everyday poses, no bone transforms, no saved-state changes. */
 (()=>{'use strict';
- const assets={"wave":{"path":"assets/sprite880/wave.webp","limit":520,"label":"てを ふる","sha256":"f5c3966f69605ef590d0b6c6c3139dda2e682f7a189ad3f0819f474e4116c720"},"bow":{"path":"assets/sprite880/bow.webp","limit":520,"label":"おじぎ","sha256":"ab0beef241c0cb100562da5659aed4ac771d23905a4bd77bcf0e0ed3fd82041c"},"read":{"path":"assets/sprite880/read.webp","limit":520,"label":"ほんを よむ","sha256":"6b65ca2a044a4e4ca995ee8802645eda5bb7b4f38f9bf2d3e953e59bd5d6533e"},"gift":{"path":"assets/sprite880/gift.webp","limit":520,"label":"プレゼント","sha256":"3f9e8789ae86530a4376829c239d2fd49803e3a6bf0a1997f1331a4f1f1b050b"}};
+ const assets={"wave":{"path":"assets/sprite880/wave.webp","limit":520,"label":"てを ふる","sha256":"8ab055503b26ee7092b4b2e0f3b8dd9a60b12e462bd9f451a531c984afbe76d4"},"bow":{"path":"assets/sprite880/bow.webp","limit":520,"label":"おじぎ","sha256":"273dca4d58eee9e2e6d0a6e8d3c93d9221326d3f5c164fbd0825cca236b8cda5"},"read":{"path":"assets/sprite880/read.webp","limit":520,"label":"ほんを よむ","sha256":"3428977c601be69f1d3e2ee51fb26e5691ae9f415b4c5734eafe8c5dd6da7693"},"gift":{"path":"assets/sprite880/gift.webp","limit":520,"label":"プレゼント","sha256":"510a47c215b85860519e6544e685de34b4a4e7bd92681475cbb700c4fba04881"}};
  const base='assets/ch-aqua-casual.webp';
  const panelSel='.roomVisit756[data-room-visit756="aqua"]';
  const imgSel='[data-room-resident755="aqua"][data-role755="resident"] .roomFigureArt755 > img:first-child';

@@ -1,0 +1,42 @@
+/* dev896: cream/gold and magenta style, existing scenes. */
+#app .friends896 .roster734 .card734{display:grid!important;grid-template-rows:minmax(0,1fr) auto auto;align-items:center;justify-items:center;gap:1px!important;min-width:0!important}
+#app .friends896 .roster734 .card734[aria-pressed=true]{background:#fff0cd!important;outline:3px solid #c29448!important;outline-offset:-3px}
+#app .friends896 .roster734 .card734:focus-visible{outline:3px solid #784482!important;outline-offset:-3px}
+#app .friends896 .bondMini896,#app .friends896 .bondFull896{display:flex!important;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:0}
+#app .friends896 .bondMini896 .bondHearts896,#app .friends896 .bondFull896 .bondHearts896{display:flex!important;gap:0}
+#app .friends896 .bondHeart896{background:linear-gradient(90deg,#d75c9b var(--fill896),#c7a7be var(--fill896));background-clip:text;-webkit-background-clip:text;color:transparent!important;line-height:1!important;font-size:inherit!important}
+#app .friends896 .bondMini896{font-size:clamp(10px,1.4vw,15px)!important}
+#app .friends896 .bondMini896 .bondCount896,#app .friends896 .friendBadge896{font-size:clamp(9px,1.1vw,12px)!important;color:#754569!important;line-height:1.1}
+#app .friends896 .bondPanel896{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid #d7ad79;border-radius:13px;background:#fff5ec;padding:5px 7px;color:#71365f;font-size:clamp(11px,1.6vw,17px)}
+#app .friends896 .bondFull896{font-size:clamp(15px,2.4vw,24px)}
+#app .friends896 .bondFull896 .bondCount896{font-size:clamp(11px,1.4vw,15px);font-weight:700}
+#app .friends896 .friendDetail734>button.friendMain896{grid-column:1/-1;background:linear-gradient(#c76b9e,#8b3978)!important}
+#app .friends896 .friendDetail734>button.friendExtra896{background:#fff6ed!important;color:#70345b!important}
+#app .clock765 .clockHands762 button[aria-pressed=true]{outline:3px solid #f6c761!important;outline-offset:-3px;box-shadow:inset 0 0 0 1px #fff1b5!important}
+#app .clock765 .clockHands762 p{background:#fff9ed;color:#70345f;border-radius:7px;padding:3px;font-weight:700}
+#app .clock765 .clockFooter765 .clockTeacher762 p{overflow-wrap:anywhere}
+#app .friends896 .rosterTitle766,#app .friends896 .roster734>button:not(.card734){grid-column:1/-1}
+#app .friends896 .friendFace896{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:8px;position:relative}
+#app .friends896 .roster734 .friendFace896 img{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;height:auto!important;max-height:none!important;max-width:none!important;object-fit:contain!important;transform:scale(1.95);transform-origin:50% 9%;margin:0!important}
+#app .friends896 .friendLocked896 .friendFace896 img{filter:grayscale(.45);opacity:.7}
+#app .friends896 .roster734 .card734 .bondMini896{display:flex!important;flex-direction:row;flex-wrap:nowrap;gap:2px}
+#app .friends896 .roster734 .card734 .bondHearts896{display:flex!important;font-size:clamp(10px,1.4vw,16px)!important;gap:0}
+#app .friends896 .roster734 .card734 .bondHeart896{color:transparent!important;display:inline-block!important;font-size:inherit!important;line-height:1!important}
+#app .friends896 .roster734 .card734 .bondCount896{font-size:clamp(9px,1.1vw,12px)!important;line-height:1!important}
+#app .clock765 .clockTop761 .studyProgress687,#app .clock765 .clockTop761 .studyProgress687 strong{color:#71365f!important;text-shadow:none!important}
+@media(orientation:landscape) and (min-width:560px){
+ #app .friends896 .roster734 .card734{height:clamp(80px,25svh,160px)!important}
+ #app .friends896 .roster734 .card734>span:not(.bondMini896){line-height:1.15!important}
+ #app .friends896 .friendDetail734{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start!important;gap:5px!important}
+ #app .friends896 .friendDetail734>button{min-height:40px!important}
+ #app .friends896 .friendDetail734>button:not(.friendMain896){grid-column:auto!important;min-width:0!important;width:100%!important;font-size:clamp(11px,1.4vw,17px)!important}
+ #app .friends896 .friendDetail734>button.friendMain896{grid-column:1/-1!important}
+ #app .friends896 .friendDetail734>button.friendExtra896{background:#fff6ed!important;color:#70345b!important}
+}
+@media(orientation:portrait),(max-width:559px){
+ #app .friends896 .roster734 .card734{height:110px!important;min-height:110px!important}
+ #app .friends896 .friendDetail734{min-width:0;box-sizing:border-box}
+ #app .friends896 .bondPanel896{flex-wrap:wrap}
+ #app .friends896 .rosterTitle766{font-size:14px;margin:2px;text-align:center}
+ #app .friends896 .roster734{box-sizing:border-box}
+}

@@ -144,7 +144,7 @@ const room551=friendRoom551;friendRoom551=function(f,selected='',pick=''){if(!fr
 const club552=hmFriendClub;hmFriendClub=function(){club552();for(const f of Object.keys(friendLooks552)){const b=app.querySelector(`button[onclick="friendRoom551('${f}')"]`);if(b)b.insertAdjacentHTML('afterend',`<button onclick="friendDress552('${f}')">きせかえ</button>`)}};
 
 // dev553: shared earned accessories, independent layouts for each friend and outfit.
-function friendJewels553(f){const owned=HMRewards310.owned(hmState()),raw=s.friendJewels553?.[f]?.[friendLookIndex681(f)]??s.friendJewels553?.[f]?.[String(friendLooks552[f])]??s.friendJewels553?.[f]?.[String(friendLooks552[f].slice(0,2))]??{};return Object.fromEntries(Object.keys(HMJewelry313).filter(k=>HMAccessory312.read(k,owned)&&Array.isArray(raw[k])&&raw[k].length===3&&raw[k].every(Number.isFinite)).map(k=>[k,raw[k].map((v,i)=>Math.max(i===2?.5:0,Math.min(i===2?2:100,v)))]))}
+function friendJewels553(f,i=friendLookIndex681(f)){const owned=HMRewards310.owned(hmState()),raw=s.friendJewels553?.[f]?.[i]??s.friendJewels553?.[f]?.[String(friendLooks552[f])]??s.friendJewels553?.[f]?.[String(friendLooks552[f].slice(0,2))]??{};return Object.fromEntries(Object.keys(HMJewelry313).filter(k=>HMAccessory312.read(k,owned)&&Array.isArray(raw[k])&&raw[k].length===3&&raw[k].every(Number.isFinite)).map(k=>[k,raw[k].map((v,i)=>Math.max(i===2?.5:0,Math.min(i===2?2:100,v)))]))}
 function friendJewelSave553(f,a){if(!friendAllowed552(f))return;const i=friendLookIndex681(f);s.friendJewels553={...s.friendJewels553,[f]:{...s.friendJewels553?.[f],[i]:a}};save()}
 function friendJewelToggle553(f,k){if(!friendAllowed552(f)||!Object.hasOwn(HMJewelry313,k)||!HMAccessory312.read(k,HMRewards310.owned(hmState())))return;const a=friendJewels553(f);if(a[k])delete a[k];else a[k]=[50,35,1];friendJewelSave553(f,a);friendDress552(f)}
 function friendJewelLayer553(f,wrap,edit){const a=friendJewels553(f);for(const [k,v] of Object.entries(a)){const j=document.createElement('span');j.className='friendJewel553';j.dataset.friendJewel=k;j.style.cssText=`left:${v[0]}%;top:${v[1]}%;width:${15*v[2]}%`;j.innerHTML=jewelry313(k);wrap.append(j);if(!edit)continue;j.tabIndex=0;j.setAttribute('role','button');j.setAttribute('aria-label',friendJewelName703(k));let active=null;const move=(x,y)=>{v[0]=Math.max(0,Math.min(100,x));v[1]=Math.max(0,Math.min(100,y));j.style.left=v[0]+'%';j.style.top=v[1]+'%'};j.onpointerdown=e=>{active=e.pointerId;j.setPointerCapture(active);e.preventDefault()};j.onpointermove=e=>{if(active!==e.pointerId)return;const r=wrap.getBoundingClientRect();move((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};j.onpointerup=e=>{if(active!==e.pointerId)return;active=null;friendJewelSave553(f,a)};j.onpointercancel=()=>{active=null;friendDress552(f)};j.onkeydown=e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!d)return;e.preventDefault();move(v[0]+d[0],v[1]+d[1]);friendJewelSave553(f,a)}}}
@@ -350,3 +350,117 @@ window.addEventListener('pagehide',()=>stopStoryVoice611());
 
 // dev664: replay the current care response without changing care state.
 const careView664=hmMityLife;hmMityLife=function(){careView664();const d=app.querySelector('.mity287Dialogue');if(!d||!app.querySelector('.care512'))return;const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='🔊 もういちど きく';b.onclick=()=>{const p=d.querySelector('p');if(!voice519()){b.textContent='この たんまつでは こえが きけないよ';return}if(p)speak(storySpeech612(p.innerHTML))};d.append(b)};
+
+/* dev977: append two episodes per friend to the current selectable short stories. Preserve all old indices and gallery unlock thresholds. */
+for(const [f,episodes] of Object.entries({
+ "aqua": [
+  [
+   "雨あがりの 虹",
+   "泉に 小さな 虹が できたよ。リボンちゃん、どんな 曲が 似合うかな？",
+   "しずかな 曲かな",
+   "元気な 曲かな",
+   "虹を 見るたびに、ふたりの 曲を 思い出しそう。",
+   "水の しずくの 音から はじめよう。",
+   "うん！ 虹の 色みたいに 音を かさねよう。",
+   "雨あがりの 泉に 七色の 光が さす。"
+  ],
+  [
+   "海の 本の しおり",
+   "海の 本を よんでいるの。まだ 知らない 海が いっぱい！",
+   "いっしょに よもう",
+   "しおりを 作ろう",
+   "つぎの ページを ひらくのが 楽しみね。",
+   "この 絵、見て！ お魚の 色が きれいだね。",
+   "波の 形の しおりに しようかな。",
+   "図書館の 机に 海の 本が ひらいている。"
+  ]
+ ],
+ "flare": [
+  [
+   "ふたりの ダンス",
+   "新しい ダンスが なかなか うまく いかないんだ。",
+   "ゆっくり おどろう",
+   "手を つないで おどろう",
+   "いっしょだと、まちがえても 楽しいね！",
+   "うん！ ひとつずつ ステップを 覚えるよ。",
+   "リボンちゃん、せーの！",
+   "広場に たのしい 音楽が 流れる。"
+  ],
+  [
+   "夕やけの 色",
+   "夕やけって 金色と オレンジの ドレスみたい！ どっちの 色が 好き？",
+   "金色が 好き",
+   "オレンジが 好き",
+   "どっちも あたたかい 色だね！",
+   "光る ランタンみたいだね。",
+   "ちいさな 火の 色だね。",
+   "夕やけが お庭を あたたかく 照らす。"
+  ]
+ ],
+ "flora": [
+  [
+   "小鳥の おきゃくさま",
+   "花壇に 小鳥が 来たよ。びっくり させないように したいな。",
+   "そっと 見守ろう",
+   "すこし はなれて 見よう",
+   "小鳥も 安心して すごせたね。",
+   "しずかに うたを 聞こうね。",
+   "ここなら こわくないね。",
+   "花壇の そばで 小鳥が はねている。"
+  ],
+  [
+   "四つ葉の しおり",
+   "四つ葉の クローバーを 見つけたの。どうやって 大切に しよう？",
+   "しおりに しよう",
+   "絵に かこう",
+   "この 小さな 幸せ、みんなにも わけたいな。",
+   "本を ひらくたびに 思い出せるね。",
+   "四つの 葉っぱ、きれいに かきたいな。",
+   "フローラが クローバーを そっと 見せてくれる。"
+  ]
+ ],
+ "luna": [
+  [
+   "雲の むこうの 星",
+   "今夜は 星が 見えないね。雲の むこうでは 光っているのかな。",
+   "明日 また 見よう",
+   "星を 思いうかべよう",
+   "見えなくても、星は そこに いるんだね。",
+   "晴れたら また いっしょに 見よう。",
+   "きみの 好きな 星も 思いうかべて みるね。",
+   "窓の 外に やわらかい 雲が 流れる。"
+  ],
+  [
+   "うれしかった こと",
+   "夢の ノートに 今日の うれしかった ことを かきたいの。",
+   "いっしょに あそんだ こと",
+   "みんなの 笑顔",
+   "明日も 小さな うれしいことを 見つけようね。",
+   "わたしも 楽しかったよ。",
+   "笑顔の 絵を かいて おこうかな。",
+   "ルーナが 月の 絵の ノートを ひらく。"
+  ]
+ ],
+ "stella": [
+  [
+   "星の 名前",
+   "星を つないだら、ちょうちょ みたいな 形に なったよ！",
+   "ちょうちょの 星座",
+   "リボンの 星座",
+   "ふたりで 見つけた 星座だね！",
+   "空を とんでいる みたいだね！",
+   "真ん中に ハートを かきたいな！",
+   "ステラの 地図に 新しい 星が 並ぶ。"
+  ],
+  [
+   "みんなで 星を 見よう",
+   "星の 地図を みんなに 見せたいな。どこで 見るのが いいかな？",
+   "お庭で 見よう",
+   "お城の 窓から 見よう",
+   "みんなの 好きな 星も 聞いてみたいな。",
+   "花の かおりも 楽しめそう！",
+   "高いところからなら よく 見えるね！",
+   "夜空に 小さな 星が きらめく。"
+  ]
+ ]
+}))for(const e of episodes){friendship510[f].push(e.slice(0,5));replies512[f].push(e.slice(5,7));scenes514[f].push(e[7]);}

@@ -1,0 +1,367 @@
+{
+  "base": "v943",
+  "base_crc_pass": true,
+  "asset_count": 583,
+  "core_count": 562,
+  "js_checked": 370,
+  "js_errors": [],
+  "trials": 283,
+  "optimized": 214,
+  "original_dimensions": 157,
+  "alpha_exact_original_size": 156,
+  "resized": 57,
+  "asset_bytes_saved": 77639102,
+  "ledger_rows": 1057,
+  "fixed_sprite_checks": [
+    "assets/sprite888/aqua-cast.webp",
+    "assets/sprite890/stella-cast.webp",
+    "assets/sprite892/luna-cast.webp",
+    "assets/sprite884/cheer.webp",
+    "assets/sprite886/cheer.webp",
+    "assets/sprite885/cheer.webp",
+    "assets/sprite884/gift.webp",
+    "assets/sprite884/read.webp",
+    "assets/sprite879/guard.webp",
+    "assets/sprite884/bow.webp",
+    "assets/sprite879/gem.webp",
+    "assets/sprite886/read.webp",
+    "assets/sprite886/gift.webp",
+    "assets/sprite879/focus.webp",
+    "assets/sprite885/read.webp",
+    "assets/sprite886/bow.webp",
+    "assets/sprite885/gift.webp",
+    "assets/sprite883/gift.webp",
+    "assets/sprite885/bow.webp",
+    "assets/sprite883/wave.webp",
+    "assets/sprite883/read.webp",
+    "assets/sprite883/bow.webp",
+    "assets/sprite880/wave.webp",
+    "assets/sprite880/read.webp",
+    "assets/sprite880/gift.webp",
+    "assets/sprite880/bow.webp"
+  ],
+  "room_results": [
+    [
+      "ribbon",
+      "round no-repeat"
+    ],
+    [
+      "aqua",
+      "round no-repeat"
+    ],
+    [
+      "flare",
+      "round no-repeat"
+    ],
+    [
+      "flora",
+      "round no-repeat"
+    ],
+    [
+      "luna",
+      "round no-repeat"
+    ],
+    [
+      "stella",
+      "round no-repeat"
+    ]
+  ],
+  "care_results": [
+    [
+      "feed",
+      "assets/mity917qa2-feed.webp",
+      [
+        1021,
+        1200
+      ],
+      13
+    ],
+    [
+      "wash",
+      "assets/mity917qa2-wash.webp",
+      [
+        1039,
+        1200
+      ],
+      13
+    ],
+    [
+      "play",
+      "assets/mity917qa2-play.webp",
+      [
+        1088,
+        1200
+      ],
+      13
+    ],
+    [
+      "sleep",
+      "assets/mity917qa2-sleep.webp",
+      [
+        1200,
+        824
+      ],
+      13
+    ]
+  ],
+  "coordinate_paths": [
+    [
+      "shape-ppp",
+      "assets/ch-ribbon-casual.webp"
+    ],
+    [
+      "shape-ppb",
+      "assets/room-coord638-ppb.webp"
+    ],
+    [
+      "shape-ppl",
+      "assets/room-coord706-ppl.webp"
+    ],
+    [
+      "shape-pbp",
+      "assets/room-coord638-pbp.webp"
+    ],
+    [
+      "shape-p",
+      "assets/room-coord638-pbb.webp"
+    ],
+    [
+      "shape-pbl",
+      "assets/room-coord706-pbl.webp"
+    ],
+    [
+      "shape-plp",
+      "assets/room-coord706-plp.webp"
+    ],
+    [
+      "shape-plb",
+      "assets/room-coord706-plb.webp"
+    ],
+    [
+      "shape-pll",
+      "assets/room-coord706-pll.webp"
+    ],
+    [
+      "shape-bpp",
+      "assets/room-coord638-bpp.webp"
+    ],
+    [
+      "shape-bpb",
+      "assets/room-coord638-bpb.webp"
+    ],
+    [
+      "shape-bpl",
+      "assets/room-coord706-bpl.webp"
+    ],
+    [
+      "shape-bbp",
+      "assets/room-coord638-bbp.webp"
+    ],
+    [
+      "shape-b",
+      "assets/room-coord638-bbb.webp"
+    ],
+    [
+      "shape-bbl",
+      "assets/room-coord706-bbl.webp"
+    ],
+    [
+      "shape-blp",
+      "assets/room-coord706-blp.webp"
+    ],
+    [
+      "shape-blb",
+      "assets/room-coord706-blb.webp"
+    ],
+    [
+      "shape-bll",
+      "assets/room-coord706-bll.webp"
+    ],
+    [
+      "shape-lpp",
+      "assets/room-coord706-lpp.webp"
+    ],
+    [
+      "shape-lpb",
+      "assets/room-coord706-lpb.webp"
+    ],
+    [
+      "shape-lpl",
+      "assets/room-coord706-lpl.webp"
+    ],
+    [
+      "shape-lbp",
+      "assets/room-coord706-lbp.webp"
+    ],
+    [
+      "shape-lbb",
+      "assets/room-coord706-lbb.webp"
+    ],
+    [
+      "shape-lbl",
+      "assets/room-coord706-lbl.webp"
+    ],
+    [
+      "shape-llp",
+      "assets/room-coord706-llp.webp"
+    ],
+    [
+      "shape-llb",
+      "assets/room-coord706-llb.webp"
+    ],
+    [
+      "shape-lll",
+      "assets/room-coord706-lll.webp"
+    ]
+  ],
+  "representative_preview_dimensions": [
+    768,
+    1152
+  ],
+  "room_reentry": {
+    "positions": [
+      {
+        "id": "rug565",
+        "x": 27,
+        "y": 76,
+        "scale": 1
+      },
+      {
+        "id": "chandelier565",
+        "x": 75,
+        "y": 24,
+        "scale": 1
+      },
+      {
+        "id": "window816-basic",
+        "x": 25,
+        "y": 28,
+        "scale": 1
+      }
+    ],
+    "finish": {}
+  },
+  "browser_errors": [],
+  "furniture_calculation_cases": 2172,
+  "display_measurements": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "coord": {
+        "x": 8,
+        "y": 62,
+        "width": 420.5625,
+        "height": 283.90625
+      },
+      "resident": {
+        "x": 436.0546875,
+        "y": 341.453125,
+        "width": 0,
+        "height": 0
+      },
+      "care": {
+        "x": 82.734375,
+        "y": 108,
+        "width": 320.765625,
+        "height": 205.3125
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "coord": {
+        "x": 5,
+        "y": 63,
+        "width": 380,
+        "height": 355.671875
+      },
+      "resident": {
+        "x": 241.7890625,
+        "y": 489.796875,
+        "width": 0,
+        "height": 0
+      },
+      "care": {
+        "x": 68.296875,
+        "y": 114,
+        "width": 253.390625,
+        "height": 347.03125
+      }
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "coord": {
+        "x": 8,
+        "y": 62,
+        "width": 605.6875,
+        "height": 693.90625
+      },
+      "resident": {
+        "x": 652.7890625,
+        "y": 640.40625,
+        "width": 0,
+        "height": 0
+      },
+      "care": {
+        "x": 115.8125,
+        "y": 113,
+        "width": 461.109375,
+        "height": 599.90625
+      }
+    }
+  ],
+  "resident_measurements": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "source": "assets/room-coord706-lbl.webp",
+      "resident": {
+        "x": 374.0546875,
+        "y": 155.5625,
+        "width": 124,
+        "height": 185.890625
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "source": "assets/room-coord706-lbl.webp",
+      "resident": {
+        "x": 211.1328125,
+        "y": 397.796875,
+        "width": 61.328125,
+        "height": 92
+      }
+    },
+    {
+      "viewport": [
+        1200,
+        800
+      ],
+      "source": "assets/room-coord706-lbl.webp",
+      "resident": {
+        "x": 545.4609375,
+        "y": 318.5,
+        "width": 214.65625,
+        "height": 321.90625
+      }
+    }
+  ],
+  "limitations": [
+    "inline DOM, memory-backed storage, test profile",
+    "representative actual image decoding, not full real-world display",
+    "persistent storage, usual URL, PWA and full regression not verified",
+    "source v938 local copy truncated; preserve prior normal v938"
+  ]
+}

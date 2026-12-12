@@ -1,0 +1,10 @@
+{
+  "base_crc": 1280,
+  "cumulative_added": 59,
+  "cumulative_changed": 14,
+  "friend_branches": 10,
+  "screens": 80,
+  "mock_save_retry": 10,
+  "browser_test": false,
+  "new_art": 0
+}

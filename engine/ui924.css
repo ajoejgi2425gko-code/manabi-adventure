@@ -1,0 +1,31 @@
+#app .outing924{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;margin:6px 0;min-width:0}
+#app .outingArt924{min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e8ca8d;border-radius:14px;background:#f9e8f1}
+#app .outingArt924>.hmScene,#app .outingArt924>.hmCG259{width:100%;margin:0!important;box-sizing:border-box}
+#app .outingArt924>.hmCG259 img{width:100%;max-height:45vh;object-fit:contain}
+#app .outingContent924{min-width:0;border:1px solid #e7c38a;background:#fff8f3;color:#59344d;border-radius:14px;padding:8px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#app .outingContent924 .friendBubble620{margin:0!important;padding:8px!important;background:transparent!important;box-shadow:none!important;border:0!important}
+#app .outingContent924 .friendBubble620 p{font-size:clamp(13px,2vw,18px);line-height:1.6;margin:5px 0!important}
+#app .outingProgress924{font-size:12px;color:#8b527c;margin:0!important}
+#app .outingNav924{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#app .outingNav924 button{min-height:44px!important;margin:0!important;width:100%!important;font-size:clamp(12px,1.8vw,17px)}
+@media(orientation:portrait){#app .outing924{grid-template-columns:1fr}#app .outingArt924>.hmCG259 img{max-height:36vh}}
+
+#app .outingArt924>.hmScene{aspect-ratio:16/9;height:auto!important;min-height:0!important;max-height:none!important}
+@media(orientation:landscape) and (max-height:500px){
+#app .hmPanel:has(>.outing924){max-width:none!important;width:100%!important;box-sizing:border-box;padding:6px!important;margin:0!important}
+#app .outing924{gap:6px;margin:3px 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#app .outingContent924{padding:5px;gap:3px}
+#app .outingContent924 .friendBubble620{padding:3px!important}
+#app .outingContent924 .friendBubble620 p{font-size:13px;line-height:1.35;margin:3px 0!important;padding:5px!important}
+#app .outingContent924 .friendReplay624{min-height:36px!important;padding:4px!important;font-size:13px!important;margin:2px 0!important}
+#app .outingNav924 button{min-height:44px!important;padding:4px!important}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+main:has(.outing924){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+main:has(.outing924)>header{display:none!important}
+#app:has(.outing924){padding:0!important;margin:0!important}
+#app .hmPanel:has(>.outing924)>h2{font-size:18px!important;margin:4px 0!important;line-height:1.2}
+#app .hmPanel:has(>.outing924)>.status299{margin:0!important;padding:4px!important;min-height:0!important}
+#app .outingArt924{align-items:center}
+}

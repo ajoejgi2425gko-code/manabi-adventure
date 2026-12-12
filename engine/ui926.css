@@ -1,0 +1,18 @@
+/* Context-sensitive room controls, without changing room transactions. */
+#app .roomActions755[data-room-action926=browse] .roomPlace926,
+#app .roomActions755[data-room-action926=browse] .roomAdjust926,
+#app .roomActions755[data-room-action926=place] .roomAdjust926,
+#app .roomActions755[data-room-action926=selected] .roomPlace926:disabled{display:none!important}
+#app .roomActions755[data-room-action926=browse] .roomCompact926:disabled,
+#app .roomActions755[data-room-action926=place] .roomCompact926{display:none!important}
+#app .roomItems755>button small{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal!important}
+#app .roomItems755>button[aria-pressed=true]{outline:2px solid #a94682;outline-offset:-2px;background:#ffdfef!important}
+#app .roomActions755 .roomPlace926:not(:disabled){background:linear-gradient(#ffedac,#f4bf67)!important;color:#653d36!important}
+@media(orientation:landscape) and (max-height:500px){
+#app .roomEditor755 .roomActions755[data-room-action926=browse]{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:center}
+#app .roomEditor755 .roomActions755[data-room-action926=browse] .roomDone498{grid-column:1/-1!important}
+#app .roomEditor755 .roomActions755[data-room-action926=place]{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:center}
+#app .roomEditor755 .roomActions755[data-room-action926=place] .roomPlace926{grid-column:1/-1!important;min-height:36px!important}
+#app .roomEditor755 .roomActions755[data-room-action926=place] .roomDone498{grid-column:1/-1!important}
+#app .roomEditor755 .roomActions755 .roomDone498{min-height:32px!important}
+}

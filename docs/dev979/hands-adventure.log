@@ -1,0 +1,76 @@
+/tmp/test979.py:49: SyntaxWarning: invalid escape sequence '\?'
+  check('all grades and both modes seed calculation',p.evaluate("""()=>{for(const g of ['prep','1','2','3','4','5','6']){s.grade=g;for(const hard of [false,true])for(let seed=0;seed<90;seed++){const q=HMBattle338.question(hard,seed),m=q.text.match(/^(\\d+) ([＋−×÷]) (\\d+) = \?$/);if(!m)return false;const a=+m[1],b=+m[3],x=m[2]==='＋'?a+b:m[2]==='−'?a-b:m[2]==='×'?a*b:a/b;if(x!==Number(q.answer)||q.damage!==(hard?3:1))return false;}}return true;}"""))
+844 cake 0 displayed True
+844 cake 0 direct select True
+844 cake 0 direct undo True
+844 cake 0 wrong True
+844 cake 0 correct True
+844 cake 1 displayed True
+844 cake 1 direct select True
+844 cake 1 direct undo True
+844 cake 1 wrong True
+844 cake 1 correct True
+844 cake 2 displayed True
+844 cake 2 direct select True
+844 cake 2 direct undo True
+844 cake 2 wrong True
+844 cake 2 correct True
+844 cake finished True
+shop 844 {'a': 20, 'b': 45, 'i': 0, 'j': 1, 'total': 65, 'change': 35}
+844 shop payment not finished True
+844 shop add True
+844 shop remove True
+844 shop wrong True
+844 shop amount True
+844 shop paid True
+390 cake 0 displayed True
+390 cake 0 direct select True
+390 cake 0 direct undo True
+390 cake 0 wrong True
+390 cake 0 correct True
+390 cake 1 displayed True
+390 cake 1 direct select True
+390 cake 1 direct undo True
+390 cake 1 wrong True
+390 cake 1 correct True
+390 cake 2 displayed True
+390 cake 2 direct select True
+390 cake 2 direct undo True
+390 cake 2 wrong True
+390 cake 2 correct True
+390 cake finished True
+shop 390 {'a': 27, 'b': 14, 'i': 1, 'j': 2, 'total': 41, 'change': 59}
+390 shop payment not finished True
+390 shop add True
+390 shop remove True
+390 shop wrong True
+390 shop amount True
+390 shop paid True
+1280 cake 0 displayed True
+1280 cake 0 direct select True
+1280 cake 0 direct undo True
+1280 cake 0 wrong True
+1280 cake 0 correct True
+1280 cake 1 displayed True
+1280 cake 1 direct select True
+1280 cake 1 direct undo True
+1280 cake 1 wrong True
+1280 cake 1 correct True
+1280 cake 2 displayed True
+1280 cake 2 direct select True
+1280 cake 2 direct undo True
+1280 cake 2 wrong True
+1280 cake 2 correct True
+1280 cake finished True
+shop 1280 {'a': 18, 'b': 23, 'i': 3, 'j': 0, 'total': 41, 'change': 59}
+1280 shop payment not finished True
+1280 shop add True
+1280 shop remove True
+1280 shop wrong True
+1280 shop amount True
+1280 shop paid True
+victory display True
+finish failure no reward True
+finish success True
+all grades and both modes seed calculation True
+no page errors True

@@ -1,0 +1,68 @@
+{
+  "base": "dev959",
+  "base_files": 1387,
+  "assets": 597,
+  "core": 563,
+  "js_checked": 370,
+  "cg_mock_cases": 9,
+  "browser": [
+    [
+      1200,
+      800,
+      "CG failure/retry/saved"
+    ],
+    [
+      844,
+      390,
+      "CG failure/retry/saved"
+    ],
+    [
+      390,
+      844,
+      "CG failure/retry/saved"
+    ],
+    [
+      "album replay",
+      "failure/retry/saved"
+    ],
+    [
+      "ribbon",
+      "pearl",
+      "purchase fail/rollback/success/reentry"
+    ],
+    [
+      "aqua",
+      "aqua",
+      "purchase fail/rollback/success/reentry"
+    ],
+    [
+      "flare",
+      "lemon",
+      "purchase fail/rollback/success/reentry"
+    ],
+    [
+      "flora",
+      "mint",
+      "purchase fail/rollback/success/reentry"
+    ],
+    [
+      "luna",
+      "moon",
+      "purchase fail/rollback/success/reentry"
+    ],
+    [
+      "stella",
+      "lavender",
+      "purchase fail/rollback/success/reentry"
+    ]
+  ],
+  "page_errors": 0,
+  "ledger_rows": 1075,
+  "new_art": 0,
+  "limits": [
+    "inline runtime",
+    "memory storage",
+    "CG data URI",
+    "no PWA/real device/persistent storage"
+  ]
+}

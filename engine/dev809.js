@@ -45,7 +45,7 @@
  pizzaRender112=wrap(pizzaRender112,()=>pizza112.i>=pizzaTasks112.length);
  letterRender99=wrap(letterRender99,()=>letter99.i>=letter99.tasks.length);
  castleRender56=wrap(castleRender56,()=>castle56.done,true);
- shopRender53=wrap(shopRender53,()=>shop53.phase===2,true);
+ shopRender53=wrap(shopRender53,()=>shop53.phase===2&&shop53.paid===true,true);
  seqRender137=wrap(seqRender137,()=>seq137.done,true);
  sentRender139=wrap(sentRender139,()=>sent139.done&&sent139.i===sentence139.length-1);
  feelRender140=wrap(feelRender140,()=>feel140.phase===2&&feel140.i===feelings140.length-1);

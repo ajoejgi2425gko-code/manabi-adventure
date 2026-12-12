@@ -1,0 +1,12 @@
+/* dev894: feedback, not a new screen or reward. */
+#app .friendSave894{font-size:clamp(12px,2.3vw,15px);color:#71365f;margin:4px 0;line-height:1.5}
+#app .friendSave894[role="alert"]{color:#a42b56;font-weight:700}
+#app .friendActions716 [data-choice894]{min-height:36px}
+#app .practice712 button.good:disabled{opacity:1;filter:none}
+
+@media(orientation:portrait),(max-width:559px){
+ #app .teacherHint782 .teacherBox782{top:17%;bottom:auto;right:2%;left:auto;width:46%;align-items:flex-start}
+ #app .teacherHint782 .teacherPortrait782{height:clamp(65px,15svh,125px);width:30%}
+ #app .teacherHint782 .teacherTalk782{min-width:0;padding:4px!important}
+ #app .teacherHint782 .teacherTalk782 #feedback{max-height:4.2em;overflow:auto}
+}

@@ -1,0 +1,19 @@
+/* dev937-qa1: complete wallpaper panels, including room819 default and pattern walls.
+   round adjusts the tile width to an integer number across the actual wall.
+   Height remains fixed to the full wall; ornamental top/bottom borders remain visible. */
+#app .roomFree499.flat816[data-flatwall816] > .finishWall643{
+ background-size:auto 100%!important;
+ background-repeat:round no-repeat!important;
+ background-position:left top!important;
+}
+#app .roomFree499.flat816[data-flatwall816=pattern] > .finishWall643{
+ background-size:auto 50%!important;
+ background-repeat:round repeat!important;
+ background-position:left top!important;
+}
+
+#app .roomFree499.flat816[data-flatwall816=wide947] > .finishWall643{
+ background-size:100% 100%!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+}

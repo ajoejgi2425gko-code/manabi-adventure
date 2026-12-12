@@ -1,0 +1,297 @@
+{
+  "furniture_cases": [
+    {
+      "id": "bedrose",
+      "x": 21.50484764542936,
+      "y": 67,
+      "scale": 1.736842105263158,
+      "contact": 90.31409588327254
+    },
+    {
+      "id": "bedaqua",
+      "x": 21.50484764542936,
+      "y": 67,
+      "scale": 1.736842105263158,
+      "contact": 90.47709815078235
+    },
+    {
+      "id": "bedflare",
+      "x": 21.50484764542936,
+      "y": 67,
+      "scale": 1.736842105263158,
+      "contact": 90.33416217709629
+    },
+    {
+      "id": "bedflora",
+      "x": 21.50484764542936,
+      "y": 67,
+      "scale": 1.736842105263158,
+      "contact": 91.03365137991177
+    },
+    {
+      "id": "bedmoon",
+      "x": 15.758373205741627,
+      "y": 72,
+      "scale": 2,
+      "contact": 90.3
+    },
+    {
+      "id": "bedstella",
+      "x": 21.50484764542936,
+      "y": 67,
+      "scale": 1.736842105263158,
+      "contact": 95.90196078431373
+    },
+    {
+      "id": "furn662-2",
+      "x": 16.80357142857143,
+      "y": 67,
+      "scale": 1.5714285714285714,
+      "contact": 97.37414965986395
+    },
+    {
+      "id": "furn644-1",
+      "x": 24,
+      "y": 73.23883495145631,
+      "scale": 1.8,
+      "contact": 94
+    },
+    {
+      "id": "furn644-2",
+      "x": 13,
+      "y": 72.5,
+      "scale": 1.71875,
+      "contact": 96.89302884615384
+    },
+    {
+      "id": "furn644-3",
+      "x": 13,
+      "y": 72.5,
+      "scale": 1.71875,
+      "contact": 96.07205976863753
+    },
+    {
+      "id": "furn644-4",
+      "x": 24,
+      "y": 76.45871559633028,
+      "scale": 1.8,
+      "contact": 99
+    },
+    {
+      "id": "furn662-3",
+      "x": 13,
+      "y": 72.5,
+      "scale": 1.4102564102564104,
+      "contact": 97.2104440275172
+    },
+    {
+      "id": "furn662-4",
+      "x": 13,
+      "y": 72.5,
+      "scale": 1.4102564102564104,
+      "contact": 96.27178070548237
+    },
+    {
+      "id": "furn662-7",
+      "x": 15.090049342105264,
+      "y": 72.5,
+      "scale": 1.375,
+      "contact": 98.4990253411306
+    },
+    {
+      "id": "furn662-8",
+      "x": 15.476973684210527,
+      "y": 72.5,
+      "scale": 1.71875,
+      "contact": 98.26966292134831
+    }
+  ],
+  "alpha_measurements": {
+    "furn662-2": {
+      "path": "assets/furn662-2.webp",
+      "sha256": "48059f18a67c5df1eca8d7c39afa78b4fae613a35de78940296794e9204ace24",
+      "dimensions_and_bbox": [
+        462,
+        498,
+        14,
+        14,
+        447,
+        484
+      ]
+    },
+    "furn644-1": {
+      "path": "assets/furn644-1.webp",
+      "sha256": "623571baed6bbd79161417228f1c73a9d37d34efe4c0c2886bc78eba319962e7",
+      "dimensions_and_bbox": [
+        498,
+        412,
+        8,
+        8,
+        490,
+        404
+      ]
+    },
+    "furn644-2": {
+      "path": "assets/furn644-2.webp",
+      "sha256": "8681a2926f1712b1ddc9edf8a0696c1881e4c6df4d72dbc95d1067219f5a6139",
+      "dimensions_and_bbox": [
+        416,
+        508,
+        8,
+        8,
+        408,
+        500
+      ]
+    },
+    "furn644-3": {
+      "path": "assets/furn644-3.webp",
+      "sha256": "c90b91b5d6366ee4440ea35b9465bb7914e05ba985d21fc44279810c7107755b",
+      "dimensions_and_bbox": [
+        389,
+        501,
+        8,
+        8,
+        381,
+        493
+      ]
+    },
+    "furn644-4": {
+      "path": "assets/furn644-4.webp",
+      "sha256": "b041c3adf61874d69366b693c05037fd3cbedf2f2fcb897f202eefcb583c293e",
+      "dimensions_and_bbox": [
+        469,
+        436,
+        8,
+        8,
+        461,
+        428
+      ]
+    },
+    "furn662-3": {
+      "path": "assets/furn662-3.webp",
+      "sha256": "08dd6d5dedde25c16b007b3d142688e88058912a71a4c54152a426c1d2e1eba8",
+      "dimensions_and_bbox": [
+        410,
+        477,
+        15,
+        15,
+        396,
+        463
+      ]
+    },
+    "furn662-4": {
+      "path": "assets/furn662-4.webp",
+      "sha256": "bce7744844a7eefe70065b28042cc450a338eec41fed3e22f1f5703a1909d2c5",
+      "dimensions_and_bbox": [
+        362,
+        480,
+        15,
+        14,
+        348,
+        466
+      ]
+    },
+    "furn662-7": {
+      "path": "assets/furn662-7.webp",
+      "sha256": "24f4f4d70f73d6decaf1940cb3af3789ba264da38157440ff124a90a5b255355",
+      "dimensions_and_bbox": [
+        478,
+        513,
+        14,
+        14,
+        463,
+        499
+      ]
+    },
+    "furn662-8": {
+      "path": "assets/furn662-8.webp",
+      "sha256": "a3ea5b3e18461babf7e1d37114c40781220441f3cccea29be6795bf8fda2c73b",
+      "dimensions_and_bbox": [
+        440,
+        445,
+        14,
+        15,
+        425,
+        431
+      ]
+    },
+    "bedrose": {
+      "path": "assets/bed744-rose.webp",
+      "sha256": "9b06aa5c9756f309fd515fd9d242400a947ce3374315c47778e7af03ff1a8273",
+      "dimensions_and_bbox": [
+        1616,
+        1104,
+        185,
+        60,
+        1433,
+        1045
+      ]
+    },
+    "bedaqua": {
+      "path": "assets/bed903-aqua.webp",
+      "sha256": "24907b19afa2117e992d0b1f90c024f59fe8fec09c18dda3155f3699cab204fb",
+      "dimensions_and_bbox": [
+        1110,
+        820,
+        54,
+        55,
+        1016,
+        751
+      ]
+    },
+    "bedflare": {
+      "path": "assets/bed903-flare.webp",
+      "sha256": "01f421a15acb1fe053d0ca3e2214dfd5634eb03327f68a0d44955a08ad326eba",
+      "dimensions_and_bbox": [
+        1143,
+        820,
+        75,
+        57,
+        1062,
+        759
+      ]
+    },
+    "bedflora": {
+      "path": "assets/bed906-flora.webp",
+      "sha256": "0a5d70558b3dc348a9112ec21649fd9890c508b7868297975b3cd040244bdd53",
+      "dimensions_and_bbox": [
+        1539,
+        1094,
+        149,
+        53,
+        1436,
+        1031
+      ]
+    },
+    "bedstella": {
+      "path": "assets/bed906-stella.webp",
+      "sha256": "c6191d51a9a654a4e51ae56e5d05f7f4e76abab2141e93c0e6e0ae9e70af26e7",
+      "dimensions_and_bbox": [
+        1052,
+        918,
+        69,
+        48,
+        998,
+        861
+      ]
+    },
+    "bedmoon": {
+      "path": "assets/furniture-bedmoon.webp",
+      "sha256": "3c9d366968cf898368da77bdf2400efea68af8edae67d1f12aca8bce9763d65f",
+      "dimensions_and_bbox": [
+        560,
+        560,
+        56,
+        97,
+        504,
+        463
+      ]
+    }
+  },
+  "page_errors": [],
+  "browser_shutdown_warning": "TargetClosedError",
+  "asset_hashes_verified": 583,
+  "core_count": 560,
+  "ledger": 1048,
+  "base_complete_verified": true
+}

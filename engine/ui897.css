@@ -1,0 +1,20 @@
+/* dev897: compact context and teacher-led navigation on the existing academy. */
+#app .academy897 .academyContext897{display:flex;align-items:center;gap:6px;flex:none;min-width:0;color:#71365f;background:linear-gradient(#fffdf1,#fce3ec);border:1px solid #d7ae70;border-radius:12px;padding:5px 7px;line-height:1.2}
+#app .academy897 .academyContextLabel897{font-size:clamp(10px,1.4vw,14px);color:#71365f;white-space:nowrap}
+#app .academy897 .academyContext897 strong{font-size:clamp(13px,2vw,19px);overflow-wrap:anywhere}
+#app .academy897 .academyGuide897{flex:none;margin:0!important;padding:4px 6px!important;font-size:clamp(11px,1.5vw,15px)!important;color:#71365f!important;background:#fff8ec;border:1px solid #e1c49a;border-radius:8px;line-height:1.25!important}
+#app .academy897 .academyTabs746 button:focus-visible,#app .academy897 .gradeTabs100 button:focus-visible{outline:3px solid #8152a0!important;outline-offset:-3px}
+#app .academy897 .academyTabs746 button[aria-pressed=true]{background:linear-gradient(#bc6595,#87356f)!important;color:#fff9ed!important;border-color:#e1bc76!important}
+#app .academy897 .academyHero291 .welcome735 .dialogName759{display:block;width:max-content;max-width:100%;margin:0 0 3px}
+#app .clock765 .clockControls96 button{white-space:normal!important;line-height:1.2!important}
+#app .clock765 .clockControls96 button:focus-visible,#app .clock765 .clockFooter765>button:focus-visible{outline:3px solid #754181!important;outline-offset:2px}
+@media(orientation:landscape) and (min-width:560px){
+ #app .academy897 .academyControls718.academy746{gap:4px!important}
+ #app .academy897 .academyFixed746{max-height:41%!important}
+ #app .academy897 .academyContext897{padding:4px 6px}
+ #app .academy897 .academyGuide897{padding:3px 5px!important}
+}
+@media(orientation:portrait),(max-width:559px){
+ #app .academy897 .academyControls718{min-height:0;overflow:visible!important}
+ #app .academy897 .academyBody746{overflow:visible!important;flex:none}
+}

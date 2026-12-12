@@ -1,0 +1,12 @@
+{
+  "base_crc": 1280,
+  "cumulative_files": 80,
+  "node_paths": 10,
+  "browser_dom_paths": 10,
+  "back_operations": 30,
+  "voice_calls_mock": 20,
+  "first_rewards_mock": 5,
+  "replay_rewards_mock": 0,
+  "full_game_test": false,
+  "new_art": 0
+}

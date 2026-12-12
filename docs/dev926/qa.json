@@ -1,0 +1,21 @@
+{
+  "room_residents": [
+    "ribbon",
+    "aqua",
+    "flare",
+    "flora",
+    "luna",
+    "stella"
+  ],
+  "extra": {
+    "save_failure_rollback": true,
+    "retry": true,
+    "portrait_place_undo": true,
+    "errors": []
+  },
+  "errors": [],
+  "asset_hashes_verified": 583,
+  "core_count": 559,
+  "base_complete_verified": true,
+  "ledger": 1038
+}

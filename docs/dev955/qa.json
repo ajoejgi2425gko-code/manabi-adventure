@@ -1,0 +1,9 @@
+{
+  "base_crc": 1280,
+  "cumulative_files": 86,
+  "wall_cases": 102,
+  "browser_fixture_cases": 21,
+  "pixel_match": 3,
+  "adopted": 3,
+  "full_game_test": false
+}

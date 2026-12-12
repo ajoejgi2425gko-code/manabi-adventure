@@ -1,0 +1,17 @@
+{
+  "base": "v927",
+  "integrated": "dev928–937 and dev937-qa1",
+  "assets_sha_verified": 583,
+  "core_present": 562,
+  "js_syntax_passed": 370,
+  "ledger_rows": 1048,
+  "boot": {
+    "navigation": "failed",
+    "reason": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:35303/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:35303/index.html\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  },
+  "previous_qa": "docs/dev937-qa1/qa.json",
+  "game_logic_changes": 0,
+  "asset_changes": 0,
+  "full_release_quality_approval": false
+}

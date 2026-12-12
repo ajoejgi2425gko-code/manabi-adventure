@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');const R=require('./dev901.js'), E=require('./dev752.js');
+function roomSize526(id){return ({"furn662-1":[22, 28],"furn662-2":[38, 42],"furn662-3":[32, 39],"furn662-4":[27, 39],"furn662-5":[15, 28],"furn662-6":[13, 36],"furn662-7":[39, 40],"furn662-8":[32, 32],"furn644-1":[32,24],"furn644-2":[24,32],"furn644-3":[22,32],"furn644-4":[30,26],"furn644-5":[16,25],"furn644-6":[25,27],teatable:[30,29],teacup:[9,9],teapot:[12,13],teacake:[12,12],teacookie:[11,10],teafruit:[12,12],rug565:[48,24],chandelier565:[23,21],bedflora:[44,38],bedstella:[44,38],bedaqua:[44,38],bedflare:[44,38],bedrose:[28,28],bedmoon:[28,28],petbed:[19,19],curtainrose:[32,28],curtainstar:[32,28],d7:[12,15],d5:[21,27],d1:[17,20],d2:[12,14],lightheart:[12,15],lightmoon:[12,15],pettoy:[22,22]})[id]||[16,22]}
+function roomWall534(id){return ["curtainrose","curtainstar","curtain826-lavender","lightheart","lightmoon","d7","chandelier565"].includes(id)}
+function roomFit511(v){const [w,h]=roomSize526(v.id);const limit=Math.min(2,100/w,(roomWall534(v.id)?55:43)/h);const scale=Math.max(.5,Math.min(limit,Number.isFinite(v.scale)?v.scale:1));const mx=w/2*scale,my=h/2*scale;return {...v,scale,x:Math.max(mx,Math.min(100-mx,v.x)),y:roomWall534(v.id)?Math.max(my,Math.min(Math.max(my,55-my),v.y)):Math.max(Math.min((/^tea(?!table$)/.test(v.id)?40:57)+my,100-my),Math.min(100-my,v.y))}}
+
+const fit=v=>R.fit(v,roomSize526,roomWall534,roomFit511), manual=v=>R.manual(v,roomSize526,roomWall534,fit);
+let count=0;
+for(const id of Object.keys(R.alpha932)){
+ for(const x of [0,50,100])for(const y of [0,30,57,100]){
+ const scale=R.preferred(id,roomSize526);
+ const v=E.place([],id,{x,y},manual,scale)[0];
+ assert(v.y+R.visibleFoot932(id,roomSize526,v.scale)>=57-1e-8);
+ const b=R.box(v,roomSize526);assert(b.l>=-1e-8&&b.r<=100+1e-8&&b.t>=-1e-8&&b.b<=100+1e-8);
+ assert.equal(v.scale,scale);
+ const moved=E.move([v],id,{x:0,y:0},manual)[0];assert(moved.y+R.visibleFoot932(id,roomSize526,moved.scale)>=57-1e-8);
+ const resized=E.resize([v],id,-.25,manual)[0];assert(resized.y+R.visibleFoot932(id,roomSize526,resized.scale)>=57-1e-8);
+ count++;
+ }}
+for(const id of ['rug565','curtainrose','teacup','d1']){const v={id,x:20,y:20,scale:1};assert.deepEqual(manual(v),fit(v));}
+console.log(JSON.stringify({cases:count,move:count,resize:count,legacy:4}));

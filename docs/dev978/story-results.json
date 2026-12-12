@@ -1,0 +1,28 @@
+{
+  "passed": [
+    "1280 all story buttons >=44px",
+    "1280 no horizontal overflow",
+    "1280 no page vertical overflow",
+    "1280 next saved",
+    "1280 previous saved",
+    "844 all story buttons >=44px",
+    "844 no horizontal overflow",
+    "844 no page vertical overflow",
+    "844 next saved",
+    "844 previous saved",
+    "390 all story buttons >=44px",
+    "390 no horizontal overflow",
+    "390 next saved",
+    "390 previous saved",
+    "failed save preserves disk and checkpoint",
+    "warning visible",
+    "warning excluded from narration",
+    "retry failure retains warning",
+    "retry success persists without moving",
+    "resume exact saved line",
+    "branch failure warning",
+    "branch retry persists selection",
+    "no page errors"
+  ],
+  "errors": []
+}

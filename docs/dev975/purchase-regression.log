@@ -1,0 +1,18 @@
+boot ハートミネラル ～七色の魔法石～ dev974 []
+CG [1200, 800, 'CG failure/retry/saved']
+CG [844, 390, 'CG failure/retry/saved']
+CG [390, 844, 'CG failure/retry/saved']
+OK ['album replay', 'failure/retry/saved']
+purchase ribbon pearl 1
+OK ['ribbon', 'pearl', 'purchase fail/rollback/success/reentry']
+purchase aqua aqua 1
+OK ['aqua', 'aqua', 'purchase fail/rollback/success/reentry']
+purchase flare lemon 1
+OK ['flare', 'lemon', 'purchase fail/rollback/success/reentry']
+purchase flora mint 1
+OK ['flora', 'mint', 'purchase fail/rollback/success/reentry']
+purchase luna moon 1
+OK ['luna', 'moon', 'purchase fail/rollback/success/reentry']
+purchase stella lavender 1
+OK ['stella', 'lavender', 'purchase fail/rollback/success/reentry']
+errors []

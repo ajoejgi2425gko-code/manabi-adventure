@@ -1,0 +1,5 @@
+/* Theme preview uses the existing room stage, not another screen. */
+#app .roomTheme902{display:flex;flex-wrap:wrap;gap:4px;align-items:center;grid-column:1/-1}
+#app .roomTheme902 button{flex:1 1 120px;min-width:0;min-height:30px!important;font-size:clamp(11px,1.4vw,15px)!important;line-height:1.2!important;padding:4px!important}
+#app .roomTheme902 button[aria-pressed=true]{background:#fff0cd!important;color:#71365f!important;outline:2px solid #c29448}
+#app .roomTheme902 button:disabled{opacity:.55}
