@@ -1,0 +1,5 @@
+﻿候補ID,キャラ,衣装,差分,現行参考（原画ではない）,原画所在記録,原画SHA記録,制作開始条件,状態
+EXP1021-AQUA-TEA,aqua,おちゃかい,喜び・困り・手振り（3点）,assets/art703-3099-06.webp,docs/AI美術制作部/dev703原画検証/original/3099.png,103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993,原画実体の回収・直接参照、既納同衣装差分照合、重複除外,候補のみ・未発注
+EXP1021-FLARE-TEA,flare,おちゃかい,喜び・困り・手振り（3点）,assets/art703-3100-06.webp,docs/AI美術制作部/dev703原画検証/original/3100.png,266f1a66c0578a08d034302979d47399bd73768303b6e954e4ab52895d26836d,原画実体の回収・直接参照、既納同衣装差分照合、重複除外,候補のみ・未発注
+EXP1021-LUNA-TEA,luna,おちゃかい,喜び・困り・手振り（3点）,assets/art703-3102-06.webp,docs/AI美術制作部/dev703原画検証/original/3102.png,bcf736a43d9e434fdded6c618350cf5c23d27873512291c5a4ff1030e97e458d,原画実体の回収・直接参照、既納同衣装差分照合、重複除外,候補のみ・未発注
+EXP1021-FLORA-TEA,flora,おちゃかい,喜び・困り・手振り（3点）,assets/flora663-6.webp,file_000000000b048209929fde2aca15b784.png,ecb8b9ad5a1b70e2cec1cda2042d86f1e149df9c72a643e6c77ec3b7ab9f5daf,原画実体の回収・直接参照、既納同衣装差分照合、重複除外,候補のみ・未発注

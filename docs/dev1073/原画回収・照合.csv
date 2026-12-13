@@ -1,0 +1,5 @@
+﻿候補ID,原画所在記録,記録SHA,保管索引一致数,一致パス,追加回収ZIP一致数,判定,状態
+EXP1021-AQUA-TEA,docs/AI美術制作部/dev703原画検証/original/3099.png,103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993,0,,0,指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注,候補継続・未発注
+EXP1021-FLARE-TEA,docs/AI美術制作部/dev703原画検証/original/3100.png,266f1a66c0578a08d034302979d47399bd73768303b6e954e4ab52895d26836d,0,,0,指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注,候補継続・未発注
+EXP1021-LUNA-TEA,docs/AI美術制作部/dev703原画検証/original/3102.png,bcf736a43d9e434fdded6c618350cf5c23d27873512291c5a4ff1030e97e458d,0,,0,指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注,候補継続・未発注
+EXP1021-FLORA-TEA,file_000000000b048209929fde2aca15b784.png,ecb8b9ad5a1b70e2cec1cda2042d86f1e149df9c72a643e6c77ec3b7ab9f5daf,3,assets/flora663-6.webp,0,原画未確認：記録SHAは表示用派生画像に一致。原画として扱わない,候補継続・未発注

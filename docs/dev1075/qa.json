@@ -1,0 +1,183 @@
+{
+  "version": "dev1075",
+  "base_sha256": "a94f8e12a1f9e25ef23952f79a3e78e6f346c101aa0b10c3b19f6bd74d5761cc",
+  "input_chain": [
+    {
+      "file": "heart-mineral-v1057-to-dev1058-delta(1).zip",
+      "sha256": "93768f290365668d42a5c617fd529fdabcdd516aa836cc0e6c5e932eadfe18f6",
+      "previous": 3,
+      "payload": 14,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1058-to-dev1059-delta(1).zip",
+      "sha256": "47521e8f27ccea0d6498ea021f62510356c9ea871c036f82d49d6586598a4641",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": false
+    },
+    {
+      "file": "heart-mineral-dev1059-to-dev1060-delta(1).zip",
+      "sha256": "bb12484e558bf52244b797dca043ce5aabf0cdc869202e768982c21f36046c87",
+      "previous": 2,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1060-to-dev1061-delta(1).zip",
+      "sha256": "f00859347a1060a4729c080240e75ec98c796e1eb1621578e6be47e6de8e1c4d",
+      "previous": 5,
+      "payload": 15,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1061-to-dev1062-delta(1).zip",
+      "sha256": "544ba5e31b4554bf0b8e73ae42c6138e6097ecc37f784d54812030082603f53b",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1062-to-dev1063-delta(1).zip",
+      "sha256": "1092e4a34225f773e035f42cc088e817249e69b54dff5444dc94187b39ce8937",
+      "previous": 4,
+      "payload": 14,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1063-to-dev1064-delta(1).zip",
+      "sha256": "a4001d7ae1e530ddc2dd81506e63836fc3570b28c2f0a7ec68a7efe431d00bc0",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1064-to-dev1065-delta(1).zip",
+      "sha256": "23c4af932ae37eb5daa2f6a76ac49a807fdd606dbcd4fe2e9201ffa1847a623b",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1065-to-dev1066-delta(1).zip",
+      "sha256": "71eff1500a590df70291b97a28bbf72a0eb433a8f7d33581414ca1842b7cd314",
+      "previous": 2,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1066-to-dev1067-delta(1).zip",
+      "sha256": "d4ed41af9edee9171a14fea97c2f2a51768103b25fe5dd2acfe47badddc789fe",
+      "previous": 2,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1067-to-dev1068-delta(1).zip",
+      "sha256": "c7d951e926fd6a1155f08f53eb34f65409e9f0a6bf2becd3c0ac474a7aeffe20",
+      "previous": 2,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1068-to-dev1069-delta(1).zip",
+      "sha256": "af18d542c0c5a7ddcf2fe2f4b1a1b4dc12412c7d568cc4af02a22281c5fe9044",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1069-to-dev1070-delta(1).zip",
+      "sha256": "526a990cf6ca35dbd1740971fe69a691f3063066ae571634e78d9b4467bae782",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1070-to-dev1071-delta(1).zip",
+      "sha256": "7f94762ed3dce5f1d27d2493dd1dd8096dca91136dc174036f9116bd942bbf4a",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1071-to-dev1072-delta(1).zip",
+      "sha256": "f2e4af3f3d5f72e3883608d95bc2e882305df18f23bdf995cffe91ebf2498f80",
+      "previous": 3,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1072-to-dev1073-delta(1).zip",
+      "sha256": "17162d98597c9a53d8bd31f1abbb33001619f013e776bbb12f49cef188308103",
+      "previous": 3,
+      "payload": 14,
+      "missing_previous": 0,
+      "zip_link": true
+    },
+    {
+      "file": "heart-mineral-dev1073-to-dev1074-delta(1).zip",
+      "sha256": "8ca8df5ba0b9c7c3b7eb6115ad8418a0b7be386e6ee6ac53b703a5bf079b2919",
+      "previous": 2,
+      "payload": 13,
+      "missing_previous": 0,
+      "zip_link": true
+    }
+  ],
+  "duplicate_sha256": "71eff1500a590df70291b97a28bbf72a0eb433a8f7d33581414ca1842b7cd314",
+  "restored_dev1074_paths": 2365,
+  "assets": 626,
+  "ledger_rows": 1105,
+  "core": 602,
+  "html_refs": 598,
+  "js": 401,
+  "assessment_slots": 166,
+  "answer_clicks": 1660,
+  "bank_questions": 1600,
+  "numeric_equivalence_checks": 1012,
+  "visual_question_independent_checks": 30,
+  "regression_results": {
+    "test1065.py": {
+      "rc": -1,
+      "stdout": "",
+      "stderr": "timeout"
+    },
+    "test1069.py": {
+      "rc": -1,
+      "stdout": "b'390 PASS\\n1298 PASS\\n'",
+      "stderr": "timeout"
+    },
+    "test1074.py": {
+      "rc": 0,
+      "stdout": "390 4 routes PASS\n1298 4 routes PASS\n",
+      "stderr": "k (most recent call last):\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py\", line 26, in warm_spreadsheet_runtime_on_startup\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 785, in warm_spreadsheet_runtime\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 718, in _warm_feature_flows\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 509, in _warm_drawing_and_image_flows\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py\", line 32861, in bring_to_front\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py\", line 764, in __call__\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py\", line 175, in call\nartifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.\n"
+    },
+    "test1071.py": {
+      "rc": 0,
+      "stdout": "390 bed resize buttons and undo PASS\n390 wall repeat and furniture width PASS\n390 legacy copies, common cards, 3 furniture types, remove/undo/reopen PASS\n1298 bed resize buttons and undo PASS\n1298 wall repeat and furniture width PASS\n1298 legacy copies, common cards, 3 furniture types, remove/undo/reopen PASS\n",
+      "stderr": "k (most recent call last):\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py\", line 26, in warm_spreadsheet_runtime_on_startup\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 785, in warm_spreadsheet_runtime\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 718, in _warm_feature_flows\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py\", line 509, in _warm_drawing_and_image_flows\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py\", line 32861, in bring_to_front\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py\", line 764, in __call__\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py\", line 175, in call\nartifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.\n"
+    }
+  },
+  "sw": "PASS: 626 assets, old API absent, quota rollback, activation, cached image\n",
+  "limitations": [
+    "dev1059 base ZIP SHA absent",
+    "Chromium inline and mock storage, actual devices/URL/PWA not verified",
+    "two regression scripts timed out, not passed",
+    "art original retrieval and visual acceptance not repeated"
+  ]
+}

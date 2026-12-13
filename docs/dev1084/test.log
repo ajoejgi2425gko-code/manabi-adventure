@@ -1,0 +1,12 @@
+390 1 math book9 challenge + assessment + review PASS
+1298 1 math book14 challenge + assessment + review PASS
+390 1 math book17 challenge + assessment + review PASS
+1298 2 math carry43 challenge + assessment + review PASS
+390 2 math borrow43 challenge + assessment + review PASS
+1298 1 math book9 challenge + assessment + review PASS
+390 1 math book14 challenge + assessment + review PASS
+1298 1 math book17 challenge + assessment + review PASS
+390 2 math carry43 challenge + assessment + review PASS
+1298 2 math borrow43 challenge + assessment + review PASS
+
+Node syntax PASS; 166 units each run; mock storage. Python startup warning unrelated to test; exit 0 both.
