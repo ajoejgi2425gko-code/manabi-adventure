@@ -1,0 +1,6 @@
+mode true えらんだ かぐを おきたい ばしょを タッチしてね。
+failure {'id': 'd2', 'x': 75, 'y': 65, 'scale': 1, 'layer1012': 109} {'id': 'd2', 'x': 75, 'y': 65, 'scale': 1, 'layer1012': 109} 1 ほぞん できなかったよ。もういちど ためしてね。（おうちの 人と かくにん） 1
+390 overlap move, layer, undo, save failure, copy shelf PASS
+mode true えらんだ かぐを おきたい ばしょを タッチしてね。
+failure {'id': 'd2', 'x': 75, 'y': 65.00000156902715, 'scale': 1, 'layer1012': 109} {'id': 'd2', 'x': 75, 'y': 65.00000156902715, 'scale': 1, 'layer1012': 109} 1 ほぞん できなかったよ。もういちど ためしてね。（おうちの 人と かくにん） 1
+1298 overlap move, layer, undo, save failure, copy shelf PASS

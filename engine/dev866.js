@@ -40,7 +40,17 @@ const HMCloset866=(()=>{
   refresh();
  }
  // Actual wardrobe entry, separate from legacy colour-only mode. Selection state belongs to each profile.
- const original=playRoom;playRoom=function(...args){const result=original.apply(this,args),scene=app.querySelector('.wardrobe774[data-wardrobe774="ribbon"]'),rail=scene?.querySelector('.closetTabs761');if(!rail||rail.querySelector('[data-parts866]'))return result;const entry=button('',open);entry.dataset.parts866='';const im=el('img','wardrobeIcon770');im.src=H.layers['alt-sailor-top12'].file;im.alt='';entry.append(im,el('span','',active()?'パーツコーデ（着用中）':'パーツコーデ'));rail.querySelector('[data-tab761="dress"]')?.after(entry);if(active()){const off=button('いつもの服に もどす',()=>{if(commit({...s[field],active:false}))playRoom();else off.textContent='ほぞん失敗・もういちど'});off.dataset.off866='';entry.after(off)}return result};
+ const original=playRoom;playRoom=function(...args){const result=original.apply(this,args),scene=app.querySelector('.wardrobe774[data-wardrobe774="ribbon"]'),rail=scene?.querySelector('.closetTabs761');if(!rail||rail.querySelector('[data-parts866]'))return result;const entry=button('',open);entry.dataset.parts866='';const im=el('img','wardrobeIcon770');im.src=H.layers['alt-sailor-top12'].file;im.alt='';entry.append(im,el('span','',active()?'パーツコーデ（着用中）':'パーツコーデ'));rail.querySelector('[data-tab761="dress"]')?.after(entry);if(active()){
+   // The wardrobe must show the same saved parts as the room, not the legacy dress.
+   const owner=s,key=H.key(saved()),stage=scene.querySelector('.dressStage284'),im=stage?.querySelector('.fit506 > img, :scope > img'),caption=stage?.querySelector('.dressCaption284');
+   if(stage&&im){stage.dataset.partsWardrobe1005='loading';im.style.visibility='hidden';
+    if(caption){caption.replaceChildren(el('strong','','いまの パーツコーデ'),el('span','','よみこみちゅう…'))}
+    stage.querySelectorAll('[data-jewel],[data-room-jewel],[data-edit774],.jewel313').forEach(n=>n.remove());
+    H.compose(document.createElement('canvas'),saved()).then(c=>{if(owner!==s||!scene.isConnected||!active()||H.key(saved())!==key)return;c.className='wardrobeCanvas1005';c.setAttribute('role','img');c.setAttribute('aria-label','いまの パーツコーデ');Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',pointerEvents:'none'});im.parentElement.append(c);stage.dataset.partsWardrobe1005=key;if(caption)caption.querySelector('span').textContent='おちゃかいでは すわれる ふだんぎになるよ。'}).catch(()=>{if(owner!==s||!scene.isConnected)return;im.style.visibility='';stage.dataset.partsWardrobe1005='failed';if(caption)caption.querySelector('span').textContent='よみこめなかったよ。いつもの ふくを ひょうじしているよ。'});
+   }
+   for(const card of scene.querySelectorAll('.dressGrid284 button[aria-pressed=true]')){card.setAttribute('aria-pressed','false');const small=card.querySelector('small');if(small)small.textContent='しちゃく';}
+   for(const b of scene.querySelectorAll('button[onclick^="saveLook355"]')){b.disabled=true;b.textContent='いつもの ドレスで のこす'}
+   const off=button('いつもの服に もどす',()=>{if(commit({...s[field],active:false}))playRoom();else off.textContent='ほぞん失敗・もういちど'});off.dataset.off866='';entry.after(off)}return result};
  // Show the saved look in Ribbon's actual room, without altering old art, inventory or story poses.
  // Save only item IDs; room uses direct canvas, not an image export. Legacy fallback remains until all layers load.
  const jobs=new WeakMap();let memo=null;

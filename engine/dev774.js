@@ -5,7 +5,7 @@
  function pref(f){let m=prefs.get(s);if(!m){m={};prefs.set(s,m)}return m[f]??(m[f]={tab:'dress',focus:null})}
  const idx=f=>f==='ribbon'?outfit240():friendLookIndex681(f);
  const name=f=>f==='ribbon'?'リボン':HMKingdomData.friends[f].name;
- const custom=()=>!!(HMDress644.items.find(d=>d.id===s.hmDressActive644&&HMDress644.read(s.hmDressOwned644).includes(d.id))?.art||HMRoom638.art(s.hmRoomCoord638));
+ const custom=()=>s.hmCloset866?.active===true||!!(HMDress644.items.find(d=>d.id===s.hmDressActive644&&HMDress644.read(s.hmDressOwned644).includes(d.id))?.art||HMRoom638.art(s.hmRoomCoord638));
  const owned=k=>!!HMAccessory312.read(k,HMRewards310.owned(hmState()));
  const isDecor=k=>Object.hasOwn(friendAccessories703,k);
  const ribbonPair=()=>s.hmEarActive774===true;

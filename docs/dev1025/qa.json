@@ -1,0 +1,168 @@
+{
+  "version": "dev1025",
+  "restored_dev1024_paths": 1973,
+  "base_sha256": "7b7d467c293e30c97181a011bbcd2a95587c7d1a07c963c5c0162f050d04122b",
+  "chain": [
+    {
+      "file": "heart-mineral-v1000-to-dev1011-verified-cumulative-delta.zip",
+      "sha256": "a0508a6c7acb66375ac04c9dc96203e6dae7413a0c1ccd54b87a58be7fb17437",
+      "previous": 19,
+      "payload": 114,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1011-to-dev1012-delta.zip",
+      "sha256": "f7fe830dcb0ca50894cf3526a314a9f8c4519cdd0dceec7e0e3713f371c4af99",
+      "previous": 13,
+      "payload": 23,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1012-to-dev1013-delta.zip",
+      "sha256": "3157e1926fe912a544418db97f040caf857246777d955254dd920cc852affa89",
+      "previous": 6,
+      "payload": 12,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1013-to-dev1014-delta.zip",
+      "sha256": "d64df9e4d503ad45af98e442c124e78601813740993c81c5838ddb068e504645",
+      "previous": 8,
+      "payload": 14,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1014-to-dev1015-delta.zip",
+      "sha256": "2669833ebfd8c99be7266282be3ac2baadea43211537ff0f6fb20d9be140bb7f",
+      "previous": 15,
+      "payload": 21,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1015-to-dev1016-delta.zip",
+      "sha256": "0a2fa215bb5b0d49afec1adbc259da48556514cd1c96c5cca82e29d5a613e74c",
+      "previous": 6,
+      "payload": 12,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1016-to-dev1017-delta.zip",
+      "sha256": "17621d7eb59fa5de7e4e4a5792070b906bbff4e5752eafb3197a6b3e53f4ee2e",
+      "previous": 6,
+      "payload": 13,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1017-to-dev1018-delta.zip",
+      "sha256": "3ec912ff5e00f3a7ffcf5c3eb2a40659794f052a2392420f3739d4bcfb25d9a9",
+      "previous": 6,
+      "payload": 12,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1018-to-dev1019-delta(1).zip",
+      "sha256": "58698351fc3f019cded62e834caaec71c5d0d718bfe357ad627da529610f4832",
+      "previous": 7,
+      "payload": 13,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1019-to-dev1020-delta(1).zip",
+      "sha256": "6eb6d31b3fc0705b47f93b06a8ea2fdc0a2765057b59d0fde26a7fe64295f537",
+      "previous": 6,
+      "payload": 15,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1020-to-dev1021-delta(1).zip",
+      "sha256": "43032a328b1a22b9f39d84a6f2e2efa6d68751eea28bebfc5a1823b885146486",
+      "previous": 6,
+      "payload": 15,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1021-to-dev1022-delta(1).zip",
+      "sha256": "11d38ab75fe5e2ce963a23833dd70887991d5b06c84ef1b9bb008829f73bc89a",
+      "previous": 7,
+      "payload": 17,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1022-to-dev1023-delta(1).zip",
+      "sha256": "0fb87b38680bff89a4864c700b0810baa396abe42a6909f757bc865cb08dc82f",
+      "previous": 7,
+      "payload": 17,
+      "base_zip_match": true
+    },
+    {
+      "file": "heart-mineral-dev1023-to-dev1024-delta(1).zip",
+      "sha256": "94358ad442f716cb6f4bf6e8322fa4808d5772837838bd355ce47e13855bb33b",
+      "previous": 6,
+      "payload": 15,
+      "base_zip_match": true
+    }
+  ],
+  "chain_previous": 118,
+  "chain_payload": 313,
+  "assets_sha": 626,
+  "ledger_assets_sha": 626,
+  "ledger_rows": 1105,
+  "core": 585,
+  "html_refs": 581,
+  "js": 390,
+  "lesson_conditions": 40,
+  "assessment_units": 47,
+  "answers": 470,
+  "tea_conditions": 10,
+  "tea_fallback": 2,
+  "room_upper_return": 2,
+  "original_audit": [
+    {
+      "候補ID": "EXP1021-AQUA-TEA",
+      "原画所在記録": "docs/AI美術制作部/dev703原画検証/original/3099.png",
+      "記録SHA": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "保管索引一致数": 0,
+      "一致パス": "",
+      "追加回収ZIP一致数": 0,
+      "判定": "指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注",
+      "状態": "候補継続・未発注"
+    },
+    {
+      "候補ID": "EXP1021-FLARE-TEA",
+      "原画所在記録": "docs/AI美術制作部/dev703原画検証/original/3100.png",
+      "記録SHA": "266f1a66c0578a08d034302979d47399bd73768303b6e954e4ab52895d26836d",
+      "保管索引一致数": 0,
+      "一致パス": "",
+      "追加回収ZIP一致数": 0,
+      "判定": "指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注",
+      "状態": "候補継続・未発注"
+    },
+    {
+      "候補ID": "EXP1021-LUNA-TEA",
+      "原画所在記録": "docs/AI美術制作部/dev703原画検証/original/3102.png",
+      "記録SHA": "bcf736a43d9e434fdded6c618350cf5c23d27873512291c5a4ff1030e97e458d",
+      "保管索引一致数": 0,
+      "一致パス": "",
+      "追加回収ZIP一致数": 0,
+      "判定": "指定原画の実体未確認。既納同用途差分照合・直接原画参照後に発注",
+      "状態": "候補継続・未発注"
+    },
+    {
+      "候補ID": "EXP1021-FLORA-TEA",
+      "原画所在記録": "file_000000000b048209929fde2aca15b784.png",
+      "記録SHA": "ecb8b9ad5a1b70e2cec1cda2042d86f1e149df9c72a643e6c77ec3b7ab9f5daf",
+      "保管索引一致数": 3,
+      "一致パス": "assets/flora663-6.webp",
+      "追加回収ZIP一致数": 0,
+      "判定": "原画未確認：記録SHAは表示用派生画像に一致。原画として扱わない",
+      "状態": "候補継続・未発注"
+    }
+  ],
+  "limitations": [
+    "本編インラインChromium、模擬ストレージ、テストプロフィール、画像はファイルから実際に復号",
+    "確認テストは登録正答を使った実動作試験で全問の独立検算・教育課程網羅ではない",
+    "新規教材の追加なし、全166単元の実操作は未実施",
+    "通常URL・実端末・実PWA更新・永続保存・旧端末・実音声/タッチ未検証",
+    "正式美術承認・原画実体4件の回収未完了"
+  ]
+}

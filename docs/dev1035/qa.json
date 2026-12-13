@@ -1,0 +1,104 @@
+{
+  "version": "dev1035",
+  "base_sha256": "7b7d467c293e30c97181a011bbcd2a95587c7d1a07c963c5c0162f050d04122b",
+  "restored_dev1034_paths": 2067,
+  "input_chain": [
+    {
+      "file": "heart-mineral-v1000-to-dev1025-verified-cumulative-delta(1).zip",
+      "sha256": "bb93565b56f1aa7a033c0518df4aa7348521221b26e67b7d2c6b1f4053cf0cc1",
+      "previous": 30,
+      "payload": 242,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1025-to-dev1026-delta(1).zip",
+      "sha256": "7a21e19a69b9ec7dca49b7d70e1e8f82a9ff71f2ddb991800fa5a63558739417",
+      "previous": 6,
+      "payload": 16,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1026-to-dev1027-delta(1).zip",
+      "sha256": "75405ef237350e873b82061579fc5f956de1fb3571a869ea2097b1fb4d485c18",
+      "previous": 6,
+      "payload": 16,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1027-to-dev1028-delta(1).zip",
+      "sha256": "1683fce77d2560b8dc4e076c2c35c7ff7c76b78979046dc167ee07c9e3810725",
+      "previous": 6,
+      "payload": 16,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1028-to-dev1029-delta(1).zip",
+      "sha256": "aee2d8d8be729a7377da5f1be796959a0623dda1f398ae9f2bf67c5931fa8fc9",
+      "previous": 6,
+      "payload": 16,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1029-to-dev1030-delta(1).zip",
+      "sha256": "6b77443a959af00e001150b4abb44c336804b3962a9f89c1044bb9702ca83fc6",
+      "previous": 6,
+      "payload": 16,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1030-to-dev1031-delta(1).zip",
+      "sha256": "788de347255a45b37d2c18bb81b8e0538885910d251ff48f18eca619dbf60efe",
+      "previous": 8,
+      "payload": 20,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1031-to-dev1032-delta(1).zip",
+      "sha256": "ab03df29364f87e68bc222ac186f79ad66d18fda15a1fc9d9ef334a4b3bb6dc4",
+      "previous": 9,
+      "payload": 18,
+      "full_base_field": true
+    },
+    {
+      "file": "heart-mineral-dev1032-to-dev1033-delta(1).zip",
+      "sha256": "c0a3505081bb54ec8807205e332462e1ded83af17703d9fb2231196a192ccd80",
+      "previous": 7,
+      "payload": 10,
+      "full_base_field": false
+    },
+    {
+      "file": "heart-mineral-dev1033-to-dev1034-delta(1).zip",
+      "sha256": "39160549da4f866a64a2bc558d29efd4de9f7fae1718e9ad49f27ae3a5e34966",
+      "previous": 6,
+      "payload": 9,
+      "full_base_field": false
+    }
+  ],
+  "previous_or_unchanged_sha": 90,
+  "payload_sha": 379,
+  "course_slots": 166,
+  "course_ids": 160,
+  "lesson_slots": 166,
+  "assessment_slots": 123,
+  "assessment_ids": 121,
+  "answer_clicks": 1230,
+  "numeric_option_audit": 967,
+  "repaired_answer_independent_checks": 40,
+  "diagram_checks": 5,
+  "story_portraits": 5,
+  "tea_checks": 10,
+  "room_checks": 2,
+  "assets": 626,
+  "ledger_rows": 1105,
+  "ledger_assets_sha": 626,
+  "core": 585,
+  "html_refs": 581,
+  "js": 390,
+  "limitations": [
+    "本編インラインChromium、テスト用解放状態・模擬ストレージ、DOM操作。実機のタッチ・永続保存・通常URL・PWA更新・音声は未検証",
+    "全1210問の独立検算ではなく、40問独立計算と全問題の選択肢構造、967問の数値同値照合",
+    "図形4単元は文字と記号による設問、実操作課題は別途必要",
+    "衣装原画未回収4件・追加候補12点・ステラ承認未完了",
+    "dev1033/1034のマニフェストに基準完全版SHA欄なし。直前ZIP SHA・全収録SHA・変更前SHAを確認済み"
+  ]
+}

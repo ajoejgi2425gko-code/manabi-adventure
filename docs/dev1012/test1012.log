@@ -1,0 +1,16 @@
+390 furn644-4 left {'left': -1.520832746456831, 'right': 71.13141279954178, 'desired': 13.6757}
+390 bedrose right {'left': 61.87162741636618, 'right': -4.875175280448718, 'desired': 83.3745}
+390 character before 61.99919871794872 63.90455840455841 pointer auto
+390 sofa placement, layers/undo, two bears/lamps, independent storage, edges, character drag/undo/reopen PASS
+1298 furn644-4 left {'left': -0.8951269749643215, 'right': 82.89724446959414, 'desired': 8.10413}
+1298 bedrose right {'left': 77.41080821121705, 'right': -2.882859397069209, 'desired': 90.1479}
+1298 character before 61.99956483899043 57.75314131853786 pointer auto
+1298 sofa placement, layers/undo, two bears/lamps, independent storage, edges, character drag/undo/reopen PASS
+aqua resident move / independent room / revisit PASS
+flare resident move / independent room / revisit PASS
+flora resident move / independent room / revisit PASS
+luna resident move / independent room / revisit PASS
+stella resident move / independent room / revisit PASS
+character save failure rollback PASS
+offline audio waveform {'kingdom': {'peak': 0.054108984768390656, 'rms': 0.008321133086429854}, 'room': {'peak': 0.05408588796854019, 'rms': 0.008327191006773158}, 'story': {'peak': 0.05403270944952965, 'rms': 0.008341043958624459}, 'adventure': {'peak': 0.053846605122089386, 'rms': 0.008319537068679947}}
+voice menu, profile style selection, preview handlers PASS; real installed Japanese voice not asserted

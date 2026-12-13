@@ -1,0 +1,138 @@
+390 aqua portrait/seat/decode/save/back PASS
+390 flare portrait/seat/decode/save/back PASS
+390 flora portrait/seat/decode/save/back PASS
+390 luna portrait/seat/decode/save/back PASS
+390 stella portrait/seat/decode/save/back PASS
+390 parts fallback PASS
+390 album current image page/back PASS
+select 6 [6, {'aqua': 1, 'flare': 7, 'flora': 7, 'luna': 7, 'stella': 6}, 'function'] [] 0
+select 7 [7, {'aqua': 1, 'flare': 7, 'flora': 7, 'luna': 7, 'stella': 7}, 'function'] [] 0
+back ⌂ トップへ
+仲間なかまと すごす
+リボン Lv.1　›
+ジュエル 0
+なかまを えらぼう
+アクア
+♥
+♥
+♥
+♥
+♥
+0/20
+フレア
+♥
+♥
+♥
+♥
+♥
+0/20
+フローラ
+♥
+♥
+♥
+♥
+♥
+0/20
+ルーナ
+♥
+♥
+♥
+♥
+♥
+0/20
+ステラ
+♥
+♥
+♥
+♥
+♥
+0/20
+ミティ
+おせわ
+友情ゆうじょうの 宝物たからもの箱
+ステラ
+なかよし度
+♥
+♥
+♥
+♥
+♥
+0/20
+つぎの おはなし（1／7）
+おへや
+きせかえ
+おちゃかい
+宝物たからものを おくる
+とくべつな おでかけ
+おへやに よぶ
+お手紙てがみノート
+390 Stella legacy indexes, two outfits, rollback, invitation retry, roster/room return PASS
+1298 aqua portrait/seat/decode/save/back PASS
+1298 flare portrait/seat/decode/save/back PASS
+1298 flora portrait/seat/decode/save/back PASS
+1298 luna portrait/seat/decode/save/back PASS
+1298 stella portrait/seat/decode/save/back PASS
+1298 parts fallback PASS
+1298 album current image page/back PASS
+select 6 [6, {'aqua': 1, 'flare': 7, 'flora': 7, 'luna': 7, 'stella': 6}, 'function'] [] 0
+select 7 [7, {'aqua': 1, 'flare': 7, 'flora': 7, 'luna': 7, 'stella': 7}, 'function'] [] 0
+back ⌂ トップへ
+仲間なかまと すごす
+リボン Lv.1　›
+ジュエル 0
+なかまを えらぼう
+アクア
+♥
+♥
+♥
+♥
+♥
+5/20
+フレア
+♥
+♥
+♥
+♥
+♥
+0/20
+フローラ
+♥
+♥
+♥
+♥
+♥
+0/20
+ルーナ
+♥
+♥
+♥
+♥
+♥
+0/20
+ステラ
+♥
+♥
+♥
+♥
+♥
+5/20
+ミティ
+おせわ
+友情ゆうじょうの 宝物たからもの箱
+ステラ
+なかよし度
+♥
+♥
+♥
+♥
+♥
+5/20
+つぎの おはなし（1／7）
+おへや
+きせかえ
+おちゃかい
+宝物たからものを おくる
+とくべつな おでかけ
+おへやに よぶ
+お手紙てがみを よみかえす
+1298 Stella legacy indexes, two outfits, rollback, invitation retry, roster/room return PASS

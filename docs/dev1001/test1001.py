@@ -1,0 +1,32 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import sys,re
+D=Path(sys.argv[1]);html=(D/'index.html').read_text();html=re.sub(r'<link\b[^>]*href=["\']([^"\']+\.css)["\'][^>]*>',lambda m:'<style>'+(D/m[1]).read_text()+'</style>',html);html=re.sub(r'<script\b[^>]*src=["\']([^"\']+)["\'][^>]*>\s*</script>',lambda m:'<script>\n'+(D/m[1]).read_text().replace('</script','<\\/script')+'\n</script>',html)
+shim='''<base href="https://hm-test.invalid/"><script>window.testStore=new Map();for(const k of ['localStorage','sessionStorage']){const a=k==='localStorage'?testStore:new Map();Object.defineProperty(window,k,{value:{getItem:x=>a.has(x)?a.get(x):null,setItem:(x,v)=>a.set(x,String(v)),removeItem:x=>a.delete(x),clear:()=>a.clear(),key:i=>[...a.keys()][i]??null,get length(){return a.size}}})}</script>'''
+html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">'+shim,1)
+with sync_playwright() as pw:
+ c=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);p=c.new_page(viewport={'width':390,'height':844});errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.set_content(html,wait_until='domcontentloaded',timeout=30000)
+ mapping=p.evaluate("()=>Object.fromEntries(HMAssessment998.keys().map(k=>[k,[1,2,3,4,5,6].filter(g=>HMCourse995.plan(s,String(g),'math').rows.some(r=>r.k===k))]))")
+ print(mapping,flush=True)
+ assert all(mapping.values())
+ for k,grades in mapping.items():
+  g=str(grades[0]);p.evaluate("g=>{s.events740={...s.events740,school:true};s.studyLimitEnabled709=false;gradeMenu45(g,'math');app.querySelector('.academyTabs746 [data-key=quick]').click();app.querySelector('.courseMap995').open=true}",g)
+  assert p.locator(f'[data-test998="{k}"]').count()==0
+  p.evaluate("k=>{s.logs.push(...Array.from({length:5},()=>({k,n:1,c:1,date:day(),seconds:1}))) }",k)
+  p.evaluate("g=>{gradeMenu45(g,'math');app.querySelector('.academyTabs746 [data-key=quick]').click();app.querySelector('.courseMap995').open=true}",g)
+  # deterministic question draw: capture actual draw from identical random sequence
+  qs=p.evaluate("k=>{const old=Math.random;Math.random=()=>.42;const q=HMAssessment998.questions(k);Math.random=old;return q}",k)
+  assert len(qs)==5 and len({q['prompt'] for q in qs})==5
+  assert all(len(set(q['opts']))==len(q['opts']) and q['c'] in q['opts'] for q in qs)
+  p.evaluate("window.r1001=Math.random;Math.random=()=>.42")
+  p.locator(f'[data-test998="{k}"]').click();p.evaluate('Math.random=window.r1001')
+  before=p.evaluate('JSON.stringify([s.stars,s.xp,s.logs,s.units])')
+  for i,q in enumerate(qs):
+   assert p.locator('.assessment998 h2').count()==1
+   v=q['c'] if i else next(v for v in q['opts'] if v!=q['c'])
+   p.locator('.assessment998 .lessonChoices996 button').get_by_text(str(v),exact=True).click()
+  assert '4 / 5' in p.locator('.assessment998').inner_text()
+  assert p.evaluate('k=>HMAssessment998.certified(k)',k)
+  assert p.evaluate('JSON.stringify([s.stars,s.xp,s.logs,s.units])')==before
+  print(k,g,'PASS',flush=True)
+ assert not errors,errors;c.close()

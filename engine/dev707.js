@@ -22,5 +22,5 @@
   const toggle=dialog.querySelector('.voiceRow611 button');if(toggle){const compact=()=>{const on=toggle.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-label','じどうで よむ：'+(on?'オン':'オフ'));toggle.textContent=on?'じどう音声 ON':'じどう音声 OFF';};compact();toggle.addEventListener('click',compact)}
  };
  // Keep the existing device voice selection, but provide a natural pitch option for voices that sound distorted.
- const settings=parent;parent=function(){settings();const style=app.querySelector('#voice519style');if(!style)return;const option=new Option('もとの 声（高さを変えない）','natural');style.add(option);style.value=s.voiceStyle519||'soft';};
+ const settings=parent;parent=function(){settings();const style=app.querySelector('#voice519style');if(!style)return;const option=new Option('もとの 声（高さを変えない）','natural');style.add(option);style.add(new Option('かわいらしく（自然な高さ）','cute'));style.value=s.voiceStyle519||'cute';};
 })();

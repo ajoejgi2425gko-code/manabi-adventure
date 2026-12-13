@@ -1280,7 +1280,7 @@ function ribbonNames218(root){const walker=document.createTreeWalker(root,4);let
 const initBase218=INIT;INIT=function(){initBase218();if(typeof document.createTreeWalker==='function'){ribbonNames218(app);new MutationObserver(()=>ribbonNames218(app)).observe(app,{childList:true,subtree:true,characterData:true})}};
 // v219: consistent spoken name and preserve the full portrait.
 function ribbonName219(t){return typeof t==='string'?t.replace(/ルル(?:ちゃん)?/g,'ハートミネラルリボンちゃん'):t}
-const speakBase219=speak;speak=function(t){return speakBase219(ribbonName219(t))};
+const speakBase219=speak;speak=function(t,who){return speakBase219(ribbonName219(t),who)};
 // v220: use the approved portrait in quiz feedback, without changing answer logic.
 reactionArt27=function(mode){return '<img class="ribbonPortrait220" src="assets/art-a34ce84d5428dfae.jpg" alt="" aria-hidden="true">'};
 // v221: original vector medallions, preserving existing button nodes and handlers.

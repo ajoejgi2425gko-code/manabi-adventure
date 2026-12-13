@@ -1,0 +1,11 @@
+{'add': [['1', 'math']], 'sub': [['1', 'math']], 'compare': [['1', 'math']], 'subdec980': [['3', 'math']], 'mul3digit980': [['3', 'math']], 'length980': [['3', 'math']], 'time980': [['3', 'math']], 'adddec980': [['4', 'math']], 'round980': [['4', 'math']], 'areaunit980': [['4', 'math']], 'angletri980': [['4', 'math']], 'para980': [['5', 'math']], 'trap980': [['5', 'math']], 'count': [['1', 'math']], 'add43': [['2', 'math']], 'carry43': [['2', 'math']], 'sub43': [['2', 'math']], 'borrow43': [['2', 'math']], 'mul44': [['2', 'math']], 'div45': [['3', 'math']], 'area45': [['4', 'math']], 'avg45': [['5', 'math']], 'volume45': [['5', 'math']], 'cyl46': [['6', 'math']], 'percent46': [['5', 'math']], 'hira': [['1', 'lang']], 'kata': [['1', 'lang']], 'word': [['1', 'lang']], 'kanji': [['1', 'lang']], 'particles': [['1', 'lang'], ['2', 'lang']], 'smallkana': [['1', 'lang'], ['2', 'lang']], 'subject981_3': [['3', 'lang']], 'connect981_4': [['4', 'lang']], 'respect981_5': [['5', 'lang']], 'evidence988': [['6', 'lang']]}
+subdec980 3 math PASS
+mul3digit980 3 math PASS
+length980 3 math PASS
+time980 3 math PASS
+adddec980 4 math PASS
+round980 4 math PASS
+areaunit980 4 math PASS
+angletri980 4 math PASS
+para980 5 math PASS
+trap980 5 math PASS

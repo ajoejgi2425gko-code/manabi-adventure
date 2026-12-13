@@ -1,0 +1,3 @@
+390 touch select/place 3 characters, reset, undo, reentry, save failure PASS
+1298 touch select/place 3 characters, reset, undo, reentry, save failure PASS
+7 character preview controls and stop PASS (voice audio not verified)

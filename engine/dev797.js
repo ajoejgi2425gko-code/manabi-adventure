@@ -4,7 +4,7 @@
  function top(){stopStoryVoice611();friendShop556=null;home()}
  function adapt(){
   const p=app.firstElementChild;if(!p)return;
-  if(p.matches('.sceneHome714')){if(!p.querySelector('.version804')){const mark=document.createElement('small');mark.className='version804';mark.textContent='dev973';mark.setAttribute('aria-label','ゲームバージョン dev973');(p.querySelector('.top231')||p).append(mark)}return}
+  if(p.matches('.sceneHome714')){if(!p.querySelector('.version804')){const mark=document.createElement('small');mark.className='version804';mark.textContent=(document.title.match(/(?:v|dev)\d+[a-z]*$/)||[''])[0];mark.setAttribute('aria-label','ゲームバージョン '+mark.textContent);(p.querySelector('.top231')||p).append(mark)}return}
   // Preserve the study-specific partial-progress and audio cleanup handler.
   for(const nav of p.querySelectorAll('.studyNav630')){
    const b=[...nav.querySelectorAll('button')].find(x=>/トップ|ホーム/.test(x.textContent));

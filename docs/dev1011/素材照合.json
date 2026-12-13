@@ -1,0 +1,123 @@
+{
+  "sources": [
+    {
+      "file": "file_0000000015908209bb03cb1753413f6c.png",
+      "sha256": "017acf4c2087621a1988403d747af2da21a904dcfd4421d6552bf34e439817fd",
+      "bytes": 2417106
+    },
+    {
+      "file": "file_0000000042048209a19a6da6f553356f.png",
+      "sha256": "2513e251ef553949202b20f845b542d2aa6b8fed1fcb8964fe262cb3b53ba1a0",
+      "bytes": 2331188
+    },
+    {
+      "file": "file_00000000768c82099da3875555a23180.png",
+      "sha256": "0353d666ffe52b4a7b2671ab26f7bf27498982ad3aec47858d320768b251bc85",
+      "bytes": 2667491
+    },
+    {
+      "file": "file_00000000ad188209a32a4e710c80905b.png",
+      "sha256": "404e4e91c414727bfbd73a7c10ad53c6bcc494c591a17ce2cd666f815c4650e5",
+      "bytes": 2423025
+    },
+    {
+      "file": "file_00000000b0dc8209859f542ba7a4e297.png",
+      "sha256": "f8e3583e416413f72196929b3e0a435243fe3f03dff1deabc49557d27d715a3b",
+      "bytes": 2601153
+    },
+    {
+      "file": "file_00000000db548209ad9dbcc3d00d4e4a.png",
+      "sha256": "8449940447c82947d5d2bf5a49c17935799b0adb7e9d97782d2f1d9cff5c63de",
+      "bytes": 2473785
+    },
+    {
+      "file": "file_00000000f248820991ed71d9ffcda04c.png",
+      "sha256": "ebd2a702fbbae43a7c65adf1cd9294c926c3a1948d71c8613325e652062f1e76",
+      "bytes": 2545862
+    },
+    {
+      "file": "リボンの華やかティーパーティー姿.webp",
+      "sha256": "6a161709cf5ce5f96c6f019a7b33ea55e1be68706719113d02608466f232b12c",
+      "bytes": 197730
+    },
+    {
+      "file": "座るアクアのティーパーティードレス姿.webp",
+      "sha256": "4b02f3d6f8a38471b9b984b2088ef5e08eaca2b7d7c08c7b195d979323615731",
+      "bytes": 295384
+    }
+  ],
+  "derivatives": [
+    {
+      "id": "art703-3101-03",
+      "path": "assets/stella1011-princess.webp",
+      "source": "file_00000000768c82099da3875555a23180.png",
+      "source_sha256": "0353d666ffe52b4a7b2671ab26f7bf27498982ad3aec47858d320768b251bc85",
+      "sha256": "518d70f9393f47435f9547b42da0b8f82b78cde026fdd1bfb2282ae8fb6c4c63",
+      "size": [
+        1014,
+        1561
+      ],
+      "bbox": [
+        19,
+        4,
+        1001,
+        1533
+      ],
+      "removed_visible_noise": 10
+    },
+    {
+      "id": "art703-3101-06",
+      "path": "assets/stella1011-tea.webp",
+      "source": "file_0000000042048209a19a6da6f553356f.png",
+      "source_sha256": "2513e251ef553949202b20f845b542d2aa6b8fed1fcb8964fe262cb3b53ba1a0",
+      "sha256": "5009547ac61bbaaf67492aa974e12629d4902e0ae4da791e89a0f7cf5ba2518e",
+      "size": [
+        900,
+        1541
+      ],
+      "bbox": [
+        76,
+        12,
+        944,
+        1521
+      ],
+      "removed_visible_noise": 9
+    },
+    {
+      "id": "TEA1004-STELLA-SEAT",
+      "path": "assets/tea1011-stella-seat.webp",
+      "source": "file_00000000db548209ad9dbcc3d00d4e4a.png",
+      "source_sha256": "8449940447c82947d5d2bf5a49c17935799b0adb7e9d97782d2f1d9cff5c63de",
+      "sha256": "da1133864c2a85b525268753ab62100c384dcd3fc5a2fc54407c7652b63da456",
+      "size": [
+        984,
+        1524
+      ],
+      "bbox": [
+        39,
+        12,
+        991,
+        1504
+      ],
+      "removed_visible_noise": 26
+    },
+    {
+      "id": "TEA1004-LUNA-SEAT",
+      "path": "assets/tea1004-luna-seat.webp",
+      "source": "file_00000000ad188209a32a4e710c80905b.png",
+      "source_sha256": "404e4e91c414727bfbd73a7c10ad53c6bcc494c591a17ce2cd666f815c4650e5",
+      "sha256": "306c50207fdd22523a22029b2414052520a0de7ee96cf9ffd1851373842696bf",
+      "size": [
+        990,
+        1526
+      ],
+      "bbox": [
+        34,
+        8,
+        992,
+        1502
+      ],
+      "removed_visible_noise": 3
+    }
+  ]
+}

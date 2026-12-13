@@ -28,7 +28,9 @@ let hmFriendRun=null;
 function hmFriendStory(f){const n=hmState();if(!Object.hasOwn(HMFriendScenes,f)||!HMLife.available(n,f)||!(n.life.bonds[f]>=4)||n.kingdom.events.includes(f))return;hmFriendRun={owner:s,f,choice:null,step913:0,end913:0,...friendCheckpoint974(f)};hmFriendStoryRender()}
 function hmFriendStoryRender(){const r=hmFriendRun;if(!r||r.owner!==s)return;const d=HMFriendScenes[r.f],long=HMFriendLong913[r.f];
 if(long&&r.choice===null&&r.step913<long.length){
- const cast=['ribbon',r.f+'Casual'];
+ const joy=r.step913===3&&['aqua','flare'].includes(r.f);
+ const pose=({flora:r.step913===1?'floraCasualThink':null,luna:r.step913===3?'lunaCasualCast':null,stella:r.step913===3?'stellaCasualCheer':null})[r.f];
+ const cast=[joy||r.step913===3?'ribbonExpr:casual:joy':'ribbon',pose||r.f+'Casual'+(joy?'Joy':'')];
  hmPage(d[0],hmScene(['flare','luna'].includes(r.f)?'room':'garden',cast)+`<div class="friendBubble620">${long[r.step913].map(x=>`<p>${x}</p>`).join('')}</div><p>おはなし ${r.step913+1} / ${long.length+4}</p><button onclick="hmFriendAdvance913()">つぎへ</button><button onclick="hmFriendRun=null;hmFriendClub()">もどる</button>`);return;
 }
 if(long&&r.choice!==null&&r.end913<HMFriendEnd913[r.f].length){
@@ -66,7 +68,7 @@ function hmFriendRead954(){
  const r=hmFriendRun;
  if(!r||r.owner!==s)return;
  const bubble=app.querySelector('.friendBubble620');
- if(bubble){const text=Array.from(bubble.querySelectorAll('p:not(.friendRetry974)'),p=>p.textContent).join('。');if(text){speak(text);hmFriendSpoke954=bubble}}
+ if(bubble&&hmReadFriendBubble1015(bubble))hmFriendSpoke954=bubble
 }
 const hmFriendRender954=hmFriendStoryRender;
 hmFriendStoryRender=function(){

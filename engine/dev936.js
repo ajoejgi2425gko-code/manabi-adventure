@@ -125,3 +125,37 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  const grade=answer;
  answer=function(i,...args){const z=session,was=!!z&&!z.locked;const ret=grade.call(this,i,...args);if(was&&session===z&&z.locked&&z.q.answerDetail977){const explain=app.querySelector("[data-explain964]");if(explain)explain.textContent="かんがえかた："+z.q.answerDetail977;}return ret;};
 })();
+
+/* dev1004: complete friendship conversations without the obsolete memory page. */
+(()=>{
+ const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+ const button=(text,fn)=>Object.assign(el('button','',text),{type:'button',onclick:fn});
+ const available=f=>Object.hasOwn(friendship510,f)&&HMLife.available(hmState(),f);
+ function returnFriend(f){hmFriendClub();app.querySelector(`[data-friend734="${f}"]`)?.click()}
+ const book=friendshipBook510;
+ friendshipBook510=function(f){
+  if(!available(f))return;
+  const result=book.apply(this,arguments),p=app.querySelector('.hmPanel');if(!p)return result;
+  const status=p.querySelector('.status299'),title=HMKingdomData.friends[f].name+'との おはなし';
+  const nodes=[...p.children].filter(x=>!x.matches('h2,.status299,.hmNav,.nav301,.nav299'));
+  const top=el('header','top734');top.append(button('‹ なかま',()=>returnFriend(f)),el('h2','',title));if(status)top.append(status);
+  const body=el('div','body734 memory1004'),portrait=el('div','memoryPortrait1004'),list=el('div','list734 memoryList1004');
+  const img=el('img');img.src='assets/'+friendLook552(f);img.alt=HMKingdomData.friends[f].name;portrait.append(img);
+  for(const node of nodes){if(node.matches('button[onclick="hmFriendClub()"]')){node.onclick=()=>returnFriend(f)}if(node.matches('button[onclick="hmDiary()"]')){node.onclick=()=>hmDiary()}list.append(node)}
+  body.dataset.memoryFriend1005=f;body.append(portrait,list);p.classList.add('screen734');p.style.setProperty('--bg734',`url('${new URL('assets/magic-library.webp',document.baseURI).href}')`);p.replaceChildren(top,body);window.scrollTo(0,0);return result;
+ };
+ function pictureFrame(f,call,args){const before=app.firstElementChild,ret=call.apply(null,args),p=app.querySelector('.hmPanel');if(!p||p===before||!p.querySelector('.hmCG259'))return ret;const top=el('header','top734'),title=p.querySelector('h2');top.append(button('‹ おはなし',()=>friendshipBook510(f)),el('h2','',title?.textContent||'おもいで'));const body=el('div','body734 memoryCG1004'),picture=p.querySelector('.hmCG259');body.append(picture);const replay=p.querySelector('[data-replay914]');if(replay){const actions=el('div','memoryCGAction1004');actions.append(replay);body.append(actions)}p.classList.add('screen734');p.style.setProperty('--bg734',`url('${new URL('assets/magic-library.webp',document.baseURI).href}')`);p.replaceChildren(top,body);return ret}
+ const cg=friendCGView545,outing=friendOutingView549;friendCGView545=function(f){return pictureFrame(f,cg,arguments)};friendOutingView549=function(f){return pictureFrame(f,outing,arguments)};
+ const club=hmFriendClub;
+ hmFriendClub=function(...args){const ret=club.apply(this,args),body=app.querySelector('.friends734'),detail=body?.querySelector('.friendDetail734');if(!detail)return ret;
+  function refresh(){detail.querySelector('[data-memory1004]')?.remove();const f=body.querySelector('[data-friend734][aria-pressed="true"]')?.dataset.friend734;if(!available(f)||!friendshipRead510(hmState().friendship510)[f].length)return;
+   const b=button('おはなしを もういちど',()=>friendshipBook510(f));b.dataset.memory1004=f;detail.append(b)}
+  for(const card of body.querySelectorAll('[data-friend734]'))card.addEventListener('click',refresh);refresh();return ret;
+ };
+ const render=friendshipRender510;
+ friendshipRender510=function(...args){const ret=render.apply(this,args),r=friendshipRun510;if(!r||r.owner!==s)return ret;
+  const finish=app.querySelector('.friendScene716 button[onclick="friendshipFinish510()"]');if(finish){finish.textContent=r.replay?'おはなしを とじる':'おはなしを おえる';const note=app.querySelector('.friendSave894');if(note)note.textContent='';}return ret;
+ };
+ const finish=friendshipFinish510;
+ friendshipFinish510=function(...args){const r=friendshipRun510,owner=s,ret=finish.apply(this,args);if(r&&r.owner===owner&&s===owner&&!r.replay&&ret===true&&friendshipRun510===null)returnFriend(r.f);return ret};
+})();
