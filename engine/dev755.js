@@ -57,8 +57,14 @@ if(typeof app!=='undefined')(()=>{
   const controls=el('section','roomControls755');const tabs=el('div','roomTabs755 '+(ribbon?'roomTabs720':'friendTabs741'));const shelf=el('div','roomShelf755'),items=el('div','roomItems755 roomChoices499');const actions=el('div','roomActions755');
   HMRoom754.tabs(tabs,p.category,key=>{if(!live())return;p.category=key;p.scroll=0;p.scrollY=0;redraw()},HMRoom754.categories,(b,key,label)=>{b.className='roomTab755';if(ribbon)b.dataset.category720=key;b.append(makeImage(icons[key],''));b.prepend(b.lastChild);b.setAttribute('aria-label',label)});
   if(['wall','floor'].includes(p.category)){HMRoom754.finishCards(items,p.category,HMCatalog349.read(s.hmCatalog349).owned,v.finish,id=>{if(live()){p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;writeFailed=false;HMRoom753.finish(a,p.category,id);redraw()}})}else{
-   for(const d of catalog.filter(x=>x.owned&&HMRoom754.slot(x)===p.category&&(!x.copy1012||x.id===pick||v.positions.some(y=>y.id===x.id||y.id===roomOriginal1012(x.id))))){const placed=v.positions.some(x=>x.id===d.id),b=btn('',()=>{p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;if(d.id===(pick||selected))redraw();else redraw(placed?d.id:'',placed?'':d.id);
-    const next=[...app.querySelectorAll('.roomEditor755 .roomItems755 button')].find(e=>(e.dataset.id||e.dataset.fpick)===d.id);next?.focus({preventScroll:true})},'roomItem755');b.dataset[ribbon?'id':'fpick']=d.id;b.setAttribute('aria-pressed',String(d.id===(pick||selected)));b.innerHTML=roomMark499(d)+`<small>${esc(d.name)}</small>`;b.classList.toggle('placed755',placed);if(placed){const badge=el('span','roomPlaced973','かざり中');badge.setAttribute('aria-hidden','true');b.append(badge);b.setAttribute('aria-label',d.name+'、かざり中')}b.title=d.name+(d.id===(pick||selected)?'（もういちど えらぶと かいじょ）':'');items.append(b)}
+   for(const d of catalog.filter(x=>x.owned&&!x.copy1012&&HMRoom754.slot(x)===p.category)){
+    const placed=v.positions.filter(x=>roomOriginal1012(x.id)===d.id),nextItem=roomNext1038(catalog,v.positions,d.id),active=roomOriginal1012(pick||selected)===d.id;
+    const b=btn('',()=>{p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;if(nextItem)redraw('',nextItem.id);else if(placed.length)redraw(placed[0].id);
+    const next=[...app.querySelectorAll('.roomEditor755 .roomItems755 button')].find(e=>(e.dataset.id||e.dataset.fpick)===d.id);next?.focus({preventScroll:true})},'roomItem755');
+    b.dataset[ribbon?'id':'fpick']=d.id;b.setAttribute('aria-pressed',String(active));b.innerHTML=roomMark499(d)+`<small>${esc(d.name)}</small>`;b.classList.toggle('placed755',!!placed.length);
+    if(placed.length){const badge=el('span','roomPlaced973',placed.length+'こ');badge.setAttribute('aria-hidden','true');b.append(badge)}
+    b.setAttribute('aria-label',d.name+'、'+placed.length+'こ かざり中、'+(nextItem?'おく':'えらぶ'));items.append(b)
+   }
    if(!items.children.length)items.append(el('p','roomEmpty755','まだ もっていないよ。お店で さがそう！'));
   }
   const more=btn('おみせ',()=>shop.click(),'roomMore928');more.setAttribute('aria-label','この しゅるいを お店で さがす');items.prepend(more);
@@ -79,8 +85,7 @@ if(typeof app!=='undefined')(()=>{
    const layer=(front)=>{savePositions(roomLayer1012(a.read().positions,selected,front));redraw(selected)};
    const before=btn('いちばん まえ',()=>layer(true)),behind=btn('いちばん うしろ',()=>layer(false));before.dataset.roomLayer1012='front';behind.dataset.roomLayer1012='back';actions.insertBefore(before,done);actions.insertBefore(behind,done);
   }
-  if(selected&&!pick){const original=roomOriginal1012(selected),copy=original+'-copy1012';if(roomCopyIds1012.includes(original)&&catalog.some(x=>x.id===copy&&x.owned)&&!v.positions.some(x=>x.id===copy)&&selected===original){const another=btn('もう1つ おく',()=>redraw('',copy));another.dataset.roomCopy1012=copy;actions.insertBefore(another,done)}}
-  if(!selected&&!pick&&!p.figureMove1012&&!status.classList.contains('roomSaveFailure811')&&!['wall','floor'].includes(p.category))status.textContent='かぐを えらぼう。キャラクターも ひっぱって うごかせるよ！';
+  if(!selected&&!pick&&!p.figureMove1012&&!status.classList.contains('roomSaveFailure811')&&!['wall','floor'].includes(p.category))status.textContent='かぐを えらんで おこう。おいた かぐは タッチして うごかせるよ！';
   // dev891: the same save/undo transaction as dragging; usable on a touch screen.
   if(selected&&!pick&&!HMRoomWindow772.isCurtain(selected)){
    const moveGroup=el('div','roomNudge891');moveGroup.setAttribute('role','group');moveGroup.setAttribute('aria-label','かぐの いちを すこし うごかす');

@@ -3,7 +3,7 @@
  const restore=(target,snapshot)=>{for(const k of Object.keys(target))delete target[k];Object.assign(target,snapshot)};
  function wrap(fn,getRun,isFinal){return function(...args){
   const run=getRun(),owner=s;if(!run||!isFinal(run,args))return fn.apply(this,args);
-  const before=copyRecord(owner),state=structuredClone(run),nodes=[...app.childNodes],persist=save;
+  const before=copyRecord(owner),state=typeof structuredClone==='function'?structuredClone(run):copyRecord(run),nodes=[...app.childNodes],persist=save;
   let requested=false,result,error;save=()=>{requested=true;return true};
   try{result=fn.apply(this,args)}catch(e){error=e}finally{save=persist}
   let ok=!error;if(ok&&requested){try{ok=persist()!==false}catch(e){ok=false;error=e}}

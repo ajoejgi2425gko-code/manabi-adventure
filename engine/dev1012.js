@@ -1,6 +1,8 @@
 /* dev1012: free room play, layers, second decorations and movable residents. */
-const roomCopyIds1012=['d2','lamp'];
-const roomOriginal1012=id=>String(id).replace(/-copy1012$/,'');
+const roomRepeat1038=d=>d.owned&& !['wall','floor','window','curtain'].includes(HMRoom754.slot(d));
+const roomInstances1038=(catalog,id)=>catalog.filter(d=>roomOriginal1012(d.id)===id);
+const roomNext1038=(catalog,list,id)=>roomInstances1038(catalog,id).find(d=>!list.some(v=>v.id===d.id));
+const roomOriginal1012=id=>String(id).replace(/-copy1012(?:-[3-6])?$/,'');
 const roomClamp1012=(v,l,r)=>Math.max(l,Math.min(r,v));
 const roomLayerAllowed1012=id=>!!id&&!roomWall534(id)&&!HMRoom816.isWindow(id)&&!HMRoomWindow772.isCurtain(id)&&id!=='rug565';
 function roomLayer1012(list,id,front){if(!roomLayerAllowed1012(id))return list;return list.map(v=>!roomLayerAllowed1012(v.id)?v:v.id===id?{...v,layer1012:front?109:6}:front&&roomDepth565(v)>=109?{...v,layer1012:108}:!front&&roomDepth565(v)<=6?{...v,layer1012:7}:v)}
@@ -12,7 +14,7 @@ function roomDisplayX1012(v,ratio=1672/941){
  return roomClamp1012(v.x,Math.max(0,left),Math.min(100,100-right));
 }
 (()=>{
- const catalog=roomCatalog499;roomCatalog499=function(){const a=catalog();return [...a,...a.filter(d=>d.owned&&roomCopyIds1012.includes(d.id)).map(d=>({...d,id:d.id+'-copy1012',name:d.name+' 2つめ',slot:HMRoom754.slot(d),copy1012:true}))]};
+ const catalog=roomCatalog499;roomCatalog499=function(){const a=catalog();return [...a,...a.filter(roomRepeat1038).flatMap(d=>Array.from({length:5},(_,i)=>({...d,id:d.id+'-copy1012'+(i?'-'+(i+2):''),slot:HMRoom754.slot(d),copy1012:true})))]};
  const size=roomSize526;roomSize526=id=>size(roomOriginal1012(id));
  const wall=roomWall534;roomWall534=id=>wall(roomOriginal1012(id));
  const fit=roomFit511;roomFit511=function(v){const id=roomOriginal1012(v.id),out=fit({...v,id});out.id=v.id;if(roomLayerAllowed1012(v.id))out.x=roomClamp1012(v.x,0,100);
