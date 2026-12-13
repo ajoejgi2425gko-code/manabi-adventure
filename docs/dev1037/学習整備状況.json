@@ -1,0 +1,1330 @@
+[
+  {
+    "g": 1,
+    "t": "math",
+    "k": "count",
+    "name": "かずを かぞえよう",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "add",
+    "name": "たしざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "sub",
+    "name": "ひきざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "compare",
+    "name": "おおきい かず",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "shape",
+    "name": "かたち",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book1",
+    "name": "なかまづくりとかず",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book2",
+    "name": "なんばんめ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book3",
+    "name": "あわせていくつ・ふえるといくつ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book4",
+    "name": "のこりはいくつ・ちがいはいくつ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book5",
+    "name": "どちらがながい",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book6",
+    "name": "わかりやすくせいりしよう",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book7",
+    "name": "10よりおおきいかず",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book8",
+    "name": "なんじなんじはん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book9",
+    "name": "3つのかずのけいさん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book10",
+    "name": "どちらがおおい",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book11",
+    "name": "たしざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book12",
+    "name": "かたちあそび",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book13",
+    "name": "ひきざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book14",
+    "name": "おおきいかず",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book15",
+    "name": "どちらがひろい",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book16",
+    "name": "なんじなんぷん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book17",
+    "name": "たしざんとひきざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "math",
+    "k": "book18",
+    "name": "かたちづくり",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "hira",
+    "name": "ひらがな",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "kata",
+    "name": "カタカナ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "word",
+    "name": "ことば",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "kanji",
+    "name": "かんじ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "read",
+    "name": "おはなし",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "read43",
+    "name": "かんじの よみかた",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "particles",
+    "name": "は・を・へ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "smallkana",
+    "name": "小さい もじ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "categories",
+    "name": "ことばの なかま",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "sentence",
+    "name": "ぶんを つくろう",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "storylang",
+    "name": "おはなし",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "explainlang",
+    "name": "せつめいぶん",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 1,
+    "t": "lang",
+    "k": "readings194",
+    "name": "かんじの いろいろな よみ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "add43",
+    "name": "2けたの たしざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "carry43",
+    "name": "くりあがりの たしざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "sub43",
+    "name": "2けたの ひきざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "borrow43",
+    "name": "くりさがりの ひきざん",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "mul44",
+    "name": "九九・かけ算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "add344",
+    "name": "3けたの たし算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "sub344",
+    "name": "3けたの ひき算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "length44",
+    "name": "長さ cm・mm",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "time44",
+    "name": "時間と分",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "volume44",
+    "name": "かさ L・dL・mL",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "word44",
+    "name": "かけ算の 文章題",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "place46",
+    "name": "1000までの数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "clock46",
+    "name": "時刻と時間",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "num79",
+    "name": "10000までの数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "shape79",
+    "name": "三角形と四角形",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "half79",
+    "name": "半分・4分の1",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "table79",
+    "name": "数の整理",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "right93",
+    "name": "直角・長方形・正方形",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "fraction93",
+    "name": "2分の1・4分の1",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "elapsed93",
+    "name": "何分たったかな",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "math",
+    "k": "mulrev986",
+    "name": "九九の逆から考える",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "kanji47_2",
+    "name": "漢字の読み（160字）",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "reverse48_2",
+    "name": "読みから漢字を選ぶ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "particles",
+    "name": "は・を・へ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "smallkana",
+    "name": "小さい もじ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "categories",
+    "name": "ことばの なかま",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "sentence",
+    "name": "ぶんを つくろう",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "storylang",
+    "name": "おはなし",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "explainlang",
+    "name": "せつめいぶん",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "particle981_2",
+    "name": "文の ことば",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "opposite981_2",
+    "name": "反対の ことば",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "read983_2",
+    "name": "短い お話を 読む",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "sound988",
+    "name": "小さい「っ」「ゃ」「ゅ」「ょ」",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 2,
+    "t": "lang",
+    "k": "feel988",
+    "name": "お話の気もち",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "div45",
+    "name": "わり算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "frac45",
+    "name": "同じ分母の分数のたし算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "rem46",
+    "name": "あまりのあるわり算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "mul46",
+    "name": "2けた×1けた",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "dec46",
+    "name": "小数のたし算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "weight46",
+    "name": "重さ kg・g",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "fracsub46",
+    "name": "同じ分母の分数のひき算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "subdec980",
+    "name": "小数のひき算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "mul3digit980",
+    "name": "3けた×1けた",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "length980",
+    "name": "長さ km・m",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "time980",
+    "name": "時刻と時間",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "table980",
+    "name": "表の数を読み取る",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "big3digit980",
+    "name": "万までの位",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "mul223986",
+    "name": "2けた×2けた",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "circle3986",
+    "name": "円の半径と直径",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "math",
+    "k": "bar990",
+    "name": "ぼうグラフを読む",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "kanji47_3",
+    "name": "漢字の読み（200字）",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "reverse48_3",
+    "name": "読みから漢字を選ぶ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "particle981_3",
+    "name": "助詞",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "subject981_3",
+    "name": "主語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "read983_3",
+    "name": "出来事の順序",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "predicate988",
+    "name": "述語を見つける",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 3,
+    "t": "lang",
+    "k": "refer988",
+    "name": "指し示す言葉",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "area45",
+    "name": "長方形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "angle45",
+    "name": "角度",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "div46",
+    "name": "2けたでわる計算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "decmul46",
+    "name": "小数×整数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "decdiv46",
+    "name": "小数÷整数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "big46",
+    "name": "万と億",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "perim46",
+    "name": "長方形の周りの長さ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "adddec980",
+    "name": "小数のたし算・百分の一",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "frac4sub980",
+    "name": "分数のひき算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "round980",
+    "name": "がい数・四捨五入",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "areaunit980",
+    "name": "面積の単位",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "angletri980",
+    "name": "三角形の角（直角三角形）",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "areaL986",
+    "name": "組み合わせた図形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "fracmixed986",
+    "name": "帯分数と仮分数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "line990",
+    "name": "折れ線グラフを読む",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "parallel992",
+    "name": "平行な直線を見つけよう",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "protractor993",
+    "name": "分度器で角度をはかろう",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "math",
+    "k": "drawAngle994",
+    "name": "指定の角度を作ろう",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "kanji47_4",
+    "name": "漢字の読み（202字）",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "reverse48_4",
+    "name": "読みから漢字を選ぶ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "connect981_4",
+    "name": "接続語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "modifier981_4",
+    "name": "修飾語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "read983_4",
+    "name": "理由を読み取る",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "paragraph988",
+    "name": "段落の中心",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 4,
+    "t": "lang",
+    "k": "idiom988",
+    "name": "慣用句の意味",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "avg45",
+    "name": "平均",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "volume45",
+    "name": "直方体の体積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "percent46",
+    "name": "百分率",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "unlike46",
+    "name": "異分母の分数のたし算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "tri46",
+    "name": "三角形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "unit46",
+    "name": "単位量あたりの大きさ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "decprod46",
+    "name": "小数×小数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "decdiv980",
+    "name": "小数÷小数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "frac5sub980",
+    "name": "異分母の分数のひき算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "multiple980",
+    "name": "公倍数・最小公倍数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "divisor980",
+    "name": "公約数・最大公約数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "para980",
+    "name": "平行四辺形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "trap980",
+    "name": "台形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "poly986",
+    "name": "多角形の角の和",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "rhombus986",
+    "name": "ひし形の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "percentback986",
+    "name": "割合からもとの量",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "math",
+    "k": "rate990",
+    "name": "割合の帯グラフ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "kanji47_5",
+    "name": "漢字の読み（193字）",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "reverse48_5",
+    "name": "読みから漢字を選ぶ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "respect981_5",
+    "name": "敬語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "connect981_5",
+    "name": "接続語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "read983_5",
+    "name": "事実と意見",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "compare988",
+    "name": "説明文を比べる",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 5,
+    "t": "lang",
+    "k": "word988",
+    "name": "同じ読みの漢字",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "ratio45",
+    "name": "比を簡単にする",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "circle45",
+    "name": "円の面積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "fm46",
+    "name": "分数のかけ算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "fd46",
+    "name": "分数のわり算",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "prop46",
+    "name": "比例",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "speed46",
+    "name": "速さ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "cyl46",
+    "name": "円柱の体積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "inverse980",
+    "name": "反比例",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "ratio6part980",
+    "name": "比と割合",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "scale980",
+    "name": "拡大図と縮図",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "mean6data980",
+    "name": "データの代表値・中央値",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "order6data980",
+    "name": "場合の数",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "prism986",
+    "name": "角柱の体積",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "circlelen986",
+    "name": "円周と直径",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "mode986",
+    "name": "データの最頻値",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "frequency990",
+    "name": "度数分布表を読む",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 6,
+    "t": "math",
+    "k": "prism994",
+    "name": "角柱の体積を図で考えよう",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "kanji47_6",
+    "name": "漢字の読み（191字）",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "reverse48_6",
+    "name": "読みから漢字を選ぶ",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "respect981_6",
+    "name": "敬語",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "summary981_6",
+    "name": "文章の要点",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "read983_6",
+    "name": "主張と根拠",
+    "lesson": true,
+    "test": false
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "evidence988",
+    "name": "根拠を選ぶ",
+    "lesson": true,
+    "test": true
+  },
+  {
+    "g": 6,
+    "t": "lang",
+    "k": "structure988",
+    "name": "文章の構成",
+    "lesson": true,
+    "test": true
+  }
+]

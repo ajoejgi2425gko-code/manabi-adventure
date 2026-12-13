@@ -1,0 +1,15 @@
+#app .screen1047{height:auto!important;min-height:100vh;min-height:100svh;max-height:none!important;overflow:visible!important}
+#app .top1047{position:sticky;top:0;flex-wrap:wrap;z-index:12;gap:6px;padding:6px 8px}
+#app .top1047 button{min-height:44px!important;flex-shrink:0}
+#app .top1047 h2{flex:1;min-width:100px}
+#app .body1047{display:block;overflow:visible;padding:12px;min-height:0}
+#app .list1047{width:min(100%,780px);margin:auto;box-sizing:border-box;padding:12px;overflow:visible;color:#56334f;background:#fff8f3f2}
+#app .list1047 button,#app .list1047 select{min-height:44px;max-width:100%;white-space:normal}
+#app .list1047 .voice1012{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+#app .list1047 .voice1012 :is(h3,p,select){grid-column:1/-1;width:100%;box-sizing:border-box}
+#app .parent1047{min-height:100vh;background:#f8f0f5;color:#56334f;padding-bottom:16px}
+#app .parentBody1047{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:850px;margin:auto;padding:12px}
+#app .parentBody1047>.panel{margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;overflow-wrap:anywhere;border:1px solid #dfbf92;border-radius:14px;background:#fffdf9}
+#app .parentBody1047 :is(input,select,button){max-width:100%;box-sizing:border-box;min-height:44px}
+#app .parentBody1047 input[type=checkbox]{min-height:0}
+@media(max-width:480px){#app .body1047{padding:6px}#app .list1047{padding:8px}#app .top1047 .status299{width:100%;justify-content:flex-end}#app .parentBody1047{padding:6px}}

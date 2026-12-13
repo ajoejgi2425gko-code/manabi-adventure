@@ -1,0 +1,3 @@
+#app .screen1047 .growth304,#app .screen1047 .mastery325{display:grid;gap:10px;min-width:0}
+#app .screen1047 .growth304 article,#app .screen1047 .mastery325 article{padding:12px;border:1px solid #dfbf92;border-radius:12px;background:#fffdf9;overflow-wrap:anywhere}
+#app .screen1047 :is(.growth304,.mastery325) progress{width:100%;max-width:100%;accent-color:#a54d79}
