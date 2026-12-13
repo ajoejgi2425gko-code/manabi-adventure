@@ -1,0 +1,11 @@
+const vm=require('vm'),fs=require('fs'),assert=require('assert'),crypto=require('crypto');
+const root=process.argv[2], code=fs.readFileSync(root+'/sw.js','utf8');
+const scope='https://hm.invalid/', events={}, stores=new Map(); let fail=false, skipped=0;
+const cacheName='manabi-network-first-v1106:'+scope;
+const oldName='manabi-network-first-v1105:'+scope;
+const pathOf=x=>new URL(typeof x==='string'?x:x.url).pathname.slice(1);
+const response=x=>new Response(fs.readFileSync(root+'/'+pathOf(x)));
+const caches={keys:async()=>[...stores.keys()],delete:async k=>stores.delete(k),open:async k=>{if(!stores.has(k))stores.set(k,new Map());const m=stores.get(k);const key=x=>typeof x==='string'?x:x.url;return {addAll:async xs=>{for(const x of xs)m.set(key(x),response(x))},match:async x=>m.get(key(x))?.clone(),put:async(x,r)=>{if(fail&&pathOf(x).startsWith('assets/'))throw Error('quota');m.set(key(x),r.clone())}}}};
+const ctx=vm.createContext({URL,Request,Response,crypto:crypto.webcrypto,caches,fetch:async x=>response(x),self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,skipWaiting:async()=>skipped++,clients:{claim:async()=>{}}}});
+vm.runInContext('Promise.allSettled=undefined;String.prototype.padStart=undefined;',ctx);vm.runInContext(code,ctx);
+(async()=>{await caches.open(oldName);assert.equal(vm.runInContext('priorReleaseCache(["'+oldName+'"])',ctx),oldName);assert.equal(vm.runInContext('priorReleaseCache([])',ctx),undefined);fail=true;await assert.rejects(vm.runInContext('installRelease()',ctx));assert(stores.has(oldName));assert(!stores.has(cacheName));assert.equal(skipped,0);fail=false;await vm.runInContext('installRelease()',ctx);assert.equal(skipped,1);assert(stores.has(oldName));let wait;events.activate({waitUntil:p=>wait=p});await wait;assert(!stores.has(oldName));assert(stores.has(cacheName));const paths=vm.runInContext('Object.keys(assetHashes)',ctx);assert.equal(paths.length,626);let result;events.fetch({request:new Request(scope+paths[0]),respondWith:p=>result=p});assert((await result).ok);console.log('PASS: 626 assets, old API absent, quota rollback, activation, cached image');})().catch(e=>{console.error(e);process.exitCode=1});

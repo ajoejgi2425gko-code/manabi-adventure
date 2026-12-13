@@ -9,21 +9,21 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const extra={
 big46:i=>({prompt:`${i+2}億は 何万？`,c:(i+2)*10000,opts:[(i+2)*1000,(i+2)*100000]}),
 unlike46:i=>({prompt:`1/${i+3} ＋ 1/${(i+3)*2} は？`,c:`3/${(i+3)*2}`,opts:[`2/${(i+3)*2}`,`4/${(i+3)*2}`]}),
-decprod46:i=>({prompt:`${(i+2)/10} × 0.5 は？`,c:(i+2)/20,decimal:true}),
+decprod46:i=>{const a=i+2,b=2+i%4;return {prompt:`${a/10} × ${b/10} は？`,c:a*b/100,decimal:true}},
 ratio45:i=>{const [a,b]=[[2,3],[3,4],[1,2],[4,5],[3,2]][i%5],n=i+2;return {prompt:`${a*n} : ${b*n} を最も簡単な整数の比にすると？`,c:`${a} : ${b}`,opts:[`${b} : ${a}`,`${a*n} : ${b*n}`]}},
 circle45:i=>({prompt:`半径${i+2}cmの円の面積は？ 円周率は3.14`,c:Number(((i+2)**2*3.14).toFixed(2)),decimal:true}),
 fm46:i=>({prompt:`1/${i+2} × 1/3 は？`,c:`1/${(i+2)*3}`,opts:[`1/${i+5}`,`3/${i+2}`]}),
 fd46:i=>({prompt:`1/${i+3} ÷ 2 は？`,c:`1/${(i+3)*2}`,opts:[`2/${i+3}`,`1/${i+4}`]}),
-prism994:i=>({prompt:`底面積${i+4}cm²、高さ5cmの角柱の体積は何cm³？`,c:(i+4)*5}),
+prism994:i=>{const a=i+4,h=3+i%5;return {prompt:`底面積${a}cm²、高さ${h}cmの角柱の体積は何cm³？`,c:a*h}},
 
 fraction93:i=>({prompt:`${(i+3)*4}この ${i%2?2:4}分の1は 何こ？`,c:(i+3)*4/(i%2?2:4)}),
-frac45:i=>({prompt:`1/${i+5} ＋ 2/${i+5} は？`,c:`3/${i+5}`,opts:[`2/${i+5}`,`3/${(i+5)*2}`]}),
-fracsub46:i=>({prompt:`4/${i+6} − 1/${i+6} は？`,c:`3/${i+6}`,opts:[`2/${i+6}`,`4/${i+6}`]}),
+frac45:i=>{const a=1+i%3,b=2+i%4,d=a+b+2+i;return {prompt:`${a}/${d} ＋ ${b}/${d} は？`,c:`${a+b}/${d}`,opts:[`${a+b-1}/${d}`,`${a+b}/${d*2}`]}},
+fracsub46:i=>{const a=4+i%4,b=1+i%3,d=a+2+i;return {prompt:`${a}/${d} − ${b}/${d} は？`,c:`${a-b}/${d}`,opts:[`${a-b+1}/${d}`,`${a-b}/${d*2}`]}},
 rem46:i=>({prompt:`${(i+3)*4+i%4} ÷ 4 の あまりは？`,c:i%4,opts:[(i+1)%4,(i+2)%4]}),
-dec46:i=>({prompt:`${(i+1)/10} ＋ 0.2 は？`,c:(i+3)/10,decimal:true}),
-div46:i=>({prompt:`${(i+12)*12} ÷ 12 は？`,c:i+12}),
-decmul46:i=>({prompt:`${(i+2)/10} × 3 は？`,c:(i+2)*3/10,decimal:true}),
-decdiv46:i=>({prompt:`${(i+2)*2/10} ÷ 2 は？`,c:(i+2)/10,decimal:true}),
+dec46:i=>{const a=i+1,b=2+i%5;return {prompt:`${a/10} ＋ ${b/10} は？`,c:(a+b)/10,decimal:true}},
+div46:i=>{const a=i+12,b=12+i%5;return {prompt:`${a*b} ÷ ${b} は？`,c:a}},
+decmul46:i=>{const a=i+2,b=2+i%5;return {prompt:`${a/10} × ${b} は？`,c:a*b/10,decimal:true}},
+decdiv46:i=>{const a=i+2,b=2+i%5;return {prompt:`${a*b/10} ÷ ${b} は？`,c:a/10,decimal:true}},
 tri46:i=>{const b=i+4,h=4+2*(i%4);return {prompt:`底辺 ${b}cm、高さ ${h}cm の三角形の面積は 何cm²？`,c:b*h/2}},
 unit46:i=>{const n=3+i%5,v=12+i*3;return {prompt:`${v*n}円で${n}本のえんぴつ。1本は何円？`,c:v}},
 prop46:i=>({prompt:`yはxに比例し、y＝3×x。x＝${i+2}のときyは？`,c:(i+2)*3}),
@@ -34,11 +34,11 @@ sub344:i=>({prompt:`${789-i*11}−${234+i*7} は？`,c:555-i*18}),
 length44:i=>i%2?({prompt:`${(i+2)*10}mm は 何cm？`,c:i+2,opts:[(i+2)*10,(i+2)*100]}):({prompt:`${i+2}cm は 何mm？`,c:(i+2)*10,opts:[i+2,(i+2)*100]}),
 time44:i=>i%2?({prompt:`${(i+1)*60}分は 何時間？`,c:i+1,opts:[(i+1)*10,(i+1)*60]}):({prompt:`${i+1}時間は 何分？`,c:(i+1)*60,opts:[(i+1)*10,(i+1)*100]}),
 volume44:i=>i%2?({prompt:`${(i+1)*10}dL は 何L？`,c:i+1,opts:[(i+1)*10,(i+1)*100]}):({prompt:`${i+1}L は 何dL？`,c:(i+1)*10,opts:[i+1,(i+1)*100]}),
-word44:i=>({prompt:`1箱に ${i+2}こ。3箱では 何こ？`,c:(i+2)*3}),
+word44:i=>{const a=i+2,b=2+i%4;return {prompt:`1箱に ${a}こ。${b}箱では 何こ？`,c:a*b}},
 place46:i=>({prompt:`100が ${i%9+1}こ、10が ${i%8+1}こ、1が 3こ。いくつ？`,c:(i%9+1)*100+(i%8+1)*10+3}),
 clock46:i=>({prompt:`8時${i+10}分から8時${2*i+20}分までは 何分？`,c:10+i,opts:[9+i,11+i]}),
 num79:i=>({prompt:`1000が ${i%9+1}こ、100が ${i%8+1}こ。いくつ？`,c:(i%9+1)*1000+(i%8+1)*100}),
-mul46:i=>({prompt:`${12+i}×3 は？`,c:(12+i)*3}),
+mul46:i=>({prompt:`${12+i}×${3+i%5} は？`,c:(12+i)*(3+i%5)}),
 weight46:i=>i%2?({prompt:`${(i+1)*1000}g は 何kg？`,c:i+1,opts:[(i+1)*100,(i+1)*1000]}):({prompt:`${i+1}kg は 何g？`,c:(i+1)*1000,opts:[(i+1)*100,(i+1)*10]}),
 perim46:i=>{const a=i+2,b=a+1+i%4;return {prompt:`たて ${a}cm、横 ${b}cm の長方形の周りは 何cm？`,c:2*(a+b)}},
 
@@ -48,11 +48,11 @@ mulrev986:i=>({prompt:`${i%4+2} × □ ＝ ${(i%4+2)*(i+2)}。□は？`,c:i+2})
 mul223986:i=>({prompt:`${12+i} × ${13+i%3} は？`,c:(12+i)*(13+i%3)}),
 circle3986:i=>({prompt:`半径 ${i+3}cm の円の直径は 何cm？`,c:2*(i+3),opts:[i+3,3*(i+3)]}),
 areaL986:i=>({prompt:`重ならない ${i+2}×3cm と 2×4cm の長方形の面積の合計は 何cm²？`,c:(i+2)*3+8}),
-fracmixed986:i=>({prompt:`${i+2}と1/3 を仮分数にすると？`,c:`${(i+2)*3+1}/3`,opts:[`${(i+2)*3}/3`,`${(i+2)*3+2}/3`]}),
+fracmixed986:i=>{const a=2+i,b=1+i%3,d=b+2+i%4;return {prompt:`${a}と${b}/${d} を仮分数にすると？`,c:`${a*d+b}/${d}`,opts:[`${a*d}/${d}`,`${a*d+b+1}/${d}`]}},
 poly986:i=>({prompt:`${i+4}角形の内角の和は 何度？`,c:(i+2)*180,opts:[(i+1)*180,(i+3)*180]}),
 rhombus986:i=>({prompt:`対角線 ${i+4}cm と 6cm のひし形の面積は 何cm²？`,c:(i+4)*3}),
 percentback986:i=>({prompt:`全体の25%が ${i+5}人なら全体は 何人？`,c:(i+5)*4,opts:[(i+5)*2,(i+5)*5]}),
-prism986:i=>({prompt:`底面積 ${i+4}cm²、高さ 5cm の角柱の体積は 何cm³？`,c:(i+4)*5}),
+prism986:i=>{const a=i+4,h=4+i%4;return {prompt:`底面積 ${a}cm²、高さ ${h}cm の角柱の体積は 何cm³？`,c:a*h}},
 circlelen986:i=>({prompt:`直径 ${i+3}cm の円周は 何cm？（円周率3.14）`,c:Number(((i+3)*3.14).toFixed(2)),decimal:true}),
 mode986:i=>({prompt:`${i+1}、${i+2}、${i+2}、${i+3}、${i+4} の最頻値は？`,c:i+2}),
 
@@ -78,16 +78,16 @@ book17:i=>{const a=i+3,b=2+i%3,c=1+i%2;return {prompt:`${a}こに ${b}こ たし
  big3digit980:i=>({prompt:`1万が ${1+i%5}こ、千が ${i+1}こ。数はいくつ？`,c:(1+i%5)*10000+(i+1)*1000}),
  frac4sub980:i=>({prompt:`${i+5}/${i+7} − 2/${i+7} は？（分母はそのまま）`,c:`${i+3}/${i+7}`,opts:[`${i+7}/${i+7}`,`${i+3}/${i+6}`]}),
  decdiv980:i=>({prompt:`${(i+3)*6/10} ÷ 0.6 は？`,c:i+3,opts:[(i+3)/10,(i+3)*10]}),
- frac5sub980:i=>({prompt:`1/${i+2} − 1/${(i+2)*2} は？`,c:`1/${(i+2)*2}`,opts:[`1/${i+2}`,`3/${(i+2)*2}`]}),
+ frac5sub980:i=>{const d=i+4,a=1+i%3,b=1+i%2;return {prompt:`${a}/${d} − ${b}/${d*3} は？`,c:`${a*3-b}/${d*3}`,opts:[`${a*3-b+1}/${d*3}`,`${a*3-b}/${d*6}`]}},
  multiple980:i=>({prompt:`${2*(i+1)} と ${3*(i+1)} の最小公倍数は？`,c:6*(i+1),opts:[3*(i+1),12*(i+1)]}),
  divisor980:i=>({prompt:`${4*(i+1)} と ${6*(i+1)} の最大公約数は？`,c:2*(i+1),opts:[4*(i+1),6*(i+1)]}),
  inverse980:i=>({prompt:`x × y = ${(i+3)*4}。x = 4 のとき y は？`,c:i+3}),
- ratio6part980:i=>({prompt:`${(i+3)*5}個を 2:3 に分けると、比の2にあたる数は？`,c:(i+3)*2,opts:[(i+3)*3,i+3]}),
+ ratio6part980:i=>{const [a,b]=[[2,3],[3,4],[1,2],[4,5],[3,2]][i%5],n=i+3;return {prompt:`${n*(a+b)}個を ${a}:${b} に分けると、比の${a}にあたる数は？`,c:n*a,opts:[n*b,n*(a+b)]}},
  scale980:i=>({prompt:`${i+3}cmの辺を3倍に拡大すると何cm？`,c:(i+3)*3,opts:[i+3,(i+3)*2]}),
  mean6data980:i=>({prompt:`${i+8}、${i+2}、${i+5} の中央値は？`,c:i+5,opts:[i+8,i+2]}),
  order6data980:i=>({prompt:`上着 ${i+2}種類、スカート 3種類。組み合わせは何通り？`,c:(i+2)*3,opts:[(i+2)*3+1,(i+2)*2]}),
  // dev1021: ten further math units, separate five-question practice and certification sets.
- subdec980:i=>({prompt:`${(80+i)/10} − 1.2 は？`,c:(68+i)/10,decimal:true}),
+subdec980:i=>{const a=80+i,b=12+i%5;return {prompt:`${a/10} − ${b/10} は？`,c:(a-b)/10,decimal:true}},
  mul3digit980:i=>({prompt:`${123+i*7} × 3 は？`,c:(123+i*7)*3}),
  length980:i=>({prompt:`${2+i%4}km ${120+i*30}m は 何m？`,c:(2+i%4)*1000+120+i*30}),
  time980:i=>({prompt:`${1+i%3}時間 ${10+i*4}分 は 何分？`,c:(1+i%3)*60+10+i*4}),
@@ -160,8 +160,8 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
  const ns=qs[i].prompt.match(/\d+/g).map(Number);
  const visual=E('div','assessmentVisual1028');visual.setAttribute('aria-hidden','true');visual.style.cssText='display:grid;gap:6px;margin:8px auto;max-width:320px';
  const groups=k==='book2'?[ns[0]]:k==='book10'?ns:[ns[1],ns[2]];
- for(const [j,n] of groups.entries()){const row=E('div');row.dataset.visual1083=String(j);row.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start';if(k==='book2')row.style.cssText='display:grid;grid-template-columns:repeat('+n+',minmax(0,1fr));gap:2px;width:100%';
- for(let a=0;a<n;a++){const dot=E('span','',k==='book14'&&j===0?'10':k==='book2'?'♟':'●');dot.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:24px;border-radius:4px;color:#49345d;background:'+(k==='book2'&&a===ns[1]-1?'#f0b85b':j?'#b9d9f0':'#f3bcd1');if(k==='book2'){dot.style.minWidth='0';dot.style.fontSize='clamp(10px,3vw,18px)';if(a===ns[1]-1)dot.dataset.target1083=''}row.append(dot)}visual.append(row)}if(k==='book2'){const labels=E('div');labels.style.cssText='display:flex;justify-content:space-between;font-size:14px';labels.append(E('span','','← ひだり'),E('span','','みぎ →'));visual.append(labels)}panel.append(visual);
+ for(const [j,n] of groups.entries()){const row=E('div');row.dataset.visual1083=String(j);row.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start';if(k==='book10')row.style.cssText='display:grid;grid-template-columns:repeat('+Math.max(...ns)+',minmax(0,1fr));gap:2px;width:100%';if(k==='book2')row.style.cssText='display:grid;grid-template-columns:repeat('+n+',minmax(0,1fr));gap:2px;width:100%';
+ for(let a=0;a<n;a++){const dot=E('span','',k==='book14'&&j===0?'10':k==='book2'?'♟':'●');dot.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:24px;border-radius:4px;color:#49345d;background:'+(k==='book2'&&a===ns[1]-1?'#f0b85b':j?'#b9d9f0':'#f3bcd1');if(k==='book10'){dot.style.minWidth='0';dot.style.fontSize='clamp(9px,2.5vw,16px)';if(j===0&&a>=ns[1]){dot.style.background='#f0b85b';dot.dataset.difference1100=''}}if(k==='book2'){dot.style.minWidth='0';dot.style.fontSize='clamp(10px,3vw,18px)';if(a===ns[1]-1)dot.dataset.target1083=''}row.append(dot)}visual.append(row)}if(k==='book2'){const labels=E('div');labels.style.cssText='display:flex;justify-content:space-between;font-size:14px';labels.append(E('span','','← ひだり'),E('span','','みぎ →'));visual.append(labels)}panel.append(visual);
  }
  if(['book3','book4','book7','book9','book17'].includes(k)){
  const nums=qs[i].prompt.match(/\d+/g).map(Number);
