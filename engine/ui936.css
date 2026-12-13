@@ -17,3 +17,66 @@
  background-repeat:no-repeat!important;
  background-position:center!important;
 }
+/* dev1004: friendship replay list in the same illustrated shell as the roster. */
+.memory1004{align-items:stretch;min-height:0}.memoryPortrait1004{width:36%;display:flex;align-items:center;justify-content:center;min-width:0}.memoryPortrait1004 img{width:100%;height:100%;max-height:75svh;object-fit:contain}.memoryList1004{min-width:0;display:flex;flex-direction:column;gap:8px}.memoryList1004 button{min-height:44px!important;margin:0!important}.memoryList1004 .journey330{margin:0;padding:10px}.memoryList1004 .cg545 img{max-height:160px;object-fit:contain}.friendSave894:empty{display:none!important}@media(orientation:portrait){.memory1004{flex-direction:column}.memoryPortrait1004{width:100%;height:26svh;flex:none}.memoryList1004{overflow:visible}}
+
+#app .memoryCG1004{justify-content:center;align-items:center}#app .memoryCG1004 .hmCG259{width:100%;height:100%;min-height:0;margin:0;display:flex;align-items:center;justify-content:center}#app .memoryCG1004 img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+
+.treasure1004 .treasureList1004{width:min(100%,760px);margin:auto;max-height:100%;overflow:auto;padding:12px;background:#fff8f2eb;border-radius:16px}.treasureList1004 article{min-height:64px}.teaNote1004{font-size:12px;color:#67465b}.teaSeated1004>img.seat688{width:30%;height:68%}
+
+#app .outing1004{min-height:0;overflow:auto;display:block;padding:8px}#app .outing1004 .outing924{width:100%;min-height:0;margin:0}#app .outing1004 .outingArt924{background:transparent;border:0}#app .outing1004 .outingContent924{justify-content:flex-start}#app .outing1004 .outingArt924>.hmCG259 img{max-height:65svh}@media(orientation:portrait){#app .outing1004 .outingArt924>.hmCG259 img{max-height:36svh}}
+/* dev1006: the absolute tea stage must not intercept the mobile return button. */
+#app .tea739 .teaBack739{position:absolute;top:6px;left:6px;z-index:20;width:auto!important;min-height:44px;padding:8px 14px;pointer-events:auto}
+#app .tea739 .teaNote1004{font-size:12px!important;line-height:1.35!important}
+@media(orientation:landscape){#app .tea739 .teaNote1004{grid-column:1/-1}}
+
+/* dev1008: no overlapping control panel; use the complete painted scene. */
+#app .tea739 .teaStage622{inset:52px 0 auto 0!important;width:100%!important;height:auto!important;aspect-ratio:1672/941!important;background-size:100% 100%!important;max-height:none!important}
+#app .tea739 .sceneTeaControls714{inset:calc(60px + 100vw * 941 / 1672) 8px 8px 8px!important;width:auto!important;max-height:none!important;align-content:start;overflow:auto!important;background:#fff8f4!important}
+#app .tea739 .teaStage622.seating688>img.seat688{bottom:2%!important}
+#app .tea739 .teaStage622 .teaTable622{bottom:18%!important}
+@media(orientation:landscape){
+#app .tea739 .teaStage622{inset:52px auto auto 0!important;width:min(65%,calc((100vh - 60px) * 1672 / 941))!important}
+#app .tea739 .sceneTeaControls714{inset:52px 8px 8px auto!important;width:calc(100% - min(65%,calc((100vh - 60px) * 1672 / 941)) - 16px)!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px!important}
+#app .tea739 .sceneTeaControls714 button{min-height:44px!important}
+}
+
+/* dev1009: room records and collection use the illustrated navigation shell. */
+#app .roomList1009{display:flex;justify-content:center;min-height:0;overflow:auto;padding:12px}
+#app .roomListContent1009{width:min(100%,960px);max-height:100%;overflow:auto;min-width:0;padding:12px;background:#fff8f2ed;border-radius:16px}
+#app .roomListContent1009 button{min-height:44px}
+#app .roomListContent1009 .choices349{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+#app .roomListContent1009 .choices349 button{min-width:0;overflow-wrap:anywhere}
+#app .roomListContent1009 .collectionArt636{max-width:100%;object-fit:contain}
+@media(orientation:portrait){#app .roomList1009{padding:6px}#app .roomListContent1009{padding:8px}}
+
+/* dev1010: illustrated friendship letter cards, using existing costume assets. */
+#app .letters1010 .roomListContent1009{max-width:720px}
+#app .letterCard1010{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px;padding:10px;margin:8px 0;background:#fffdf8;border:1px solid #d8b991;border-radius:14px;color:#57394f}
+#app .letterCard1010 img{width:92px;height:120px;object-fit:contain}
+#app .letterCard1010 h3{margin:0 0 6px}#app .letterCard1010 p{margin:6px 0;line-height:1.65}
+
+/* dev1011: keep room invitation controls inside the room surface, below header. */
+#app .roomVisit756 .roomBody755>.invite756{position:absolute!important;inset:8px 8px 8px 8px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;box-sizing:border-box!important;overflow:auto!important;z-index:150!important;margin:0!important;align-self:stretch!important;justify-self:stretch!important}
+#app .roomVisit756 .invite756 .inviteList734 button{min-height:44px!important}
+@media(orientation:landscape){#app .roomVisit756 .roomBody755>.invite756{left:8px!important;right:auto!important;width:min(440px,80%)!important}}
+
+/* dev1012: drag characters only in room editing mode; visit remains inspection-only. */
+#app .roomEditor755:not(.roomView755) .editing499 > .roomFigure755,#app .roomEditor755:not(.roomView755) .editing499 > .roomMity755{pointer-events:auto!important;touch-action:none;cursor:grab}
+#app .roomEditor755 .roomActions755 [data-room-layer1012],#app .roomEditor755 .roomActions755 [data-room-copy1012]{min-height:36px!important}
+
+#app .roomEditor755.roomFigureEdit1012:not(.roomView755) .editing499 > :is(.roomFigure755,.roomMity755){z-index:115!important;filter:drop-shadow(0 0 4px #fff5c7)!important}
+#app .roomEditor755 .roomActions755 [data-room-figure-move1012]{min-height:36px!important}
+
+/* dev1014 character selection */
+#app .roomFigureTools1014{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px;background:#fff8f1;border-radius:10px}#app .roomFigureChoices1014{display:flex;flex-wrap:wrap;gap:4px}#app .roomFigureTools1014 button{min-height:44px;padding:5px 9px;white-space:normal}#app .roomFigureTools1014 button[aria-pressed=true]{background:#784465;color:#fff}#app .roomFigureEdit1012 .editing499{touch-action:none}
+
+/* dev1015: keep voice selectors and volume control readable. */
+#app .voice1012 select{min-height:44px;max-width:100%;width:100%;font:inherit;padding:8px}#app .voice1012 p{line-height:1.5}
+/* dev1019: responsive guest choices in the existing illustrated shell. */
+#app .teaPick1019 .teaGuests357{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+#app .teaPick1019 .teaGuests357 button{width:100%;min-height:110px!important}
+#app .teaPick1019 .teaGuests357 img{width:100%;height:clamp(80px,24vh,160px);object-fit:contain}
+
+/* dev1025: distinguish room return from global home and enlarge its tap target. */
+#app .screen734.roomListPanel1025 .top734 button[data-room-list-back1025], #app .screen734.roomListPanel1025 .top734 button.top797 {min-height:44px!important;min-width:44px!important;white-space:nowrap;}
