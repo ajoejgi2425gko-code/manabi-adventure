@@ -1,10 +1,14 @@
 (()=>{
  const button=(text,fn)=>Object.assign(document.createElement('button'),{type:'button',textContent:text,onclick:fn});
- const key=(who,text)=>JSON.stringify([String(who||'ナレーション'),storySpeech612(text)]);
+ const recordedText1162=text=>{const e=document.createElement('template');e.innerHTML=String(text??'');e.content.querySelectorAll('rt,rp').forEach(n=>n.remove());return e.content.textContent.trim()};
+ const key=(who,text)=>JSON.stringify([String(who||'ナレーション'),recordedText1162(text)]);
  let audio=null,active=null,voiceEpoch=0,queuePanel=null,queueOwner=null;
+ const autoRead1160=new WeakMap();
+ const lastDialogue1162=new WeakMap();
  const volume=()=>{const v=Number(s.voiceVolume1107??80);return Number.isFinite(v)?Math.max(0,Math.min(1,v/100)):.8};
  window.HMRecordedSpeaking1109=()=>!!audio&&!audio.paused&&!audio.ended;
- const utterance=hmUtterance1015;hmUtterance1015=function(){const u=utterance.apply(this,arguments);if(u)u.volume=volume();return u};
+ const speechText1153=text=>String(text??'').replace(/([ぁ-ゖァ-ヺ一-龯々ー])[\u0020\u3000\t]+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
+ const utterance=hmUtterance1015;hmUtterance1015=function(text,who){const clean=speechText1153(storySpeech612(text));let u=utterance.call(this,clean,who);if(!u&&clean&&typeof SpeechSynthesisUtterance==='function'){u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP'}if(u){u.volume=volume();if(who==='リボン'){u.rate=1.02;u.pitch=1.12}}return u};
  const stop=stopStoryVoice611;stopStoryVoice611=function(){voiceEpoch++;queuePanel=null;queueOwner=null;if(audio){audio.pause();audio=null}return stop.apply(this,arguments)};
  function play(who,text){return hmSpeakLines1015([[who,text]])}
  speak=function(text,who){return play(who,text)};
@@ -12,19 +16,46 @@
  const configs=[['.story707','.hmDialog','.story285Frame','.cgScene749,.hmCG259,.hmScene'],['.intro740','.introDialog740',null,':scope > img'],['.replay759','.replayDialog759',null,'.replayArt759'],['.hmPanel','.outingContent924','.outing924','.outingArt924'],['.friendScene716','.sceneControls715','.sceneBody715','.sceneView715'],['.branch780','.branchBox780',null,'.branchStage780']];
  const choiceSelector='button[onclick^="hmChoose"],button[onclick^="hmFriendPick"],button[onclick^="friendshipPick510"],button[onclick^="hmAdventureChoose"],.friendChoices716 button,.story285Choices button,.storySaveRetry976,.cgRetry960,[data-friend-save963],.friendSave865';
  function blocked(frame){return !!frame.querySelector(choiceSelector)|| (frame.matches('.branch780')&&!Array.from(frame.querySelectorAll('.branchControls780 button')).some(b=>b.textContent==='よみあげ'));}
+ function maybeRead1161(p,d,frame){
+  if(!p.matches('.intro740,.replay759'))return;
+  const name=d.querySelector('strong')?.textContent||'ナレーション',text=d.querySelector('p')?.innerHTML;
+  if(!text)return;
+  const signature=key(name,text),previous=lastDialogue1162.get(d);
+  if(previous!==undefined&&previous!==signature&&queuePanel===p)stopStoryVoice611();
+  lastDialogue1162.set(d,signature);
+  if(frame.classList.contains('artOnly1107')||s.storyAutoVoice611===false)return;
+  if(autoRead1160.get(d)!==signature){autoRead1160.set(d,signature);speak(text,name)}
+ }
  function adapt(){const p=app.firstElementChild;if((audio&&audio.__hmPanel1108!==p)||(queuePanel&&(queuePanel!==p||queueOwner!==s)))stopStoryVoice611();if(active&&active!==p)active=null;if(!p)return;const c=configs.find(x=>p.matches(x[0])&&p.querySelector(x[1]));if(!c)return;const d=p.querySelector(c[1]),frame=c[2]?p.querySelector(c[2]):p,art=c[3].split(',').map(q=>frame?.querySelector(q)).find(Boolean);if(!d||!art||!frame)return;
  let toggle=frame.querySelector(':scope > .viewToggle1107');
  frame.classList.add('viewFrame1107');d.classList.add('viewDialog1107');for(const old of frame.querySelectorAll('.viewArt1107'))if(old!==art)old.classList.remove('viewArt1107');art.classList.add('viewArt1107');
  if(blocked(frame)){if(toggle)toggle.remove();frame.classList.remove('artOnly1107');d.hidden=false;return}
- if(toggle){const hidden=frame.classList.contains('artOnly1107');if(d.hidden!==hidden)d.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));return}
+ if(toggle){const hidden=frame.classList.contains('artOnly1107');if(d.hidden!==hidden)d.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));maybeRead1161(p,d,frame);return}
  toggle=button('えを ぜんぶ みる',()=>{if(!frame.isConnected||app.firstElementChild!==p||!frame.contains(toggle))return;const current=frame.querySelector(c[1]);if(!current||blocked(frame))return;const hidden=frame.classList.toggle('artOnly1107');current.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));if(hidden)stopStoryVoice611();toggle.focus({preventScroll:true})});toggle.className='viewToggle1107';toggle.setAttribute('aria-pressed','false');frame.append(toggle);active=p;
- if(p.matches('.intro740,.replay759')&&s.storyAutoVoice611!==false){const name=d.querySelector('strong')?.textContent||'ナレーション',text=d.querySelector('p')?.textContent;if(text)speak(text,name)}
+ maybeRead1161(p,d,frame);
  }
- new MutationObserver(adapt).observe(app,{childList:true,subtree:true});
- adapt();
+
+ const careLine1162=([who,text])=>{
+  if(who!=='ミティ'||!app.querySelector('.care512'))return [[who,text]];
+  const clean=recordedText1162(text), map=window.HMVoice1107||{};
+  if(map[key(who,clean)])return [[who,clean]];
+  const match=clean.match(/^(.*?)\s+[^。！？!?\s]+が\s*(?:ばっちり！|アップ！)(\s*なかよし\s+レベルアップ！)?$/u);
+  if(!match||!map[key(who,match[1])])return [[who,text]];
+  return match[2]?[[who,match[1]],[who,'なかよし レベルアップ！']]:[[who,match[1]]];
+ };
+ const careLines1156=lines=>{const out=[];for(const line of lines)for(const item of careLine1162(line))out.push(item);return out};
+ const voiceAlias1158=t=>String(t).replace(/([ぁ-ゖァ-ヺ一-龯々ー])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/gu,'$1').replace(/([。！？、])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/gu,'$1');
+ let aliasSource1158=null,aliasMap1158=new Map();
+ function recorded1158(who,text){
+  const map=window.HMVoice1107||{},exact=key(who,text);
+  if(map[exact])return map[exact];const phonetic=JSON.stringify([String(who||'ナレーション'),storySpeech612(text)]);if(map[phonetic])return map[phonetic];
+  if(aliasSource1158!==map){aliasSource1158=map;aliasMap1158=new Map();for(const [k,path] of Object.entries(map)){let pair;try{pair=JSON.parse(k)}catch{continue}if(!Array.isArray(pair)||pair.length!==2)continue;const a=JSON.stringify([pair[0],voiceAlias1158(pair[1])]);if(!aliasMap1158.has(a))aliasMap1158.set(a,path);else if(aliasMap1158.get(a)!==path)aliasMap1158.set(a,null)}}
+  const [speaker,clean]=JSON.parse(exact);return aliasMap1158.get(JSON.stringify([speaker,voiceAlias1158(clean)]))||undefined;
+ }
  hmSpeakLines1015=function(lines,onerror){
+ lines=careLines1156(lines);
  if(s.voiceEnabled1107===false){stopStoryVoice611();return false}
- const files=lines.map(([who,text])=>(window.HMVoice1107||{})[key(who,text)]);
+ const files=lines.map(([who,text])=>recorded1158(who,text));
  if(!files.some(Boolean)&&(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")){stopStoryVoice611();return false}
  stopStoryVoice611();const epoch=voiceEpoch,owner=s,panel=app.firstElementChild;let i=0;queuePanel=panel;queueOwner=owner;
  const valid=()=>epoch===voiceEpoch&&owner===s&&panel===app.firstElementChild&&s.voiceEnabled1107!==false;
@@ -34,6 +65,8 @@
 
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryVoice611()});
  window.addEventListener('pagehide',()=>stopStoryVoice611());
- const settings=hmAudioSettings;hmAudioSettings=function(){const ret=settings.apply(this,arguments),p=app.querySelector('.hmPanel');if(!p)return ret;const box=document.createElement('section');box.className='voiceSettings1107';const h=document.createElement('h3');h.textContent='ゲームの こえ';const toggle=button('',()=>{const before=s.voiceEnabled1107;s.voiceEnabled1107=before===false;if(save()===false)s.voiceEnabled1107=before;stopStoryVoice611();refresh()});const label=document.createElement('label');label.textContent='こえの おおきさ ';const range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.step=10;range.value=s.voiceVolume1107??80;range.onchange=()=>{const before=s.voiceVolume1107;s.voiceVolume1107=Number(range.value);if(save()===false){s.voiceVolume1107=before;range.value=before??80}if(audio)audio.volume=Number(range.value)/100};label.append(range);function refresh(){toggle.textContent=s.voiceEnabled1107===false?'こえ OFF':'こえ ON';toggle.setAttribute('aria-pressed',String(s.voiceEnabled1107!==false))}refresh();const credit=document.createElement("p");credit.textContent="音声：VOICEVOX（春日部つむぎ、櫻歌ミコ、雨晴はう、中国うさぎ、もち子さん、九州そら、ずんだもん、小夜/SAYO、ナースロボ＿タイプＴ、白上虎太郎、四国めたん、冥鳴ひまり、後鬼）";box.append(h,toggle,label,credit);p.append(box);return ret};
+ const settings=hmAudioSettings;hmAudioSettings=function(){const ret=settings.apply(this,arguments),p=app.querySelector('.hmPanel');if(!p)return ret;const box=document.createElement('section');box.className='voiceSettings1107';const h=document.createElement('h3');h.textContent='ゲームの こえ';const toggle=button('',()=>{const before=s.voiceEnabled1107;s.voiceEnabled1107=before===false;if(save()===false)s.voiceEnabled1107=before;stopStoryVoice611();refresh()});const label=document.createElement('label');label.textContent='こえの おおきさ ';const range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.step=10;range.value=s.voiceVolume1107??80;range.onchange=()=>{const before=s.voiceVolume1107;s.voiceVolume1107=Number(range.value);if(save()===false){s.voiceVolume1107=before;range.value=before??80}if(audio)audio.volume=Number(range.value)/100};label.append(range);function refresh(){toggle.textContent=s.voiceEnabled1107===false?'こえ OFF':'こえ ON';toggle.setAttribute('aria-pressed',String(s.voiceEnabled1107!==false))}refresh();const credit=document.createElement("p");credit.textContent="音声：VOICEVOX（春日部つむぎ、櫻歌ミコ、雨晴はう、中国うさぎ、もち子さん、九州そら、ずんだもん、小夜/SAYO、ナースロボ＿タイプＴ、白上虎太郎、四国めたん、冥鳴ひまり、後鬼、玄野武宏、No.7、春歌ナナ）";box.append(h,toggle,label,credit);p.append(box);return ret};
+ new MutationObserver(adapt).observe(app,{childList:true,subtree:true});
+ adapt();
  window.HMVoiceKey1107=key;
 })();

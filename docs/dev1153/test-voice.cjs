@@ -1,0 +1,11 @@
+const vm=require('vm'),assert=require('assert'),fs=require('fs');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const panel={matches:()=>false,querySelector:()=>null};
+const ctx={s:{},app:{firstElementChild:panel},window:{},document:{addEventListener(){},createElement(){return {}}},MutationObserver:class{observe(){}},storySpeech612:t=>String(t).replace(/<[^>]+>/g,''),hmUtterance1015:(t,w)=>w==='unknown'?null:{text:t},SpeechSynthesisUtterance:class{constructor(t){this.text=t}},stopStoryVoice611(){},speak(){},readStory611(){},hmAudioSettings(){},hmSpeakLines1015(){},hmRead:null};
+ctx.window.addEventListener=()=>{};vm.createContext(ctx);vm.runInContext(src,ctx);
+for(const [a,b] of [['きょうは みんなで おにわ','きょうはみんなでおにわ'],['Hello world','Hello world'],['赤　青','赤青'],['1 2','1 2']])assert.equal(ctx.hmUtterance1015(a,'リボン').text,b);
+assert.equal(ctx.hmUtterance1015('こんにちは','unknown').lang,'ja-JP');
+assert.equal(ctx.hmUtterance1015('こんにちは','リボン').pitch,1.12);
+assert.equal(ctx.hmUtterance1015('こんにちは','リボン').rate,1.02);
+assert.equal(ctx.window.HMVoiceKey1107('リボン','赤 青'),JSON.stringify(['リボン','赤 青']));
+console.log('8 assertions passed');

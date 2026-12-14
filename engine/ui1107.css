@@ -85,3 +85,49 @@
 #app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-column:1/-1!important;position:relative!important;inset:auto!important}
 #app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107){grid-template-rows:minmax(0,1fr) minmax(0,39%) auto!important}
 @media(min-width:800px){#app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107){grid-template-rows:minmax(0,1fr) auto!important}}
+
+/* dev1153: main story art recovery; preserve full character and CG composition. */
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;min-height:100vh!important}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewArt1107{height:clamp(220px,68vh,850px)!important;max-height:none!important}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewDialog1107{grid-column:1!important;grid-row:3!important}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-row:4!important}
+#app .story707 .story285Frame.viewFrame1107>.hmScene:not(.cgScene749):not(.hmCG259){display:flex!important;align-items:flex-end!important;justify-content:center!important}
+#app .story707 .story285Frame.viewFrame1107>.hmScene:not(.cgScene749):not(.hmCG259) img:not(.mity620):not(.mity615){position:relative!important;inset:auto!important;translate:none!important;transform:none!important;height:94%!important;max-height:94%!important;width:auto!important;max-width:90%!important;object-fit:contain!important;object-position:center bottom!important;align-self:flex-end!important;margin:0!important;animation:none!important}
+#app .story707 .story285Frame.viewFrame1107>.hmScene:not(.cgScene749):not(.hmCG259) img:not(:only-child):not(.mity620):not(.mity615){max-width:48%!important}
+#app .story707 .story285Frame.viewFrame1107>.cgScene749>img:only-child{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107{height:100vh!important;height:100dvh!important;grid-template-rows:auto minmax(0,1fr) auto!important;overflow:hidden!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewArt1107{height:100%!important;max-height:none!important}
+
+/* dev1157: resolve legacy CG grid conflicts and use available screen height. */
+#app .story707 .story285Frame.viewFrame1107.cgFrame749{padding-top:0!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107){grid-template-rows:auto minmax(0,1fr) auto auto!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749.artOnly1107{grid-template-rows:auto minmax(0,1fr) auto!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749>.cgScene749.viewArt1107{grid-row:2!important;grid-column:1!important;position:relative!important;inset:auto!important;min-height:0!important;aspect-ratio:auto!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749>.cgScene749.viewArt1107>img:only-child{object-fit:contain!important;object-position:center!important;translate:none!important;transform:none!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749>.hmDialog.viewDialog1107[hidden]{display:none!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107)>.hmDialog.viewDialog1107{grid-row:3!important;max-height:none!important;overflow:visible!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749.artOnly1107>.viewToggle1107{grid-row:3!important;position:relative!important;inset:auto!important}
+#app .story707 .story285Frame.viewFrame1107.cgFrame749.artOnly1107>.cgScene749.viewArt1107>img:only-child{max-height:none!important}
+#app .story707 .story285Frame.viewFrame1107>.hmScene.portrait707:not(.cgScene749)>img:only-child,
+#app .story707 .story285Frame.viewFrame1107>.hmScene.ensemble719:not(.cgScene749)>img:not(.mity620):not(.mity615){top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;margin:0!important;align-self:flex-end!important;object-position:center bottom!important}
+
+/* dev1158: align the garden/room floor with the character stage, not the dialogue frame. */
+#app .story707 .story285Frame.viewFrame1107:not(.cgFrame749)>.hmScene.viewArt1107:not(.cgScene749){
+ background-image:inherit!important;background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat!important;
+}
+#app .story707 .story285Frame.viewFrame1107:not(.cgFrame749)>.hmScene.viewArt1107:not(.cgScene749) img:not(.mity620):not(.mity615):not(.success615){
+ flex-shrink:1!important;min-width:0!important;object-position:center bottom!important;
+}
+
+/* dev1159: landscape CG fills the available height behind the dialogue; art-only keeps the whole image. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107){
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;height:100vh!important;min-height:100vh!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107)>.cgScene749.viewArt1107{
+  grid-row:2/4!important;height:100%!important;max-height:none!important;align-self:stretch!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107)>.hmDialog.viewDialog1107{
+  grid-row:3!important;align-self:end!important;z-index:5!important;
+ }
+}
