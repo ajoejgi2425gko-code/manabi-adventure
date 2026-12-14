@@ -1,0 +1,182 @@
+{
+  "リボン": {
+    "name": "春日部つむぎ",
+    "style": "ノーマル",
+    "speedScale": 1.15,
+    "pitchScale": 0.07,
+    "intonationScale": 1.9,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.85,
+    "prePhonemeLength": 0.1
+  },
+  "ミティ": {
+    "name": "櫻歌ミコ",
+    "style": "ノーマル",
+    "speedScale": 1.15,
+    "pitchScale": 0.04,
+    "intonationScale": 1.6,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.85,
+    "prePhonemeLength": 0.1
+  },
+  "アクア": {
+    "name": "雨晴はう",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0.04,
+    "intonationScale": 1.3,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "フレア": {
+    "name": "中国うさぎ",
+    "style": "ノーマル",
+    "speedScale": 1.12,
+    "pitchScale": 0.03,
+    "intonationScale": 1.5,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.9,
+    "prePhonemeLength": 0.1
+  },
+  "フローラ": {
+    "name": "もち子さん",
+    "style": "ノーマル",
+    "speedScale": 0.96,
+    "pitchScale": 0.04,
+    "intonationScale": 1.25,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ルーナ": {
+    "name": "九州そら",
+    "style": "ノーマル",
+    "speedScale": 0.93,
+    "pitchScale": 0.01,
+    "intonationScale": 1.15,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ステラ": {
+    "name": "ずんだもん",
+    "style": "ノーマル",
+    "speedScale": 1.12,
+    "pitchScale": 0.05,
+    "intonationScale": 1.5,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.9,
+    "prePhonemeLength": 0.1
+  },
+  "ルル": {
+    "name": "小夜/SAYO",
+    "style": "ノーマル",
+    "speedScale": 1.05,
+    "pitchScale": 0.05,
+    "intonationScale": 1.3,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.95,
+    "prePhonemeLength": 0.1
+  },
+  "ネージュ": {
+    "name": "ナースロボ＿タイプＴ",
+    "style": "ノーマル",
+    "speedScale": 0.92,
+    "pitchScale": 0.02,
+    "intonationScale": 1.1,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ノア": {
+    "name": "白上虎太郎",
+    "style": "ふつう",
+    "speedScale": 1,
+    "pitchScale": 0,
+    "intonationScale": 1.15,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ヴィオラ": {
+    "name": "四国めたん",
+    "style": "ノーマル",
+    "speedScale": 0.98,
+    "pitchScale": 0,
+    "intonationScale": 1.25,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "エクリプス": {
+    "name": "冥鳴ひまり",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": -0.02,
+    "intonationScale": 1.15,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "クリスタル女王": {
+    "name": "後鬼",
+    "style": "人間ver.",
+    "speedScale": 0.92,
+    "pitchScale": 0,
+    "intonationScale": 1.15,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "月光の騎士": {
+    "name": "玄野武宏",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0,
+    "intonationScale": 1.2,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "セレナイト": {
+    "name": "玄野武宏",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0,
+    "intonationScale": 1.2,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "レイディ先生": {
+    "name": "No.7",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0.01,
+    "intonationScale": 1.15,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "きらら": {
+    "name": "春歌ナナ",
+    "style": "ノーマル",
+    "speedScale": 1.05,
+    "pitchScale": 0.03,
+    "intonationScale": 1.3,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ナレーション": {
+    "name": "No.7",
+    "style": "読み聞かせ",
+    "speedScale": 0.95,
+    "pitchScale": 0,
+    "intonationScale": 1.1,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  }
+}

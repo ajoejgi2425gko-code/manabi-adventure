@@ -11,7 +11,8 @@
   figure.append(im);art.append(figure);
   const note=document.createElement('p');note.className='fairyHelp919';
   note.textContent=run.used?'ミティ：ふふん！ あとは リボンの ばんね！':careLevel518()>=3?'ミティ：さいしょの せいかいで おてつだい するよ！':'ミティ：リボン、がんばって！';
-  battle.querySelector('.battleGuide568')?.after(note);
+  const replay=document.createElement('button');replay.type='button';replay.textContent='🔊 ミティの こえ';replay.onclick=()=>speak(note.textContent.replace(/^ミティ：/,''),'ミティ');
+  battle.querySelector('.battleGuide568')?.after(note,replay);
   return ret;
  };
 })();

@@ -151,24 +151,27 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
   const m=qs[i].prompt.match(k==='book5'?/(\d+)cm と (\d+)cm/:/ますが (\d+)こ と (\d+)こ/);
   if(m){const visual=E('div','assessmentVisual1028');visual.setAttribute('aria-hidden','true');visual.style.cssText='margin:8px auto;width:min(100%,280px);display:grid;gap:8px';for(const [j,v] of [Number(m[1]),Number(m[2])].entries()){
    const line=E('div');line.dataset.compare1075=String(j);line.style.cssText='display:flex;align-items:center;gap:3px;flex-wrap:nowrap';const label=E('span','',j?'B':'A');label.style.cssText='width:24px;flex:none;font-weight:bold';line.append(label);
-   const strip=E('div');strip.style.cssText='display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;flex:1';
+   const strip=E('div');strip.style.cssText='display:grid;grid-template-columns:repeat('+Math.max(Number(m[1]),Number(m[2]))+',minmax(0,1fr));gap:2px;flex:1';
    for(let a=0;a<v;a++){const tile=E('span','');tile.dataset.tile1075='';tile.style.cssText='display:block;aspect-ratio:1;min-height:10px;border:1px solid #81669a;border-radius:2px;background:'+(j?'#b9d9f0':'#f3bcd1');strip.append(tile)}
    line.append(strip);visual.append(line)
   }panel.append(visual)}
+ }
+ if(k==='book6'){
+ const m=qs[i].prompt.match(/赤 (\d+)こ、青 (\d+)こ/);if(m){const visual=E('div','assessmentVisual1028');visual.setAttribute('aria-hidden','true');visual.style.cssText='display:grid;gap:6px;margin:8px auto;max-width:320px';for(const [j,n] of [Number(m[1]),Number(m[2])].entries()){const line=E('div');line.dataset.count1151=String(j);line.style.cssText='display:grid;grid-template-columns:24px repeat('+Math.max(Number(m[1]),Number(m[2]))+',minmax(0,1fr));gap:2px;align-items:center';line.append(E('span','',j?'青':'赤'));for(let a=0;a<n;a++){const dot=E('span','','●');dot.style.cssText='text-align:center;font-size:clamp(9px,2.5vw,16px);color:'+(j?'#3578b8':'#b54d68')+';background:'+(j&&a>=Number(m[1])?'#f0d394':'transparent');line.append(dot)}visual.append(line)}panel.append(visual)}
  }
  if(k==='book2'||k==='book10'||k==='book14'){
  const ns=qs[i].prompt.match(/\d+/g).map(Number);
  const visual=E('div','assessmentVisual1028');visual.setAttribute('aria-hidden','true');visual.style.cssText='display:grid;gap:6px;margin:8px auto;max-width:320px';
  const groups=k==='book2'?[ns[0]]:k==='book10'?ns:[ns[1],ns[2]];
  for(const [j,n] of groups.entries()){const row=E('div');row.dataset.visual1083=String(j);row.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start';if(k==='book10')row.style.cssText='display:grid;grid-template-columns:repeat('+Math.max(...ns)+',minmax(0,1fr));gap:2px;width:100%';if(k==='book2')row.style.cssText='display:grid;grid-template-columns:repeat('+n+',minmax(0,1fr));gap:2px;width:100%';
- for(let a=0;a<n;a++){const dot=E('span','',k==='book14'&&j===0?'10':k==='book2'?'♟':'●');dot.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:24px;border-radius:4px;color:#49345d;background:'+(k==='book2'&&a===ns[1]-1?'#f0b85b':j?'#b9d9f0':'#f3bcd1');if(k==='book10'){dot.style.minWidth='0';dot.style.fontSize='clamp(9px,2.5vw,16px)';if(j===0&&a>=ns[1]){dot.style.background='#f0b85b';dot.dataset.difference1100=''}}if(k==='book2'){dot.style.minWidth='0';dot.style.fontSize='clamp(10px,3vw,18px)';if(a===ns[1]-1)dot.dataset.target1083=''}row.append(dot)}visual.append(row)}if(k==='book2'){const labels=E('div');labels.style.cssText='display:flex;justify-content:space-between;font-size:14px';labels.append(E('span','','← ひだり'),E('span','','みぎ →'));visual.append(labels)}panel.append(visual);
+ for(let a=0;a<n;a++){const dot=E('span','',k==='book14'&&j===0?'10':k==='book2'?'♟':'●');dot.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:24px;border-radius:4px;color:#49345d;background:'+(k==='book2'&&a===ns[1]-1?'#f0b85b':j?'#b9d9f0':'#f3bcd1');if(k==='book10'){dot.style.minWidth='0';dot.style.fontSize='clamp(9px,2.5vw,16px)';if(j===0&&a>=ns[1]){dot.style.background='#f0b85b';dot.dataset.difference1100=''}}if(k==='book2'){dot.style.minWidth='0';dot.style.fontSize='clamp(10px,3vw,18px)';if(a===ns[1]-1)dot.dataset.target1083=''}if(k==='book14'&&j===0){dot.textContent='';dot.style.cssText='display:grid;grid-template-columns:repeat(5,6px);gap:2px;padding:4px;border:1px solid #81669a;border-radius:4px;background:#fff9f2';dot.dataset.ten1143='';for(let u=0;u<10;u++){const bead=E('span','','●');bead.style.cssText='font-size:8px;line-height:8px;color:#b54d68';dot.append(bead)}}row.append(dot)}visual.append(row)}if(k==='book2'){const labels=E('div');labels.style.cssText='display:flex;justify-content:space-between;font-size:14px';labels.append(E('span','','← ひだり'),E('span','','みぎ →'));visual.append(labels)}panel.append(visual);
  }
- if(['book3','book4','book7','book9','book17'].includes(k)){
+ if(['book3','book4','book7','book9','book11','book13','book17'].includes(k)){
  const nums=qs[i].prompt.match(/\d+/g).map(Number);
- const groups=k==='book3'||k==='book9'?nums:k==='book4'?[nums[0]]:k==='book17'?[nums[0],nums[1]]:[10,nums[0]-10];
+ const groups=k==='book3'||k==='book9'||k==='book11'?nums:k==='book4'||k==='book13'?[nums[0]]:k==='book17'?[nums[0],nums[1]]:[10,nums[0]-10];
  const visual=E('div','assessmentVisual1028');visual.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px auto;max-width:320px';visual.setAttribute('aria-hidden','true');
  for(const [j,n] of groups.entries()){const row=E('div');row.dataset.dots1078=String(j);row.style.cssText='display:grid;grid-template-columns:repeat(5,18px);gap:4px;padding:6px;border:1px solid #81669a;border-radius:8px';
- for(let a=0;a<n;a++){const removed=k==='book4'&&a>=n-nums[1]||k==='book17'&&(j===1?nums[0]+a:a)>=nums[0]+nums[1]-nums[2];const dot=E('span','',removed?'×':'●');dot.style.cssText='text-align:center;font-size:18px;color:'+(j?'#3578b8':'#b54d68');row.append(dot)}visual.append(row)}panel.append(visual);
+ for(let a=0;a<n;a++){const removed=(k==='book4'||k==='book13')&&a>=n-nums[1]||k==='book17'&&(j===1?nums[0]+a:a)>=nums[0]+nums[1]-nums[2];const dot=E('span','',removed?'×':'●');dot.style.cssText='text-align:center;font-size:18px;color:'+(j?'#3578b8':'#b54d68');row.append(dot)}visual.append(row)}panel.append(visual);
  }
  if(k==='book8'||k==='book16'){
  const match=qs[i].prompt.match(k==='book16'?/ながい はりが (\d+)を/:/みじかい はりが (\d+)/);const half=qs[i].prompt.includes('ながい はりが 6。');
@@ -180,12 +183,7 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
  for(const [a,d,w,color,kind] of (k==='book16'?[[hour*30,58,3,'#3578b8','minute']]:[[half?180:0,58,3,'#3578b8','minute'],[(hour+(half?.5:0))*30,39,6,'#b54d68','hour']])){const [x,y]=pt(a,d);el('line',{x1:90,y1:90,x2:x,y2:y,stroke:color,'stroke-width':w,'stroke-linecap':'round','data-clock1076':kind})}
  el('circle',{cx:90,cy:90,r:4,fill:'#49345d'});panel.append(svg)}
  }
- if(k==='book6'){
- const m=qs[i].prompt.match(/赤 (\d+)こ、青 (\d+)こ/);
- if(m){const visual=E('div','assessmentVisual1028');visual.setAttribute('aria-hidden','true');visual.style.cssText='display:grid;gap:6px;margin:8px auto;max-width:320px';
- for(const [j,n] of [Number(m[1]),Number(m[2])].entries()){const row=E('div');row.style.cssText='display:flex;align-items:center;gap:5px';row.append(E('span','',j?'青':'赤'));const dots=E('div');dots.dataset.count1076=String(j);dots.style.cssText='display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;flex:1';for(let a=0;a<n;a++){const dot=E('span');dot.style.cssText='display:block;height:12px;border-radius:50%;background:'+(j?'#3578b8':'#b54d68');dots.append(dot)}row.append(dots);visual.append(row)}panel.append(visual)}
- }
- if(!['kanji','read43','readings194'].includes(k)&&!/^kanji47_\d+$/.test(k))panel.append(B('🔊 もんだいを きく',()=>{if(live()&&!ended&&!stopIfLimit())speak(qs[i].prompt)}));
+ if(!['kanji','read43','readings194'].includes(k)&&!/^kanji47_\d+$/.test(k))panel.append(B('🔊 もんだいを きく',()=>{if(live()&&!ended&&!stopIfLimit())speak(qs[i].prompt,'レイディ先生')}));
  const current=i,choices=E('div','lessonChoices996');
  for(const v of qs[i].opts)choices.append(B(String(v),()=>{if(!live()||ended||locked||i!==current||stopIfLimit())return;locked=true;answers.push({prompt:qs[i].prompt,chosen:v,correct:qs[i].c,diagram:v!==qs[i].c?(()=>{const nodes=panel.querySelectorAll('svg,.assessmentTable1041,.assessmentVisual1028');if(!nodes.length)return null;const wrap=E('div');nodes.forEach(n=>wrap.append(n.cloneNode(true)));return wrap})():null});correct+=Number(v===qs[i].c);if(challenge){choices.querySelectorAll('button').forEach(b=>b.disabled=true);panel.append(E('p','',v===qs[i].c?'せいかい！':'こたえは '+qs[i].c+' だよ。'),B(i===4?'結果を みる':'つぎの もんだい',()=>{if(!live()||ended||i!==current||stopIfLimit())return;i++;if(i===5)finish('complete');else{locked=false;draw()}}));}else{i++;if(i===5)finish('complete');else{locked=false;draw()}}}));
  panel.append(choices,B(challenge?'チャレンジを やめる':'テストを やめる',()=>{if(live()&&!ended&&!stopIfLimit())finish('abort')}));

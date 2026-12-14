@@ -92,7 +92,8 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  };
  const care=careAct512;
  careAct512=function(k,...args){
-  const owner=s;if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512')||careState513(s.careNeed513)[k]>=100)return care.call(this,k,...args);
+  const owner=s;if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return care.call(this,k,...args);
+  if(careState513(s.careNeed513)[k]>=100){const result=care.call(this,k,...args),p=app.querySelector('.mity287Dialogue p');if(p&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return result;}
   const before=copyRecord(owner),count=careRead512(owner.care512).counts[k],persist=save;let requested=false,result,error;
   save=()=>{requested=true;return true};try{result=care.call(this,k,...args)}catch(e){error=e}finally{save=persist}
   let ok=!error;try{if(ok&&requested)ok=persist()!==false}catch(e){error=e;ok=false}
@@ -101,6 +102,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   }else if(ok&&requested&&owner===s&&careRead512(owner.care512).counts[k]>count){
    const p=app.querySelector('.mity287Dialogue');if(p){const names={feed:'ごはん',wash:'おふろ',play:'あそぶ',sleep:'ねんね'},msg=make('p','careDone974','♡ '+names[k]+' できたよ！');msg.setAttribute('role','status');p.append(msg)}
   }
+  if(ok&&requested&&owner===s&&s.storyAutoVoice611!==false){const line=app.querySelector('.growthReveal917 p');if(line)speak(line.textContent,'ミティ');}
   if(error)throw error;return ok?result:false;
  };
 })();

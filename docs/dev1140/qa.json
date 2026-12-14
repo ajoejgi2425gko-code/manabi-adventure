@@ -1,0 +1,214 @@
+{
+  "version": "dev1140",
+  "base_sha256": "0accad41c3f192bd3f590be10c181dff4cdef4ccb230002e1086f10fba399528",
+  "chain": [
+    {
+      "file": "heart-mineral-v1124-to-dev1125-delta(1).zip",
+      "sha256": "587f0109145458cc2dd12c12f6cc77461ae0e4ecff0a119a16ece9bb02f306ee",
+      "modified": 4,
+      "payload": 256,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1125-to-dev1126-delta(1).zip",
+      "sha256": "7ff5389633a00adc47d78cca535bf73c23088f55fc21eceef0ac546a76193300",
+      "modified": 2,
+      "payload": 8,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1126-to-dev1127-delta(1).zip",
+      "sha256": "00f54642f57773af836601863a61b09a25aa5678fb6fa2e93c498e680d6d1f04",
+      "modified": 4,
+      "payload": 10,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1127-to-dev1128-delta(1).zip",
+      "sha256": "28564b064b9590eda4db881769be6be4ffe8469e174077b6f63cfdebc80d7008",
+      "modified": 6,
+      "payload": 13,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1128-to-dev1129-delta(1).zip",
+      "sha256": "c3bd7edfab38cd86eae7604e8d36d97a0a8d26062513234aa2174002cacecc78",
+      "modified": 3,
+      "payload": 9,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1129-to-dev1130-delta(1).zip",
+      "sha256": "368bb9e3f6b46be95f51d33ebe55072df3519b3ff5b274626e311c761e71af2c",
+      "modified": 4,
+      "payload": 10,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1130-to-dev1131-delta(1).zip",
+      "sha256": "0f98558146e72062eec99cd368a876bea60e5243b77ae6c06eff95ad6af66e75",
+      "modified": 4,
+      "payload": 11,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1131-to-dev1132-delta(1).zip",
+      "sha256": "d3c73224f24f75bc66ccf713fe46f3bb178bb932ad63dce78c0acc8301e67188",
+      "modified": 3,
+      "payload": 9,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1132-to-dev1133-delta(1).zip",
+      "sha256": "70c5936e51879f639a0315220e1d991fcea206315e7ee66ef8af7521e0226d7e",
+      "modified": 3,
+      "payload": 9,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1133-to-dev1134-delta(1).zip",
+      "sha256": "53aa8c531a99ad25573b958e70125cbf85025aa5a8d920f53555c4c02508ee7a",
+      "modified": 5,
+      "payload": 11,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1134-to-dev1135-delta(1).zip",
+      "sha256": "8153fa8052b8bb4a7a5c77743a910088e97f16a5d18e5e1772b616f3e10e0484",
+      "modified": 4,
+      "payload": 10,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1135-to-dev1136-delta(1).zip",
+      "sha256": "1dded8d452443162dce0f502db3f82583cf520325171595f2b15d8aec4204ab3",
+      "modified": 5,
+      "payload": 14,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1136-to-dev1137-delta(1).zip",
+      "sha256": "2a38921821076f092554dc0e20777a173828fdd5218587ca95b3da7fb1f2da2c",
+      "modified": 2,
+      "payload": 12,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1137-to-dev1138-delta(1).zip",
+      "sha256": "b4dab7d8996f36d09f59f2259e870baaf1e8a84d0e66dacdfd456bebacea8778",
+      "modified": 4,
+      "payload": 15,
+      "deleted": []
+    },
+    {
+      "file": "heart-mineral-dev1138-to-dev1139-delta(1).zip",
+      "sha256": "73b2944c7784adb175c21f06c67324fc4446738090ac82bf7eb8702c7e4b7690",
+      "modified": 3,
+      "payload": 14,
+      "deleted": []
+    }
+  ],
+  "restored_dev1139_paths": 3165,
+  "images": 626,
+  "ledger_rows": 1105,
+  "audio_files": 245,
+  "audio_seconds": 1070.4533333333336,
+  "audio_bytes": 51392540,
+  "audio_silent": [],
+  "audio_formats": [
+    {
+      "sample_rate": 24000,
+      "sample_width": 2,
+      "channels": 1,
+      "count": 245
+    }
+  ],
+  "previous_candidates": 1221,
+  "added_missing": 11,
+  "current_candidates": 1232,
+  "current_story_keys": 459,
+  "current_story_recorded": 115,
+  "current_story_candidate_coverage": 344,
+  "core": 613,
+  "html_refs": 609,
+  "js": 411,
+  "assessment_slots": 166,
+  "answers": 1660,
+  "voice_test": {
+    "rc": 0,
+    "stdout": "390 recorded/fallback/mixed/error/mute/volume/navigation PASS\n1298 recorded/fallback/mixed/error/mute/volume/navigation PASS\n",
+    "stderr": ""
+  },
+  "voice_probe": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "decode": {
+    "rc": 0,
+    "stdout": "assets/voice1107/014d05c3e92ce2637e33311f92fd8f248cda843319252dc4bbfda2bdca78bd6a.wav [5.365328798185941, 1, 44100, True] decode PASS\nassets/voice1107/80777fd869f2ef14ecc21ccfc4954ddccfd902e495c479fa47dcfc4e8bc183bc.wav [1.8773242630385487, 1, 44100, True] decode PASS\nassets/voice1107/ff6bf4ce1dd2429f0941f9e09e75006f96283542a3097275619d8b6d1b153bb4.wav [10.581315192743764, 1, 44100, True] decode PASS\n",
+    "stderr": ""
+  },
+  "regression": {
+    "assessment1105-head.py": {
+      "rc": 0,
+      "stdout": "390 1 math count challenge + assessment + review PASS\n1298 1 math add challenge + assessment + review PASS\n390 1 math sub challenge + assessment + review PASS\n1298 1 math compare challenge + assessment + review PASS\n390 1 math shape challenge + assessment + review PASS\n1298 1 math book1 challenge + assessment + review PASS\n390 1 math book2 challenge + assessment + review PASS\n1298 1 math book3 challenge + assessment + review PASS\n390 1 math book4 challenge + assessment + review PASS\n1298 1 math book5 challenge + assessment + review PASS\n390 1 math book6 challenge + assessment + review PASS\n1298 1 math book7 challenge + assessment + review PASS\n390 1 math book8 challenge + assessment + review PASS\n1298 1 math book9 challenge + assessment + review PASS\n390 1 math book10 challenge + assessment + review PASS\n1298 1 math book11 challenge + assessment + review PASS\n390 1 math book12 challenge + assessment + review PASS\n1298 1 math book13 challenge + assessment + review PASS\n390 1 math book14 challenge + assessment + review PASS\n1298 1 math book15 challenge + assessment + review PASS\n390 1 math book16 challenge + assessment + review PASS\n1298 1 math book17 challenge + assessment + review PASS\n390 1 math book18 challenge + assessment + review PASS\n1298 1 lang hira challenge + assessment + review PASS\n390 1 lang kata challenge + assessment + review PASS\n1298 1 lang word challenge + assessment + review PASS\n390 1 lang kanji challenge + assessment + review PASS\n1298 1 lang read challenge + assessment + review PASS\n390 1 lang read43 challenge + assessment + review PASS\n1298 1 lang particles challenge + assessment + review PASS\n390 1 lang smallkana challenge + assessment + review PASS\n1298 1 lang categories challenge + assessment + review PASS\n390 1 lang sentence challenge + assessment + review PASS\n1298 1 lang storylang challenge + assessment + review PASS\n390 1 lang explainlang challenge + assessment + review PASS\n1298 1 lang readings194 challenge + assessment + review PASS\n390 2 math add43 challenge + assessment + review PASS\n1298 2 math carry43 challenge + assessment + review PASS\n390 2 math sub43 challenge + assessment + review PASS\n1298 2 math borrow43 challenge + assessment + review PASS\n390 2 math mul44 challenge + assessment + review PASS\n1298 2 math add344 challenge + assessment + review PASS\n390 2 math sub344 challenge + assessment + review PASS\n1298 2 math length44 challenge + assessment + review PASS\n390 2 math time44 challenge + assessment + review PASS\n1298 2 math volume44 challenge + assessment + review PASS\n390 2 math word44 challenge + assessment + review PASS\n1298 2 math place46 challenge + assessment + review PASS\n390 2 math clock46 challenge + assessment + review PASS\n1298 2 math num79 challenge + assessment + review PASS\n390 2 math shape79 challenge + assessment + review PASS\n1298 2 math half79 challenge + assessment + review PASS\n390 2 math table79 challenge + assessment + review PASS\n1298 2 math right93 challenge + assessment + review PASS\n390 2 math fraction93 challenge + assessment + review PASS\n1298 2 math elapsed93 challenge + assessment + review PASS\n390 2 math mulrev986 challenge + assessment + review PASS\n1298 2 lang kanji47_2 challenge + assessment + review PASS\n390 2 lang reverse48_2 challenge + assessment + review PASS\n1298 2 lang particles challenge + assessment + review PASS\n390 2 lang smallkana challenge + assessment + review PASS\n1298 2 lang categories challenge + assessment + review PASS\n390 2 lang sentence challenge + assessment + review PASS\n1298 2 lang storylang challenge + assessment + review PASS\n390 2 lang explainlang challenge + assessment + review PASS\n1298 2 lang particle981_2 challenge + assessment + review PASS\n390 2 lang opposite981_2 challenge + assessment + review PASS\n1298 2 lang read983_2 challenge + assessment + review PASS\n390 2 lang sound988 challenge + assessment + review PASS\n1298 2 lang feel988 challenge + assessment + review PASS\n390 3 math div45 challenge + assessment + review PASS\n1298 3 math frac45 challenge + assessment + review PASS\n390 3 math rem46 challenge + assessment + review PASS\n1298 3 math mul46 challenge + assessment + review PASS\n390 3 math dec46 challenge + assessment + review PASS\n1298 3 math weight46 challenge + assessment + review PASS\n390 3 math fracsub46 challenge + assessment + review PASS\n1298 3 math subdec980 challenge + assessment + review PASS\n390 3 math mul3digit980 challenge + assessment + review PASS\n1298 3 math length980 challenge + assessment + review PASS\n390 3 math time980 challenge + assessment + review PASS\n1298 3 math table980 challenge + assessment + review PASS\n390 3 math big3digit980 challenge + assessment + review PASS\n1298 3 math mul223986 challenge + assessment + review PASS\n390 3 math circle3986 challenge + assessment + review PASS\n1298 3 math bar990 challenge + assessment + review PASS\n390 3 lang kanji47_3 challenge + assessment + review PASS\n1298 3 lang reverse48_3 challenge + assessment + review PASS\n390 3 lang particle981_3 challenge + assessment + review PASS\n1298 3 lang subject981_3 challenge + assessment + review PASS\n390 3 lang read983_3 challenge + assessment + review PASS\n1298 3 lang predicate988 challenge + assessment + review PASS\n390 3 lang refer988 challenge + assessment + review PASS\n1298 4 math area45 challenge + assessment + review PASS\n390 4 math angle45 challenge + assessment + review PASS\n1298 4 math div46 challenge + assessment + review PASS\n390 4 math decmul46 challenge + assessment + review PASS\n1298 4 math decdiv46 challenge + assessment + review PASS\n390 4 math big46 challenge + assessment + review PASS\n1298 4 math perim46 challenge + assessment + review PASS\n",
+      "stderr": "/tmp/hm1140-kj4zuha6/assessment1105-head.py:40: SyntaxWarning: invalid escape sequence '\\d'\n  const expected=k==='table79'?[...q.prompt.split('。')[0].matchAll(/(\\d+)こ/g)].map(x=>x[1]):q.prompt.split('。')[0].split('、').map(x=>x.split(':')[1]);\n"
+    },
+    "assessment1105-tail.py": {
+      "rc": 0,
+      "stdout": "390 4 math adddec980 challenge + assessment + review PASS\n1298 4 math frac4sub980 challenge + assessment + review PASS\n390 4 math round980 challenge + assessment + review PASS\n1298 4 math areaunit980 challenge + assessment + review PASS\n390 4 math angletri980 challenge + assessment + review PASS\n1298 4 math areaL986 challenge + assessment + review PASS\n390 4 math fracmixed986 challenge + assessment + review PASS\n1298 4 math line990 challenge + assessment + review PASS\n390 4 math parallel992 challenge + assessment + review PASS\n1298 4 math protractor993 challenge + assessment + review PASS\n390 4 math drawAngle994 challenge + assessment + review PASS\n1298 4 lang kanji47_4 challenge + assessment + review PASS\n390 4 lang reverse48_4 challenge + assessment + review PASS\n1298 4 lang connect981_4 challenge + assessment + review PASS\n390 4 lang modifier981_4 challenge + assessment + review PASS\n1298 4 lang read983_4 challenge + assessment + review PASS\n390 4 lang paragraph988 challenge + assessment + review PASS\n1298 4 lang idiom988 challenge + assessment + review PASS\n390 5 math avg45 challenge + assessment + review PASS\n1298 5 math volume45 challenge + assessment + review PASS\n390 5 math percent46 challenge + assessment + review PASS\n1298 5 math unlike46 challenge + assessment + review PASS\n390 5 math tri46 challenge + assessment + review PASS\n1298 5 math unit46 challenge + assessment + review PASS\n390 5 math decprod46 challenge + assessment + review PASS\n1298 5 math decdiv980 challenge + assessment + review PASS\n390 5 math frac5sub980 challenge + assessment + review PASS\n1298 5 math multiple980 challenge + assessment + review PASS\n390 5 math divisor980 challenge + assessment + review PASS\n1298 5 math para980 challenge + assessment + review PASS\n390 5 math trap980 challenge + assessment + review PASS\n1298 5 math poly986 challenge + assessment + review PASS\n390 5 math rhombus986 challenge + assessment + review PASS\n1298 5 math percentback986 challenge + assessment + review PASS\n390 5 math rate990 challenge + assessment + review PASS\n1298 5 lang kanji47_5 challenge + assessment + review PASS\n390 5 lang reverse48_5 challenge + assessment + review PASS\n1298 5 lang respect981_5 challenge + assessment + review PASS\n390 5 lang connect981_5 challenge + assessment + review PASS\n1298 5 lang read983_5 challenge + assessment + review PASS\n390 5 lang compare988 challenge + assessment + review PASS\n1298 5 lang word988 challenge + assessment + review PASS\n390 6 math ratio45 challenge + assessment + review PASS\n1298 6 math circle45 challenge + assessment + review PASS\n390 6 math fm46 challenge + assessment + review PASS\n1298 6 math fd46 challenge + assessment + review PASS\n390 6 math prop46 challenge + assessment + review PASS\n1298 6 math speed46 challenge + assessment + review PASS\n390 6 math cyl46 challenge + assessment + review PASS\n1298 6 math inverse980 challenge + assessment + review PASS\n390 6 math ratio6part980 challenge + assessment + review PASS\n1298 6 math scale980 challenge + assessment + review PASS\n390 6 math mean6data980 challenge + assessment + review PASS\n1298 6 math order6data980 challenge + assessment + review PASS\n390 6 math prism986 challenge + assessment + review PASS\n1298 6 math circlelen986 challenge + assessment + review PASS\n390 6 math mode986 challenge + assessment + review PASS\n1298 6 math frequency990 challenge + assessment + review PASS\n390 6 math prism994 challenge + assessment + review PASS\n1298 6 lang kanji47_6 challenge + assessment + review PASS\n390 6 lang reverse48_6 challenge + assessment + review PASS\n1298 6 lang respect981_6 challenge + assessment + review PASS\n390 6 lang summary981_6 challenge + assessment + review PASS\n1298 6 lang read983_6 challenge + assessment + review PASS\n390 6 lang evidence988 challenge + assessment + review PASS\n1298 6 lang structure988 challenge + assessment + review PASS\n",
+      "stderr": "/tmp/hm1140-kj4zuha6/assessment1105-tail.py:40: SyntaxWarning: invalid escape sequence '\\d'\n  const expected=k==='table79'?[...q.prompt.split('。')[0].matchAll(/(\\d+)こ/g)].map(x=>x[1]):q.prompt.split('。')[0].split('、').map(x=>x.split(':')[1]);\n"
+    },
+    "audit1105.py": {
+      "rc": 0,
+      "stdout": "PASS 166 160 1600 1012\n",
+      "stderr": ""
+    },
+    "friend1123.py": {
+      "rc": -1,
+      "stdout": "390 aqua toggle / choice / save retry PASS\n390 flare toggle / choice / save retry PASS\n390 flora toggle / choice / save retry PASS\n390 luna toggle / choice / save retry PASS\n390 stella toggle / choice / save retry PASS\n1298 aqua toggle / choice / save retry PASS\n",
+      "stderr": "timeout"
+    },
+    "lesson1123.py": {
+      "rc": 0,
+      "stdout": "390 book2 lesson diagram and answer PASS\n390 book8 lesson diagram and answer PASS\n390 book9 lesson diagram and answer PASS\n390 book11 lesson diagram and answer PASS\n390 book13 lesson diagram and answer PASS\n390 book16 lesson diagram and answer PASS\n390 book17 lesson diagram and answer PASS\n390 book18 lesson diagram and answer PASS\n1298 book2 lesson diagram and answer PASS\n1298 book8 lesson diagram and answer PASS\n1298 book9 lesson diagram and answer PASS\n1298 book11 lesson diagram and answer PASS\n1298 book13 lesson diagram and answer PASS\n1298 book16 lesson diagram and answer PASS\n1298 book17 lesson diagram and answer PASS\n1298 book18 lesson diagram and answer PASS\n",
+      "stderr": ""
+    },
+    "pose1123.py": {
+      "rc": 0,
+      "stdout": "390 aqua 1 portrait decoded PASS\n390 aqua 2 portrait decoded PASS\n390 flare 1 portrait decoded PASS\n390 flare 2 portrait decoded PASS\n390 flora 1 portrait decoded PASS\n390 flora 2 portrait decoded PASS\n390 luna 1 portrait decoded PASS\n390 luna 2 portrait decoded PASS\n390 stella 1 portrait decoded PASS\n390 stella 2 portrait decoded PASS\n1298 aqua 1 portrait decoded PASS\n1298 aqua 2 portrait decoded PASS\n1298 flare 1 portrait decoded PASS\n1298 flare 2 portrait decoded PASS\n1298 flora 1 portrait decoded PASS\n1298 flora 2 portrait decoded PASS\n1298 luna 1 portrait decoded PASS\n1298 luna 2 portrait decoded PASS\n1298 stella 1 portrait decoded PASS\n1298 stella 2 portrait decoded PASS\n",
+      "stderr": ""
+    },
+    "test1104.py": {
+      "rc": 0,
+      "stdout": "390 Aqua select, layer front/back/auto, no-op, failed save, undo, room isolation, reopen PASS\n1298 Aqua select, layer front/back/auto, no-op, failed save, undo, room isolation, reopen PASS\n",
+      "stderr": ""
+    },
+    "test1105.py": {
+      "rc": 0,
+      "stdout": "390 album nine entries, gift rollback/retry, tabs/page, return PASS\n1298 album nine entries, gift rollback/retry, tabs/page, return PASS\n",
+      "stderr": ""
+    },
+    "friend1140-390.py": {
+      "rc": 0,
+      "stdout": "390 aqua toggle / choice / save retry PASS\n390 flare toggle / choice / save retry PASS\n390 flora toggle / choice / save retry PASS\n390 luna toggle / choice / save retry PASS\n390 stella toggle / choice / save retry PASS\n",
+      "stderr": ""
+    },
+    "friend1140-1298.py": {
+      "rc": 0,
+      "stdout": "1298 aqua toggle / choice / save retry PASS\n1298 flare toggle / choice / save retry PASS\n1298 flora toggle / choice / save retry PASS\n1298 luna toggle / choice / save retry PASS\n1298 stella toggle / choice / save retry PASS\n",
+      "stderr": ""
+    },
+    "test-sw1140.cjs": {
+      "rc": 0,
+      "stdout": "PASS: 871 assets, old API absent, quota rollback, activation, cached image and WAV\n",
+      "stderr": ""
+    }
+  },
+  "limitations": [
+    "all 15 input manifests lack original ZIP and old-file SHA",
+    "inline Chromium with mocked storage/audio queue, 3 real WAV decodes, SW mock",
+    "no actual listening, individual voice licensing, real PWA/device, all curriculum, wardrobe route, original retrieval/visual approval"
+  ]
+}

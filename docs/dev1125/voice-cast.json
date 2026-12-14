@@ -1,0 +1,184 @@
+{
+  "リボン": {
+    "id": 8,
+    "style": "春日部つむぎ / ノーマル",
+    "profile": {
+      "name": "春日部つむぎ",
+      "style": "ノーマル",
+      "speedScale": 1.15,
+      "pitchScale": 0.07,
+      "intonationScale": 1.9,
+      "volumeScale": 1,
+      "pauseLengthScale": 0.85,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ミティ": {
+    "id": 43,
+    "style": "櫻歌ミコ / ノーマル",
+    "profile": {
+      "name": "櫻歌ミコ",
+      "style": "ノーマル",
+      "speedScale": 1.15,
+      "pitchScale": 0.04,
+      "intonationScale": 1.6,
+      "volumeScale": 1,
+      "pauseLengthScale": 0.85,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "アクア": {
+    "id": 10,
+    "style": "雨晴はう / ノーマル",
+    "profile": {
+      "name": "雨晴はう",
+      "style": "ノーマル",
+      "speedScale": 0.95,
+      "pitchScale": 0.04,
+      "intonationScale": 1.3,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "フレア": {
+    "id": 61,
+    "style": "中国うさぎ / ノーマル",
+    "profile": {
+      "name": "中国うさぎ",
+      "style": "ノーマル",
+      "speedScale": 1.12,
+      "pitchScale": 0.03,
+      "intonationScale": 1.5,
+      "volumeScale": 1,
+      "pauseLengthScale": 0.9,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "フローラ": {
+    "id": 20,
+    "style": "もち子さん / ノーマル",
+    "profile": {
+      "name": "もち子さん",
+      "style": "ノーマル",
+      "speedScale": 0.96,
+      "pitchScale": 0.04,
+      "intonationScale": 1.25,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ルーナ": {
+    "id": 16,
+    "style": "九州そら / ノーマル",
+    "profile": {
+      "name": "九州そら",
+      "style": "ノーマル",
+      "speedScale": 0.93,
+      "pitchScale": 0.01,
+      "intonationScale": 1.15,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ステラ": {
+    "id": 3,
+    "style": "ずんだもん / ノーマル",
+    "profile": {
+      "name": "ずんだもん",
+      "style": "ノーマル",
+      "speedScale": 1.12,
+      "pitchScale": 0.05,
+      "intonationScale": 1.5,
+      "volumeScale": 1,
+      "pauseLengthScale": 0.9,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ルル": {
+    "id": 46,
+    "style": "小夜/SAYO / ノーマル",
+    "profile": {
+      "name": "小夜/SAYO",
+      "style": "ノーマル",
+      "speedScale": 1.05,
+      "pitchScale": 0.05,
+      "intonationScale": 1.3,
+      "volumeScale": 1,
+      "pauseLengthScale": 0.95,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ネージュ": {
+    "id": 47,
+    "style": "ナースロボ＿タイプＴ / ノーマル",
+    "profile": {
+      "name": "ナースロボ＿タイプＴ",
+      "style": "ノーマル",
+      "speedScale": 0.92,
+      "pitchScale": 0.02,
+      "intonationScale": 1.1,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ノア": {
+    "id": 12,
+    "style": "白上虎太郎 / ふつう",
+    "profile": {
+      "name": "白上虎太郎",
+      "style": "ふつう",
+      "speedScale": 1,
+      "pitchScale": 0,
+      "intonationScale": 1.15,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "ヴィオラ": {
+    "id": 2,
+    "style": "四国めたん / ノーマル",
+    "profile": {
+      "name": "四国めたん",
+      "style": "ノーマル",
+      "speedScale": 0.98,
+      "pitchScale": 0,
+      "intonationScale": 1.25,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "エクリプス": {
+    "id": 14,
+    "style": "冥鳴ひまり / ノーマル",
+    "profile": {
+      "name": "冥鳴ひまり",
+      "style": "ノーマル",
+      "speedScale": 0.95,
+      "pitchScale": -0.02,
+      "intonationScale": 1.15,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  },
+  "クリスタル女王": {
+    "id": 27,
+    "style": "後鬼 / 人間ver.",
+    "profile": {
+      "name": "後鬼",
+      "style": "人間ver.",
+      "speedScale": 0.92,
+      "pitchScale": 0,
+      "intonationScale": 1.15,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  }
+}

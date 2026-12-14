@@ -307,7 +307,7 @@ teaRender357=function(){const r=teaRun357;if(!r)return teaMenu357();const name=t
 
 // dev623: keep care conversation and controls together; retain care state.
 const care623=hmMityLife;hmMityLife=function(){care623();const panel=app.querySelector('.care512'),dialog=app.querySelector('.mity287Dialogue');if(!panel||!dialog)return;const replay=Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent.includes('こえ'));if(replay)replay.remove();const msg=document.createElement('p');msg.className='careMessage513';msg.hidden=true;panel.append(msg);panel.querySelectorAll('.careNeeds513 label').forEach((label,i)=>{const bar=label.querySelector('progress');if(bar)bar.title=String(bar.value)+'%'});if(s.storyAutoVoice611!==false&&!careAction648)speak(storySpeech612(dialog.querySelector('p').innerHTML),'ミティ')};
-const talk623=careTalk518;careTalk518=function(){talk623();const p=app.querySelector('.mity287Dialogue p');if(p&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ')};
+const talk623=careTalk518;careTalk518=function(){return talk623()};
 
 // dev624: individual dialogue uses named bubbles and the existing voice preference.
 function hmReadFriendBubble1015(bubble){if(!bubble)return false;const fallback=hmFriendRun?.f?hmFriendNames[hmFriendRun.f]:'';return hmSpeakLines1015([...bubble.querySelectorAll('p:not(.friendRetry974):not([data-friend-save963])')].map(p=>{const name=p.querySelector('.friendSpeaker624'),copy=p.cloneNode(true);copy.querySelector('.friendSpeaker624')?.remove();let line=storySpeech612(copy.innerHTML),who=name?.textContent||fallback;const split=line.indexOf('：');if(!name&&split>=0){who=line.slice(0,split);line=line.slice(split+1).trim()}return [who,line]}))}
@@ -350,7 +350,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryVo
 window.addEventListener('pagehide',()=>stopStoryVoice611());
 
 // dev664: replay the current care response without changing care state.
-const careView664=hmMityLife;hmMityLife=function(){careView664();const d=app.querySelector('.mity287Dialogue');if(!d||!app.querySelector('.care512'))return;const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='🔊 もういちど きく';b.onclick=()=>{const p=d.querySelector('p');if(!voice519('ミティ')){b.textContent='この たんまつでは こえが きけないよ';return}if(p)speak(storySpeech612(p.innerHTML),'ミティ')};d.append(b)};
+const careView664=hmMityLife;hmMityLife=function(){careView664();const d=app.querySelector('.mity287Dialogue');if(!d||!app.querySelector('.care512'))return;const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='🔊 もういちど きく';b.onclick=()=>{const p=d.querySelector('p');if(p)speak(storySpeech612(p.innerHTML),'ミティ')};d.append(b)};
 
 /* dev977: append two episodes per friend to the current selectable short stories. Preserve all old indices and gallery unlock thresholds. */
 for(const [f,episodes] of Object.entries({

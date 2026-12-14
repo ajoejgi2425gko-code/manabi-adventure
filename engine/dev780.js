@@ -10,7 +10,7 @@ const HMBranch780=(()=>{
   const head=make('header','branchHead780');head.append(btn('‹ もどる',()=>{if(owner===s&&panel.isConnected)back()}),make('h2','',e.title));panel.append(head);
   const box=make('section','branchBox780 dialog759'),controls=make('div','branchControls780');box.append(make('strong','dialogName759',choice===null?'リボン':'ものがたり'),make('p','',choice===null?'どうする？':e.choices[choice][1]));
   if(choice===null){for(let i=0;i<e.choices.length;i++)controls.append(btn(e.choices[i][0],()=>{if(owner!==s||!panel.isConnected)return;if(mode==='replay')show({e,owner,mode,choice:i,back:()=>show({e,owner,mode,choice:null,back,next}),next});else pick(i)}))}
-  else {controls.append(btn('よみあげ',()=>{if(owner===s&&panel.isConnected)speak(e.choices[choice][1])}),btn(mode==='replay'?'おしまい':'つぎへ',()=>{if(owner===s&&panel.isConnected)next()}));}
+  else {controls.append(btn('よみあげ',()=>{if(owner===s&&panel.isConnected)speak(e.choices[choice][1],'ナレーション')}),btn(mode==='replay'?'おしまい':'つぎへ',()=>{if(owner===s&&panel.isConnected)next()}));}
   box.append(controls);panel.append(box);
   if(choice===1){const img=new Image();img.alt=HMCG710[file][0];img.className='branchCG780';const ready=()=>{if(owner!==s||!panel.isConnected||!stage.isConnected||!img.naturalWidth)return;stage.replaceChildren(img);if(img.getClientRects().length)cgUnlock710(file,owner)};img.addEventListener('load',ready,{once:true});img.src='assets/'+file;if(img.complete)queueMicrotask(ready)}
   window.scrollTo(0,0);

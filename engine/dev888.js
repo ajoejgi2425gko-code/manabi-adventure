@@ -66,6 +66,10 @@
   const eligible=!!(spec&&panel&&!panel.hidden&&a?.owner===owner&&a.run.phase==='cast');
   stop();
   const ret=old.apply(this,args);
+  if(ret!==false&&s===owner&&a?.owner===owner&&a===hmAdventureRun&&a.simple338?.hp<hp&&!document.hidden&&s.storyAutoVoice611!==false){
+   const line=a.simple338.hp===0?'やったね！ かげが きえたよ！':'せいかい！';
+   speak(line,'リボン');
+  }
   if(!eligible||ret===false||s!==owner||a!==hmAdventureRun||!(a.simple338?.hp<hp)||document.hidden)return ret;
   const stage=app.querySelector('.combat708 .battle338art')||app.querySelector('.victory708 .lastArt708');
   const im=[...(stage?.querySelectorAll('.hmScene img')||[])].find(e=>e.getAttribute('src')===spec.base);

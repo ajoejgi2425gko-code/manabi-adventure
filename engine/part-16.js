@@ -5,7 +5,7 @@ function partyOrder23(a,b,total,give,guest){return {a,b,total,give,guest}}
 let order23=partyOrder23(2,3,3,1,0);
 const start23=partyStart21;partyStart21=function(){order23=partyOrder23(r(1,3),r(1,3),r(3,6),r(1,2),r(0,2));start23()};
 function partyLine23(step){return step===1?`あかい ふうせんが ${order23.a}こ、あおい ふうせんが ${order23.b}こ。あわせて かざろう！`:step===2?`${guests23[order23.guest]}に ${order23.total}この プレゼントから ${order23.give}こ わたそう！`:party21[step].line}
-function partySpeak23(){speak(partyLine23(partyStep21))}
+function partySpeak23(){speak(partyLine23(partyStep21),'ルル')}
 function partyGoal22(step){return step===1?order23.a+order23.b:step===2?order23.total-order23.give:null}
 function partyCountValid22(step,n){return Number.isInteger(n)&&n===partyGoal22(step)}
 const partyRenderBase22=partyRender21;
@@ -42,7 +42,7 @@ function giftNext35(){if(partyStep21===2&&giftPhase35===2){partyStep21=3;partyRe
 let balloonPhase36=0;
 function balloonAnswer36(a,b,n){return Number.isInteger(n)&&n===a+b}
 function partyPrompt36(step,phase){if(step===1&&phase===1)return 'ふうせんは ぜんぶで なんこ？';if(step===1&&phase===2)return `${order23.a} たす ${order23.b} は ${order23.a+order23.b}。できたね！`;if(step===2&&phase===1)return 'ルルの プレゼントは のこり なんこ？';if(step===2&&phase===2)return `${order23.total} ひく ${order23.give} は ${order23.total-order23.give}。できたね！`;return partyLine23(step)}
-function partyVoice36(){speak(partyPrompt36(partyStep21,partyStep21===1?balloonPhase36:giftPhase35))}
+function partyVoice36(){speak(partyPrompt36(partyStep21,partyStep21===1?balloonPhase36:giftPhase35),'ルル')}
 function partySync36(){let p=app.querySelector('.party21');if(!p)return;p.querySelector('.taleLine20').textContent=partyPrompt36(partyStep21,partyStep21===1?balloonPhase36:giftPhase35);p.querySelector('button.secondary').onclick=partyVoice36}
 const render36=partyRender21;partyRender21=function(){balloonPhase36=0;render36();partySync36()};
 const paint36=balloonPaint24;balloonPaint24=function(){paint36();let p=$('balloonScene24').querySelector('p');if(p)p.textContent=`あか ${balloons24[0]}こ ＋ あお ${balloons24[1]}こ ＝ ？`};

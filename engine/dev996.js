@@ -123,7 +123,7 @@ function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).i
  const back=B('学習マップへ もどる',()=>{if(s!==owner||!panel.isConnected)return;panel.replaceWith(course);course.querySelector('.courseStart995')?.focus()});
  const order=[0,1,2];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  order.forEach(i=>choices.append(B(l[3][i],()=>{if(s!==owner||!panel.isConnected)return;if(i===l[4]){feedback.textContent='せいかい！ れんしゅうへ すすもう。';go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent='もういちど 例を みて かんがえよう。';}})));
- const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>speak(l[0]+'。'+l[1])),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
+ const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
 }
 window.HMLesson996={open,keys:()=>Object.keys(lessons)};
 })();

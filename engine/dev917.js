@@ -6,9 +6,10 @@
  let owner=null,next=0;
  careTalk518=function(...a){
   const r=talk.apply(this,a),p=app.querySelector('.mityScene715 .mity287Dialogue p');
-  if(!p||!grown())return r;
+  if(!p)return r;
+  if(!grown()){if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;}
   if(owner!==s){owner=s;next=0}
-  p.textContent=lines[next++%lines.length];return r;
+  p.textContent=lines[next++%lines.length];if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;
  };
  careAct512=function(...a){
   const before=grown(),profile=s,r=act.apply(this,a);
@@ -24,7 +25,8 @@
   const dialog=stage.querySelector('.mity287Dialogue');
   if(controls)controls.inert=true;if(dialog)dialog.inert=true;
   close.onclick=()=>{if(controls)controls.inert=false;if(dialog)dialog.inert=false;box.remove();dialog?.querySelector('button')?.focus()};
-  box.append(stars,img,title,line,close);stage.append(box);close.focus({preventScroll:true});
+  const replay=document.createElement('button');replay.type='button';replay.textContent='🔊 もういちど きく';replay.onclick=()=>speak(line.textContent,'ミティ');
+  box.append(stars,img,title,line,replay,close);stage.append(box);close.focus({preventScroll:true});
   return r;
  };
 })();

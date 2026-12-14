@@ -2,6 +2,8 @@
 (()=>{
  const node=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
  const button=(label,fn,cls='')=>Object.assign(node('button',cls,label),{type:'button',onclick:fn});
+ const shopVoice=(text,who='きらら')=>button('🔊 きく',()=>speak(text,who),'sub783');
+ const autoVoice783=(text,who,p)=>{if(p?.isConnected&&p===current()&&flow?.owner===s&&!document.hidden&&s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak(text,who)};
  const image=(src,alt='')=>Object.assign(node('img'),{src,alt,draggable:false});
  const current=()=>app.querySelector('.hmPanel');
  const inShop=()=>!!current()?.dataset.shop783;
@@ -50,7 +52,7 @@
  };
  function treasures(){
   enter('treasure');hmPage('宝物・かざり','');const p=current();p.replaceChildren();mark('treasure','宝物・かざり',leaveCategory);
-  const body=node('div','catalogBody783'),cast=node('div','catalogCast783'),list=node('div','catalogList783');cast.append(image('assets/npc737-clerk-guide.webp','きらら'),node('p','shopTalk783','きらら：すてきな 宝物を えらんでね！'));
+  const body=node('div','catalogBody783'),cast=node('div','catalogCast783'),list=node('div','catalogList783');cast.append(image('assets/npc737-clerk-guide.webp','きらら'),node('p','shopTalk783','きらら：すてきな 宝物を えらんでね！'),shopVoice('すてきな 宝物を えらんでね！'));
   const n=hmState(),w=hmWallet295().jewels;
   for(const [id,d] of Object.entries(HMKingdomData.shop)){
    const card=node('article','product783'),cost=HMEconomy.prices[id],owned=n.kingdom.owned.includes(id);
@@ -58,7 +60,7 @@
    if(!owned)card.append(button(w>=cost?'かう':'これが ほしい',()=>w>=cost?hmConfirm297(id):hmSetGoal297(id),'main783'));
    card.append(button('おためし',()=>roomPreview347(id),'sub783'));list.append(card)
   }
-  body.append(cast,list);p.append(body)
+  body.append(cast,list);p.append(body);autoVoice783('すてきな 宝物を えらんでね！','きらら',p)
  }
  const magic=hmDressShop314,dress=dressRoom644,room=roomStyle349,preview=dressPreview346,treasurePreview=roomPreview347;
  hmDressShop314=function(...a){enter('magic');const r=magic.apply(this,a);mark('magic','まほうの ドレス',leaveCategory);return r};
@@ -78,7 +80,7 @@
   dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','こうにゅうの かくにん');
   const prior=document.activeElement;const close=()=>{dialog.remove();if(prior?.isConnected)prior.focus()};const cancel=button('やめる',close,'sub783');
   const ok=button('うん、かう！',()=>{if(owner!==s||!dialog.isConnected)return;close();if(hmWallet295().jewels>=cost)act()},'main783');
-  card.append(node('h3','','これを かう？'),node('strong','',name),node('p','',cost+' ジュエル'),node('p','','のこり '+(hmWallet295().jewels-cost)+' ジュエル'),ok,cancel);dialog.append(card);p.append(dialog);dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===cancel?ok:cancel).focus()}});cancel.focus();return true
+  card.append(node('h3','','これを かう？'),node('strong','',name),node('p','',cost+' ジュエル'),node('p','','のこり '+(hmWallet295().jewels-cost)+' ジュエル'),shopVoice('これを かう？'),ok,cancel);dialog.append(card);p.append(dialog);dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();const buttons=[...card.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()}});cancel.focus();autoVoice783('これを かう？','きらら',p);return true
  }
  const oldMagicConfirm=hmDressConfirm314,oldTreasureConfirm=hmConfirm297;
  hmDressConfirm314=function(){if(current()?.querySelector('.confirm783'))return;if(!dressOwned314()&&hmWallet295().jewels>=HMDress314.price&&confirmPurchase(names240[4],HMDress314.price,()=>hmDressBuy314()))return;return oldMagicConfirm()};
@@ -93,7 +95,7 @@
  function receipt(kind,again){const p=current(),scope=p?.querySelector('.purchase360');if(!scope)return false;
   const back=flow?.owner===s?flow.categoryBack:null;
   mark('receipt','おかいもの できたよ！',()=>{if(back){back()}else hmShop()});
-  const stage=scope.querySelector('.dressStage284,.stage349,.hmScene');if(stage){const body=node('div','previewBody783'),view=node('div','previewView783'),controls=node('div','previewControls783');for(const ch of [...scope.children])if(ch!==stage){if(ch.matches('.spark360,button[onclick^="hmShop"],button[onclick^="hmDressShop314"],button[onclick^="roomStyle349"]'))ch.remove();else controls.append(ch)}view.append(stage);controls.append(button('おかいものを つづける',again,'main783'));if(kind==='dress')controls.append(button('きせかえへ もどる',()=>{flow=null;friendShop556=null;playRoom()},'sub783'));body.append(view,controls);scope.replaceWith(body);pinPreview(controls)}return true
+  const stage=scope.querySelector('.dressStage284,.stage349,.hmScene');if(stage){const body=node('div','previewBody783'),view=node('div','previewView783'),controls=node('div','previewControls783');for(const ch of [...scope.children])if(ch!==stage){if(ch.matches('.spark360,button[onclick^="hmShop"],button[onclick^="hmDressShop314"],button[onclick^="roomStyle349"]'))ch.remove();else controls.append(ch)}view.append(stage);controls.append(shopVoice('おかいもの できたよ！','リボン'),button('おかいものを つづける',again,'main783'));if(kind==='dress')controls.append(button('きせかえへ もどる',()=>{flow=null;friendShop556=null;playRoom()},'sub783'));body.append(view,controls);scope.replaceWith(body);pinPreview(controls);autoVoice783('おかいもの できたよ！','リボン',p)}return true
  }
  const magicBuy=hmDressBuy314,treasureBuy=hmJewelBuy295,roomBuy=buy349,ordinaryBuy=dressBuy644;
  hmDressBuy314=function(...a){const active=inShop()&&flow?.owner===s,before=dressOwned314(),r=magicBuy.apply(this,a);if(active&&!before&&dressOwned314())receipt('magic',()=>hmDressShop314());return r};

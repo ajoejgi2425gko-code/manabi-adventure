@@ -1,0 +1,56 @@
+{
+  "inputs": [
+    {
+      "name": "heart-mineral-v1124-play.zip",
+      "kind": "base",
+      "sha256": "0accad41c3f192bd3f590be10c181dff4cdef4ccb230002e1086f10fba399528"
+    },
+    {
+      "name": "heart-mineral-v1124-to-dev1149-verified-cumulative-delta.zip",
+      "kind": "delta",
+      "from": "v1124",
+      "to": "dev1149",
+      "sha256": "2e89b828df718df0627e6369a76ffb5af035cf3ad0451f461786fc871467635b"
+    },
+    {
+      "name": "HM-dev1150-audio-part01.zip",
+      "kind": "delta",
+      "from": "dev1149",
+      "to": "dev1150",
+      "part": 1,
+      "sha256": "e4690acdc9054f2335e5619b65dc3adfdc06ca1b9609190fb0ac07387df06a14"
+    },
+    {
+      "name": "HM-dev1150-audio-part02.zip",
+      "kind": "delta",
+      "from": "dev1149",
+      "to": "dev1150",
+      "part": 2,
+      "sha256": "60e7990b45b8701b554c97704d880300f12dad37a8206efc7bfa5ee454871f1e"
+    },
+    {
+      "name": "HM-dev1150-audio-part03.zip",
+      "kind": "delta",
+      "from": "dev1149",
+      "to": "dev1150",
+      "part": 3,
+      "sha256": "755f15c57b02905e542a5887fcf4c3f7e6df889375399a713b1fc0e3295ce0f6"
+    },
+    {
+      "name": "HM-dev1150-audio-part04.zip",
+      "kind": "delta",
+      "from": "dev1149",
+      "to": "dev1150",
+      "part": 4,
+      "sha256": "a57c7ff18204741aad5edbc1de93a26553fa60d753e713ac83cd51c9a8c49007"
+    },
+    {
+      "name": "heart-mineral-dev1150-to-dev1151-verified-delta.zip",
+      "kind": "delta",
+      "from": "dev1150",
+      "to": "dev1151"
+    }
+  ],
+  "target_files": 6122,
+  "target_tree_sha256": "4edcc1ee8933d187167592e37331ec16178b30690baf8e0232a8b58aa8132c65"
+}
