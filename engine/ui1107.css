@@ -1,0 +1,87 @@
+#app .viewFrame1107{position:relative}
+#app .viewToggle1107{position:relative;z-index:20;min-height:44px!important;background:#fff6e8!important;color:#65365c!important;border:1px solid #cda76c!important;border-radius:14px!important;padding:6px 14px!important;margin:5px!important;align-self:center;justify-self:center}
+#app .story285Frame>.viewToggle1107,#app .intro740>.viewToggle1107,#app .replay759>.viewToggle1107{position:absolute;top:100px;right:8px;bottom:auto;left:auto}
+#app .artOnly1107 .viewDialog1107[hidden]{display:none!important}
+#app .artOnly1107{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;min-height:min(65vh,420px);align-items:stretch!important}
+#app .artOnly1107 .viewArt1107{grid-column:1!important;grid-row:1!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;align-self:stretch!important;margin:0!important}
+#app .artOnly1107 .viewArt1107 img:only-child,#app .artOnly1107 img.viewArt1107{object-fit:contain!important;object-position:center!important;max-height:75vh!important;width:100%!important;height:100%!important}
+#app .artOnly1107>.viewToggle1107{position:absolute;top:100px;right:8px;z-index:30}
+#app .outing924.artOnly1107>.viewToggle1107,#app .sceneBody715.artOnly1107>.viewToggle1107{top:8px}
+#app .voiceSettings1107{padding:12px;background:#fff6e8;border:1px solid #d8b483;border-radius:14px;color:#65365c}
+#app .voiceSettings1107 label{display:block;margin:10px 0}
+#app .story707 .story285Frame.cgFrame749.artOnly1107{grid-template-rows:minmax(0,1fr)!important}
+#app .story707 .story285Frame.cgFrame749.artOnly1107 .cgScene749{grid-row:1!important}
+
+/* dev1108: keep controls out of the picture and retain top navigation. */
+#app .viewFrame1107>.viewToggle1107{position:relative;inset:auto;grid-column:1/-1;grid-row:auto;justify-self:center;align-self:center;max-width:calc(100% - 16px)}
+#app .artOnly1107{grid-template-rows:minmax(0,1fr) auto!important}
+#app .artOnly1107>.viewToggle1107{grid-row:2!important;position:relative;inset:auto}
+#app .artOnly1107 .viewArt1107{min-height:0;overflow:hidden}
+#app .artOnly1107 .viewArt1107 img{object-fit:contain}
+#app .story707 .story285Frame.cgFrame749.artOnly1107{grid-template-rows:minmax(0,1fr) auto!important}
+
+/* dev1109: shared dialogue finish, keep controls visible on narrow screens. */
+#app .viewDialog1107{box-sizing:border-box;border:1px solid #c9a36c!important;border-radius:14px!important;background:#fff8f0f5!important;color:#62365a!important;min-width:0;overflow-wrap:anywhere}
+#app .viewDialog1107 button{min-height:44px;max-width:100%;white-space:normal}
+#app .viewToggle1107:focus-visible{outline:3px solid #814d91;outline-offset:2px}
+#app .viewFrame1107>.viewToggle1107{flex-shrink:0}
+#app .intro740.artOnly1107>.viewToggle1107,#app .replay759.artOnly1107>.viewToggle1107{position:absolute;top:auto;bottom:8px;left:50%;right:auto;transform:translateX(-50%)}
+#app .intro740.artOnly1107>.viewArt1107,#app .replay759.artOnly1107>.viewArt1107{max-height:calc(100% - 60px)!important}
+
+/* dev1111: separate header, art, dialogue and controls in main story. */
+#app .story707 .story285Frame.viewFrame1107{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(180px,1fr) auto auto;min-height:100vh!important;height:auto!important;overflow:visible!important}
+#app .story707 .story285Frame.viewFrame1107>.storyHead707{position:relative;inset:auto;grid-row:1;grid-column:1}
+#app .story707 .story285Frame.viewFrame1107>.viewArt1107{position:relative!important;inset:auto!important;grid-row:2!important;grid-column:1!important;height:clamp(220px,48vh,520px)!important;min-height:0!important;width:100%!important}
+#app .story707 .story285Frame.viewFrame1107>.viewDialog1107{grid-row:3;grid-column:1;margin:12px 8px 4px!important}
+#app .story707 .story285Frame.viewFrame1107>.viewToggle1107{grid-row:4!important;grid-column:1;position:relative!important;inset:auto!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107{grid-template-rows:auto minmax(0,1fr) auto!important;height:100vh!important;min-height:0!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewArt1107{height:100%!important;grid-row:2!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewToggle1107{grid-row:3!important}
+#app .branch780.artOnly1107{display:flex!important;min-height:70vh!important}
+#app .branch780.artOnly1107>.branchStage780{position:absolute!important;inset:0!important;z-index:-1}
+#app .branch780.artOnly1107 .branchCG780{object-fit:contain!important}
+#app .branch780.artOnly1107>.viewToggle1107{margin:auto auto 6px!important;position:relative;inset:auto}
+#app .branch780 .branchControls780 button{min-height:44px!important}
+@media(orientation:landscape) and (max-height:500px){
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:100vh!important}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.storyHead707{grid-column:1/-1}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewArt1107{height:100%!important;min-height:180px!important}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewDialog1107{grid-column:2;grid-row:2;margin:12px 8px 4px!important;align-self:center}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-row:3!important;grid-column:1/-1}
+}
+
+/* dev1112: override legacy absolute dialogue positioning, including landscape. */
+#app .story707 .story285Frame.viewFrame1107>.hmDialog.viewDialog1107{position:relative!important;inset:auto!important;max-height:none!important;overflow:visible!important;align-self:center;min-width:0}
+#app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewArt1107 img:only-child{object-fit:contain!important}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewArt1107 img:only-child{object-fit:contain!important}
+#app :is(.intro740,.replay759).viewFrame1107{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(180px,1fr) auto auto!important;height:auto!important;min-height:100vh!important;overflow:visible!important;gap:6px;padding:8px!important;box-sizing:border-box}
+#app :is(.intro740,.replay759).viewFrame1107>:is(.introBack759,.albumBack759){position:relative!important;inset:auto!important;grid-row:1;grid-column:1;justify-self:start;min-height:44px!important}
+#app :is(.intro740,.replay759).viewFrame1107>.viewArt1107{position:relative!important;inset:auto!important;grid-row:2!important;grid-column:1!important;width:100%!important;height:clamp(180px,48vh,520px)!important;max-height:none!important;object-fit:contain!important;transform:none!important;margin:0!important}
+#app :is(.intro740,.replay759).viewFrame1107>.viewDialog1107{position:relative!important;inset:auto!important;grid-row:3;grid-column:1;max-height:none!important;overflow:visible!important;margin:4px 8px!important;min-width:0}
+#app :is(.intro740,.replay759).viewFrame1107>.viewToggle1107{position:relative!important;inset:auto!important;transform:none!important;grid-row:4!important;grid-column:1;justify-self:center}
+#app :is(.intro740,.replay759).viewFrame1107.artOnly1107{grid-template-rows:auto minmax(0,1fr) auto!important;height:100vh!important;min-height:0!important;overflow:hidden!important}
+#app :is(.intro740,.replay759).viewFrame1107.artOnly1107>.viewArt1107{height:100%!important;min-height:0!important;max-height:none!important}
+#app :is(.intro740,.replay759).viewFrame1107.artOnly1107>.viewToggle1107{grid-row:3!important}
+#app .replay759.viewFrame1107 .replayArt759>img{object-fit:contain!important}
+#app .friendScene716 .sceneBody715.viewFrame1107.artOnly1107{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
+#app .viewFrame1107 .viewDialog1107[hidden]{display:none!important}
+#app .outing924.viewFrame1107 .outingNav924 button{overflow-wrap:anywhere;white-space:normal}
+@media(orientation:landscape) and (max-height:600px){
+#app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(180px,1fr) auto!important}
+#app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107)>.viewArt1107{height:100%!important;min-height:180px!important}
+#app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107)>.viewDialog1107{grid-column:2;grid-row:2;align-self:center}
+#app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-column:1/-1;grid-row:3!important}
+}
+
+/* dev1120: friend story viewing layout, scoped to story frames only. */
+#app .outing924.viewFrame1107.artOnly1107{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;min-height:0!important;height:auto!important}
+#app .outing924.artOnly1107>.outingArt924{height:auto!important;min-height:0!important;overflow:visible!important}
+#app .outing924.artOnly1107 .outingArt924>.hmCG259 img{max-height:75vh!important;height:auto!important;width:100%!important;object-fit:contain!important}
+#app .outing924.artOnly1107>.viewToggle1107,#app .friendScene716 .sceneBody715.artOnly1107>.viewToggle1107{grid-column:1/-1!important;grid-row:2!important;position:relative!important;inset:auto!important;transform:none!important}
+#app .friendScene716 .sceneBody715.viewFrame1107.artOnly1107{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
+#app .friendScene716 .sceneBody715.artOnly1107>.sceneView715{grid-column:1!important;grid-row:1!important;max-height:none!important}
+#app .friendScene716 .sceneBody715.artOnly1107 .hmCG259 img{object-fit:contain!important;max-height:100%!important}
+#app .outing924.viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-column:1/-1!important;position:relative!important;inset:auto!important}
+#app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107)>.viewToggle1107{grid-column:1/-1!important;position:relative!important;inset:auto!important}
+#app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107){grid-template-rows:minmax(0,1fr) minmax(0,39%) auto!important}
+@media(min-width:800px){#app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107){grid-template-rows:minmax(0,1fr) auto!important}}

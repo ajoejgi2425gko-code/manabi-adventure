@@ -19,18 +19,18 @@
   actions.append(status,wear,cancel);frame.append(area,actions);stage.append(frame);
   function resetArt(){art.querySelectorAll('.tryJewel898').forEach(x=>x.remove());art.style.width='0px';art.style.height='0px';}
   function fit(){if(!im.naturalWidth||!im.naturalHeight||!stage.classList.contains('trying895'))return;const k=Math.min(area.clientWidth/im.naturalWidth,area.clientHeight/im.naturalHeight);art.style.width=im.naturalWidth*k+'px';art.style.height=im.naturalHeight*k+'px'}
-  const ro=new ResizeObserver(()=>{if(!live(p,owner)){ro.disconnect();return}fit()});ro.observe(area);
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!live(p,owner)){ro.disconnect();return}fit()}):null;ro?.observe(area);const cleanup=new MutationObserver(()=>{if(!live(p,owner)){ro?.disconnect();cleanup.disconnect();++serial}});cleanup.observe(app,{childList:true});
   im.addEventListener('load',fit);
   function clear(focus=false){
    ++serial;const previous=selected;selected=null;frame.hidden=true;stage.classList.remove('trying895');wear.disabled=true;resetArt();im.removeAttribute('src');
-   for(const b of cards)b.removeAttribute('data-try895');
+   for(const b of cards){b.removeAttribute('data-try895');b.removeAttribute('aria-current')}
    if(focus&&previous?.isConnected)previous.focus({preventScroll:true});
   }
   function preview(b){
    if(!live(p,owner)||!b.isConnected||b.disabled)return;
    const path=b.querySelector('img')?.getAttribute('src');if(!path)return;
    const name=b.querySelector('span')?.textContent||'この ふく',request=++serial;
-   selected=b;for(const x of cards)x.toggleAttribute('data-try895',x===b);
+   selected=b;for(const x of cards){x.toggleAttribute('data-try895',x===b);if(x===b)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')}
    frame.hidden=false;stage.classList.remove('trying895');wear.disabled=true;resetArt();im.removeAttribute('src');
    im.alt=name+'の しちゃく';status.textContent='しちゃく：'+name+'（よみこみちゅう）';
    const loaded=new Image();

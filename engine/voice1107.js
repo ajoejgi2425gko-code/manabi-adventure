@@ -1,0 +1,1 @@
+window.HMVoice1107 = {};

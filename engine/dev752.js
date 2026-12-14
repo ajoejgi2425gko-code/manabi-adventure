@@ -2,7 +2,7 @@
 const HMRoomEdit752=Object.freeze({
  move(a,id,pos,fit){return a.map(v=>v.id===id?fit({...v,...pos}):v)},
  place(a,id,pos,fit,scale=1){return a.some(v=>v.id===id)?this.move(a,id,pos,fit):[...a,fit({id,...pos,scale})]},
- resize(a,id,d,fit,anchor){return a.map(v=>{if(v.id!==id)return v;const next=fit({...v,scale:(v.scale||1)+d});return anchor?anchor(v,next,fit):next})},
+ resize(a,id,d,fit,anchor){return a.map(v=>{if(v.id!==id)return v;const next=fit({...v,scale:(v.scale||1)+d});if(next.scale===v.scale)return v;return anchor?anchor(v,next,fit):next})},
  remove(a,id){return a.filter(v=>v.id!==id)}
 });
 if(typeof module!=='undefined')module.exports=HMRoomEdit752;

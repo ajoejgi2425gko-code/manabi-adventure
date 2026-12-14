@@ -1,0 +1,3 @@
+{'present': 648, 'hash_match': 647, 'literal': 648, 'not_present': 457}
+index local refs 611 missing []
+11 delta CRC/SHA verified; browser untested. Literal basename is not proof of runtime use.
