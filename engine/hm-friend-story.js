@@ -27,17 +27,25 @@ function friendMove974(r,change){
  Object.assign(r,change);return true;
 }
 const HMFriendBranch1080={"aqua": [["アクア：波の 音に あわせて、ゆっくり 手を たたこう。", "リボン：みんなも ゆったり 歌っているね。"], ["アクア：雨の リズムに あわせて、手を たたこう！", "リボン：みんなも 楽しそうに 歌っているね！"]], "flare": [["フレア：あたたかい 光を ベンチの そばに おこう。", "リボン：みんなが ほっと できる 場所だね。"], ["フレア：きらきらの 光を 木の そばに かざろう！", "リボン：星が お庭に おりてきた みたい！"]], "flora": [["フローラ：白い 花の そばに 小さな 石を ならべよう。", "リボン：お花の 小道が できたね。"], ["フローラ：虹色の 花が ならぶ 場所を きめよう。", "リボン：どんな 色が さくか 楽しみ！"]], "luna": [["ルーナ：空を とぶ 夢に、雲の 絵を そえよう。", "リボン：雲の 上で みんなと 会いたいな。"], ["ルーナ：お城の 夢に、月の 窓を かこう。", "リボン：みんなで お茶会が できると いいな。"]], "stella": [["ステラ：海までの 道に 波の しるしを かこう。", "リボン：海の 上にも 星が うつるかな。"], ["ステラ：山までの 道に 山の しるしを かこう。", "リボン：てっぺんで 星を 見たいな！"]]};
+const HMFriendMemory1114={"aqua": [["アクア：波の 音を きくと、ゆっくり 息が できるね。", "リボン：つかれた お友だちにも きいて ほしいな。"], ["アクア：雨の リズムで みんなが おどりだしたよ！", "リボン：雨の 日も 楽しく なりそう！"]], "flare": [["フレア：ベンチで ひと休み する 子が 笑っているよ。", "リボン：あたたかい 光を えらんで よかったね。"], ["フレア：木の 星を 見て、みんなが 集まってきたよ！", "リボン：小さな 星まつり みたいだね。"]], "flora": [["フローラ：白い 花の 小道を、ちょうちょが とんでいるね。", "リボン：そっと 歩いて お花を 守ろうね。"], ["フローラ：虹色の 花壇に、色の 名前の 札を つけよう。", "リボン：どの 色が さくか 毎日 見たいな！"]], "luna": [["ルーナ：雲の 絵の となりに、みんなの 名前を かこう。", "リボン：夢の 中でも いっしょに 飛べるね。"], ["ルーナ：月の 窓の そばに、お茶会の いすを かこう。", "リボン：みんなの いすも 忘れないでね。"]], "stella": [["ステラ：海の しるしの となりに、貝がらの 絵を かこう。", "リボン：海で 見つけたら 思い出に なるね。"], ["ステラ：山の しるしに、小さな 旗を かこう。", "リボン：てっぺんで ふたりの 旗を ふりたいな！"]]};
+function friendEndingLines1114(f,choice,end){
+ const base=HMFriendEnd913[f][end];
+ if(end===3)return [...base,...(HMFriendMemory1114[f]?.[choice]||[])];
+ return base;
+}
 let hmFriendRun=null;
 function hmFriendStory(f){const n=hmState();if(!Object.hasOwn(HMFriendScenes,f)||!HMLife.available(n,f)||!(n.life.bonds[f]>=4)||n.kingdom.events.includes(f))return;hmFriendRun={owner:s,f,choice:null,step913:0,end913:0,...friendCheckpoint974(f)};hmFriendStoryRender()}
+function friendPose1119(f,step){return step===1&&["aqua","flare"].includes(f)?f+"CasualWorried":null;}
+function friendRibbonPose1122(step){return ['ribbon','ribbonExpr:casual:resolve','ribbonExpr:casual:think','ribbonExpr:casual:joy'][step]||'ribbon';}
 function hmFriendStoryRender(){const r=hmFriendRun;if(!r||r.owner!==s)return;const d=HMFriendScenes[r.f],long=HMFriendLong913[r.f];
 if(long&&r.choice===null&&r.step913<long.length){
  const joy=r.step913===3&&['aqua','flare'].includes(r.f);
  const pose=({flora:r.step913===1?'floraCasualThink':null,luna:r.step913===3?'lunaCasualCast':null,stella:r.step913===3?'stellaCasualCheer':null})[r.f];
- const cast=[joy||r.step913===3?'ribbonExpr:casual:joy':'ribbon',pose||r.f+'Casual'+(joy?'Joy':'')];
+ const cast=[friendRibbonPose1122(r.step913),friendPose1119(r.f,r.step913)||pose||r.f+'Casual'+(joy?'Joy':'')];
  hmPage(d[0],hmScene(['flare','luna'].includes(r.f)?'room':'garden',cast)+`<div class="friendBubble620">${long[r.step913].map(x=>`<p>${x}</p>`).join('')}</div><p>おはなし ${r.step913+1} / ${long.length+HMFriendEnd913[r.f].length+2}</p><button onclick="hmFriendAdvance913()">つぎへ</button><button onclick="hmFriendRun=null;hmFriendClub()">もどる</button>`);return;
 }
 if(long&&r.choice!==null&&r.end913<HMFriendEnd913[r.f].length){
- const lines=r.end913===0?['リボン：'+d[2+r.choice]+'！',HMFriendReplies912[r.f][r.choice],...HMFriendEnd913[r.f][0]]:r.end913===2?[...HMFriendEnd913[r.f][r.end913],...HMFriendBranch1080[r.f][r.choice]]:HMFriendEnd913[r.f][r.end913];
+ const lines=r.end913===0?['リボン：'+d[2+r.choice]+'！',HMFriendReplies912[r.f][r.choice],...HMFriendEnd913[r.f][0]]:r.end913===2?[...HMFriendEnd913[r.f][r.end913],...HMFriendBranch1080[r.f][r.choice]]:friendEndingLines1114(r.f,r.choice,r.end913);
  hmPage(d[0],`<div class="hmCG259"><img src="assets/${HMFriendCG[r.f][0]}" alt="${HMFriendCG[r.f][1]}"></div><div class="friendBubble620">${lines.map(x=>`<p>${x}</p>`).join('')}</div><p>おはなし ${long.length+2+r.end913} / ${long.length+HMFriendEnd913[r.f].length+2}</p><button onclick="hmFriendAdvance913()">つぎへ</button><button onclick="hmFriendRun=null;hmFriendClub()">もどる</button>`);return;
 }
 if(long&&r.choice!==null){

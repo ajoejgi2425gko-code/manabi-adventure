@@ -114,3 +114,33 @@ body:has(#app>.story707) #saveToast971{top:86px;bottom:auto;right:10px;font-size
 
 /* dev979: direct touch, fraction and coin feedback, and adventure completion. */
 .cakeTouch979 .cakeSlice979{touch-action:manipulation}.fraction979,.coinProgress979{display:grid;gap:5px;margin:5px 0;padding:7px;background:#fff6df;border:1px solid #d6ad67;border-radius:12px;text-align:center;color:#61364e;font-size:clamp(12px,2.6vw,16px)}.fraction979 p,.coinProgress979 p{margin:0;line-height:1.4}.fractionBar979{display:flex;gap:3px}.fractionBar979 span{flex:1;border:1px solid #b58b76;border-radius:5px;padding:4px;background:#fffdf4}.fractionBar979 .selected979{background:#96518c;color:#fff;border-color:#713663;font-weight:bold}.cakeButtons94 button,.coinTouch979{min-width:44px!important;min-height:44px!important}.coinProgress979 progress{width:100%;height:12px;accent-color:#9d528b}.victorySummary979,.finished979{padding:10px;text-align:center;border:2px solid #d6ad67;border-radius:14px;background:#fff6df;color:#6b3a5d}.victorySummary979 strong,.finished979 strong{font-size:clamp(16px,3.4vw,24px)}.victoryStars979{display:flex;justify-content:center;gap:6px;color:#a36b21;font-size:clamp(18px,4vw,28px)}.victorySummary979 p,.finished979 p{margin:3px 0;font-size:14px}.finish979{min-height:44px!important}.finished979{margin-bottom:6px}.victorySummary979{margin:4px 0}.victoryStars979 span{animation:glow979 .45s both}@keyframes glow979{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.victoryStars979 span{animation:none}}
+
+/* dev1116: flat surfaces must win over the retired panoramic masks, including shop previews. */
+#app .roomFree499.flat816[data-flatwall816] > .finishWall643,
+#app .roomFree499.flat816[data-flatfloor816] > .finishFloor643{
+ display:block!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;
+ left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;
+ background-origin:border-box!important;background-clip:border-box!important;
+}
+#app .roomFree499.flat816[data-flatwall816] > .finishWall643{
+ top:0!important;bottom:auto!important;height:57%!important;
+ border:0!important;box-shadow:inset 0 -2px 0 #b48c72!important;
+ background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
+}
+#app .roomFree499.flat816[data-flatwall816="pattern"] > .finishWall643{
+ background-size:auto 50%!important;background-repeat:round repeat!important;background-position:left top!important;
+}
+#app .roomFree499.flat816[data-flatfloor816] > .finishFloor643{
+ top:57%!important;bottom:0!important;height:auto!important;border:0!important;
+ background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
+}
+#app .roomFree499.flat816[data-flatfloor816="pattern"] > .finishFloor643{
+ background-size:20% 50%!important;background-repeat:repeat!important;background-position:left top!important;
+}
+/* Old panorama selectors have greater specificity: explicitly neutralize only flat rooms. */
+#app :is(.roomEditor755,.roomVisit756) .panoramaStage724.flat816[data-wide-wall725^="wallpattern"] > .finishWall643{
+ mask:none!important;-webkit-mask:none!important;clip-path:none!important;background-size:auto 50%!important;
+}
+#app :is(.roomEditor755,.roomVisit756) .panoramaStage724.flat816[data-wide-floor725^="floorpattern"] > .finishFloor643{
+ clip-path:none!important;background-size:20% 50%!important;
+}
