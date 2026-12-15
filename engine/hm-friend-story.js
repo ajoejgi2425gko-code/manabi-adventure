@@ -19,8 +19,12 @@ function friendCheckpoint974(f){
  return {step913:c.step913,choice:c.choice,end913:c.end913};
 }
 function friendMove974(r,change){
+ if(!r||r!==hmFriendRun||r.owner!==s)return false;
+ const next={...r,...change},long=HMFriendLong913[r.f],ending=HMFriendEnd913[r.f];
+ if(!long||!ending||!Number.isInteger(next.step913)||next.step913<0||next.step913>long.length||!Number.isInteger(next.end913)||next.end913<0||next.end913>ending.length)return false;
+ if(next.choice===null?next.end913!==0:(![0,1].includes(next.choice)||next.step913!==long.length))return false;
  if(r.replay914){Object.assign(r,change);return true}
- const before=s.hmFriendResume974,had=Object.hasOwn(s,'hmFriendResume974'),next={...r,...change};
+ const before=s.hmFriendResume974,had=Object.hasOwn(s,'hmFriendResume974');
  s.hmFriendResume974={...before,[r.f]:{step913:next.step913,choice:next.choice,end913:next.end913}};
  if(save()===false){if(had)s.hmFriendResume974=before;else delete s.hmFriendResume974;
   const b=app.querySelector('.friendBubble620');if(b){let msg=b.querySelector('.friendRetry974');if(!msg){msg=document.createElement('p');msg.className='friendRetry974';msg.setAttribute('role','alert');b.append(msg)}msg.textContent='ほぞん できなかったよ。もういちど おしてね。'}return false;}
@@ -53,7 +57,7 @@ if(long&&r.choice!==null){
 }
 hmPage(d[0],(Object.hasOwn(HMFriendCG,r.f)&&r.choice!==null?`<div class="hmCG259"><img src="assets/${HMFriendCG[r.f][0]}" alt="${HMFriendCG[r.f][1]}"></div>`:hmScene(({aqua:'room',flare:'room',flora:'garden',luna:'room',stella:'garden'})[r.f],[r.choice===null?'ribbon':'ribbonExpr:casual:joy',({aqua:'aquaCasual',flare:'flareCasual',flora:'floraCasual',luna:'lunaCasual',stella:'stellaCasual'})[r.f]||r.f]))+(r.choice===null?`<div class="friendBubble620"><p>${d[1]}</p></div>${long?`<p>おはなし ${long.length+1} / ${long.length+HMFriendEnd913[r.f].length+2}</p>`:''}<button onclick="hmFriendPick(0)">${d[2]}</button><button onclick="hmFriendPick(1)">${d[3]}</button>`:`<div class="friendBubble620"><p>リボン：${d[2+r.choice]}！</p><p>${HMFriendReplies912[r.f]?.[r.choice]||d[4]}</p></div><button onclick="hmFriendCommit()">おはなしを おえる</button>`)+ '<button onclick="hmFriendRun=null;hmFriendClub()">もどる</button>')}
 function hmFriendAdvance913(){const r=hmFriendRun;if(!r||r.owner!==s||!HMFriendLong913[r.f]||!app.querySelector('button[onclick="hmFriendAdvance913()"]'))return;if(friendMove974(r,r.choice===null?{step913:r.step913+1}:{end913:r.end913+1}))hmFriendStoryRender()}
-function hmFriendPick(i){if(hmFriendRun?.owner!==s||hmFriendRun.choice!==null||![0,1].includes(i)||(HMFriendLong913[hmFriendRun.f]&&hmFriendRun.step913<HMFriendLong913[hmFriendRun.f].length))return;if(friendMove974(hmFriendRun,{choice:i}))hmFriendStoryRender()}
+function hmFriendPick(i){if(hmFriendRun?.owner!==s||hmFriendRun.choice!==null||![0,1].includes(i)||!app.querySelector(`button[onclick="hmFriendPick(${i})"]`)||(HMFriendLong913[hmFriendRun.f]&&hmFriendRun.step913<HMFriendLong913[hmFriendRun.f].length))return;if(friendMove974(hmFriendRun,{choice:i}))hmFriendStoryRender()}
 function hmFriendCommit(){const r=hmFriendRun;if(!r||r.owner!==s||r.choice===null||(HMFriendLong913[r.f]&&(r.step913!==HMFriendLong913[r.f].length||r.end913!==HMFriendEnd913[r.f].length))||!app.querySelector('button[onclick="hmFriendCommit()"]'))return;const n=hmState();if(!HMLife.available(n,r.f)||!(n.life.bonds[r.f]>=4)||n.kingdom.events.includes(r.f))return;const before=s.hmFriendResume974,had=Object.hasOwn(s,'hmFriendResume974');if(had){s.hmFriendResume974={...before};delete s.hmFriendResume974[r.f]}if(hmKingdomAction('event',r.f)!==true){if(had)s.hmFriendResume974=before;
  const finish=app.querySelector('button[onclick="hmFriendCommit()"]');
  if(finish&&r===hmFriendRun&&r.owner===s){

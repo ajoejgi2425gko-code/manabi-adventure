@@ -1,0 +1,482 @@
+[
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 4,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-wave.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 4,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-wave.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 4,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 4,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/aqua-tea-worried.webp",
+    "after": "assets/exp1178/aqua-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/aqua-tea-worried.webp",
+    "after": "assets/exp1178/aqua-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/aqua-tea-wave.webp",
+    "after": "assets/cg-friend-aqua.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/aqua-tea-wave.webp",
+    "after": "assets/cg-friend-aqua.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/flora-tea-worried.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/flora-tea-worried.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/flora-tea-wave.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/flora-tea-wave.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-worried.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 4,
+    "choice": 0,
+    "before": "assets/exp1178/stella-tea-wave.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "stella1011-tea.webp",
+    "episode": 4,
+    "choice": 1,
+    "before": "assets/exp1178/stella-tea-wave.webp",
+    "after": "assets/exp1178/stella-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/cg-friend-stella.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 4,
+    "choice": 0,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "stella",
+    "outfit": "ch-stella-casual.webp",
+    "episode": 4,
+    "choice": 1,
+    "before": "assets/ch-stella-casual.webp",
+    "after": "assets/art741-stella-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/aqua-tea-worried.webp",
+    "after": "assets/exp1178/aqua-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/aqua-tea-worried.webp",
+    "after": "assets/exp1178/aqua-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/aqua-tea-wave.webp",
+    "after": "assets/cg-friend-aqua.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "aqua",
+    "outfit": "art703-3099-06.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/aqua-tea-wave.webp",
+    "after": "assets/cg-friend-aqua.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/flora-tea-worried.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/flora-tea-worried.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/flora-tea-wave.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "flora",
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/flora-tea-wave.webp",
+    "after": "assets/exp1178/flora-tea-joy.webp"
+  }
+]

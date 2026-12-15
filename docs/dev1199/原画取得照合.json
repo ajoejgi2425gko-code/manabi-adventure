@@ -1,0 +1,466 @@
+{
+  "EXP1178-AQUA-WALK-SURPRISE-original.png": {
+    "file": "EXP1178-AQUA-WALK-SURPRISE-original.png",
+    "sha256": "ca5db2c0238d601b3ab8b9257eaea601729367344ff8168b9cf2a8a2b7391980",
+    "bytes": 1837908,
+    "width": 941,
+    "height": 1672,
+    "alpha_zero": 675634,
+    "alpha_opaque": 101,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      927,
+      1656
+    ]
+  },
+  "EXP1178-RIBBON-D2-BOW-original.png": {
+    "file": "EXP1178-RIBBON-D2-BOW-original.png",
+    "sha256": "00b8e2bd9c59a10d2d1631d1a9ba0bf24fe9f0fd0023574f6e89648afb8649d2",
+    "bytes": 2041889,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 910007,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1004,
+      1520
+    ]
+  },
+  "EXP1178-RIBBON-D2-GIFT-original.png": {
+    "file": "EXP1178-RIBBON-D2-GIFT-original.png",
+    "sha256": "a964d78256bd2af75217e5f1ac0caaed4593a42922fe7c39fcf0f827df8045e4",
+    "bytes": 2117668,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 845362,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      41,
+      0,
+      1006,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D2-READ-original.png": {
+    "file": "EXP1178-RIBBON-D2-READ-original.png",
+    "sha256": "697816163a8b2fdb0cbbaaa2ca58964f6c029ea7895c1ccc055bc579963a199e",
+    "bytes": 1804716,
+    "width": 932,
+    "height": 1688,
+    "alpha_zero": 744841,
+    "alpha_opaque": 228,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      25,
+      6,
+      916,
+      1659
+    ]
+  },
+  "EXP1178-RIBBON-D2-SURPRISE-original.png": {
+    "file": "EXP1178-RIBBON-D2-SURPRISE-original.png",
+    "sha256": "52e868365bdb5cb9b4e59f120472f53087f18c3eadb67c92efbce4e276fd38ba",
+    "bytes": 1724421,
+    "width": 930,
+    "height": 1691,
+    "alpha_zero": 784779,
+    "alpha_opaque": 260,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      902,
+      1660
+    ]
+  },
+  "EXP1178-RIBBON-D2-WAVE-original.png": {
+    "file": "EXP1178-RIBBON-D2-WAVE-original.png",
+    "sha256": "fab303da4dad1c29d60e48048a4b8389435f964b3526506f841aa812a8c5b490",
+    "bytes": 2273879,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 765228,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1008,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D3-BOW-original.png": {
+    "file": "EXP1178-RIBBON-D3-BOW-original.png",
+    "sha256": "5646c7e41578394d38ee6c0abd70a9b6f15362db792b976b9f1c987d598b1747",
+    "bytes": 2483420,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 646488,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      14,
+      992,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D3-GIFT-original.png": {
+    "file": "EXP1178-RIBBON-D3-GIFT-original.png",
+    "sha256": "e9ad4eb20ac0aff44169fa52a3b48231af07cc20a5836ef13a6a63460a09be73",
+    "bytes": 2478334,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 549445,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D3-READ-original.png": {
+    "file": "EXP1178-RIBBON-D3-READ-original.png",
+    "sha256": "d6c3b09d87cd40219bdb27eda7d30fe5d74b51eb2ee650f502ea160b924d018e",
+    "bytes": 1934663,
+    "width": 1052,
+    "height": 1494,
+    "alpha_zero": 691970,
+    "alpha_opaque": 126,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1042,
+      1494
+    ]
+  },
+  "EXP1178-RIBBON-D3-SURPRISE-original.png": {
+    "file": "EXP1178-RIBBON-D3-SURPRISE-original.png",
+    "sha256": "f90452e16662ace77b7cecebb73aa5da60ef2923d7e55e6a3f85676e4b4aee9c",
+    "bytes": 2224981,
+    "width": 1055,
+    "height": 1491,
+    "alpha_zero": 556122,
+    "alpha_opaque": 239,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1055,
+      1491
+    ]
+  },
+  "EXP1178-RIBBON-D3-WAVE-original.png": {
+    "file": "EXP1178-RIBBON-D3-WAVE-original.png",
+    "sha256": "a6ead1df77d8e866a47fa332552b22ce0cad4d0b008e584046d409001fa164f5",
+    "bytes": 2620788,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 590936,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D4-BOW-original(1).png": {
+    "file": "EXP1178-RIBBON-D4-BOW-original(1).png",
+    "sha256": "f9c08e7088ae1b3b9a2b16fb916f1fd1d0bcb0b873c1f018ce611d1b50d3bc83",
+    "bytes": 1925020,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 928342,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      8,
+      1002,
+      1520
+    ]
+  },
+  "EXP1178-RIBBON-D4-BOW-original.png": {
+    "file": "EXP1178-RIBBON-D4-BOW-original.png",
+    "sha256": "f9c08e7088ae1b3b9a2b16fb916f1fd1d0bcb0b873c1f018ce611d1b50d3bc83",
+    "bytes": 1925020,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 928342,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      8,
+      1002,
+      1520
+    ]
+  },
+  "EXP1178-RIBBON-D4-GIFT-original(1).png": {
+    "file": "EXP1178-RIBBON-D4-GIFT-original(1).png",
+    "sha256": "f3070d75e3bd7c6e0b1a6a61cd54f0d5d68d66cb114cb5e7425c3f25c1b90b82",
+    "bytes": 2353968,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 2,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 547,
+    "alpha_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D4-GIFT-original.png": {
+    "file": "EXP1178-RIBBON-D4-GIFT-original.png",
+    "sha256": "471af0d191c15ef5f621b3c32dac330e2e752d60924352a746136216d36bf48a",
+    "bytes": 2144753,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 704480,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1006,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D4-READ-original.png": {
+    "file": "EXP1178-RIBBON-D4-READ-original.png",
+    "sha256": "496993f9f6233fd71e5452988786abd89279fd1c67ce01a685e5912424025d16",
+    "bytes": 1631601,
+    "width": 932,
+    "height": 1688,
+    "alpha_zero": 757412,
+    "alpha_opaque": 189,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      31,
+      0,
+      918,
+      1688
+    ]
+  },
+  "EXP1178-RIBBON-D4-SURPRISE-original.png": {
+    "file": "EXP1178-RIBBON-D4-SURPRISE-original.png",
+    "sha256": "3f4ea778821bf53ab70775e7ce263508258e2e89c2b4458b18483a2f649b13df",
+    "bytes": 1844122,
+    "width": 932,
+    "height": 1688,
+    "alpha_zero": 619503,
+    "alpha_opaque": 163,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      918,
+      1688
+    ]
+  },
+  "EXP1178-RIBBON-D4-WAVE-original.png": {
+    "file": "EXP1178-RIBBON-D4-WAVE-original.png",
+    "sha256": "1632490a882d76409e59eebd44c4058c320b7e5169b36f677d635ade6d5ba2cf",
+    "bytes": 2170367,
+    "width": 1024,
+    "height": 1536,
+    "alpha_zero": 779221,
+    "alpha_opaque": 0,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1018,
+      1536
+    ]
+  },
+  "EXP1178-RIBBON-D5-BOW-original.png": {
+    "file": "EXP1178-RIBBON-D5-BOW-original.png",
+    "sha256": "3ec5210a25c24ab1386f0fe55a15bfd4716f411f383b39a58f9ae7da951ba660",
+    "bytes": 1696244,
+    "width": 954,
+    "height": 1649,
+    "alpha_zero": 747734,
+    "alpha_opaque": 545,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      68,
+      0,
+      904,
+      1649
+    ]
+  },
+  "EXP1178-RIBBON-D5-GIFT-original.png": {
+    "file": "EXP1178-RIBBON-D5-GIFT-original.png",
+    "sha256": "e1ea8d27bdeca51e93541afc129fad86f9bfc774409fff4f03eceabed077a25f",
+    "bytes": 1771930,
+    "width": 954,
+    "height": 1649,
+    "alpha_zero": 722904,
+    "alpha_opaque": 386,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      47,
+      0,
+      926,
+      1649
+    ]
+  },
+  "EXP1178-RIBBON-D5-READ-original.png": {
+    "file": "EXP1178-RIBBON-D5-READ-original.png",
+    "sha256": "6117766031e0b839f8f12374d8f1622514d2dc0bb8b455f3760d46756a784402",
+    "bytes": 1548591,
+    "width": 1086,
+    "height": 1448,
+    "alpha_zero": 912462,
+    "alpha_opaque": 191,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      72,
+      0,
+      1058,
+      1434
+    ]
+  },
+  "EXP1178-RIBBON-D5-SURPRISE-original.png": {
+    "file": "EXP1178-RIBBON-D5-SURPRISE-original.png",
+    "sha256": "4d70b49dffe6fb65a3351757eb29faf811bb3b1a8c41d2c404585c172f609696",
+    "bytes": 1870819,
+    "width": 954,
+    "height": 1649,
+    "alpha_zero": 654792,
+    "alpha_opaque": 51,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      951,
+      1649
+    ]
+  },
+  "EXP1178-RIBBON-D5-WAVE-original.png": {
+    "file": "EXP1178-RIBBON-D5-WAVE-original.png",
+    "sha256": "6278afc171bd67db320d87d2fb78778d1275f3926704afe2dc181552104910c2",
+    "bytes": 1872368,
+    "width": 954,
+    "height": 1649,
+    "alpha_zero": 713993,
+    "alpha_opaque": 346,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      922,
+      1649
+    ]
+  },
+  "EXP1178-RIBBON-D6-BOW-original.png": {
+    "file": "EXP1178-RIBBON-D6-BOW-original.png",
+    "sha256": "66c7af586dcdb5e0b5ea50d1e176424cd4d66341f1024d7f0a46c77c84b8ca24",
+    "bytes": 2054013,
+    "width": 1049,
+    "height": 1500,
+    "alpha_zero": 541420,
+    "alpha_opaque": 7,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1028,
+      1500
+    ]
+  },
+  "EXP1178-RIBBON-D6-GIFT-original.png": {
+    "file": "EXP1178-RIBBON-D6-GIFT-original.png",
+    "sha256": "908dc8139467f42ecb114969253a948ef6e2ba1f8506dd3c6653a616d52e8dd2",
+    "bytes": 1947537,
+    "width": 1086,
+    "height": 1448,
+    "alpha_zero": 709853,
+    "alpha_opaque": 276,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1066,
+      1448
+    ]
+  },
+  "EXP1178-RIBBON-D6-READ-original.png": {
+    "file": "EXP1178-RIBBON-D6-READ-original.png",
+    "sha256": "07476b92aaa6bebb25e545cb27d07fbfbb65297f032ecd94db5712c47eb50cdc",
+    "bytes": 2119930,
+    "width": 1033,
+    "height": 1522,
+    "alpha_zero": 591239,
+    "alpha_opaque": 110,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1033,
+      1522
+    ]
+  },
+  "EXP1178-RIBBON-D6-READ-seated-candidate.png": {
+    "file": "EXP1178-RIBBON-D6-READ-seated-candidate.png",
+    "sha256": "2ffd6dec35c516cbba7c0eadc71e6eb5aa8f7d8f62a8734eed0c940ce72ac35f",
+    "bytes": 2007460,
+    "width": 1086,
+    "height": 1448,
+    "alpha_zero": 686544,
+    "alpha_opaque": 144,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      15,
+      1086,
+      1408
+    ]
+  },
+  "EXP1178-RIBBON-D6-SURPRISE-original.png": {
+    "file": "EXP1178-RIBBON-D6-SURPRISE-original.png",
+    "sha256": "e57537ffee157f498ba0f3969a2bdc69e9c986d6aa17a45b738b753b519bef2e",
+    "bytes": 2136399,
+    "width": 1049,
+    "height": 1500,
+    "alpha_zero": 559948,
+    "alpha_opaque": 254,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1048,
+      1500
+    ]
+  },
+  "EXP1178-RIBBON-D6-WAVE-original.png": {
+    "file": "EXP1178-RIBBON-D6-WAVE-original.png",
+    "sha256": "11d4961a929a3a0c3ac07aa5acdf44dee9b82ee6e3b3d5192393bd0a864a211e",
+    "bytes": 2142393,
+    "width": 1049,
+    "height": 1499,
+    "alpha_zero": 563950,
+    "alpha_opaque": 158,
+    "edge_alpha_over_128": 0,
+    "alpha_bbox": [
+      0,
+      0,
+      1049,
+      1499
+    ]
+  }
+}

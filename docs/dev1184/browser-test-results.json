@@ -1,0 +1,83 @@
+[
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "button": {
+      "x": 1156.71875,
+      "y": 124,
+      "width": 131.28125,
+      "height": 44
+    },
+    "art": {
+      "x": 0,
+      "y": 78.59375,
+      "width": 1298,
+      "height": 440.40625
+    },
+    "hidden_button": {
+      "x": 1146.625,
+      "y": 124,
+      "width": 141.375,
+      "height": 44
+    },
+    "toggle_roundtrip": true,
+    "line_unchanged": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "button": {
+      "x": 702.71875,
+      "y": 124,
+      "width": 131.28125,
+      "height": 44
+    },
+    "art": {
+      "x": 0,
+      "y": 78.59375,
+      "width": 844,
+      "height": 311.40625
+    },
+    "hidden_button": {
+      "x": 692.625,
+      "y": 124,
+      "width": 141.375,
+      "height": 44
+    },
+    "toggle_roundtrip": true,
+    "line_unchanged": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "button": {
+      "x": 8,
+      "y": 911.84375,
+      "width": 374,
+      "height": 44
+    },
+    "art": {
+      "x": 0,
+      "y": 131,
+      "width": 390,
+      "height": 573.90625
+    },
+    "hidden_button": {
+      "x": 8,
+      "y": 795,
+      "width": 374,
+      "height": 44
+    },
+    "toggle_roundtrip": true,
+    "line_unchanged": true,
+    "errors": []
+  }
+]

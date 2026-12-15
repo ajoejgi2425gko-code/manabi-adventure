@@ -1,0 +1,119 @@
+[
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "scroll_before": 108,
+    "scroll_after": 108,
+    "buttons": [
+      [
+        "− ちいさく",
+        44
+      ],
+      [
+        "＋ おおきく",
+        44
+      ],
+      [
+        "しまう",
+        44
+      ],
+      [
+        "↶ もどす",
+        44
+      ],
+      [
+        "キャラを うごかす",
+        44
+      ],
+      [
+        "できた！",
+        44
+      ]
+    ],
+    "scale_initial": 1,
+    "scale_big": 1.25,
+    "scale_small": 1,
+    "nudge_undo_reentry": "pass",
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "scroll_before": 108,
+    "scroll_after": 108,
+    "buttons": [
+      [
+        "− ちいさく",
+        44
+      ],
+      [
+        "＋ おおきく",
+        44
+      ],
+      [
+        "しまう",
+        44
+      ],
+      [
+        "↶ もどす",
+        44
+      ],
+      [
+        "キャラを うごかす",
+        44
+      ],
+      [
+        "できた！",
+        44
+      ]
+    ],
+    "scale_initial": 1,
+    "scale_big": 1.25,
+    "scale_small": 1,
+    "nudge_undo_reentry": "pass",
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll_before": 0,
+    "scroll_after": 0,
+    "buttons": [
+      [
+        "− ちいさく",
+        32
+      ],
+      [
+        "＋ おおきく",
+        32
+      ],
+      [
+        "しまう",
+        32
+      ],
+      [
+        "↶ もどす",
+        32
+      ],
+      [
+        "キャラを うごかす",
+        36
+      ],
+      [
+        "できた！",
+        32
+      ]
+    ],
+    "scale_initial": 1,
+    "scale_big": 1.25,
+    "scale_small": 1,
+    "nudge_undo_reentry": "pass",
+    "page_errors": []
+  }
+]

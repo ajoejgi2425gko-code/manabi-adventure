@@ -1,0 +1,8 @@
+TypeError: Response.clone: Body has already been consumed.
+    at webidl.errors.exception (node:internal/deps/undici/undici:3610:14)
+    at _Response.clone (node:internal/deps/undici/undici:9192:31)
+    at Object.put (/tmp/hm1199/test-sw1199.cjs:8:404)
+    at evalmachine.<anonymous>:41:17
+    at async Promise.all (index 4)
+    at async installRelease (evalmachine.<anonymous>:34:22)
+    at async /tmp/hm1199/test-sw1199.cjs:11:354

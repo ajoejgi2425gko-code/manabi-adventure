@@ -131,3 +131,289 @@
   grid-row:3!important;align-self:end!important;z-index:5!important;
  }
 }
+
+/* dev1169: dialogue may overlay the artwork by design.
+   Keep the whole composition accessible through the existing art-view toggle. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .story707 .story285Frame.viewFrame1107:not(.cgFrame749):not(.artOnly1107){
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;
+  height:100vh!important;height:100dvh!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107:not(.cgFrame749):not(.artOnly1107)>.hmScene.viewArt1107{
+  grid-row:2/4!important;height:100%!important;align-self:stretch!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107:not(.cgFrame749):not(.artOnly1107)>.hmDialog.viewDialog1107{
+  grid-row:3!important;align-self:end!important;z-index:5!important;
+ }
+}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107{
+ grid-template-rows:auto minmax(0,1fr) auto!important;
+}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewArt1107{
+ grid-row:2!important;height:100%!important;min-height:0!important;
+}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewToggle1107{
+ grid-row:3!important;
+}
+#app .story707 .story285Frame.viewFrame1107.artOnly1107>.hmScene:not(.cgScene749):not(.hmCG259)>img:only-child:not(.mity620):not(.mity615):not(.success615){
+ width:auto!important;max-width:90%!important;height:94%!important;max-height:94%!important;object-position:center bottom!important;
+}
+
+/* dev1184: recovered ideal UI 09_02_20. Landscape story: compact overlay
+   control, art uses full remaining stage, dialogue overlays lower artwork. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .story707 .story285Frame.viewFrame1107:not(.artOnly1107){
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  height:100vh!important;height:100dvh!important;min-height:0!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewArt1107{
+  grid-row:2/4!important;height:100%!important;min-height:0!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.hmDialog.viewDialog1107{
+  grid-row:3!important;align-self:end!important;justify-self:center!important;
+  width:min(84%,1000px)!important;margin:8px 0 10px!important;z-index:5!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107.artOnly1107{
+  grid-template-rows:auto minmax(0,1fr)!important;
+ }
+ #app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.viewToggle1107,
+ #app .story707 .story285Frame.viewFrame1107.artOnly1107>.viewToggle1107{
+  position:fixed!important;inset:124px 10px auto auto!important;
+  
+  width:auto!important;min-width:112px!important;max-width:240px!important;white-space:nowrap!important;font-size:14px!important;line-height:1.3!important;padding:6px 12px!important;
+  margin:0!important;z-index:30!important;justify-self:end!important;
+  grid-row:auto!important;grid-column:auto!important;align-self:start!important;transform:none!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+ }
+}
+
+/* dev1185: recovered ideal 09_02_20. Replay and introduction use an
+   artwork-first stage with dialogue overlay and compact view switch. */
+@media (orientation:landscape) and (min-width:700px){
+ #app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107),
+ #app :is(.intro740,.replay759).viewFrame1107.artOnly1107{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:48px minmax(0,1fr)!important;
+  height:calc(100vh - 20px)!important;height:calc(100dvh - 20px)!important;min-height:0!important;box-sizing:border-box!important;
+  padding:8px!important;gap:4px!important;overflow:hidden!important;
+ }
+ #app :is(.intro740,.replay759).viewFrame1107>.viewArt1107{
+  grid-row:2!important;grid-column:1!important;min-height:0!important;
+  width:100%!important;height:100%!important;max-height:none!important;
+ }
+ #app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107)>.viewDialog1107{
+  grid-row:2!important;grid-column:1!important;align-self:end!important;
+  justify-self:center!important;width:min(84%,1000px)!important;
+  margin:0 0 8px!important;z-index:5!important;max-height:45vh!important;overflow:auto!important;
+ }
+ #app :is(.intro740,.replay759).viewFrame1107>:is(.introBack759,.albumBack759){
+  grid-row:1!important;grid-column:1!important;justify-self:start!important;
+  margin-left:92px!important;z-index:12!important;
+ }
+ #app :is(.intro740,.replay759).viewFrame1107:not(.artOnly1107)>.viewToggle1107,
+ #app :is(.intro740,.replay759).viewFrame1107.artOnly1107>.viewToggle1107{
+  position:fixed!important;inset:80px 10px auto auto!important;
+  grid-row:auto!important;grid-column:auto!important;transform:none!important;
+  width:auto!important;min-width:112px!important;max-width:240px!important;
+  min-height:44px!important;height:44px!important;max-height:44px!important;
+  white-space:nowrap!important;font-size:14px!important;line-height:1.3!important;
+  padding:6px 12px!important;margin:0!important;z-index:30!important;
+ }
+}
+
+/* dev1186: ideal story composition, long friend outings. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .outing924.viewFrame1107:not(.artOnly1107),
+ #app .outing924.viewFrame1107.artOnly1107{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  height:calc(100vh - 88px)!important;height:calc(100dvh - 88px)!important;
+  min-height:0!important;gap:0!important;overflow:hidden!important;
+ }
+ #app .outing924.viewFrame1107>.outingArt924.viewArt1107{
+  grid-row:1!important;grid-column:1!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-height:none!important;overflow:hidden!important;
+ }
+ #app .outing924.viewFrame1107:not(.artOnly1107)>.outingContent924.viewDialog1107{
+  grid-row:1!important;grid-column:1!important;align-self:end!important;
+  justify-self:center!important;width:min(84%,1000px)!important;
+  height:auto!important;min-height:0!important;max-height:65%!important;
+  overflow:auto!important;margin:0 0 4px!important;z-index:5!important;
+ }
+ #app .outing924.viewFrame1107:not(.artOnly1107)>.viewToggle1107,
+ #app .outing924.viewFrame1107.artOnly1107>.viewToggle1107{
+  position:fixed!important;inset:90px 10px auto auto!important;
+  grid-row:auto!important;grid-column:auto!important;transform:none!important;
+  width:auto!important;min-width:112px!important;max-width:240px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  white-space:nowrap!important;font-size:14px!important;line-height:1.3!important;
+  padding:6px 12px!important;margin:0!important;z-index:30!important;
+ }
+}
+
+@media (orientation:landscape) and (min-width:700px){
+ #app .outing924.viewFrame1107>.outingArt924>.hmScene{
+  position:relative!important;height:100%!important;min-height:0!important;max-height:none!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:hidden!important;
+ }
+ #app .outing924.viewFrame1107>.outingArt924>.hmScene>img{
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  height:96%!important;max-height:96%!important;width:auto!important;max-width:48%!important;
+  object-fit:contain!important;object-position:center bottom!important;align-self:flex-end!important;margin:0!important;
+ }
+ #app .outing924.viewFrame1107>.outingArt924>.hmCG259{
+  height:100%!important;max-height:none!important;min-height:0!important;
+ }
+ #app .outing924.viewFrame1107>.outingArt924>.hmCG259 img{
+  width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;
+ }
+ #app .outing924.viewFrame1107:not(.artOnly1107)>.outingContent924.viewDialog1107{
+  max-height:64%!important;padding:6px 10px!important;
+ }
+ #app .outing924.viewFrame1107 .friendBubble620{padding:0!important;margin:2px 0!important;gap:3px!important}
+ #app .outing924.viewFrame1107 .friendBubble620 p{margin:2px 0!important;padding:3px 8px!important;line-height:1.45!important}
+ #app .outing924.viewFrame1107 .outingProgress924,#app .outing924.viewFrame1107 .replay914{margin:2px 0!important}
+ #app .outing924.viewFrame1107 .outingNav924,#app .outing924.viewFrame1107 .friendActions716{margin:3px 0!important;gap:4px!important}
+}
+
+/* dev1192: short friendship scenes, full-width artwork and lower dialogue. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107),
+ #app .friendScene716 .sceneBody715.viewFrame1107.artOnly1107{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+  height:calc(100vh - 96px)!important;height:calc(100dvh - 96px)!important;min-height:0!important;gap:0!important;overflow:hidden!important;
+ }
+ #app .friendScene716 .sceneBody715.viewFrame1107>.sceneView715{
+  grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;
+ }
+ #app .friendScene716 .sceneView715>.hmScene{
+  position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;
+ }
+ #app .friendScene716 .sceneView715>.hmScene>img{
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;height:96%!important;max-height:96%!important;width:auto!important;max-width:48%!important;object-fit:contain!important;align-self:flex-end!important;margin:0!important;
+ }
+ #app .friendScene716 .sceneView715>.hmCG259{height:100%!important;max-height:none!important;min-height:0!important}
+ #app .friendScene716 .sceneView715>.hmCG259 img{height:100%!important;width:100%!important;max-height:none!important;object-fit:contain!important}
+ #app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107)>.sceneControls715{
+  grid-column:1!important;grid-row:1!important;align-self:end!important;justify-self:center!important;width:min(84%,1000px)!important;height:auto!important;min-height:0!important;max-height:66%!important;overflow:auto!important;margin:0 0 4px!important;z-index:5!important;padding:6px 10px!important;
+ }
+ #app .friendScene716 .sceneBody715.viewFrame1107:not(.artOnly1107)>.viewToggle1107,
+ #app .friendScene716 .sceneBody715.viewFrame1107.artOnly1107>.viewToggle1107{
+  position:fixed!important;inset:98px 10px auto auto!important;grid-column:auto!important;grid-row:auto!important;transform:none!important;width:auto!important;min-width:112px!important;max-width:240px!important;height:44px!important;min-height:44px!important;max-height:44px!important;white-space:nowrap!important;font-size:14px!important;line-height:1.3!important;padding:6px 12px!important;margin:0!important;z-index:30!important;
+ }
+}
+
+/* dev1193: clock lesson responsive layout; retain existing interaction and scoring. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .clock765 .clockView761{gap:3px!important;overflow:hidden!important;justify-content:flex-start!important}
+ #app .clock765 .clockQuestion761{min-height:30px!important;margin:0!important;line-height:1.25!important}
+ #app .clock765 .clockFrame765{width:min(90%,calc(100cqh - 86px),420px)!important;margin:4px auto 0!important;flex:none!important}
+ #app .clock765 .clockView761>p:not(.clockQuestion761){font-size:12px!important;line-height:1.25!important;margin:0!important;padding:3px 5px!important;white-space:normal!important;flex:none!important}
+ #app .clock765 .clockSide761{align-self:center!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;padding:5px 7px!important;gap:3px!important}
+ #app .clock765 .clockControlTitle765{margin:0!important;line-height:1.15!important;font-size:clamp(15px,2vw,20px)!important}
+ #app .clock765 .clockHands762 p{margin:0 0 2px!important;padding:2px!important;line-height:1.15!important}
+ #app .clock765 .clockHands762>div{grid-template-columns:1fr 1fr!important;gap:5px!important}
+ #app .clock765 .clockHands762 button,#app .clock765 .clockControls96 button{min-height:44px!important;white-space:normal!important;padding:3px 5px!important;line-height:1.15!important}
+ #app .clock765 .clockSide761>p{padding:2px!important;font-size:11px!important;line-height:1.2!important}
+}
+@media (orientation:portrait) and (max-width:699px){
+ #app .clock765 .clockFooter765{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;gap:8px!important}
+ #app .clock765 .clockFooter765 .clockTeacher762{grid-column:1/-1!important;min-height:64px!important;height:auto!important}
+ #app .clock765 .clockFooter765>button{width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:48px!important;margin:0!important;align-self:center!important}
+ #app .clock765 .clockTop761{min-height:0!important}
+}
+
+/* dev1194: wardrobe and dress store readability, full-body shop preview. */
+#app .shopDress716 .previewChoices346>button{
+ background:linear-gradient(160deg,#fffaf4,#f9e5ef)!important;
+ color:#63314f!important;border:1px solid #d5a363!important;
+}
+#app .shopDress716 .previewChoices346>button[aria-pressed="true"]{
+ background:linear-gradient(150deg,#fff7d9,#ffe4ab)!important;
+ outline:2px solid #a36c2d!important;outline-offset:-3px!important;
+}
+#app .shopDress716 .previewChoices346>button small{
+ color:#713b50!important;font-weight:700!important;opacity:1!important;
+}
+#app .shopDress716 .previewChoices346>button span{color:#63314f!important}
+#app .shopDress716 .previewChoices346>button:focus-visible,
+#app .closet761 .closetTabs761>button:focus-visible,
+#app .closet761 .dressGrid284>button:focus-visible{outline:3px solid #783b87!important;outline-offset:-3px!important}
+@media (orientation:portrait) and (max-width:699px){
+ #app .shopDress716 .sceneView715{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+ #app .shopDress716 .sceneView715>.coordPreview638{
+  position:relative!important;inset:auto!important;transform:none!important;
+  width:auto!important;max-width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;
+ }
+ #app .closet761 .closetTabs761{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+ #app .closet761 .closetTabs761>button{min-width:0!important;min-height:48px!important;padding:3px 1px!important;white-space:normal!important;line-height:1.2!important;font-size:11px!important}
+ #app .closet761 .closetTabs761>button img{width:24px!important;height:24px!important;object-fit:contain!important}
+ #app .closet761 .closetTabs761>button span{overflow-wrap:anywhere!important}
+}
+
+/* dev1195: keep every room-editor action reachable in compact landscape. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .roomEditor755.roomWide755 .roomControls755{
+  min-height:0!important;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755{
+  min-height:0!important;min-width:0!important;align-self:stretch!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  align-content:start!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:3px!important;padding:3px!important;box-sizing:border-box!important;
+  scrollbar-width:thin;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755 .roomFigureLayers1061{
+  grid-column:1/-1!important;min-width:0!important;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755 .roomFigureLayers1061 label{
+  display:flex!important;align-items:center!important;gap:3px!important;
+  font-size:10px!important;white-space:nowrap!important;min-width:0!important;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755 [data-room-placed1102]{
+  flex:1!important;width:0!important;min-width:0!important;min-height:34px!important;
+  font-size:11px!important;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755>button{
+  min-height:34px!important;font-size:11px!important;
+  margin:0!important;white-space:normal!important;line-height:1.15!important;
+ }
+ #app .roomEditor755.roomWide755 .roomActions755>.roomDone498{
+  grid-column:1/-1!important;min-height:36px!important;
+ }
+}
+
+/* dev1197: full-width furniture nudge controls, independent of other actions. */
+#app .roomEditor755 .roomActions755 .roomNudge891{
+ grid-column:1/-1!important;display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:3px!important;min-width:0!important;box-sizing:border-box!important;
+}
+#app .roomEditor755 .roomActions755 .roomNudgeLabel891{
+ grid-column:1/-1!important;white-space:normal!important;text-align:center!important;
+}
+#app .roomEditor755 .roomActions755 .roomNudge891 button[data-room-nudge891]{
+ width:100%!important;min-width:0!important;min-height:44px!important;
+ margin:0!important;font-size:18px!important;padding:3px!important;
+}
+#app .roomEditor755 .roomActions755:has(.roomNudge891){
+ overflow-y:auto!important;min-height:0!important;
+}
+
+/* dev1198: repeated adjustment stays in reach; touch-sized actions. */
+@media (orientation:landscape) and (min-width:700px){
+ #app .roomEditor755.roomWide755 .roomActions755>button:not([hidden]),
+ #app .roomEditor755.roomWide755 .roomActions755 [data-room-placed1102]{min-height:44px!important}
+ #app .roomEditor755.roomWide755 .roomActions755>.roomDone498{min-height:44px!important}
+}
+
+/* dev1199: portrait room controls must also have child-sized touch targets. */
+@media(orientation:portrait){
+ #app .roomEditor755:not(.roomView755) .roomActions755>button:not([hidden]),
+ #app .roomEditor755:not(.roomView755) .roomActions755 [data-room-placed1102],
+ #app .roomEditor755:not(.roomView755) .roomActions755>.roomDone498{min-height:44px!important;white-space:normal!important;line-height:1.2!important}
+ #app .roomEditor755:not(.roomView755) .roomActions755{min-height:0!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;align-content:start!important;box-sizing:border-box!important}
+}

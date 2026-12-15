@@ -1,0 +1,366 @@
+{
+  "ui": [
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "friend": "aqua",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 1282,
+        "height": 449
+      },
+      "toggle": {
+        "x": 1156.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "friend": "flare",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 1282,
+        "height": 449
+      },
+      "toggle": {
+        "x": 1156.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "friend": "flora",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 1282,
+        "height": 449
+      },
+      "toggle": {
+        "x": 1156.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "friend": "luna",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 1282,
+        "height": 449
+      },
+      "toggle": {
+        "x": 1156.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "friend": "stella",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 1282,
+        "height": 449
+      },
+      "toggle": {
+        "x": 1156.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "friend": "aqua",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 828,
+        "height": 320
+      },
+      "toggle": {
+        "x": 702.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "friend": "flare",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 828,
+        "height": 320
+      },
+      "toggle": {
+        "x": 702.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "friend": "flora",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 828,
+        "height": 320
+      },
+      "toggle": {
+        "x": 702.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "friend": "luna",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 828,
+        "height": 320
+      },
+      "toggle": {
+        "x": 702.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "friend": "stella",
+      "art": {
+        "x": 8,
+        "y": 62,
+        "width": 828,
+        "height": 320
+      },
+      "toggle": {
+        "x": 702.71875,
+        "y": 98,
+        "width": 131.28125,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "friend": "aqua",
+      "art": {
+        "x": 5,
+        "y": 170.59375,
+        "width": 380,
+        "height": 399.734375
+      },
+      "toggle": {
+        "x": 13,
+        "y": 790,
+        "width": 364,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "friend": "flare",
+      "art": {
+        "x": 5,
+        "y": 140.921875,
+        "width": 380,
+        "height": 417.828125
+      },
+      "toggle": {
+        "x": 13,
+        "y": 790,
+        "width": 364,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "friend": "flora",
+      "art": {
+        "x": 5,
+        "y": 84.8125,
+        "width": 380,
+        "height": 452.0625
+      },
+      "toggle": {
+        "x": 13,
+        "y": 790,
+        "width": 364,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "friend": "luna",
+      "art": {
+        "x": 5,
+        "y": 222.03125,
+        "width": 380,
+        "height": 368.359375
+      },
+      "toggle": {
+        "x": 13,
+        "y": 790,
+        "width": 364,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "friend": "stella",
+      "art": {
+        "x": 5,
+        "y": 93.4375,
+        "width": 380,
+        "height": 446.796875
+      },
+      "toggle": {
+        "x": 13,
+        "y": 790,
+        "width": 364,
+        "height": 44
+      },
+      "choice_guard": true,
+      "state_unchanged": true
+    }
+  ],
+  "forced_image_failure": [
+    {
+      "friend": "flora",
+      "pose": "worried",
+      "fallback": "assets/flora663-6.webp"
+    },
+    {
+      "friend": "flora",
+      "pose": "wave",
+      "fallback": "assets/flora663-6.webp"
+    },
+    {
+      "friend": "flora",
+      "pose": "joy",
+      "fallback": "assets/flora663-6.webp"
+    },
+    {
+      "friend": "aqua",
+      "pose": "worried",
+      "fallback": "assets/art703-3099-06.webp"
+    },
+    {
+      "friend": "aqua",
+      "pose": "wave",
+      "fallback": "assets/art703-3099-06.webp"
+    },
+    {
+      "friend": "aqua",
+      "pose": "joy",
+      "fallback": "assets/art703-3099-06.webp"
+    },
+    {
+      "friend": "stella",
+      "pose": "worried",
+      "fallback": "assets/stella1011-tea.webp"
+    },
+    {
+      "friend": "stella",
+      "pose": "wave",
+      "fallback": "assets/stella1011-tea.webp"
+    },
+    {
+      "friend": "stella",
+      "pose": "joy",
+      "fallback": "assets/stella1011-tea.webp"
+    }
+  ]
+}

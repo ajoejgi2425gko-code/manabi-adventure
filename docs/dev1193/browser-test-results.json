@@ -1,0 +1,248 @@
+[
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "geometry": {
+      ".clockBody761": {
+        "x": 8,
+        "y": 66,
+        "width": 1282,
+        "height": 383,
+        "top": 66,
+        "right": 1290,
+        "bottom": 449,
+        "left": 8
+      },
+      ".clockView761": {
+        "x": 377.28125,
+        "y": 66,
+        "width": 499.953125,
+        "height": 383,
+        "top": 66,
+        "right": 877.234375,
+        "bottom": 449,
+        "left": 377.28125
+      },
+      ".clockFrame765": {
+        "x": 478.75,
+        "y": 114.5,
+        "width": 297,
+        "height": 297,
+        "top": 114.5,
+        "right": 775.75,
+        "bottom": 411.5,
+        "left": 478.75
+      },
+      ".clockView761>p:last-child": {
+        "x": 511.109375,
+        "y": 414.5,
+        "width": 232.28125,
+        "height": 24,
+        "top": 414.5,
+        "right": 743.390625,
+        "bottom": 438.5,
+        "left": 511.109375
+      },
+      ".clockSide761": {
+        "x": 884.234375,
+        "y": 148.078125,
+        "width": 405.75,
+        "height": 218.828125,
+        "top": 148.078125,
+        "right": 1289.984375,
+        "bottom": 366.90625,
+        "left": 884.234375
+      },
+      ".clockFooter765": {
+        "x": 8,
+        "y": 454,
+        "width": 1282,
+        "height": 60,
+        "top": 454,
+        "right": 1290,
+        "bottom": 514,
+        "left": 8
+      },
+      ".clockFooter765>button": {
+        "x": 1035,
+        "y": 461.5,
+        "width": 104,
+        "height": 45,
+        "top": 461.5,
+        "right": 1139,
+        "bottom": 506.5,
+        "left": 1035
+      }
+    },
+    "wrong_answer_hint": true,
+    "three_questions_completed": true,
+    "third_target": 340,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "geometry": {
+      ".clockBody761": {
+        "x": 8,
+        "y": 66,
+        "width": 828,
+        "height": 254,
+        "top": 66,
+        "right": 836,
+        "bottom": 320,
+        "left": 8
+      },
+      ".clockView761": {
+        "x": 247.5625,
+        "y": 66,
+        "width": 320.953125,
+        "height": 254,
+        "top": 66,
+        "right": 568.515625,
+        "bottom": 320,
+        "left": 247.5625
+      },
+      ".clockFrame765": {
+        "x": 324.03125,
+        "y": 109.140625,
+        "width": 168,
+        "height": 168,
+        "top": 109.140625,
+        "right": 492.03125,
+        "bottom": 277.140625,
+        "left": 324.03125
+      },
+      ".clockView761>p:last-child": {
+        "x": 291.890625,
+        "y": 280.140625,
+        "width": 232.28125,
+        "height": 24,
+        "top": 280.140625,
+        "right": 524.171875,
+        "bottom": 304.140625,
+        "left": 291.890625
+      },
+      ".clockSide761": {
+        "x": 575.515625,
+        "y": 85.375,
+        "width": 260.484375,
+        "height": 215.234375,
+        "top": 85.375,
+        "right": 836,
+        "bottom": 300.609375,
+        "left": 575.515625
+      },
+      ".clockFooter765": {
+        "x": 8,
+        "y": 325,
+        "width": 828,
+        "height": 60,
+        "top": 325,
+        "right": 836,
+        "bottom": 385,
+        "left": 8
+      },
+      ".clockFooter765>button": {
+        "x": 608.921875,
+        "y": 332.5,
+        "width": 88.0625,
+        "height": 45,
+        "top": 332.5,
+        "right": 696.984375,
+        "bottom": 377.5,
+        "left": 608.921875
+      }
+    },
+    "wrong_answer_hint": true,
+    "three_questions_completed": true,
+    "third_target": 310,
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "geometry": {
+      ".clockBody761": {
+        "x": 21,
+        "y": 257.734375,
+        "width": 348,
+        "height": 800.265625,
+        "top": 257.734375,
+        "right": 369,
+        "bottom": 1058,
+        "left": 21
+      },
+      ".clockView761": {
+        "x": 21,
+        "y": 375.734375,
+        "width": 348,
+        "height": 339.59375,
+        "top": 375.734375,
+        "right": 369,
+        "bottom": 715.328125,
+        "left": 21
+      },
+      ".clockFrame765": {
+        "x": 70,
+        "y": 417.734375,
+        "width": 250,
+        "height": 250,
+        "top": 417.734375,
+        "right": 320,
+        "bottom": 667.734375,
+        "left": 70
+      },
+      ".clockView761>p:last-child": {
+        "x": 75.859375,
+        "y": 681.734375,
+        "width": 238.28125,
+        "height": 29.59375,
+        "top": 681.734375,
+        "right": 314.140625,
+        "bottom": 711.328125,
+        "left": 75.859375
+      },
+      ".clockSide761": {
+        "x": 21,
+        "y": 723.328125,
+        "width": 348,
+        "height": 334.671875,
+        "top": 723.328125,
+        "right": 369,
+        "bottom": 1058,
+        "left": 21
+      },
+      ".clockFooter765": {
+        "x": 21,
+        "y": 1058,
+        "width": 348,
+        "height": 134.375,
+        "top": 1058,
+        "right": 369,
+        "bottom": 1192.375,
+        "left": 21
+      },
+      ".clockFooter765>button": {
+        "x": 21,
+        "y": 1135.1875,
+        "width": 170,
+        "height": 57.1875,
+        "top": 1135.1875,
+        "right": 191,
+        "bottom": 1192.375,
+        "left": 21
+      }
+    },
+    "wrong_answer_hint": true,
+    "three_questions_completed": true,
+    "third_target": 320,
+    "errors": []
+  }
+]

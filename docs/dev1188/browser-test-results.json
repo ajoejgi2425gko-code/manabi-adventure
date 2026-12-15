@@ -1,0 +1,90 @@
+[
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": null,
+    "asset": "assets/exp1178/flora-tea-worried.webp",
+    "expected": true
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 0,
+    "asset": "assets/flora663-6.webp",
+    "expected": false
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": null,
+    "asset": "assets/flora663-6.webp",
+    "expected": false
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "outfit": "ch-flora-casual.webp",
+    "episode": 0,
+    "choice": null,
+    "asset": "assets/ch-flora-casual.webp",
+    "expected": false
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": null,
+    "asset": "assets/exp1178/flora-tea-worried.webp",
+    "expected": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 0,
+    "choice": 0,
+    "asset": "assets/flora663-6.webp",
+    "expected": false
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "outfit": "flora663-6.webp",
+    "episode": 1,
+    "choice": null,
+    "asset": "assets/flora663-6.webp",
+    "expected": false
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "outfit": "ch-flora-casual.webp",
+    "episode": 0,
+    "choice": null,
+    "asset": "assets/ch-flora-casual.webp",
+    "expected": false
+  }
+]

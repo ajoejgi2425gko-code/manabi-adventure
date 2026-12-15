@@ -1,0 +1,39 @@
+reading curriculum rows [['1', 'read'], ['1', 'read43'], ['1', 'storylang'], ['1', 'explainlang'], ['1', 'readings194'], ['2', 'kanji47_2'], ['2', 'storylang'], ['2', 'explainlang'], ['2', 'read983_2'], ['3', 'kanji47_3'], ['4', 'kanji47_4'], ['5', 'kanji47_5'], ['5', 'compare988'], ['6', 'kanji47_6']]
+PASS 390 844 1 read 2
+PASS 390 844 1 read 3
+PASS 390 844 1 read 4
+PASS 390 844 1 read 5
+PASS 390 844 1 read 6
+PASS 320 568 1 read 2
+PASS 320 568 1 read 3
+PASS 320 568 1 read 4
+PASS 320 568 1 read 5
+PASS 320 568 1 read 6
+PASS 1298 519 1 read 2
+PASS 1298 519 1 read 3
+PASS 1298 519 1 read 4
+PASS 1298 519 1 read 5
+PASS 1298 519 1 read 6
+PASS 844 390 1 read 2
+PASS 844 390 1 read 3
+PASS 844 390 1 read 4
+PASS 844 390 1 read 5
+PASS 844 390 1 read 6
+PASS 390 844 1 read43 2
+PASS 390 844 1 storylang 2
+PASS 390 844 1 explainlang 2
+PASS 390 844 1 readings194 2
+PASS 390 844 2 kanji47_2 2
+PASS 390 844 2 storylang 2
+PASS 390 844 2 explainlang 2
+PASS 390 844 2 read983_2 2
+PASS 390 844 3 kanji47_3 2
+PASS 390 844 4 kanji47_4 2
+PASS 390 844 5 kanji47_5 2
+PASS 390 844 5 compare988 2
+PASS 390 844 6 kanji47_6 2
+PASS exclusion 1 True False
+PASS exclusion 2 False False
+PASS exclusion 2 True True
+PASS math unchanged
+PASS failed image fallback

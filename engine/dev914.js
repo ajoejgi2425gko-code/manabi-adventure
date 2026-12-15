@@ -11,7 +11,7 @@
  hmFriendCommit=function(){
   const r=hmFriendRun;
   if(!r?.replay914)return commit.apply(this,arguments);
-  if(r.owner!==s||!ready(r.f)||r.choice===null||!app.querySelector('button[onclick="hmFriendCommit()"]'))return;
+  if(r.owner!==s||!ready(r.f)||![0,1].includes(r.choice)||r.step913!==HMFriendLong913[r.f]?.length||r.end913!==HMFriendEnd913[r.f]?.length||!app.querySelector('button[onclick="hmFriendCommit()"]'))return;
   leave(r);return true;
  };
  hmFriendStoryRender=function(){
@@ -26,7 +26,7 @@
  function add(target,f,origin){
   if(!target||!ready(f)||target.querySelector('[data-replay914]'))return;
   const b=document.createElement('button');b.type='button';b.dataset.replay914=f;b.textContent='おでかけの おはなしを もういちど';
-  b.onclick=()=>friendReplay914(f,origin);target.append(b);
+  const owner=s;b.onclick=()=>{if(s===owner&&b.isConnected&&app.contains(b))friendReplay914(f,origin)};target.append(b);
  }
  hmFriendClub=function(){
   const ret=club.apply(this,arguments),body=app.querySelector('.friends734'),detail=body?.querySelector('.friendDetail734');

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "EXP1178-FLARE-TEA-JOY",
+    "source": "EXP1178-FLARE-TEA-JOY-WORRIED-WAVE-original.png",
+    "sha256": "0b9495a82595f8ab40c0d9a28ee2a6714ed4ac690dcfe414953db535bde58085",
+    "decision": "原画実体確認・再生成禁止。文字ラベル、不規則配置、透過境界が大きく残るため個別分離・採否保留。"
+  },
+  {
+    "id": "EXP1178-FLARE-TEA-WORRIED",
+    "source": "EXP1178-FLARE-TEA-JOY-WORRIED-WAVE-original.png",
+    "sha256": "0b9495a82595f8ab40c0d9a28ee2a6714ed4ac690dcfe414953db535bde58085",
+    "decision": "原画実体確認・再生成禁止。文字ラベル、不規則配置、透過境界が大きく残るため個別分離・採否保留。"
+  },
+  {
+    "id": "EXP1178-FLARE-TEA-WAVE",
+    "source": "EXP1178-FLARE-TEA-JOY-WORRIED-WAVE-original.png",
+    "sha256": "0b9495a82595f8ab40c0d9a28ee2a6714ed4ac690dcfe414953db535bde58085",
+    "decision": "原画実体確認・再生成禁止。文字ラベル、不規則配置、透過境界が大きく残るため個別分離・採否保留。"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-JOY",
+    "source": "EXP1178-FLORA-TEA-JOY-WAVE-original.png",
+    "sha256": "506a3cd36d55dd5c7d425ff2efc6959038f87983d0a6c9327d11499c7888cb1e",
+    "decision": "原画実体確認・再生成禁止。2点の横並び原画、文字なし。分離と正式衣装比較後に採用判定。"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-WAVE",
+    "source": "EXP1178-FLORA-TEA-JOY-WAVE-original.png",
+    "sha256": "506a3cd36d55dd5c7d425ff2efc6959038f87983d0a6c9327d11499c7888cb1e",
+    "decision": "原画実体確認・再生成禁止。2点の横並び原画、文字なし。分離と正式衣装比較後に採用判定。"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-WORRIED",
+    "source": "EXP1178-FLORA-TEA-WORRIED-original.png",
+    "sha256": "54f0556de7d48025c35cf662b37060e88196ca5d3131359da601d1834fb25020",
+    "decision": "原画実体確認・再生成禁止。個別原画、文字なし。正式衣装との目視比較と透過境界検収後に採用判定。"
+  }
+]

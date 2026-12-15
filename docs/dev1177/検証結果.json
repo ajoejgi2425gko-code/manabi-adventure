@@ -1,0 +1,24 @@
+[
+  [
+    390,
+    844,
+    {
+      "placement": true,
+      "failedUndo": true,
+      "undo": true,
+      "staleGuard": true,
+      "isolatedHistory": true
+    }
+  ],
+  [
+    1298,
+    519,
+    {
+      "placement": true,
+      "failedUndo": true,
+      "undo": true,
+      "staleGuard": true,
+      "isolatedHistory": true
+    }
+  ]
+]

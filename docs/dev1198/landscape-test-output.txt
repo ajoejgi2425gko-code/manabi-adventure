@@ -1,0 +1,4 @@
+Initial full regression command: python test1198_luna.py
+PASS 844 390 25 fallback assets/art703-3102-06.webp
+PASS 1298 519 50 fallback assets/art703-3102-06.webp
+Whole command timed out during third viewport. Above completed viewport assertions; portrait independently re-run, see JSON.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EXP1178-AQUA-TEA-JOY",
+    "original_sha256": "49ce07e7e6bf0ba36d270ebe3568c70af7888f7b8651319581d09956ffd9f6d1",
+    "candidate": "candidates/EXP1178-AQUA-TEA-JOY.png",
+    "candidate_sha256": "799dd8074c273843d04200ca29e2841505f40aa2ec871ed4004f82d2b5b22013",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。指定基準原画との直接照合未完了。"
+  },
+  {
+    "id": "EXP1178-AQUA-TEA-WORRIED",
+    "original_sha256": "49ce07e7e6bf0ba36d270ebe3568c70af7888f7b8651319581d09956ffd9f6d1",
+    "candidate": "candidates/EXP1178-AQUA-TEA-WORRIED.png",
+    "candidate_sha256": "cee2d18245ae72adb2bc78faa97b52d432132082f4a2e5161bc747a4ec017b92",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。指定基準原画との直接照合未完了。"
+  },
+  {
+    "id": "EXP1178-AQUA-TEA-WAVE",
+    "original_sha256": "49ce07e7e6bf0ba36d270ebe3568c70af7888f7b8651319581d09956ffd9f6d1",
+    "candidate": "candidates/EXP1178-AQUA-TEA-WAVE.png",
+    "candidate_sha256": "39d0307fbf47e5827aa6973b9c7c6360becb6de6bb3bd92fc0ee3125c308eb8b",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。指定基準原画との直接照合未完了。"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-JOY",
+    "original_sha256": "2fb7da525b819dadbcb68cdab14b922a4c3de7bb7f4e31dc31f197c7ab99396d",
+    "candidate": "candidates/EXP1178-STELLA-TEA-JOY.png",
+    "candidate_sha256": "ffde56b889d15b653662e5ef53b85ee7362e43c3a6274e65c44c1660d87c6d9a",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。基準衣装の正式承認待ち。"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-WORRIED",
+    "original_sha256": "2fb7da525b819dadbcb68cdab14b922a4c3de7bb7f4e31dc31f197c7ab99396d",
+    "candidate": "candidates/EXP1178-STELLA-TEA-WORRIED.png",
+    "candidate_sha256": "f5b53273c35ccc0d6c72bded307929240d9eeffc5425b370b4a0711559454f4b",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。基準衣装の正式承認待ち。"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-WAVE",
+    "original_sha256": "2fb7da525b819dadbcb68cdab14b922a4c3de7bb7f4e31dc31f197c7ab99396d",
+    "candidate": "candidates/EXP1178-STELLA-TEA-WAVE.png",
+    "candidate_sha256": "3cba676cc53103f2447a375b65c274d2c5d95f2b336f3851e610a8020e666bf0",
+    "decision": "現行衣装との目視比較で髪・帽子・ドレスの基本意匠は近い。原画シート端と隣接ラベルの影響、余白不足、微細透過境界の確認が残る。基準衣装の正式承認待ち。"
+  }
+]

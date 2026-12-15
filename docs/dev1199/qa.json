@@ -1,0 +1,858 @@
+{
+  "version": "dev1199",
+  "base_sha256": "2fb114ef8f919927ad82785461ea7333ca14fda59bb005c148ebddce8fa17299",
+  "input_chain": [
+    {
+      "file": "heart-mineral-v1163-to-dev1164-delta.zip",
+      "sha256": "3df0eb927bcb5946df716c0d3ffe3f777c4f102ba737b4ab16f36ea2e442e32a",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1164-to-dev1165-delta.zip",
+      "sha256": "33ac0ca6b15a7a4f236e50d3ca56d42d87122e3f4313d29f3f94e3c18f5a225d",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1165-to-dev1166-delta.zip",
+      "sha256": "f7bb84fa1aff1d82dd23bcbd403f6cd328d31d2b1936e8b9e0a7b458de915ffe",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1166-to-dev1167-delta.zip",
+      "sha256": "1fd10a5e6433c851b8b30b1e7f2fd7d27b203d3b9c0b560bec264dc5dad2c444",
+      "payload": 8,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1167-to-dev1168-delta.zip",
+      "sha256": "ea0ff2ccf72e2e9247fbb856f4d12edbe063e2c8741422bdc5e1f91a0f95e5a1",
+      "payload": 8,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1168-to-dev1169-delta.zip",
+      "sha256": "e117e1c51a15f0feed8afe7433d222f09523095bd2d5a75a71d078fbed516286",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1169-to-dev1170-delta.zip",
+      "sha256": "6d9b41dbf6135cc5c8f87f72d7bae951e2f69a144a189596ee2beeabe0ae5d08",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1170-to-dev1171-delta.zip",
+      "sha256": "dcbb4f0d0b9452971181277c4a5586cc8ae1c620424cfdf41ee1c7aa3e3af737",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1171-to-dev1172-delta.zip",
+      "sha256": "3423ac04a9ff5e16a6026dc0f5033bebdd13948775c7c393f94b57dd96ff6473",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1172-to-dev1173-delta.zip",
+      "sha256": "fb87191f34eae97506b688290a797f0c30d189e988ffe30aee50c28c5444d345",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1173-to-dev1174-delta.zip",
+      "sha256": "dae9f1e3cdf69f725bdc7b100964c87620c29e8f337a4c4924b4a7177335b6a2",
+      "payload": 9,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1174-to-dev1175-delta.zip",
+      "sha256": "0e55b01c15a326519ec61b5d4bcc66632fbd00a285bfb31e0a21dcc71e148f10",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1175-to-dev1176-delta.zip",
+      "sha256": "1ba2af29802a3f75d109326a5791657d56aa6272199afc5f9af6f410486f64a8",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1176-to-dev1177-delta.zip",
+      "sha256": "62ceb26559a952093b390a7341b65ce6c67d4d752a06cd343796e4be14332b0f",
+      "payload": 10,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1177-to-dev1178-delta.zip",
+      "sha256": "75f9c96d7884e097d12c6bf8b62494b6901d12f72c25ed35d48fd470c5518068",
+      "payload": 8,
+      "before": 0
+    },
+    {
+      "file": "heart-mineral-dev1178-to-dev1179-delta.zip",
+      "sha256": "b5f507f059e5f88475c0cb348569c59dc28e7f592ec959e2d985bb72fc942c96",
+      "payload": 9,
+      "before": 0
+    },
+    {
+      "file": "heart-mineral-dev1179-to-dev1180-delta.zip",
+      "sha256": "61e044b01506d4ba62cedaded905695bbc44614a2aa813ec7d8fc88fa2a3c6f6",
+      "payload": 12,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1180-to-dev1181-delta.zip",
+      "sha256": "082cabdfbb870ed77758593385496dd299259f6ec2c04e5f7884669edec73d77",
+      "payload": 9,
+      "before": 0
+    },
+    {
+      "file": "heart-mineral-dev1181-to-dev1182-delta.zip",
+      "sha256": "ebe541cda655f6d67218651e0dbfbf7c6acf85bbeba3cfd3af1b162fdfa07edb",
+      "payload": 13,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1182-to-dev1183-delta.zip",
+      "sha256": "b32eb57ff00bcc2ec169834bfec1bd5a68691d659602209802a890bfdec1becc",
+      "payload": 10,
+      "before": 0
+    },
+    {
+      "file": "heart-mineral-dev1183-to-dev1184-delta.zip",
+      "sha256": "d6c6a1261b7bcbae1bf62187254b402a6bfabd73198d60bd4be41a10a19c2082",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1184-to-dev1185-delta.zip",
+      "sha256": "e649df8a020e5412faa348becd2b2c1c32359ad18838c6eb367465f7b07832bb",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1185-to-dev1186-delta.zip",
+      "sha256": "98ca8332669602a95901fdd8d6b5bcc59a9596e9e353c6bd69ae1c15c99c13c7",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1186-to-dev1187-delta.zip",
+      "sha256": "1050953775d893ab3da8140ade2f3933ced6c5f52d3be7e10dc9ec5b9f3b5fba",
+      "payload": 11,
+      "before": 0
+    },
+    {
+      "file": "heart-mineral-dev1187-to-dev1188-delta.zip",
+      "sha256": "2f16fcc23c9550a1c94a5f8feeb4c1193e23fe44e140ec39c6f23494ea15e50f",
+      "payload": 15,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1188-to-dev1189-delta.zip",
+      "sha256": "88262d0db025c9b2a5d4f792286c933d9e6892100afe876e1e7e1710fc59fb56",
+      "payload": 16,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1189-to-dev1190-delta.zip",
+      "sha256": "4e5c37c7234dff8df5914ecc0802279b1d998fc2d41af7ced6c64ea4a293fdad",
+      "payload": 17,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1190-to-dev1191-delta.zip",
+      "sha256": "a35c0f23affdeb888d2b21131375a66b8ca526f36af243b99cbe999435307d54",
+      "payload": 17,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1191-to-dev1192-delta.zip",
+      "sha256": "8ebf2bfa7a7809214a54376148a0553a42f34ab97fb311e58ed9f4ce8f85eed1",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1192-to-dev1193-delta.zip",
+      "sha256": "fe9b0bffa950780ea56f8f776804e083d971a1065ad5d48fa0d091f11b0a9185",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1193-to-dev1194-delta.zip",
+      "sha256": "063b075ef8bd78b16913862c27915817fb610458609a2ed1772aabd4e9250b36",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1194-to-dev1195-delta.zip",
+      "sha256": "99c15fec70a326244882a8745893d41a0d8b2e20070befd4804f1e64f7b32a5f",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1195-to-dev1196-delta.zip",
+      "sha256": "df56a77f89ea9fb828fae63b64226bd114777ede00526f0e15bb75f7286446c5",
+      "payload": 17,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1196-to-dev1197-delta.zip",
+      "sha256": "c3a4334abce7dc00b2bc9ef12b5cf619c1dc54e4d8b0cb86939e0d29db6a5e49",
+      "payload": 14,
+      "before": 3
+    },
+    {
+      "file": "heart-mineral-dev1197-to-dev1198-delta.zip",
+      "sha256": "2cd50762a9438f1917a2914977a2dda7a30999ca62fcb6ee07cf946940e14af7",
+      "payload": 22,
+      "before": 5
+    }
+  ],
+  "originals": 29,
+  "reviewed_slots": 26,
+  "new_trial_images": 5,
+  "trial_total": 20,
+  "reading_cases": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 3,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 4,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 5,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 6,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 3,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 4,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 5,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 6,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 3,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 4,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 5,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 6,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 3,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 4,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 5,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "grade": "1",
+      "key": "read",
+      "dress": 6,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "read43",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "storylang",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "explainlang",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "1",
+      "key": "readings194",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "2",
+      "key": "kanji47_2",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "2",
+      "key": "storylang",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "2",
+      "key": "explainlang",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "2",
+      "key": "read983_2",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "3",
+      "key": "kanji47_3",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "4",
+      "key": "kanji47_4",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "5",
+      "key": "kanji47_5",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "5",
+      "key": "compare988",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "grade": "6",
+      "key": "kanji47_6",
+      "dress": 2,
+      "asset": "decoded",
+      "map_return": true
+    },
+    {
+      "exclusion": [
+        1,
+        true,
+        false
+      ]
+    },
+    {
+      "exclusion": [
+        2,
+        false,
+        false
+      ]
+    },
+    {
+      "exclusion": [
+        2,
+        true,
+        true
+      ]
+    },
+    {
+      "exclusion": "math"
+    },
+    {
+      "fallback": "original example preserved"
+    }
+  ],
+  "room_cases": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll_before": 0,
+      "scroll_after": 0,
+      "buttons": [
+        [
+          "←",
+          44
+        ],
+        [
+          "↑",
+          44
+        ],
+        [
+          "↓",
+          44
+        ],
+        [
+          "→",
+          44
+        ],
+        [
+          "− ちいさく",
+          44
+        ],
+        [
+          "＋ おおきく",
+          44
+        ],
+        [
+          "しまう",
+          44
+        ],
+        [
+          "↶ もどす",
+          44
+        ],
+        [
+          "キャラを うごかす",
+          44
+        ],
+        [
+          "できた！",
+          44
+        ]
+      ],
+      "scale_initial": 1,
+      "scale_big": 1.25,
+      "scale_small": 1,
+      "nudge_undo": "pass",
+      "same_session": "pass",
+      "new_document_restored_snapshot": "pass",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll_before": 0,
+      "scroll_after": 0,
+      "buttons": [
+        [
+          "←",
+          44
+        ],
+        [
+          "↑",
+          44
+        ],
+        [
+          "↓",
+          44
+        ],
+        [
+          "→",
+          44
+        ],
+        [
+          "− ちいさく",
+          44
+        ],
+        [
+          "＋ おおきく",
+          44
+        ],
+        [
+          "しまう",
+          44
+        ],
+        [
+          "↶ もどす",
+          44
+        ],
+        [
+          "キャラを うごかす",
+          44
+        ],
+        [
+          "できた！",
+          44
+        ]
+      ],
+      "scale_initial": 1,
+      "scale_big": 1.25,
+      "scale_small": 1,
+      "nudge_undo": "pass",
+      "same_session": "pass",
+      "new_document_restored_snapshot": "pass",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll_before": 108,
+      "scroll_after": 108,
+      "buttons": [
+        [
+          "←",
+          44
+        ],
+        [
+          "↑",
+          44
+        ],
+        [
+          "↓",
+          44
+        ],
+        [
+          "→",
+          44
+        ],
+        [
+          "− ちいさく",
+          44
+        ],
+        [
+          "＋ おおきく",
+          44
+        ],
+        [
+          "しまう",
+          44
+        ],
+        [
+          "↶ もどす",
+          44
+        ],
+        [
+          "キャラを うごかす",
+          44
+        ],
+        [
+          "できた！",
+          44
+        ]
+      ],
+      "scale_initial": 1,
+      "scale_big": 1.25,
+      "scale_small": 1,
+      "nudge_undo": "pass",
+      "same_session": "pass",
+      "new_document_restored_snapshot": "pass",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1298,
+        519
+      ],
+      "scroll_before": 108,
+      "scroll_after": 108,
+      "buttons": [
+        [
+          "←",
+          44
+        ],
+        [
+          "↑",
+          44
+        ],
+        [
+          "↓",
+          44
+        ],
+        [
+          "→",
+          44
+        ],
+        [
+          "− ちいさく",
+          44
+        ],
+        [
+          "＋ おおきく",
+          44
+        ],
+        [
+          "しまう",
+          44
+        ],
+        [
+          "↶ もどす",
+          44
+        ],
+        [
+          "キャラを うごかす",
+          44
+        ],
+        [
+          "できた！",
+          44
+        ]
+      ],
+      "scale_initial": 1,
+      "scale_big": 1.25,
+      "scale_small": 1,
+      "nudge_undo": "pass",
+      "same_session": "pass",
+      "new_document_restored_snapshot": "pass",
+      "page_errors": []
+    }
+  ],
+  "assessment_slots": 166,
+  "assessment_answers": 1660,
+  "audit": "166 slots /160 unique /1600 bank questions /1012 numeric choices",
+  "sw_initial_failure": "TypeError: Response.clone: Body has already been consumed.\n    at webidl.errors.exception (node:internal/deps/undici/undici:3610:14)\n    at _Response.clone (node:internal/deps/undici/undici:9192:31)\n    at Object.put (/tmp/hm1199/test-sw1199.cjs:8:404)\n    at evalmachine.<anonymous>:41:17\n    at async Promise.all (index 4)\n    at async installRelease (evalmachine.<anonymous>:34:22)\n    at async /tmp/hm1199/test-sw1199.cjs:11:354\n",
+  "sw_retry": "PASS: 3668 registered, 891 mandatory, new WAV lazy cache, 3 ranges, 416, quota rollback/optional cache failure\n",
+  "assets": 3668,
+  "images": 646,
+  "audio": 3022,
+  "core": 613,
+  "refs": 609,
+  "js": 411,
+  "limitations": [
+    "no normal URL navigation, simulated storage, real device/persistent storage/PWA/listening not verified",
+    "no all-scene visual inspection, old specified source artwork not recovered",
+    "first SW mock failure root cause unresolved"
+  ]
+}

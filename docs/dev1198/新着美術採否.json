@@ -1,0 +1,78 @@
+[
+  {
+    "id": "EXP1178-LUNA-TEA-JOY",
+    "source": "EXP1178-LUNA-TEA-JOY-WORRIED-WAVE-original.png",
+    "source_sha256": "21bdd0ec7f9dddadbce9755f072abf90d6045798f16f37b1fb167e8dd4121f55",
+    "source_size_bytes": 2491067,
+    "path": "assets/exp1178/luna-tea-joy.webp",
+    "sha256": "0079c9a63fa93dd48198676731862bc0221362ff701cba89f1267a42107629ba",
+    "width": 486,
+    "height": 739,
+    "decision": "試験採用・ゲーム実装済み（再生成禁止）",
+    "note": "短編「月夜の おしゃべり」回答後。第2話回答後の既存CG保持。現行衣装と目視比較。alpha>128の連結領域と5px以内の低alpha領域を分離、ラベル除去、16px余白、可逆WebP。低alpha細部は加工により変化。指定圧縮前原画3102.pngとの直接照合は未完了。"
+  },
+  {
+    "id": "EXP1178-LUNA-TEA-WORRIED",
+    "source": "EXP1178-LUNA-TEA-JOY-WORRIED-WAVE-original.png",
+    "source_sha256": "21bdd0ec7f9dddadbce9755f072abf90d6045798f16f37b1fb167e8dd4121f55",
+    "source_size_bytes": 2491067,
+    "path": "assets/exp1178/luna-tea-worried.webp",
+    "sha256": "9e811261da567a60d392bf7bcecaf377886cfdd36d2966f1bc8b969cfcdab955",
+    "width": 485,
+    "height": 739,
+    "decision": "試験採用・ゲーム実装済み（再生成禁止）",
+    "note": "短編「月夜の おしゃべり」選択前。第2話回答後の既存CG保持。現行衣装と目視比較。alpha>128の連結領域と5px以内の低alpha領域を分離、ラベル除去、16px余白、可逆WebP。低alpha細部は加工により変化。指定圧縮前原画3102.pngとの直接照合は未完了。"
+  },
+  {
+    "id": "EXP1178-LUNA-TEA-WAVE",
+    "source": "EXP1178-LUNA-TEA-JOY-WORRIED-WAVE-original.png",
+    "source_sha256": "21bdd0ec7f9dddadbce9755f072abf90d6045798f16f37b1fb167e8dd4121f55",
+    "source_size_bytes": 2491067,
+    "path": "assets/exp1178/luna-tea-wave.webp",
+    "sha256": "03e7a47dfcaf37d81637e3c0473a15fec7ae5956b35848cd8689dc17563aa706",
+    "width": 552,
+    "height": 780,
+    "decision": "試験採用・ゲーム実装済み（再生成禁止）",
+    "note": "短編「夢の ノート」選択前。第2話回答後の既存CG保持。現行衣装と目視比較。alpha>128の連結領域と5px以内の低alpha領域を分離、ラベル除去、16px余白、可逆WebP。低alpha細部は加工により変化。指定圧縮前原画3102.pngとの直接照合は未完了。"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-READ",
+    "source": "EXP1178-RIBBON-D3-READ-original.png",
+    "source_sha256": "d6c3b09d87cd40219bdb27eda7d30fe5d74b51eb2ee650f502ea160b924d018e",
+    "source_size_bytes": 1934663,
+    "width": 1052,
+    "height": 1494,
+    "decision": "既納原画取得・採否／実装待ち（再生成禁止）",
+    "note": "読書ポーズ・衣装の目視確認済み。現行基準衣装と指定原画の直接比較、透過検収、使用場面の決定は未完了。"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-READ",
+    "source": "EXP1178-RIBBON-D4-READ-original.png",
+    "source_sha256": "496993f9f6233fd71e5452988786abd89279fd1c67ce01a685e5912424025d16",
+    "source_size_bytes": 1631601,
+    "width": 932,
+    "height": 1688,
+    "decision": "既納原画取得・採否／実装待ち（再生成禁止）",
+    "note": "読書ポーズ・衣装の目視確認済み。現行基準衣装と指定原画の直接比較、透過検収、使用場面の決定は未完了。"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-READ",
+    "source": "EXP1178-RIBBON-D5-READ-original.png",
+    "source_sha256": "6117766031e0b839f8f12374d8f1622514d2dc0bb8b455f3760d46756a784402",
+    "source_size_bytes": 1548591,
+    "width": 1086,
+    "height": 1448,
+    "decision": "既納原画取得・採否／実装待ち（再生成禁止）",
+    "note": "読書ポーズ・衣装の目視確認済み。現行基準衣装と指定原画の直接比較、透過検収、使用場面の決定は未完了。"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-READ",
+    "source": "EXP1178-RIBBON-D6-READ-original.png",
+    "source_sha256": "07476b92aaa6bebb25e545cb27d07fbfbb65297f032ecd94db5712c47eb50cdc",
+    "source_size_bytes": 2119930,
+    "width": 1033,
+    "height": 1522,
+    "decision": "既納原画取得・採否／実装待ち（再生成禁止）",
+    "note": "読書ポーズ・衣装の目視確認済み。現行基準衣装と指定原画の直接比較、透過検収、使用場面の決定は未完了。"
+  }
+]

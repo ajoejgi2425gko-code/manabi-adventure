@@ -161,3 +161,23 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  const finish=friendshipFinish510;
  friendshipFinish510=function(...args){const r=friendshipRun510,owner=s,ret=finish.apply(this,args);if(r&&r.owner===owner&&s===owner&&!r.replay&&ret===true&&friendshipRun510===null)returnFriend(r.f);return ret};
 })();
+
+/* dev1189: costume-specific short dialogue reactions. Seated tea art remains unchanged. */
+(()=>{
+ const prior=friendshipRender510;
+ friendshipRender510=function(...args){
+  const result=prior.apply(this,args),r=friendshipRun510;
+  if(!r||r.owner!==s||!['flora','aqua','stella','flare','luna'].includes(r.f)||!(r.f==='stella'?[0,1,4]:[0,1]).includes(r.i))return result;
+  const outfit={flora:'flora663-6.webp',aqua:'art703-3099-06.webp',stella:'stella1011-tea.webp',flare:'art703-3100-06.webp',luna:'art703-3102-06.webp'}[r.f];
+  if(friendLook552(r.f)!==outfit)return result;
+  const pose=r.f==='stella'?(r.choice===null?(r.i===4?'wave':'worried'):'joy'):(r.choice===null?(r.i===0?'worried':'wave'):'joy');
+  const src='assets/exp1178/'+r.f+'-tea-'+pose+'.webp';
+  const imgs=app.querySelectorAll('.friendScene716 .hmScene > img');
+  if(imgs.length===2){
+   const img=imgs[1],base=img.getAttribute('src');
+   img.addEventListener('error',()=>{if(img.isConnected&&img.getAttribute('src')===src)img.src=base},{once:true});
+   img.src=src;
+  }
+  return result;
+ };
+})();

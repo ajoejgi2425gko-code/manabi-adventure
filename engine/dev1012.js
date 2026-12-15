@@ -67,7 +67,7 @@ function roomBindFigures1012(stage,a,valid,redraw,fail){let drag=null;const stop
  const clone=v=>JSON.parse(JSON.stringify(v));
  const slots=v=>Array.from({length:3},(_,i)=>v?.[i]??null);
  let failed=false;
- roomSet356=function(i,action){
+ roomSet356=function(i,action,fromFavorites=false){
   failed=false;if(!Number.isInteger(i)||i<0||i>2||!['save','wear','clear'].includes(action))return false;
   const owner=s,a=roomSets356(),n=HMCatalog349.read(owner.hmCatalog349);if(action==='wear'&&!a[i])return false;
   const keys=['hmRoomSets356','roomLayouts523','roomPresetFigures1013','hmCatalog349','roomFree499','roomFurniture501','roomWindow816','roomFigures1012'];
@@ -84,8 +84,7 @@ function roomBindFigures1012(stage,a,valid,redraw,fail){let drag=null;const stop
   }
   owner.hmRoomSets356=a;owner.roomLayouts523=layouts;owner.roomPresetFigures1013=figures;
   if(save()===false){for(const [k,had,v] of before){if(had)owner[k]=v;else delete owner[k];}failed=true;return false;}
-  hmPersonalRoom();return true;
+  if(!fromFavorites)hmPersonalRoom();return true;
  };
- const old=roomSet385;
- roomSet385=function(...args){const result=old.apply(this,args);if(failed){const message=document.createElement('p');message.setAttribute('role','alert');message.textContent='ほぞん できなかったよ。もういちど ためしてね。';app.querySelector('.roomListContent1009')?.prepend(message);}return result;};
+ roomSet385=function(i,action){const result=roomSet356(i,action,true);roomFavorites385();if(failed){const message=document.createElement('p');message.setAttribute('role','alert');message.textContent='ほぞん できなかったよ。もういちど ためしてね。';(app.querySelector('.roomListContent1009')||app.querySelector('.context385')||app.querySelector('.hmPanel')||app).prepend(message);}return result;};
 })();

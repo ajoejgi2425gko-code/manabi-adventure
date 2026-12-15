@@ -1,0 +1,105 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "art703-3102-06.webp",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/exp1178/luna-tea-worried.webp",
+    "after": "assets/exp1178/luna-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "art703-3102-06.webp",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/exp1178/luna-tea-worried.webp",
+    "after": "assets/exp1178/luna-tea-joy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "art703-3102-06.webp",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/exp1178/luna-tea-wave.webp",
+    "after": "assets/cg-friend-luna.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "art703-3102-06.webp",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/exp1178/luna-tea-wave.webp",
+    "after": "assets/cg-friend-luna.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "private",
+    "episode": 0,
+    "choice": 0,
+    "before": "assets/ch-luna-casual.webp",
+    "after": "assets/art730-luna-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "private",
+    "episode": 0,
+    "choice": 1,
+    "before": "assets/ch-luna-casual.webp",
+    "after": "assets/art730-luna-shy.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "private",
+    "episode": 1,
+    "choice": 0,
+    "before": "assets/ch-luna-casual.webp",
+    "after": "assets/cg-friend-luna.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "friend": "luna",
+    "outfit": "private",
+    "episode": 1,
+    "choice": 1,
+    "before": "assets/ch-luna-casual.webp",
+    "after": "assets/cg-friend-luna.webp"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "luna_fallback": "assets/art703-3102-06.webp"
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "shop": {
+      "stage": {
+        "x": 8,
+        "y": 56,
+        "width": 733.5625,
+        "height": 455,
+        "top": 56,
+        "right": 741.5625,
+        "bottom": 511,
+        "left": 8
+      },
+      "art": {
+        "x": 8,
+        "y": 56,
+        "width": 733.5625,
+        "height": 455,
+        "top": 56,
+        "right": 741.5625,
+        "bottom": 511,
+        "left": 8
+      },
+      "price": "rgb(113, 59, 80)",
+      "fit": "contain"
+    },
+    "preview_selection": true,
+    "closet_tab": true,
+    "try_cancel": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "shop": {
+      "stage": {
+        "x": 8,
+        "y": 56,
+        "width": 470.25,
+        "height": 326,
+        "top": 56,
+        "right": 478.25,
+        "bottom": 382,
+        "left": 8
+      },
+      "art": {
+        "x": 8,
+        "y": 56,
+        "width": 470.25,
+        "height": 326,
+        "top": 56,
+        "right": 478.25,
+        "bottom": 382,
+        "left": 8
+      },
+      "price": "rgb(113, 59, 80)",
+      "fit": "contain"
+    },
+    "preview_selection": true,
+    "closet_tab": true,
+    "try_cancel": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "shop": {
+      "stage": {
+        "x": 5,
+        "y": 48,
+        "width": 380,
+        "height": 359.875,
+        "top": 48,
+        "right": 385,
+        "bottom": 407.875,
+        "left": 5
+      },
+      "art": {
+        "x": 96.0625,
+        "y": 48,
+        "width": 197.859375,
+        "height": 359.875,
+        "top": 48,
+        "right": 293.921875,
+        "bottom": 407.875,
+        "left": 96.0625
+      },
+      "price": "rgb(113, 59, 80)",
+      "fit": "contain"
+    },
+    "preview_selection": true,
+    "closet_tab": true,
+    "try_cancel": true,
+    "errors": []
+  }
+]

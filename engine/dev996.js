@@ -107,23 +107,41 @@ function visual1031(k){
  const groups={book1:[3,2,'りんご','みかん'],book3:[2,3,'2こ','3こ'],book4:[3,2,'のこり','とる'],book6:[3,2,'赤','青'],book10:[5,3,'5こ','3こ'],book13:[10,3,'10こ','3こ']};
  const [a,b,la,lb]=groups[k];svg.setAttribute('aria-label',la+' と '+lb);
  for(const [n,y,c,l] of [[a,30,'#d67ca8',la],[b,77,'#72b3d3',lb]]){label(30,y+4,l);for(let i=0;i<n;i++)draw('circle',{cx:65+i*16,cy:y,r:6,fill:c,stroke:'#674879'})}
- if(k==='book4')for(let i=0;i<b;i++){line(59+i*16,71,71+i*16,83);line(71+i*16,71,59+i*16,83)}
+ if(k==='book4'){svg.setAttribute('aria-label','5個のうち2個を取り除くと3個残る');for(let i=0;i<b;i++){line(59+i*16,71,71+i*16,83);line(71+i*16,71,59+i*16,83)}label(120,112,'5 − 2 = 3')}
  if(k==='book13'){svg.setAttribute('aria-label','13は10と3。10から8をとると2、残り3を合わせて5');for(let i=0;i<8;i++){line(59+i*16,24,71+i*16,36);line(71+i*16,24,59+i*16,36)}label(120,115,'2 + 3 = 5')}
  }
  else if(k==='book5'){svg.setAttribute('aria-label','同じ始点から5cmと3cmを比較');line(35,15,35,100);for(const [n,y,c] of [[5,30,'#d67ca8'],[3,75,'#72b3d3']]){draw('rect',{x:35,y,width:n*30,height:16,fill:c});label(35+n*15,y+30,n+'cm')}}
  else if(k==='book7'||k==='book14'){const tens=k==='book7'?1:3,ones=k==='book7'?3:4;svg.setAttribute('aria-label',tens+'個の10と'+ones+'個の1');for(let j=0;j<tens;j++){draw('rect',{x:20+j*35,y:15,width:24,height:85,rx:4,fill:'#d9c5f1',stroke:'#674879'});for(let i=0;i<10;i++)draw('circle',{cx:32+j*35,cy:20+i*8,r:2.5,fill:'#674879'})}for(let i=0;i<ones;i++)draw('circle',{cx:150+i*19,cy:58,r:7,fill:'#d67ca8'});label(120,114,(tens*10+ones)+' = '+tens*10+' + '+ones)}
  else if(k==='book15'){svg.setAttribute('aria-label','同じ大きさの4ますと6ます');for(const [n,x] of [[4,25],[6,135]]){for(let i=0;i<n;i++)draw('rect',{x:x+(i%3)*25,y:20+Math.floor(i/3)*25,width:25,height:25,fill:'#d9c5f1',stroke:'#674879'});label(x+35,100,n+'ます')}}
+ else if(k==='frac45'){svg.setAttribute('aria-label','同じ大きさの4等分のうち1つ分');for(let i=0;i<4;i++)draw('rect',{x:32+i*44,y:30,width:44,height:44,fill:i===0?'#d67ca8':'#fff4dc',stroke:'#674879','stroke-width':2});label(120,100,'1 / 4')}
+ else if(k==='area45'){svg.setAttribute('aria-label','横4cm、縦3cm、1平方cmのます12個');for(let y=0;y<3;y++)for(let x=0;x<4;x++)draw('rect',{x:76+x*22,y:24+y*22,width:22,height:22,fill:'#d9c5f1',stroke:'#674879'});label(120,15,'4cm');label(53,60,'3cm');label(120,110,'12cm²')}
+ else if(k==='div45'){svg.setAttribute('aria-label','12個を3人に4個ずつ分ける');for(let j=0;j<3;j++){draw('rect',{x:12+j*76,y:15,width:64,height:70,rx:8,fill:'#fff4dc',stroke:'#674879'});for(let i=0;i<4;i++)draw('circle',{cx:32+j*76+(i%2)*24,cy:35+Math.floor(i/2)*26,r:8,fill:'#d67ca8'});label(44+j*76,103,'4こ')}}
+ else if(k==='circle3986'){svg.setAttribute('aria-label','半径3cm、直径6cm。直径は半径の2倍');draw('circle',{cx:120,cy:55,r:42,fill:'#fff4dc',stroke:'#674879','stroke-width':2});line(78,55,162,55);draw('line',{x1:120,y1:55,x2:120,y2:97,stroke:'#a43d78','stroke-width':3});draw('circle',{cx:120,cy:55,r:3,fill:'#a43d78'});label(120,44,'直径6cm');label(151,80,'半径3cm');label(120,113,'直径 = 半径 × 2')}
+ else if(k==='areaL986'){svg.setAttribute('aria-label','3×4と2×5の長方形を合わせて22平方cm');draw('rect',{x:60,y:12,width:60,height:80,fill:'#d9c5f1',stroke:'#674879'});draw('rect',{x:120,y:12,width:40,height:100,fill:'#b9d9f0',stroke:'#674879'});label(90,50,'3×4');label(140,65,'2×5');label(90,68,'12');label(140,83,'10');label(60,112,'合計22cm²')}
+ else if(k==='rhombus986'){svg.setAttribute('aria-label','対角線6cmと4cmのひし形。6×4÷2＝12平方cm');draw('polygon',{points:'120,12 183,54 120,96 57,54',fill:'#f3bcd1',stroke:'#674879','stroke-width':2});line(57,54,183,54);line(120,12,120,96);label(90,46,'6cm');label(140,75,'4cm');label(120,115,'6 × 4 ÷ 2 = 12')}
+ else if(k==='rate990'){svg.setAttribute('aria-label','全体100％のうち赤30％、青70％');draw('rect',{x:20,y:30,width:60,height:44,fill:'#e67c85',stroke:'#674879'});draw('rect',{x:80,y:30,width:140,height:44,fill:'#72b3d3',stroke:'#674879'});label(50,57,'30%');label(150,57,'70%');label(120,99,'30% + 70% = 100%')}
+ else if(k==='half79'){svg.setAttribute('aria-label','12個を4等分すると1組3個、半分は2組6個');for(let j=0;j<4;j++){const x=12+j*56;draw('rect',{x,y:18,width:50,height:54,rx:5,fill:j<2?'#f3bcd1':'#fff4dc',stroke:'#674879'});for(let i=0;i<3;i++)draw('circle',{cx:x+13+i*12,cy:44,r:5,fill:'#674879'});label(x+25,87,'3こ')}label(120,112,'半分 6こ・4分の1 3こ')}
  else if(k==='book18'){svg.setAttribute('aria-label','同じ直角二等辺三角形2枚を斜辺で合わせると正方形');draw('polygon',{points:'65,12 165,12 165,112',fill:'#f3bcd1',stroke:'#674879','stroke-width':2});draw('polygon',{points:'65,12 65,112 165,112',fill:'#b9d9f0',stroke:'#674879','stroke-width':2});draw('line',{x1:65,y1:12,x2:165,y2:112,stroke:'#674879','stroke-width':2,'stroke-dasharray':'5 3'})}
  else return null;return svg;
 }
 function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).includes(k))return false;
  const course=app.querySelector('.course995');if(!course)return false;const owner=s;const panel=E('section','lesson996');panel.setAttribute('aria-label','先生の予習');
  const title=E('h3','','① まなぶ：'+units[k][1]);title.tabIndex=-1;const teacher=E('div','lessonTeacher996');const img=E('img');img.src='assets/npc737-teacher-guide.webp';img.alt='魔法学園の先生';teacher.append(img,E('p','',l[0]));
- const example=E('div','lessonExample996',l[1]);const question=E('p','',l[2]);const choices=E('div','lessonChoices996');const feedback=E('p','lessonFeedback996','');feedback.setAttribute('role','status');const go=B('② れんしゅうへ すすむ',()=>{if(s!==owner||!panel.isConnected)return;practice()});go.className='lessonGo996';go.disabled=true;
- const back=B('学習マップへ もどる',()=>{if(s!==owner||!panel.isConnected)return;panel.replaceWith(course);course.querySelector('.courseStart995')?.focus()});
+ const example=E('div','lessonExample996',l[1]);
+ // dev1199: the already-owned dress remains unchanged during reading lessons.
+ const readingUnit=t==='lang'&&(['read','read43','storylang','explainlang','readings194','read983_2','compare988'].includes(k)||/^kanji47_[2-6]$/.test(k));
+ const dressId=s.hmDressActive644;
+ if(readingUnit&&!s.hmCloset866?.active&&[2,3,4,5,6].includes(dressId)&&HMDress644.read(s.hmDressOwned644).includes(dressId)){
+  const art=E('img','lessonReadPortrait1199');art.alt='本を 読む リボン';const text=E('span','lessonReadText1199',l[1]);
+  example.classList.add('lessonReading1199');example.replaceChildren(art,text);
+  art.addEventListener('error',()=>{if(art.parentNode===example){art.remove();example.classList.remove('lessonReading1199')}},{once:true});
+  art.src='assets/exp1178/ribbon-d'+dressId+'-read.webp';
+ }
+ const question=E('p','',l[2]);const choices=E('div','lessonChoices996');const feedback=E('p','lessonFeedback996','');feedback.setAttribute('role','status');let starting1174=false;const go=B('② れんしゅうへ すすむ',()=>{if(s!==owner||!panel.isConnected||go.disabled||starting1174)return;starting1174=true;go.disabled=true;try{stopStoryVoice611();practice()}finally{if(panel.isConnected){starting1174=false;go.disabled=false}}});go.className='lessonGo996';go.disabled=true;
+ const back=B('学習マップへ もどる',()=>{if(s!==owner||!panel.isConnected)return;stopStoryVoice611();panel.replaceWith(course);course.querySelector('.courseStart995')?.focus()});
  const order=[0,1,2];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  order.forEach(i=>choices.append(B(l[3][i],()=>{if(s!==owner||!panel.isConnected)return;if(i===l[4]){feedback.textContent='せいかい！ れんしゅうへ すすもう。';go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent='もういちど 例を みて かんがえよう。';}})));
- const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
+ const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>{if(s!==owner||!panel.isConnected)return;speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')}),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
 }
 window.HMLesson996={open,keys:()=>Object.keys(lessons)};
 })();
