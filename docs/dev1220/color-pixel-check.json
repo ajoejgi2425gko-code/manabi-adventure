@@ -1,0 +1,66 @@
+[
+  {
+    "id": "skirt-cand859-fit-v07-color1220-blue",
+    "path": "assets/closet866/skirt-cand859-fit-v07-color1220-blue.png",
+    "sha256": "36fdf0450a10f656fe6515de7e29cf5ef0d28fb0ad454f4001482b00a619989d",
+    "source": "assets/closet866/skirt-cand859-fit-v07.png",
+    "source_sha256": "1247cc27d6cb9a0a6f2e1f987b5e62f1fac09510d8d49386cabf417f1be2b8b8",
+    "pixels": 132472
+  },
+  {
+    "id": "skirt-cand859-fit-v07-color1220-purple",
+    "path": "assets/closet866/skirt-cand859-fit-v07-color1220-purple.png",
+    "sha256": "9fa17507fe18d33e649565327b8bb5323c52fa2fadc572e67e8d1303bfa3d55b",
+    "source": "assets/closet866/skirt-cand859-fit-v07.png",
+    "source_sha256": "1247cc27d6cb9a0a6f2e1f987b5e62f1fac09510d8d49386cabf417f1be2b8b8",
+    "pixels": 132472
+  },
+  {
+    "id": "skirt-waist-inner-mask11-color1220-blue",
+    "path": "assets/closet866/skirt-waist-inner-mask11-color1220-blue.png",
+    "sha256": "96c5dfa88b68b71f65c578cb4d9ad916fecef96e4fac8000ae68f1c335326b8e",
+    "source": "assets/closet866/skirt-waist-inner-mask11.png",
+    "source_sha256": "e5e2ba14ebbe9c2a608f7e9b896115c4f3b5276dd3a8f83d8dcec83b2d17a407",
+    "pixels": 129798
+  },
+  {
+    "id": "skirt-waist-inner-mask11-color1220-purple",
+    "path": "assets/closet866/skirt-waist-inner-mask11-color1220-purple.png",
+    "sha256": "1a05d32acac26e3061c4348cf216139a50cf71470e70b5fd3b5b8838e41760a3",
+    "source": "assets/closet866/skirt-waist-inner-mask11.png",
+    "source_sha256": "e5e2ba14ebbe9c2a608f7e9b896115c4f3b5276dd3a8f83d8dcec83b2d17a407",
+    "pixels": 129798
+  },
+  {
+    "id": "restore-skirt-color1220-blue",
+    "path": "assets/closet866/restore-skirt-color1220-blue.png",
+    "sha256": "62cc4a12b20079b829947bc2c9e7ef91d6c96970b09296fed8cf1f4836f4390a",
+    "source": "assets/closet866/restore-skirt.png",
+    "source_sha256": "eea2eea949432d6f114b9d7c6db62d4c4c288c60cd4e733e4a35ec4a51c59d8e",
+    "pixels": 65661
+  },
+  {
+    "id": "restore-skirt-color1220-purple",
+    "path": "assets/closet866/restore-skirt-color1220-purple.png",
+    "sha256": "b5ee0458f1bba01d2b55a996ce419ace0b9072705b6aa18b45911a5760af0969",
+    "source": "assets/closet866/restore-skirt.png",
+    "source_sha256": "eea2eea949432d6f114b9d7c6db62d4c4c288c60cd4e733e4a35ec4a51c59d8e",
+    "pixels": 65661
+  },
+  {
+    "id": "skirt-top-off-v05-color1220-blue",
+    "path": "assets/closet866/skirt-top-off-v05-color1220-blue.png",
+    "sha256": "63ca04fb8c55165116328bc51a624d3039a6a0492dcb2173d3bbc74a68491bbf",
+    "source": "assets/closet866/skirt-top-off-v05.png",
+    "source_sha256": "8487671d1714d9a84a757a192a9394483ccf49779c08c9a5ad5de7cbe65cd18d",
+    "pixels": 86214
+  },
+  {
+    "id": "skirt-top-off-v05-color1220-purple",
+    "path": "assets/closet866/skirt-top-off-v05-color1220-purple.png",
+    "sha256": "f2cb740dbfc3edc3e22a206ffbb5c1c2ea80b7bd69636cb6b5bec4d311c02a06",
+    "source": "assets/closet866/skirt-top-off-v05.png",
+    "source_sha256": "8487671d1714d9a84a757a192a9394483ccf49779c08c9a5ad5de7cbe65cd18d",
+    "pixels": 86214
+  }
+]

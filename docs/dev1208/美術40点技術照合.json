@@ -1,0 +1,682 @@
+[
+  {
+    "id": "EXP1178-AQUA-TEA-JOY",
+    "path": "assets/exp1178/aqua-tea-joy.webp",
+    "sha256": "95d5ca3699e48761546880bae488d959511faf5d3056ca285f729fac3f46460b",
+    "base": "assets/art703-3099-06.webp",
+    "size": [
+      470,
+      730
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      454,
+      714
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-AQUA-TEA-WORRIED",
+    "path": "assets/exp1178/aqua-tea-worried.webp",
+    "sha256": "99e83c574a967eefcd08505b442495f8af7a3face62d29789d1b0f4ea5600790",
+    "base": "assets/art703-3099-06.webp",
+    "size": [
+      468,
+      732
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      452,
+      716
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-AQUA-TEA-WAVE",
+    "path": "assets/exp1178/aqua-tea-wave.webp",
+    "sha256": "a2dde07619f479acab9bed2132a3ebcc674ed0b21f4c030e5b768ffb7b7e7d36",
+    "base": "assets/art703-3099-06.webp",
+    "size": [
+      506,
+      746
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      490,
+      730
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLARE-TEA-JOY",
+    "path": "assets/exp1178/flare-tea-joy.webp",
+    "sha256": "915b84b38436f17124ed147315eeb0ad8afbca0ef6b77f519c69dd4543fe0ff4",
+    "base": "assets/art703-3100-06.webp",
+    "size": [
+      507,
+      748
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      491,
+      732
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLARE-TEA-WORRIED",
+    "path": "assets/exp1178/flare-tea-worried.webp",
+    "sha256": "f7339bfdabcf8d1d6d90b29b7a2144f42e7e21362f539316109ba53652f96b9f",
+    "base": "assets/art703-3100-06.webp",
+    "size": [
+      503,
+      747
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      487,
+      731
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLARE-TEA-WAVE",
+    "path": "assets/exp1178/flare-tea-wave.webp",
+    "sha256": "9fae0a47f8c05514d57dec4b700159198c6a139ebfb2405f4f2fe3b3d17830d9",
+    "base": "assets/art703-3100-06.webp",
+    "size": [
+      548,
+      761
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      532,
+      745
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-JOY",
+    "path": "assets/exp1178/stella-tea-joy.webp",
+    "sha256": "57f5cba2f75e21f711480878d9d3cb1eb4b55fe5e68326bfac2b2948303b0438",
+    "base": "assets/stella1011-tea.webp",
+    "size": [
+      483,
+      764
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      467,
+      748
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-WORRIED",
+    "path": "assets/exp1178/stella-tea-worried.webp",
+    "sha256": "88886769706c786bdafa18cf0a090db781497c2a9055ef406738303217c2699d",
+    "base": "assets/stella1011-tea.webp",
+    "size": [
+      465,
+      757
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      449,
+      741
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-STELLA-TEA-WAVE",
+    "path": "assets/exp1178/stella-tea-wave.webp",
+    "sha256": "938e5f6a1c0fdca4b5a6cfc0b85fce8193a6a2262e7be611319bc41030c7abb5",
+    "base": "assets/stella1011-tea.webp",
+    "size": [
+      524,
+      774
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      508,
+      758
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-LUNA-TEA-JOY",
+    "path": "assets/exp1178/luna-tea-joy.webp",
+    "sha256": "0079c9a63fa93dd48198676731862bc0221362ff701cba89f1267a42107629ba",
+    "base": "assets/art703-3102-06.webp",
+    "size": [
+      486,
+      739
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      470,
+      723
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-LUNA-TEA-WORRIED",
+    "path": "assets/exp1178/luna-tea-worried.webp",
+    "sha256": "9e811261da567a60d392bf7bcecaf377886cfdd36d2966f1bc8b969cfcdab955",
+    "base": "assets/art703-3102-06.webp",
+    "size": [
+      485,
+      739
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      469,
+      723
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-LUNA-TEA-WAVE",
+    "path": "assets/exp1178/luna-tea-wave.webp",
+    "sha256": "03e7a47dfcaf37d81637e3c0473a15fec7ae5956b35848cd8689dc17563aa706",
+    "base": "assets/art703-3102-06.webp",
+    "size": [
+      552,
+      780
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      536,
+      764
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-JOY",
+    "path": "assets/exp1178/flora-tea-joy.webp",
+    "sha256": "575729c89e0a345285cca8c7479e6abbcf41f3c20410c85be67e08d5d8abc9d7",
+    "base": "assets/flora663-6.webp",
+    "size": [
+      673,
+      1041
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      657,
+      1025
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-WORRIED",
+    "path": "assets/exp1178/flora-tea-worried.webp",
+    "sha256": "ab94ef00ef3c87f27288a32c118e35565363a289a34aee902beed6a2786e8186",
+    "base": "assets/flora663-6.webp",
+    "size": [
+      752,
+      1099
+    ],
+    "alpha_bbox": [
+      29,
+      16,
+      729,
+      1083
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-FLORA-TEA-WAVE",
+    "path": "assets/exp1178/flora-tea-wave.webp",
+    "sha256": "efe9c85fa442414109bcfa66e4ea0aa366af73d36eb9af5cbb469a78fe2d11c4",
+    "base": "assets/flora663-6.webp",
+    "size": [
+      671,
+      1043
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      655,
+      1027
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D2-WAVE",
+    "path": "assets/exp1178/ribbon-d2-wave.webp",
+    "sha256": "e240af4bea4d3d9733c5cc1c7d3c29da564d2eb86da74c67187b59b0ae1b4b4e",
+    "base": "assets/dress644-2.webp",
+    "size": [
+      1040,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1024,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D2-SURPRISE",
+    "path": "assets/exp1178/ribbon-d2-surprise.webp",
+    "sha256": "a7c1db4dd10bef7a3edd120c0f4f160eb2f72f7643da200f406ccf7f1d036f17",
+    "base": "assets/dress644-2.webp",
+    "size": [
+      934,
+      1692
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      918,
+      1676
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D2-BOW",
+    "path": "assets/exp1178/ribbon-d2-bow.webp",
+    "sha256": "a1bd10b73a0058352bb99047ae4003441934f3afa617c3deefc88219ab528eb7",
+    "base": "assets/dress644-2.webp",
+    "size": [
+      1036,
+      1552
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1020,
+      1536
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D2-GIFT",
+    "path": "assets/exp1178/ribbon-d2-gift.webp",
+    "sha256": "f7316b8fcb40da975623a3e0b076ef079e05f2584b0cd49ca9bceefc0f379a65",
+    "base": "assets/dress644-2.webp",
+    "size": [
+      997,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      981,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D2-READ",
+    "path": "assets/exp1178/ribbon-d2-read.webp",
+    "sha256": "6bdb895ffd3c9939167a81badc89a92ad476a2e390858ef2f7ac9541e2b368d4",
+    "base": "assets/dress644-2.webp",
+    "size": [
+      923,
+      1685
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      907,
+      1669
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-WAVE",
+    "path": "assets/exp1178/ribbon-d3-wave.webp",
+    "sha256": "575f25e1b33bfc82a6ac2b75b3b03e52eb99d6f298b19e29dd7807497d189726",
+    "base": "assets/dress644-3.webp",
+    "size": [
+      1056,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1040,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-SURPRISE",
+    "path": "assets/exp1178/ribbon-d3-surprise.webp",
+    "sha256": "e8a4ac07991744a9d3be3765613c450365c7afa201ef1136ab729873574a110b",
+    "base": "assets/dress644-3.webp",
+    "size": [
+      1087,
+      1523
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1071,
+      1507
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-BOW",
+    "path": "assets/exp1178/ribbon-d3-bow.webp",
+    "sha256": "ffe9c47b90cf68abb2c5ca5c473b5a85c3bae43bec461168550ddb7d04c6ee93",
+    "base": "assets/dress644-3.webp",
+    "size": [
+      1024,
+      1554
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1008,
+      1538
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-GIFT",
+    "path": "assets/exp1178/ribbon-d3-gift.webp",
+    "sha256": "e1cc187b3631ca9a60cb6910d2bc9945b0b034dd7c73c131aced01824ca07c2a",
+    "base": "assets/dress644-3.webp",
+    "size": [
+      1056,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1040,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D3-READ",
+    "path": "assets/exp1178/ribbon-d3-read.webp",
+    "sha256": "073554f71f55984d815abab969830f18b4590a14908cb52bfbe5f1629e471221",
+    "base": "assets/dress644-3.webp",
+    "size": [
+      1074,
+      1526
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1058,
+      1510
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-WAVE",
+    "path": "assets/exp1178/ribbon-d4-wave.webp",
+    "sha256": "38a8c3f728501512f0ec69e0af4aaea931a7e56206055ec224a5a8e90ecb4a10",
+    "base": "assets/dress644-4.webp",
+    "size": [
+      1050,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1034,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-SURPRISE",
+    "path": "assets/exp1178/ribbon-d4-surprise.webp",
+    "sha256": "96a20e87917a0e30b583a03acf364223e24bd15899b10a97cfab11192272ae27",
+    "base": "assets/dress644-4.webp",
+    "size": [
+      950,
+      1720
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      934,
+      1704
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-BOW",
+    "path": "assets/exp1178/ribbon-d4-bow.webp",
+    "sha256": "2bb6e517939c78ae6f985af051cf887982a6b263325a35fa0e75b766a633c3ae",
+    "base": "assets/dress644-4.webp",
+    "size": [
+      1034,
+      1544
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1018,
+      1528
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-GIFT",
+    "path": "assets/exp1178/ribbon-d4-gift.webp",
+    "sha256": "32c10e1ba5289eb5ceb36ae2c2bc2f73898021a6bf87200708f48ec72495d0b2",
+    "base": "assets/dress644-4.webp",
+    "size": [
+      1038,
+      1568
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1022,
+      1552
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D4-READ",
+    "path": "assets/exp1178/ribbon-d4-read.webp",
+    "sha256": "e1f9db50a2a3a4843aff2705a9d5880de4b821981bba3f2442c972c60a20c05c",
+    "base": "assets/dress644-4.webp",
+    "size": [
+      919,
+      1720
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      903,
+      1704
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-WAVE",
+    "path": "assets/exp1178/ribbon-d5-wave.webp",
+    "sha256": "9755c9fd95e27a2dc6b29fa3281ff35f959bde7fbb6438a4be9af5c4316edd75",
+    "base": "assets/dress644-5.webp",
+    "size": [
+      954,
+      1681
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      938,
+      1665
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-SURPRISE",
+    "path": "assets/exp1178/ribbon-d5-surprise.webp",
+    "sha256": "4879229e767f2437fb676eee56ad4bd7e4c9fed69e0563e1bb405da9abc90ed5",
+    "base": "assets/dress644-5.webp",
+    "size": [
+      983,
+      1681
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      967,
+      1665
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-BOW",
+    "path": "assets/exp1178/ribbon-d5-bow.webp",
+    "sha256": "ee1c85d0764765687802c3c70728294015855987c2d177a71639030d2ef4be16",
+    "base": "assets/dress644-5.webp",
+    "size": [
+      868,
+      1681
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      852,
+      1665
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-GIFT",
+    "path": "assets/exp1178/ribbon-d5-gift.webp",
+    "sha256": "9d9a494e384711757b118ac512deede2bb782e1f2ccaeeea08e1d0d8626148bc",
+    "base": "assets/dress644-5.webp",
+    "size": [
+      911,
+      1681
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      895,
+      1665
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D5-READ",
+    "path": "assets/exp1178/ribbon-d5-read.webp",
+    "sha256": "a388dd8ecc215b261adba6cde938f944b2d5693c28a288b9d9f85ea43074c7e5",
+    "base": "assets/dress644-5.webp",
+    "size": [
+      1018,
+      1466
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1002,
+      1450
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-WAVE",
+    "path": "assets/exp1178/ribbon-d6-wave.webp",
+    "sha256": "48cef6e2aa1149107ddc75071f3d63de1965b693f3a542db88452576baf180b9",
+    "base": "assets/dress644-6.webp",
+    "size": [
+      1081,
+      1531
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1065,
+      1515
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-SURPRISE",
+    "path": "assets/exp1178/ribbon-d6-surprise.webp",
+    "sha256": "7cc69fb519cda4c7a498bc537c8e09d8aeca493ee915a2ddcbd58e984512bb1b",
+    "base": "assets/dress644-6.webp",
+    "size": [
+      1080,
+      1532
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1064,
+      1516
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-BOW",
+    "path": "assets/exp1178/ribbon-d6-bow.webp",
+    "sha256": "937813f910ab0f70b307dc40a15789c053e40855e18c5dc8e2be011f337d3628",
+    "base": "assets/dress644-6.webp",
+    "size": [
+      1060,
+      1532
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1044,
+      1516
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-GIFT",
+    "path": "assets/exp1178/ribbon-d6-gift.webp",
+    "sha256": "8570e9bb86f03946692a9397ec032f27bd63eca2968d427c3185f87870dda8d0",
+    "base": "assets/dress644-6.webp",
+    "size": [
+      1098,
+      1480
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1082,
+      1464
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-READ",
+    "path": "assets/exp1178/ribbon-d6-read.webp",
+    "sha256": "c25aabe2474cc24cd2f7b9b1d36883a5d019e561b9436a4a31684ef09f196a20",
+    "base": "assets/dress644-6.webp",
+    "size": [
+      1065,
+      1554
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      1049,
+      1538
+    ],
+    "decision": "技術照合合格・正式採用は保留（指定原画と場面の直接照合未実施）"
+  }
+]

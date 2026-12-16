@@ -1,0 +1,23 @@
+{
+  "base": "v1200",
+  "v1200_zip_sha256": "fcaaffe00d96b269263206e9dbf76b29b71c29c199f6eebb9cbdeb30a79c43a9",
+  "base_tree_file_count": 6639,
+  "base_deltas": [
+    {
+      "name": "heart-mineral-dev1201-to-dev1202-delta.zip",
+      "sha256": "a4f9fa74c4002f27b594f95dc99d198a549894437520922d8e6abcc82c246996"
+    },
+    {
+      "name": "heart-mineral-dev1202-to-dev1203-delta.zip",
+      "sha256": "f36700a17ff50574bab5945e1ee94c73411f1fb2fe17ba42e909e55614a4b4b0"
+    },
+    {
+      "name": "heart-mineral-dev1203-to-dev1204-delta.zip",
+      "sha256": "adbcbefd9fdbf92e116884d501a9ace2f2abb94da4e819cc7f732a17a04ad107"
+    },
+    {
+      "name": "heart-mineral-v1200-to-dev1201-delta.zip",
+      "sha256": "19231caa6f54b2efb68c8f3f45b2adbbeb385c78f342730893af05c5a7466ea4"
+    }
+  ]
+}

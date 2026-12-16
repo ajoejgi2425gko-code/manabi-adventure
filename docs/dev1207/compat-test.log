@@ -1,0 +1,11 @@
+PASS compat APIs
+320 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 6, 'opts': [7, 6, 8], 'v': '🌷🌷🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 320
+390 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 4, 'opts': [5, 6, 4], 'v': '🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 390
+844 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 9, 'opts': [10, 9, 8], 'v': '🌷🌷🌷🌷🌷🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 844
+1298 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 5, 'opts': [5, 7, 6], 'v': '🌷🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 1298
+clock exclusion condition {'game': None, 'marked': True}
+errors []

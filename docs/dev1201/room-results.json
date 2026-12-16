@@ -1,0 +1,44 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "finish": "pass",
+    "undo": "pass",
+    "window_curtain": "pass",
+    "bed": {
+      "id": "bedrose",
+      "x": 24,
+      "y": 75.68590411672746,
+      "scale": 1.736842105263158
+    },
+    "drag": "pass",
+    "edge_vertical_drag": "pass",
+    "theme_preview_apply_undo": "pass",
+    "swatches": "pass",
+    "new_document_snapshot": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "finish": "pass",
+    "undo": "pass",
+    "window_curtain": "pass",
+    "bed": {
+      "id": "bedrose",
+      "x": 24,
+      "y": 75.68590411672746,
+      "scale": 1.736842105263158
+    },
+    "drag": "pass",
+    "edge_vertical_drag": "pass",
+    "theme_preview_apply_undo": "pass",
+    "swatches": "pass",
+    "new_document_snapshot": "pass",
+    "errors": []
+  }
+]

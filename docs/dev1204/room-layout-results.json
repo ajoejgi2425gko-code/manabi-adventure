@@ -1,0 +1,290 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "stage": {
+      "x": 0,
+      "y": 76,
+      "w": 320,
+      "h": 180
+    },
+    "actions": {
+      "x": 6,
+      "y": 403.296875,
+      "w": 308,
+      "h": 158.703125
+    },
+    "old_scale": 1.736842105263158,
+    "max_scale": 3,
+    "visible_before": {
+      "left": 23.77394878274143,
+      "right": 129.9900192789512,
+      "top": 94.36072419421507,
+      "bottom": 178.1931195778422,
+      "stageW": 320,
+      "stageH": 180,
+      "width": 106.21607049620977,
+      "height": 83.8323953836271,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "visible_after": {
+      "left": 0.008702042079207217,
+      "right": 183.4728109529703,
+      "top": 33.37592821782178,
+      "bottom": 178.17732827970298,
+      "stageW": 320,
+      "stageH": 180,
+      "width": 183.4641089108911,
+      "height": 144.8014000618812,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "edge": {
+      "left": 0.008702042079207217,
+      "right": 183.4728109529703,
+      "top": 33.37592821782178,
+      "bottom": 178.17732827970298,
+      "stageW": 320,
+      "stageH": 180,
+      "width": 183.4641089108911,
+      "height": 144.8014000618812,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "undo": "pass",
+    "view_toggle": "pass",
+    "reentry": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "stage": {
+      "x": 0,
+      "y": 76,
+      "w": 390,
+      "h": 219.375
+    },
+    "actions": {
+      "x": 6,
+      "y": 442.671875,
+      "w": 378,
+      "h": 395.328125
+    },
+    "old_scale": 1.5,
+    "max_scale": 3,
+    "visible_before": {
+      "left": 37.78072304300743,
+      "right": 149.58595200340346,
+      "top": 128.92293858292078,
+      "bottom": 217.16664894028463,
+      "stageW": 390,
+      "stageH": 219.375,
+      "width": 111.80522896039604,
+      "height": 88.24371035736385,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "visible_after": {
+      "left": -0.0010539139851530877,
+      "right": 223.60940400680693,
+      "top": 40.674002165841586,
+      "bottom": 217.16142288056926,
+      "stageW": 390,
+      "stageH": 219.375,
+      "width": 223.61045792079207,
+      "height": 176.4874207147277,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "edge": {
+      "left": -0.0010539139851530877,
+      "right": 223.60940400680693,
+      "top": 40.674002165841586,
+      "bottom": 217.16142288056926,
+      "stageW": 390,
+      "stageH": 219.375,
+      "width": 223.61045792079207,
+      "height": 176.4874207147277,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "undo": "pass",
+    "view_toggle": "pass",
+    "reentry": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "stage": {
+      "x": 89,
+      "y": 36,
+      "w": 666,
+      "h": 222
+    },
+    "actions": {
+      "x": 554.8125,
+      "y": 289,
+      "w": 282.1875,
+      "h": 97
+    },
+    "old_scale": 1.5,
+    "max_scale": 3,
+    "visible_before": {
+      "left": 103.34646213644803,
+      "right": 216.49110941367576,
+      "top": 130.47302366955446,
+      "bottom": 219.7738871055074,
+      "stageW": 666,
+      "stageH": 222,
+      "width": 113.14464727722773,
+      "height": 89.30086343595298,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "visible_after": {
+      "left": 46.86479927289605,
+      "right": 273.1540938273515,
+      "top": 41.1647973391089,
+      "bottom": 219.76652421101483,
+      "stageW": 666,
+      "stageH": 222,
+      "width": 226.28929455445547,
+      "height": 178.60172687190595,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "edge": {
+      "left": 33.55229927289605,
+      "right": 259.8415938273515,
+      "top": 41.1647973391089,
+      "bottom": 219.76652421101483,
+      "stageW": 666,
+      "stageH": 222,
+      "width": 226.28929455445547,
+      "height": 178.60172687190595,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "undo": "pass",
+    "view_toggle": "pass",
+    "reentry": "pass"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "stage": {
+      "x": 122.5,
+      "y": 36,
+      "w": 1053,
+      "h": 351
+    },
+    "actions": {
+      "x": 854.453125,
+      "y": 418,
+      "w": 436.546875,
+      "h": 97
+    },
+    "old_scale": 1.5,
+    "max_scale": 3,
+    "visible_before": {
+      "left": 163.41067837252473,
+      "right": 342.3135249071782,
+      "top": 206.2834931930693,
+      "bottom": 347.48485844678214,
+      "stageW": 1053,
+      "stageH": 351,
+      "width": 178.90284653465346,
+      "height": 141.20136525371285,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "visible_after": {
+      "left": 74.10260674504951,
+      "right": 431.9082998143564,
+      "top": 65.08261138613864,
+      "bottom": 347.4853418935644,
+      "stageW": 1053,
+      "stageH": 351,
+      "width": 357.8056930693069,
+      "height": 282.4027305074257,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "edge": {
+      "left": 53.04010674504951,
+      "right": 410.8457998143564,
+      "top": 65.08261138613864,
+      "bottom": 347.4853418935644,
+      "stageW": 1053,
+      "stageH": 351,
+      "width": 357.8056930693069,
+      "height": 282.4027305074257,
+      "fit": "contain",
+      "src": "assets/bed744-rose.webp",
+      "natural": [
+        1616,
+        1104
+      ]
+    },
+    "undo": "pass",
+    "view_toggle": "pass",
+    "reentry": "pass"
+  },
+  {
+    "new_document_mock_snapshot": true,
+    "friend_and_ribbon": true
+  }
+]

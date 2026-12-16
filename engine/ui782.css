@@ -56,3 +56,6 @@ main:has(.title782,.gift782)>header{display:none!important}
  height:calc(96% - max(110px,20%))!important;object-fit:contain!important;object-position:center bottom!important;
  }
 }
+
+/* dev1203: keep both giver and recipient visible in the existing gift receipt. */
+#app .giftBody782 .hmScene.giftPair1203 > img {position:static!important;inset:auto!important;transform:none!important;flex:0 1 50%;width:50%!important;max-width:50%!important;min-width:0;object-fit:contain!important;object-position:center bottom!important;}

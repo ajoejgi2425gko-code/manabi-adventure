@@ -1,0 +1,12 @@
+combat (1366, 900) {'panel': 1366, 'main': 1366, 'view': 1366, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-before.webp")', 'scroll': 1366}
+victory (1366, 900) {'panel': 1366, 'main': 1366, 'view': 1366, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-after.webp")', 'scroll': 1366}
+story endings 5; mission, sequence, answer, pause, resume, victory and next PASS (1366, 900)
+ruby and two corrected utterance texts PASS (1366, 900)
+combat (390, 844) {'panel': 390, 'main': 390, 'view': 390, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-before.webp")', 'scroll': 390}
+victory (390, 844) {'panel': 390, 'main': 390, 'view': 390, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-after.webp")', 'scroll': 390}
+story endings 5; mission, sequence, answer, pause, resume, victory and next PASS (390, 844)
+ruby and two corrected utterance texts PASS (390, 844)
+combat (844, 390) {'panel': 844, 'main': 844, 'view': 844, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-before.webp")', 'scroll': 844}
+victory (844, 390) {'panel': 844, 'main': 844, 'view': 844, 'x': 0, 'background': 'url("https://hm-test.invalid/assets/bg-pond-after.webp")', 'scroll': 844}
+story endings 5; mission, sequence, answer, pause, resume, victory and next PASS (844, 390)
+ruby and two corrected utterance texts PASS (844, 390)

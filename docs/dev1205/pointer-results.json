@@ -1,0 +1,55 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "challenge": "pass",
+    "test": "pass",
+    "review": "pass",
+    "record": "pass",
+    "touch_size": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "challenge": "pass",
+    "test": "pass",
+    "review": "pass",
+    "record": "pass",
+    "touch_size": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "challenge": "pass",
+    "test": "pass",
+    "review": "pass",
+    "record": "pass",
+    "touch_size": "pass"
+  },
+  {
+    "viewport": [
+      1298,
+      519
+    ],
+    "challenge": "pass",
+    "test": "pass",
+    "review": "pass",
+    "record": "pass",
+    "touch_size": "pass"
+  },
+  {
+    "image_failure": "pass",
+    "interrupted_record": "pass"
+  },
+  {
+    "simulated_save_failure": "pass",
+    "retry": "pass",
+    "duplicate_record": "none"
+  }
+]

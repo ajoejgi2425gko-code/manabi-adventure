@@ -1,0 +1,25 @@
+PASS actual pointer 320 568
+PASS actual pointer 390 844
+PASS actual pointer 844 390
+PASS actual pointer 1298 519
+PASS save failure recovery
+unit book2 {'key': 'book2', 'game': None, 'marked': True, 'special': False}
+unit book3 {'key': 'book3', 'game': None, 'marked': True, 'special': False}
+unit book4 {'key': 'book4', 'game': None, 'marked': True, 'special': False}
+unit book5 {'key': 'book5', 'game': None, 'marked': True, 'special': False}
+unit book6 {'key': 'book6', 'game': None, 'marked': True, 'special': False}
+unit book7 {'key': 'book7', 'game': None, 'marked': True, 'special': False}
+unit book8 {'key': 'book8', 'game': None, 'marked': True, 'special': False}
+unit book9 {'key': 'book9', 'game': None, 'marked': True, 'special': False}
+unit book10 {'key': 'book10', 'game': None, 'marked': True, 'special': False}
+unit book11 {'key': 'book11', 'game': None, 'marked': True, 'special': False}
+unit book12 {'key': 'book12', 'game': None, 'marked': True, 'special': False}
+unit book13 {'key': 'book13', 'game': None, 'marked': True, 'special': False}
+unit book14 {'key': 'book14', 'game': None, 'marked': True, 'special': False}
+unit book15 {'key': 'book15', 'game': None, 'marked': True, 'special': False}
+unit book16 {'key': 'book16', 'game': None, 'marked': True, 'special': False}
+unit book17 {'key': 'book17', 'game': None, 'marked': True, 'special': False}
+unit book18 {'key': 'book18', 'game': None, 'marked': True, 'special': False}
+unit clock {'key': 'clock', 'game': 'clock', 'marked': False, 'special': True}
+unit trace {'key': 'trace', 'game': None, 'marked': False, 'special': True}
+errors []

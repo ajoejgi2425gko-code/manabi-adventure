@@ -1,0 +1,67 @@
+/* Match the story's existing cream/gold dialog and scenic full-screen UI, not the old card shell. */
+main:has(#app :is(.storyEnd1215,.storyAdventure1215)),#app:has(> :is(.storyEnd1215,.storyAdventure1215)) {width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+main:has(#app :is(.storyEnd1215,.storyAdventure1215))>header{display:none!important}
+#app .hmPanel.storyEnd1215{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;width:100%!important;max-width:none!important;min-height:100dvh!important;height:100dvh!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;gap:0!important;overflow:hidden!important;background:#49324c!important}
+.storyEnd1215>:is(.status299,.story285Kicker,.hmNav,.nav299,.nav301,.topStandalone807){display:none!important}
+.storyEndHead1215{z-index:4;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:6px 10px;background:#49324c;color:#fff;min-width:0}
+.storyEndHead1215 h2{color:#fff!important;font-size:clamp(16px,3.6vw,24px)!important;margin:0!important;text-align:center;line-height:1.4}
+.storyEndHead1215 button{width:auto!important;min-height:40px!important;margin:0!important;padding:4px 12px!important;font-size:13px!important}
+.storyEndHead1215 .story285Meter{grid-column:1/-1;color:#fff;margin:0!important;font-size:12px}
+.storyEndHead1215 .story285Meter progress{height:5px!important}
+#app .storyEnd1215 .story285Frame{position:relative!important;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;width:100%!important;max-width:none!important;min-height:0!important;height:100%!important;max-height:none!important;margin:0!important;gap:0!important;border:0!important;border-radius:0!important;background:#49324c var(--end-bg1215) center/cover no-repeat!important;overflow:hidden!important}
+#app .storyEnd1215 .story285Frame>:is(.hmScene,.hmCG259){height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;background-size:cover!important;background-position:center!important}
+#app .storyEnd1215 .story285Frame .hmScene img{height:95%!important;max-height:95%!important;width:auto!important;max-width:48%!important;object-fit:contain!important;object-position:center bottom!important}
+#app .storyEnd1215 .story285Choices{position:relative;min-width:0;min-height:0;max-height:52dvh;overflow:auto;overscroll-behavior:contain;margin:0 clamp(8px,9vw,140px) 12px!important;padding:12px 20px!important;border:2px solid #d5ac70!important;border-radius:18px!important;background:#fffaf5f5!important;box-shadow:0 4px 18px #3c244c55!important;z-index:2;color:#633858}
+#app .storyEnd1215 .story285Choices>p{margin:6px 0!important;line-height:1.65!important;font-size:clamp(16px,2vw,22px)!important}
+#app .storyEnd1215 .story285Choices>button{min-height:44px!important}
+@media(orientation:landscape){
+ #app .storyEnd1215:has(.mission298) .story285Frame{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px!important;padding:8px!important}
+ #app .storyEnd1215:has(.mission298) .story285Choices{max-height:none!important;margin:0!important;align-self:stretch;overflow:auto!important}
+ #app .storyEnd1215 .story285Choices:not(:has(.mission298)){margin-top:-50px!important}
+}
+@media(max-width:700px) and (orientation:portrait){#app .storyEnd1215 .story285Choices{margin:0 8px 8px!important;padding:8px 12px!important;max-height:60dvh} .storyEndHead1215 button{padding:4px 7px!important;font-size:12px!important}}
+/* Background explicitly derives from the current story location, not a removed inline style. */
+#app .hmPanel.storyAdventure1215{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;background:#49324c var(--adventure-bg1215) center/cover no-repeat!important;border:0!important;border-radius:0!important}
+#app .storyAdventure1215.combat708 .battle338art{background:transparent!important;border-color:#d9b67d!important}
+#app .storyAdventure1215.combat708 .battle338art .hmScene{background:transparent!important}
+#app .storyAdventure1215 .battle338:not([hidden]){background:#fff8eff0!important;color:#64375c!important;border:1px solid #d9b67d!important;border-radius:14px!important}
+#app .storyAdventure1215 .battle338[hidden]{display:none!important}
+#app .storyAdventure1215 .combatHead708{background:#4c3158e8!important;color:#fff!important;border:1px solid #d8b478!important;border-radius:10px!important;padding:4px 8px!important}
+#app .storyAdventure1215 .combatHead708 h2{color:#fff!important}
+#app .storyAdventure1215 .sceneControls777{background:#fff8eff0!important}
+#app .storyAdventure1215 .sceneControls777 .sceneControls777{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#app .storyAdventure1215 .sceneControls777 .sceneHead777:empty{display:none!important}
+#app .storyAdventure1215.victory708 .quest286Frame>:is(.hmScene,.hmCG259,.lastHit708){min-height:0!important;max-height:none!important;overflow:hidden!important;background-size:cover!important;background-position:center!important}
+#app .storyAdventure1215.victory708 .quest286Frame>.hmCG259 img,#app .storyAdventure1215.victory708 .quest286Frame .lastHit708>.hmCG259 img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;background:#49324c22!important}
+#app .storyAdventure1215.victory708 .quest286Frame{background:transparent!important}
+#app .storyAdventure1215 .resultNav777{display:flex!important;flex-direction:column;gap:4px}
+.nextEpisode1215{text-align:center;font-weight:700}
+@media(orientation:landscape){
+ #app .storyAdventure1215.combat708{min-height:100dvh!important;height:100dvh!important;padding:6px!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:8px!important}
+ #app .storyAdventure1215.combat708 .battleSide718{min-height:0!important;overflow:hidden!important}
+ #app .storyAdventure1215.combat708 .battle338art{flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important}
+ #app .storyAdventure1215.combat708 .battle338{min-height:0!important;max-height:100%!important;overflow:auto!important;justify-content:flex-start!important;align-self:center}
+ #app .storyAdventure1215.victory708 .quest286Frame>:is(.hmScene,.hmCG259,.lastHit708){height:100%!important;min-height:0!important}
+ #app .storyAdventure1215.victory708 .quest286Frame .hmScene{background-size:cover!important}
+}
+@media(orientation:portrait){#app .storyAdventure1215.combat708{min-height:100dvh!important;height:auto!important;overflow:visible!important}#app .storyAdventure1215.combat708 .battle338art{background:transparent!important}}
+#app .storyEnd1215 .storyEndHead1215{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:4px 10px!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#app .storyEnd1215 .storyEndHead1215 .story285Meter{grid-column:1/-1!important;width:100%!important}
+#app .storyEnd1215 .story285Frame .story285Choices:not(:has(.mission298)){border:0!important;isolation:isolate;overflow:visible;box-shadow:0 3px 10px #42213f40!important}
+#app .storyEnd1215 .story285Frame .story285Choices:not(:has(.mission298))::after{content:'';position:absolute;inset:-6px -8px;z-index:-1;pointer-events:none;background:url('../assets/dialog-frame775.webp') center/100% 100% no-repeat}
+#app .storyAdventure1215.victory708 .quest286Frame .hmCG259{background:var(--adventure-bg1215) center/cover no-repeat!important}
+/* Keep blank notices from reserving space above a full-screen victory or story ending. */
+main:has(#app :is(.storyEnd1215,.storyAdventure1215))>#notice:empty{display:none!important}
+@media(orientation:landscape) and (min-height:600px){
+ #app .storyAdventure1215.combat708 .battle338{height:auto!important;max-height:100%!important;align-self:center!important;padding:clamp(10px,1.4vw,22px)!important;gap:9px!important;box-shadow:0 6px 28px #29193560!important}
+ #app .storyAdventure1215.combat708 .battle338 .keys296 button{min-height:56px!important;height:clamp(56px,7.7vh,72px)!important;font-size:clamp(16px,2vw,25px)!important}
+ #app .storyAdventure1215.combat708 .battle338 .keys296 button:is(.battleErase695,[onclick="key338('clear')"]){font-size:13px!important}
+ #app .storyAdventure1215.combat708 .battle338 .keys296 .combatCast708{font-size:clamp(18px,2.1vw,26px)!important;min-height:52px!important}
+ #app .storyAdventure1215.combat708 .battle338 #answer338{height:48px!important}
+ #app .storyAdventure1215.combat708 .battle338 h2{font-size:clamp(30px,4vw,50px)!important}
+ #app .storyAdventure1215.victory708 .quest286Controls{height:auto!important;align-self:center!important;padding:clamp(10px,1.4vw,22px)!important;background:#fff8edf2!important;box-shadow:0 6px 28px #29193560!important}
+}
+#app .storyEnd1215 .story285Frame>.hmScene:not(.cgScene749){background:transparent!important}
+#app .storyEnd1215 .story285Frame .story285Choices:not(:has(.mission298)){padding:24px 26px 16px!important}
+#app .storyEnd1215 .story285Choices:not(:has(.mission298))>strong{position:relative;display:block;margin:0 0 6px!important;padding:0!important;font-size:clamp(14px,1.4vw,18px)!important}
+@media(orientation:landscape) and (max-height:520px){#app .storyEnd1215 .story285Frame .story285Choices:not(:has(.mission298)){padding:11px 22px 8px!important;margin-bottom:8px!important;max-height:56dvh!important;overflow:auto!important}#app .storyEnd1215 .story285Choices>button{min-height:36px!important;margin:3px 0!important}}

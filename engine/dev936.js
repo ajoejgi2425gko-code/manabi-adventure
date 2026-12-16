@@ -24,7 +24,11 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   if(c.line===e.lines.length&&c.choice!=null&&(!Number.isInteger(c.choice)||!e.choices[c.choice]))return null;
   return c;
  }
- function resume971(){const c=checkpoint971();if(!c||profileBlocked971)return;hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};hmRender()}
+ function resume971(){const c=checkpoint971();if(!c||profileBlocked971)return false;
+  // The title and chapter-list resume actions must obey the same adventure gate as hmStart.
+  if(window.hmStoryResumeGate1216?.(c.id))return true;
+  hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};hmRender();return true}
+ window.hmResumeStoryCheckpoint1216=id=>checkpoint971()?.id===id&&resume971();
  const render=hmRender;hmRender=function(...args){
   const result=render.apply(this,args),p=hmRun,e=HMCore.episodes.find(x=>x.id===p?.id);
   if(p?.owner!==s||!e||hmState().completed.includes(e.id))return result;
@@ -175,7 +179,14 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   const imgs=app.querySelectorAll('.friendScene716 .hmScene > img');
   if(imgs.length===2){
    const img=imgs[1],base=img.getAttribute('src');
-   img.addEventListener('error',()=>{if(img.isConnected&&img.getAttribute('src')===src)img.src=base},{once:true});
+   const recover=()=>{
+    if(!img.isConnected){img.removeEventListener('error',recover);return}
+    const failed=img.getAttribute('src');
+    if(failed===src&&base&&base!==src){img.src=base;return}
+    img.removeEventListener('error',recover);
+    if(failed===base||failed===src){img.style.visibility='hidden';img.setAttribute('aria-hidden','true');img.alt=''}
+   };
+   img.addEventListener('error',recover);
    img.src=src;
   }
   return result;

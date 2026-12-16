@@ -28,7 +28,12 @@
  hmGuestVisit=function(f,prepared=null){const fromRoom=!!app.querySelector('.roomScene715,[data-room-editor755],[data-room-visit756]');const n=HMRoomGuests.visit(prepared||hmState(),f);if(!n)return false;const had=Object.hasOwn(s,'roomFriend736'),old=s.roomFriend736;s.roomFriend736=f;if(!hmCommit865(n)){if(had)s.roomFriend736=old;else delete s.roomFriend736;return false}
   hmPage('おへやで いっしょに','');const p=app.querySelector('.hmPanel');if(!p)return true;const status=p.querySelector('.status299'),top=E('header','top734');top.append(B(fromRoom?'‹ おへや':'‹ なかま',()=>fromRoom?hmPersonalRoom():friend(f)),E('h2','','おへやで いっしょに'));if(status)top.append(status);
   const body=E('div','body734 outing1004'),frame=E('section','outing924'),art=E('div','outingArt924'),visual=E('div','hmScene'),content=E('div','outingContent924');visual.style.backgroundImage="url('assets/ribbon-room.webp')";
-  for(const [src,name] of [[teaRibbon650(),'リボン'],['assets/'+friendLook552(f),hmFriendNames[f]]]){const img=E('img');img.src=src;img.alt=name;visual.append(img)}art.append(visual);const text=E('div','friendBubble620');text.append(E('p','',hmFriendNames[f]+'：'+HMRoomGuests.stories[f][0]),E('p','','リボン：'+HMRoomGuests.stories[f][1]));content.append(text,B('おへやで あそぶ',()=>hmPersonalRoom()));frame.append(art,content);body.append(frame);p.classList.add('screen734');p.style.setProperty('--bg734',`url('${new URL('assets/ribbon-room.webp',document.baseURI).href}')`);p.replaceChildren(top,body);return true};
+  for(const [src,name] of [[teaRibbon650(),'リボン'],['assets/'+friendLook552(f),hmFriendNames[f]]]){const img=E('img');img.src=src;img.alt=name;visual.append(img);
+   // A successful invitation is a greeting, never a general wardrobe substitution.
+   const dress=s.hmDressActive644;
+   if(name==='リボン'&&!s.hmCloset866?.active&&[2,3,4,5,6].includes(dress)&&HMDress644.read(s.hmDressOwned644).includes(dress)&&src==='assets/dress644-'+dress+'.webp'){
+    const pose='assets/exp1178/ribbon-d'+dress+'-wave.webp';img.dataset.greeting1202='wave';img.addEventListener('error',()=>{if(img.getAttribute('src')===pose){delete img.dataset.greeting1202;img.src=src}});img.src=pose;
+   }}art.append(visual);const text=E('div','friendBubble620');text.append(E('p','',hmFriendNames[f]+'：'+HMRoomGuests.stories[f][0]),E('p','','リボン：'+HMRoomGuests.stories[f][1]));content.append(text,B('おへやで あそぶ',()=>hmPersonalRoom()));frame.append(art,content);body.append(frame);p.classList.add('screen734');p.style.setProperty('--bg734',`url('${new URL('assets/ribbon-room.webp',document.baseURI).href}')`);p.replaceChildren(top,body);return true};
 })();
 
 /* dev1009: migrate remaining room collection and saved-room list without changing their data. */

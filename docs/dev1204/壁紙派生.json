@@ -1,0 +1,14 @@
+{
+  "source": "assets/room819-heart-wall.webp",
+  "source_sha256": "6dfd72a1f471590f22a3910e04cdaa8c64818f20fcf263971eac8785cc3dc6e8",
+  "target": "assets/room1204-heart-wall-repeat.webp",
+  "target_sha256": "efa4d785e6dc335c7ea50c8aa407345a4cd77b09f06046ea03813b569d306c37",
+  "crop": [
+    49,
+    0,
+    351,
+    941
+  ],
+  "edge_mean_rgb_abs": 0.6124690046050301,
+  "lossless_pixels": true
+}

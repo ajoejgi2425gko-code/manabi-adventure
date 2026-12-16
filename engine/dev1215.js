@@ -1,0 +1,95 @@
+/* dev1215: a story-led adventure route, preserving all existing completion and save handlers. */
+(()=>{
+ const make=(tag,cls='',text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+ const button=(text,fn,cls='')=>Object.assign(make('button',cls,text),{type:'button',onclick:fn});
+ const episodes=HMCore.episodes;
+ const index=id=>episodes.findIndex(e=>e.id===id);
+ const nextEpisode=id=>episodes[index(id)+1];
+ const pendingBefore=(n,id)=>HMAdventureData.find(d=>HMAdventure.available(n,d.id)&&!n.adventure.cleared.includes(d.id)&&(id==null||index(d.unlock)<index(id)));
+ function enterAdventure(id){
+  // A saved, matching run must resume instead of resetting the battle or its reward state.
+  if(s.hmAdventure685?.run?.id===id&&typeof resume684==='function'){
+   resume684();if(hmAdventureRun?.owner===s&&hmAdventureRun.run.id===id)return;
+  }
+  return hmAdventureStart(id);
+ }
+ // dev1216: resume buttons on every entry point share the same gate.
+ const pendingResume=id=>{const n=hmState();return index(id)>=0&&HMCore.unlocked(n,id)&&!n.completed.includes(id)?pendingBefore(n,id):null};
+ window.hmStoryResumeGate1216=id=>{const d=pendingResume(id);if(!d)return false;enterAdventure(d.id);return true};
+ const labelResume=b=>{if(b&&pendingResume(s.hmStoryResume971?.id))b.textContent='まほうの おはなしの つづき'};
+ const title=hmTitle293;hmTitle293=function(...args){const ret=title.apply(this,args);labelResume(app.querySelector('.title293 .resumeStory971'));return ret};
+ labelResume(app.querySelector('.title293 .resumeStory971'));
+ const start=hmStart;
+ hmStart=function(id,...args){const n=hmState();if(index(id)<0||!HMCore.unlocked(n,id))return;
+  const d=pendingBefore(n,id);if(d&&!n.completed.includes(id))return enterAdventure(d.id);
+  return start.call(this,id,...args);
+ };
+ const routeAfter=(id,n=hmState())=>{
+  const ep=nextEpisode(id),pending=pendingBefore(n,ep?.id);
+  if(pending)return {title:pending.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pending.id)};
+  if(ep&&HMCore.unlocked(n,ep.id))return {title:ep.title,label:'つぎの おはなしへ',run:()=>{if(!window.hmResumeStoryCheckpoint1216?.(ep.id))hmStart(ep.id)}};
+  return {title:'ものがたり',label:'おはなしの もくじへ',run:()=>hmChapters()};
+ };
+ const journey=hmJourney330;
+ hmJourney330=function(n=hmState()){const ep=episodes.find(e=>!n.completed.includes(e.id)&&HMCore.unlocked(n,e.id)),d=pendingBefore(n,ep?.id);if(d)return {title:d.title,desc:HMStory382[d.id]?.[1]||'ものがたりの つづきだよ。',route:`hmStoryAdventure1215('${d.id}')`,label:'まほうで たすける'};return journey(n)};
+ window.hmStoryAdventure1215=enterAdventure;
+ const chapters=hmChapters;
+ hmChapters=function(...args){const ret=chapters.apply(this,args),n=hmState(),p=app.querySelector('.heartStory766');if(!p)return ret;
+  const side=p.querySelector('.storySide734');
+  // Replace the obsolete directory with a direct growth destination; keep the album distinct.
+  for(const b of side?.querySelectorAll('button')||[]){if(b.textContent.includes('ぼうけん・')){b.replaceChildren(document.createTextNode('まほうの せいちょう'));b.onclick=()=>hmGrowth304()}}
+  for(const b of p.querySelectorAll('button[onclick^="hmStart("]')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];if(id&&!n.completed.includes(id)&&pendingBefore(n,id))b.disabled=true}
+  for(const b of p.querySelectorAll('button.linked330')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1],d=HMAdventure.find(id);if(!d)continue;
+   b.removeAttribute('onclick');b.onclick=()=>enterAdventure(id);b.disabled=!HMAdventure.available(n,id)||!!pendingBefore(n,d.unlock);
+   const saved=s.hmAdventure685?.run?.id===id;const label=n.adventure.cleared.includes(id)?'（クリア）':saved?'（つづき）':'（まほうの おはなし）';b.textContent='✧ '+d.title+' '+label;
+  }
+  // The existing resume button must not bypass an unresolved adventure via a stale story checkpoint.
+  labelResume(p.querySelector('.resumeStory972'));
+  return ret;
+ };
+ // The old directory is no longer constructed, even as a transient screen.
+ hmAdventureHub=function(){if(!window.hmPauseAdventure1216())return false;hmAdventureRun=null;hmAdventureEffect='';return hmChapters()};
+ // Adapt the terminal frame without reconstructing or replacing any mission, quiz, branch, or save buttons.
+ const renderStory=hmRender;
+ hmRender=function(...args){const ret=renderStory.apply(this,args),r=hmRun,e=episodes.find(x=>x.id===r?.id);
+  if(r?.owner!==s||!e||r.line<e.lines.length)return ret;
+  const p=app.querySelector('.story285'),frame=p?.querySelector('.story285Frame'),art=frame?.querySelector(':scope > .hmScene,:scope > .hmCG259'),choices=frame?.querySelector('.story285Choices');
+  if(!p||!frame||!art||!choices)return ret; // The special c5e4 branch already has its own scenic UI.
+  p.classList.add('storyEnd1215');
+  const head=p.querySelector('.missionTop740')||make('header','missionTop740');head.classList.add('storyEndHead1215');
+  const title=p.querySelector('h2'),meter=p.querySelector('.story285Meter'),top=p.querySelector('.top807')||button('⌂ トップへ',()=>{stopStoryVoice611();home()},'top807');top.classList.remove('topStandalone807');
+  head.replaceChildren(button('‹ もくじ',()=>hmChapters()),title||make('h2','',e.title),top);if(meter)head.append(meter);p.prepend(head);
+  frame.style.setProperty('--end-bg1215',`url('${new URL(HMAssets.scene(e.scene),document.baseURI).href}')`);
+  if(art.matches('.hmScene:not(.cgScene749)'))art.style.backgroundImage='none';
+  for(const b of p.querySelectorAll(':scope > button[onclick="hmChapters()"]'))b.remove();
+  const finish=choices.querySelector('button[onclick="hmFinish()"]');if(finish)finish.textContent='おはなしを おえる';
+  // Keep any warning/retry that was installed by the checkpoint and transaction wrappers.
+  window.scrollTo(0,0);return ret;
+ };
+ const finishStory=hmFinish;
+ hmFinish=function(...args){const old=hmRun,owner=s;const ret=finishStory.apply(this,args);if(ret===false||old?.owner!==owner||s!==owner||hmRun||!hmState().completed.includes(old.id))return ret;
+  const p=app.querySelector('.storyClear775'),next=p?.querySelector('.clearNext775');if(next){const route=routeAfter(old.id);next.textContent=route.label+' ›';next.onclick=()=>{if(s===owner&&p.isConnected)route.run()};const label=next.nextElementSibling;if(label?.tagName==='SMALL')label.textContent=route.title}return ret;
+ };
+ // The pause and return callbacks still use the checkpoint-aware hub wrapper.
+ const renderAdventure=hmAdventureRender;
+ hmAdventureRender=function(...args){const ret=renderAdventure.apply(this,args),a=hmAdventureRun,p=app.querySelector('.hmPanel'),d=HMAdventure.find(a?.run?.id);if(a?.owner!==s||!p||!d)return ret;
+  p.classList.add('storyAdventure1215');const scene=a.run.phase==='done'&&['pond','dream','star'].includes(d.id)?d.id+'After':d.scene;
+  p.style.setProperty('--adventure-bg1215',`url('${new URL(HMAssets.scene(scene),document.baseURI).href}')`);
+  if(a.run.phase==='done'){
+   const finish=p.querySelector('button[onclick="hmAdventureFinish()"]');if(finish)finish.textContent='つぎの おはなしへ ›';
+   // Do not permit abandoning a completed, unsaved run from the victory page; finishing remains the transaction.
+   for(const b of p.querySelectorAll('button[onclick="hmAdventureHub()"]'))b.remove();
+  }
+  return ret;
+ };
+ const finishAdventure=hmAdventureFinish;
+ hmAdventureFinish=function(...args){const old=hmAdventureRun,owner=s,d=HMAdventure.find(old?.run?.id);const ret=finishAdventure.apply(this,args);
+  if(ret===false||old?.owner!==owner||!d||s!==owner||hmAdventureRun||!hmState().adventure.cleared.includes(d.id))return ret;
+  const p=app.querySelector('.adventureFinish777');if(!p)return ret;p.classList.add('storyAdventure1215');p.style.setProperty('--adventure-bg1215',`url('${new URL(HMAssets.scene(['pond','dream','star'].includes(d.id)?d.id+'After':d.scene),document.baseURI).href}')`);
+  const nav=p.querySelector('.resultNav777'),ownerPanel=p,route=routeAfter(d.unlock);if(nav){nav.replaceChildren(button(route.label+' ›',()=>{if(s===owner&&ownerPanel.isConnected)route.run()},'artButton776'),make('p','nextEpisode1215',route.title),button('おはなしの もくじへ',()=>hmChapters()))}
+  for(const b of p.querySelectorAll('button[onclick="hmAdventureHub()"]'))b.remove();
+  const banner=p.querySelector('.finished979 p');if(banner)banner.textContent=banner.textContent.replace('おもいでを のこしたよ。','おはなしを すすめられるよ。');
+  // Do not discard the actual reward or clear flags. The old duplicate journey card is presentation only.
+  p.querySelectorAll('.result777 .journey330').forEach(n=>n.remove());return ret;
+ };
+})();

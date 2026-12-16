@@ -48,8 +48,10 @@ if(typeof app!=='undefined'){
   }
   hmAdventureRun=null;hmAdventureEffect='';return true;
  }
- function resume684(){const a=checkpoint685();if(!a)return;hmAdventureRun=a;hmAdventureEffect='';hmAdventureRender(a.run.phase==='done'?'たすけた おもいでを のこそう！':'つづきから はじめよう！')}
- function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ おもいでを のこそう':'かげの HP '+a.simple338.hp+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
+ // Use the checkpoint-aware pause directly when the retired adventure directory redirects to the story list.
+ window.hmPauseAdventure1216=capture684;
+ function resume684(){const a=checkpoint685();if(!a)return;hmAdventureRun=a;hmAdventureEffect='';hmAdventureRender(a.run.phase==='done'?'クリアしたよ！ つづきへ すすもう！':'つづきから はじめよう！')}
+ function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ つづきへ すすもう':'かげの HP '+a.simple338.hp+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
  const hub684=hmAdventureHub;hmAdventureHub=function(){if(!capture684())return false;hub684();app.querySelector('.hmPanel h2')?.insertAdjacentHTML('afterend',resumeCard685())};
  function clearCheckpoint857(){const old=s.hmAdventure685;delete s.hmAdventure685;if(save()!==false)return true;s.hmAdventure685=old;alert('ほぞん できなかったよ。ぼうけんの きろくは のこしたよ。');return false;}
  function discard684(){if(checkpoint685()&&confirm('とちゅうの ぼうけんを おわる？ ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;hmAdventureHub()}}

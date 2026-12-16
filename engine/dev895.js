@@ -3,12 +3,13 @@
  'use strict';
  const make=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
  const live=(p,owner)=>p.isConnected&&s===owner&&app.firstElementChild===p;
+ function plainName(b){const n=b.querySelector('span')?.cloneNode(true);n?.querySelectorAll('rt,rp').forEach(x=>x.remove());return n?.textContent?.trim()||'この ふく'}
  function decorate(){
   const p=app.querySelector('.wardrobe774'),stage=p?.querySelector('.dressStage284'),grid=p?.querySelector('.dressGrid284');
   if(!stage||!grid||p.dataset.preview895)return;
   p.dataset.preview895='yes';const owner=s;
   const cards=[...grid.querySelectorAll('button[data-outfit774],button[onclick^="choose240("]')].filter(b=>!b.disabled&&(b.getAttribute('onclick')!=='choose240(4)'||dressOwned314()));
-  if(!cards.length)return;for(const b of grid.querySelectorAll('button')){const name=b.querySelector('span')?.textContent?.trim();const status=b.querySelector('small')?.textContent?.trim();if(name&&status)b.setAttribute('aria-label',name+'、'+status);}
+  if(!cards.length)return;for(const b of grid.querySelectorAll('button')){const name=plainName(b);const status=b.querySelector('small')?.textContent?.trim();if(name&&status)b.setAttribute('aria-label',name+'、'+status);}
   let selected=null,serial=0,committing=false;
   const head=make('div','tryHeader895'),label=make('strong','','ドレス・ふだんぎ'),help=make('small','','ふくと かざりを しちゃく。');
   head.append(label,help);grid.before(head);
@@ -29,7 +30,7 @@
   function preview(b){
    if(!live(p,owner)||!b.isConnected||b.disabled)return;
    const path=b.querySelector('img')?.getAttribute('src');if(!path)return;
-   const name=b.querySelector('span')?.textContent||'この ふく',request=++serial;
+   const name=plainName(b),request=++serial;
    selected=b;for(const x of cards){x.toggleAttribute('data-try895',x===b);if(x===b)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')}
    frame.hidden=false;stage.classList.remove('trying895');wear.disabled=true;resetArt();im.removeAttribute('src');
    im.alt=name+'の しちゃく';status.textContent='しちゃく：'+name+'（よみこみちゅう）';
@@ -41,7 +42,7 @@
   }
   for(const b of cards){
    b.addEventListener('click',e=>{if(committing)return;e.preventDefault();e.stopImmediatePropagation();preview(b)},true);
-   const small=b.querySelector('small');if(small&&b.getAttribute('aria-pressed')!=='true'){small.textContent='しちゃく';const name=b.querySelector('span')?.textContent?.trim();if(name)b.setAttribute('aria-label',name+'、しちゃく')}
+   const small=b.querySelector('small');if(small&&b.getAttribute('aria-pressed')!=='true'){small.textContent='しちゃく';const name=plainName(b);if(name)b.setAttribute('aria-label',name+'、しちゃく')}
   }
   im.addEventListener('error',()=>{if(!selected||!im.getAttribute('src'))return;wear.disabled=true;stage.classList.remove('trying895');resetArt();im.removeAttribute('src');status.textContent='よみこめなかったよ。いつもの ふくだよ。'});
   art.addEventListener('error',e=>{if(e.target!==im&&selected&&stage.classList.contains('trying895')){e.target.closest('.tryJewel898')?.remove();status.textContent='かざりの いちぶを よみこめなかったよ。'}},true);

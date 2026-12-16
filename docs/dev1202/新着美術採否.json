@@ -1,0 +1,37 @@
+{
+  "EXP1178-RIBBON-D2-WAVE": {
+    "path": "assets/exp1178/ribbon-d2-wave.webp",
+    "sha256": "fab303da4dad1c29d60e48048a4b8389435f964b3526506f841aa812a8c5b490",
+    "display_sha256": "e240af4bea4d3d9733c5cc1c7d3c29da564d2eb86da74c67187b59b0ae1b4b4e",
+    "width": 1040,
+    "height": 1568
+  },
+  "EXP1178-RIBBON-D3-WAVE": {
+    "path": "assets/exp1178/ribbon-d3-wave.webp",
+    "sha256": "a6ead1df77d8e866a47fa332552b22ce0cad4d0b008e584046d409001fa164f5",
+    "display_sha256": "575f25e1b33bfc82a6ac2b75b3b03e52eb99d6f298b19e29dd7807497d189726",
+    "width": 1056,
+    "height": 1568
+  },
+  "EXP1178-RIBBON-D4-WAVE": {
+    "path": "assets/exp1178/ribbon-d4-wave.webp",
+    "sha256": "1632490a882d76409e59eebd44c4058c320b7e5169b36f677d635ade6d5ba2cf",
+    "display_sha256": "38a8c3f728501512f0ec69e0af4aaea931a7e56206055ec224a5a8e90ecb4a10",
+    "width": 1050,
+    "height": 1568
+  },
+  "EXP1178-RIBBON-D5-WAVE": {
+    "path": "assets/exp1178/ribbon-d5-wave.webp",
+    "sha256": "6278afc171bd67db320d87d2fb78778d1275f3926704afe2dc181552104910c2",
+    "display_sha256": "9755c9fd95e27a2dc6b29fa3281ff35f959bde7fbb6438a4be9af5c4316edd75",
+    "width": 954,
+    "height": 1681
+  },
+  "EXP1178-RIBBON-D6-WAVE": {
+    "path": "assets/exp1178/ribbon-d6-wave.webp",
+    "sha256": "11d4961a929a3a0c3ac07aa5acdf44dee9b82ee6e3b3d5192393bd0a864a211e",
+    "display_sha256": "48cef6e2aa1149107ddc75071f3d63de1965b693f3a542db88452576baf180b9",
+    "width": 1081,
+    "height": 1531
+  }
+}

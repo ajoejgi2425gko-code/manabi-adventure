@@ -18,7 +18,7 @@ function roomCoordRender638(){hmPage('おへやの きせかえ',`<section class
 // dev815: persist wardrobe changes as one transaction; keep preview and selection on failure.
 function wardrobeCommit815(keys,change){
  const before=keys.map(k=>[k,Object.hasOwn(s,k),s[k]===undefined?undefined:JSON.parse(JSON.stringify(s[k]))]);
- change();if(save()!==false)return true;
+ try{change();if(save()!==false)return true}catch(_){/* rollback even when storage or mutation throws */}
  for(const [k,had,value] of before){if(had)s[k]=value;else delete s[k]}
  const notice=document.getElementById('notice');if(notice?.textContent==='プロフィールを保存できません。保護者画面からバックアップしてください。')notice.textContent='';
  const panel=app.querySelector('.hmPanel')||app.firstElementChild;if(panel){panel.querySelector('.wardrobeFailure815')?.remove();const msg=document.createElement('p');msg.className='wardrobeFailure815';msg.setAttribute('role','alert');msg.textContent='ほぞん できなかったよ。もういちど ためしてね。';panel.append(msg)}return false;

@@ -1,0 +1,31 @@
+/* School activities: full scene with readable, independently scrolling learning controls. */
+main:has(.schoolScene1222),#app:has(.schoolScene1222){width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+main:has(.schoolScene1222)>header{display:none!important}
+#app .schoolScene1222{box-sizing:border-box;width:100%;min-height:100svh;background:linear-gradient(#43294718,#43294738),var(--schoolBg1222) center/cover no-repeat;color:#56364e;display:flex;flex-direction:column}
+#app .schoolHead1222{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#71375de8;color:white;position:sticky;top:0;z-index:12;min-height:44px;box-sizing:border-box}
+#app .schoolHead1222 button{width:auto!important;min-height:44px!important;margin:0!important;padding:4px 10px!important;font-size:13px!important;white-space:nowrap;border:1px solid #eed9aa;border-radius:20px}
+#app .schoolHead1222 span{font-weight:bold;flex:1;text-align:center;font-size:clamp(14px,2.5vw,22px)}
+#app .schoolBody1222{display:grid;grid-template-columns:minmax(0,34%) minmax(0,66%);flex:1;align-items:stretch;padding:10px;gap:10px;box-sizing:border-box;max-width:100%;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#app .schoolArt1222{display:flex;align-items:flex-end;justify-content:center;min-width:0;overflow:hidden;position:sticky;top:56px;align-self:start;height:calc(100svh - 70px)}
+#app .schoolArt1222 img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 10px #48203d38)}
+#app .schoolScene1222 .schoolControls1222{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:clamp(10px,2vw,22px)!important;box-sizing:border-box;background:#fff8f1f5!important;color:#56364e!important;border:2px solid #d1ae70!important;border-radius:16px!important;box-shadow:0 4px 18px #41233a30;align-self:start}
+#app .schoolControls1222 :is(h2,h3,p){color:#56364e!important;overflow-wrap:anywhere}
+#app .schoolControls1222 h2{font-size:clamp(18px,3vw,26px)!important;margin:4px 0 12px!important}
+#app .schoolControls1222 button{min-height:44px!important;overflow-wrap:anywhere;white-space:normal}
+#app .schoolControls1222 .grid{min-width:0;gap:8px!important}
+#app .schoolControls1222 .schoolMap1222{overflow-x:auto;max-width:100%;padding:4px 0}
+#app .schoolControls1222 .map66{min-width:440px;max-width:100%;margin:auto}
+#app .schoolControls1222 .map66 button{min-height:28px!important;font-size:10px!important;color:#4a3044!important}
+#app .schoolControls1222 .activityBuddy691{display:none!important}
+@media(max-width:600px) and (orientation:portrait){#app .schoolBody1222{grid-template-columns:minmax(0,1fr);padding:6px;gap:4px}#app .schoolArt1222{height:110px;position:static;align-items:center}#app .schoolControls1222{border-radius:12px!important}#app .schoolHead1222{gap:4px;padding:5px}#app .schoolHead1222 button{padding:4px 6px!important;font-size:12px!important}}
+@media(orientation:landscape) and (max-height:500px){#app .schoolBody1222{grid-template-columns:minmax(0,1fr) minmax(0,2.8fr);padding:5px;gap:6px}#app .schoolArt1222{height:calc(100svh - 60px)}#app .schoolControls1222 h2{font-size:19px!important;margin:3px 0 6px!important}}
+@media(max-width:600px) and (orientation:portrait){#app .schoolBody1222{align-content:start;grid-template-rows:150px auto}#app .schoolArt1222{height:150px}#app .schoolArt1222 img{width:auto;max-width:100%;height:150px}}
+
+/* dev1225: keep reading and sequencing teacher controls accessible on small displays. */
+#app :is(.hands-reading763,.hands-sequence763) .hint784{min-height:44px!important}
+#app .readingEvidence1225{background:#ffefad;color:#55354d;border-radius:.2em;padding:0 .08em;text-decoration:underline;text-decoration-color:#b88839;text-underline-offset:.15em}
+#app .sequenceRetry1225{font-weight:bold;line-height:1.65;color:#633c58}
+#app .sequenceReset1225{min-height:44px!important}
+/* dev1225: long outings already have explicit top/back navigation; remove the legacy duplicate header on portrait. */
+main:has(.outing1004):has(.top734 .home1053)>header{display:none!important}
+#app .screen734:has(.outing1004) .top734 button:is(.home1053,:first-child,:nth-child(2)){min-height:44px!important;min-width:44px!important}

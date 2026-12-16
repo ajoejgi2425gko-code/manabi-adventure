@@ -1,0 +1,137 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "dress": 2,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "dress": 3,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "dress": 4,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "dress": 5,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "dress": 6,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "dress": 2,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "dress": 3,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "dress": 4,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "dress": 5,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "dress": 6,
+    "normal": "decoded",
+    "discovery": "decoded",
+    "item_increment": "pass",
+    "return_gift": "pass"
+  },
+  {
+    "exclusion": [
+      1,
+      true,
+      false
+    ]
+  },
+  {
+    "exclusion": [
+      2,
+      false,
+      false
+    ]
+  },
+  {
+    "exclusion": [
+      2,
+      true,
+      true
+    ]
+  },
+  {
+    "fallback": "same dress normal",
+    "item_increment": "pass"
+  }
+]

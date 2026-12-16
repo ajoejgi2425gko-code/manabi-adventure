@@ -55,11 +55,17 @@
  hmSpeakLines1015=function(lines,onerror){
  lines=careLines1156(lines);
  if(s.voiceEnabled1107===false){stopStoryVoice611();return false}
- const files=lines.map(([who,text])=>recorded1158(who,text));
+ // Reported misreadings: do not play the known-bad recording until the original speaker can be re-recorded.
+ const readings1215={
+  [JSON.stringify(['リボン','わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。'])]:'わたしに なにが できるか わからない。でも、ひとりで ないている ミティを ほうっておけないよ。',
+  [JSON.stringify(['ミティ','リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。'])]:'リボンの こころから ひかりが！ これは おうこくの まほうせきと おなじ ひかりだ。'
+ };
+ const correction1215=(who,text)=>readings1215[key(who,text)];
+ const files=lines.map(([who,text])=>correction1215(who,text)?undefined:recorded1158(who,text));
  if(!files.some(Boolean)&&(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")){stopStoryVoice611();return false}
  stopStoryVoice611();const epoch=voiceEpoch,owner=s,panel=app.firstElementChild;let i=0;queuePanel=panel;queueOwner=owner;
  const valid=()=>epoch===voiceEpoch&&owner===s&&panel===app.firstElementChild&&s.voiceEnabled1107!==false;
- function fallback(who,text){if(!valid())return;let u;try{u=hmUtterance1015(text,who)}catch{}if(!u||!window.speechSynthesis){next();return}let done=false;const finish=()=>{if(done)return;done=true;if(valid())next()};u.onend=finish;u.onerror=e=>{if(!valid())return;try{if(onerror)onerror(e)}catch{}finally{finish()}};try{speechSynthesis.speak(u)}catch{finish()}}
+ function fallback(who,text){if(!valid())return;let u;try{u=hmUtterance1015(correction1215(who,text)||String(text).replace(/月光の騎士/g,'げっこうのきし'),who)}catch{}if(!u||!window.speechSynthesis){next();return}let done=false;const finish=()=>{if(done)return;done=true;if(valid())next()};u.onend=finish;u.onerror=e=>{if(!valid())return;try{if(onerror)onerror(e)}catch{}finally{finish()}};try{speechSynthesis.speak(u)}catch{finish()}}
  function next(){if(!valid())return;if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;return}const [who,text]=lines[i],file=files[i++];if(!file){fallback(who,text);return}let a;try{a=new Audio(file)}catch{fallback(who,text);return}audio=a;a.__hmPanel1108=panel;a.volume=volume();a.onended=()=>{if(audio===a&&valid()){audio=null;next()}};const fail=()=>{if(audio!==a||!valid())return;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}fallback(who,text)};a.onerror=fail;try{a.play().catch(fail)}catch{fail()}}
  next();return true};
 
@@ -69,4 +75,21 @@
  new MutationObserver(adapt).observe(app,{childList:true,subtree:true,characterData:true});
  adapt();
  window.HMVoiceKey1107=key;
+})();
+
+/* dev1206: ordinary choice practice only; preserve original answer and save handlers. */
+(()=>{
+ const panel=()=>app.querySelector('.practice712.practice1206');
+ const feedbackMode=new WeakMap();
+ const decorate=()=>{const z=session,p=app.querySelector('.practice712');if(!z||!p||z.q.game||z.q.gamePractice||z.k==='trace')return;
+ const choices=p.querySelector('.practiceControls712 .choices');if(!choices||!choices.querySelector('button[id^="choice"]'))return;
+ p.classList.add('practice1206');const feedback=p.querySelector('#feedback');if(feedback){feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite')}
+ const hintButton=p.querySelector('button[onclick="hint()"]');if(hintButton){hintButton.classList.add('hint1206');hintButton.textContent='💡 ヒントを みる'}
+ const voice=p.querySelector('.learningQuestion292 button');if(voice){voice.classList.add('voice1206');voice.setAttribute('aria-label','もんだいを よみあげる')}
+ };
+ const refresh=()=>{const p=panel(),z=session;if(!p||!z)return;for(const b of p.querySelectorAll('.choices button[id^="choice"]')){const i=Number(b.id.slice(6));if(!Number.isInteger(i)||i>=z.q.opts.length)continue;delete b.dataset.answer1206;if(z.locked&&z.q.opts[i]===z.q.c)b.dataset.answer1206='correct';else if(b.disabled&&z.q.opts[i]!==z.q.c&&(b.classList.contains('wrong429')||!z.locked))b.dataset.answer1206='retry';}const f=p.querySelector('#feedback');if(f)f.dataset.state1206=f.querySelector('.retry858')?'save-error':z.locked?'correct':feedbackMode.get(z.q)||'ready';};
+ const renderBase=renderQ;renderQ=function(...a){const r=renderBase.apply(this,a);decorate();refresh();return r};
+ const answerBase=answer;answer=function(...a){const z=session,was=z?.locked,active=panel(),b=active?.querySelector('#choice'+a[0]);if(active&&(!Number.isInteger(a[0])||!b||b.disabled||was))return;const r=answerBase.apply(this,a);if(active&&z&&session===z&&!was&&!z.locked)feedbackMode.set(z.q,'retry');if(z&&session===z){refresh();if(!was&&z.locked&&panel()){const nextButton=panel().querySelector('#next button');if(nextButton)nextButton.focus({preventScroll:true});}}return r};
+ const nextBase=next;next=function(...a){const r=nextBase.apply(this,a);refresh();return r};
+ const hintBase=hint;hint=function(...a){const z=session,active=panel();if(active&&z?.locked)return;const r=hintBase.apply(this,a);if(active&&z&&session===z&&!z.locked)feedbackMode.set(z.q,'hint');refresh();return r};
 })();

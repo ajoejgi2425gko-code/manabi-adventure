@@ -45,7 +45,7 @@
   const r=root.apply(this,args);const p=current();if(!p?.querySelector('.shop734'))return r;
   mark('root','星の 宝物店',leaveRoot);
   const grid=p.querySelector('.shopButtons734');
-  if(grid){const defs=[['宝物・かざり','assets/room-lamp.png',()=>treasures()],['かべ・ゆか・家具','assets/room-free.webp',()=>roomShop690()],['ドレス','assets/ribbon818-floral.webp',()=>dressRoom644()],['まほうの ドレス',sprites240[4],()=>hmDressShop314()]];
+  if(grid){const defs=[['宝物・かざり','assets/room-lamp.png',()=>treasures()],['かべ・ゆか・家具','assets/room-free.webp',()=>roomShop690()],['ドレス','assets/ribbon818-floral.webp',()=>dressRoom644()]];
    grid.replaceChildren(...defs.map(([label,src,go])=>{const b=button('',go,'category783');b.append(image(src),node('span','',label));return b}))
   }
   return r
@@ -63,8 +63,15 @@
   body.append(cast,list);p.append(body);autoVoice783('すてきな 宝物を えらんでね！','きらら',p)
  }
  const magic=hmDressShop314,dress=dressRoom644,room=roomStyle349,preview=dressPreview346,treasurePreview=roomPreview347;
- hmDressShop314=function(...a){enter('magic');const r=magic.apply(this,a);mark('magic','まほうの ドレス',leaveCategory);return r};
- dressRoom644=function(...a){enter('dress');const r=dress.apply(this,a);mark('dress','ドレス',leaveCategory);return r};
+ // One shared catalog, including the legacy special dress without changing its ownership key.
+ function dressCatalog1217(p,selected){
+  const controls=p?.querySelector('.sceneControls715');if(!controls)return;
+  let grid=controls.querySelector('.previewChoices346');if(!grid){grid=node('div','previewChoices346');controls.prepend(grid);for(const d of HMDress644.items){const b=button('',()=>dressRoom644(d.id));b.setAttribute('aria-pressed',String(selected===d.id));b.append(image(d.art),node('span','',d.name),node('small','',HMDress644.read(s.hmDressOwned644).includes(d.id)?'もっている':d.price===0?'プレゼント':d.price+' ジュエル'));grid.append(b)}}
+  const summary=controls.querySelector('.shopScroll716 > p');if(summary&&selected!=='magic')summary.textContent='いま '+hmWallet295().jewels+' ジュエル ・ '+(HMDress644.read(s.hmDressOwned644).length+Number(dressOwned314()))+'/'+(HMDress644.items.length+1)+' ちゃく';
+  const b=button('',()=>hmDressShop314());b.setAttribute('aria-pressed',String(selected==='magic'));b.append(image(sprites240[4]),node('span','',names240[4]),node('small','',dressOwned314()?'もっている':HMDress314.price+' ジュエル'));grid.append(b);
+ }
+ hmDressShop314=function(...a){enter('magic');const r=magic.apply(this,a);const p=mark('magic','ドレス',leaveCategory);dressCatalog1217(p,'magic');return r};
+ dressRoom644=function(...a){enter('dress');const r=dress.apply(this,a);const p=mark('dress','ドレス',leaveCategory);dressCatalog1217(p,HMDress644.items.find(d=>d.id===(a[0]??s.hmDressActive644??1))?.id??HMDress644.items[0].id);return r};
  roomStyle349=function(...a){enter('room');const r=room.apply(this,a);const p=mark('room','かべ・ゆか・家具',leaveCategory),tabs=p?.querySelector('.tabs350'),grid=p?.querySelector('.choices349');if(tabs&&grid&&!grid.contains(tabs))tabs.after(grid);return r};
  function previewLayout(kind,title,back,scopeSelector,stageSelector){
   const p=mark(kind,title,back),scope=p?.querySelector(scopeSelector),stage=scope?.querySelector(stageSelector);if(!stage)return;

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EXP1178-AQUA-WALK-SURPRISE",
+    "source": "EXP1178-AQUA-WALK-SURPRISE-original.png",
+    "sha256": "ca5db2c0238d601b3ab8b9257eaea601729367344ff8168b9cf2a8a2b7391980",
+    "reference": "assets/art703-3099-01.webp",
+    "reference_sha256": "8810c3787e4654a00463da3348433cfbd0fa211362d17eba4574bb162f03e09a",
+    "decision": "用途限定試験採用・実装済み（再生成禁止）",
+    "display": "assets/exp1178/aqua-walk-surprise.webp",
+    "display_sha256": "896cf320d283aa754019ab4ae5ac16191ba0e79f8c43cb8826ad943fc85892f6",
+    "display_size": [
+      959,
+      1688
+    ],
+    "visible_rgba_exact": true,
+    "note": "dev1225 原画SHA照合・現行正式表示衣装との目視比較合格。指定旧基準3099.png未回収のため正式採用は保留。長編交流の発見場面に限定。おさんぽ衣装選択・追加装飾なしの場合のみ。16px透明余白、可視RGBA完全一致、可逆WebP。"
+  },
+  {
+    "id": "EXP1178-RIBBON-D6-READ-seated-candidate",
+    "source": "EXP1178-RIBBON-D6-READ-seated-candidate.png",
+    "sha256": "2ffd6dec35c516cbba7c0eadc71e6eb5aa8f7d8f62a8734eed0c940ce72ac35f",
+    "reference": "assets/exp1178/ribbon-d6-read.webp",
+    "decision": "保管継続・用途未確定",
+    "note": "現行D6との差分比較で顔・衣装は概ね一致。着席専用場面が未選定、既存立ち読書は維持。原画再生成禁止。"
+  }
+]

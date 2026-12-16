@@ -1,0 +1,14 @@
+{
+  "js_syntax_count": 413,
+  "js_syntax_errors": [],
+  "core_paths": 617,
+  "html_js_css_unique_refs": 613,
+  "pwa_assets": 3722,
+  "pwa_asset_hash_mismatches": [],
+  "voice_ledger": 3022,
+  "voice_hash_mismatches": [],
+  "art_images": 700,
+  "material_ledger": 1419,
+  "missing_core_files": [],
+  "missing_html_refs": []
+}

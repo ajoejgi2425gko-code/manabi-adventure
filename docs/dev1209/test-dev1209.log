@@ -1,0 +1,6 @@
+320 568 swipe, return swipe, tap place, drag, undo x2 PASS
+390 844 swipe, return swipe, tap place, drag, undo x2 PASS
+844 390 swipe, return swipe, tap place, drag, undo x2 PASS
+1298 519 swipe, return swipe, tap place, drag, undo x2 PASS
+wall geometry 17 PASS
+page errors 0

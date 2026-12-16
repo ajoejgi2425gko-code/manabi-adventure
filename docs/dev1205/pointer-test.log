@@ -1,0 +1,6 @@
+PASS pointer 320 568
+PASS pointer 844 390
+PASS pointer 390 844
+PASS pointer 1298 519
+PASS image failure and abort
+PASS simulated save failure and retry

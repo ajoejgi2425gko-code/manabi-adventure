@@ -11,3 +11,41 @@
 #app .lesson996 .lessonReadText1199{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){#app .lesson996 .lessonReading1199{grid-template-columns:minmax(60px,80px) minmax(0,1fr);gap:7px}#app .lesson996 .lessonReadPortrait1199{height:104px}}
 @media(orientation:landscape) and (max-height:540px){#app .lesson996 .lessonReadPortrait1199{height:104px}}
+
+/* dev1201: distinguish the attempted answer without relying on colour alone. */
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201]{border:2px solid;position:relative;font-weight:700;opacity:1}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="retry"]{background:#fff2db;color:#784719;border-color:#bd843c}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="correct"]{background:#e3f3e7;color:#255b3d;border-color:#43815b}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="retry"]::after{content:" ↻";font-weight:700}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="correct"]::after{content:" ✓";font-weight:700}
+
+/* dev1205: academy challenge/assessment — readable question and clear next action. */
+#app .assessment998 .assessmentBody1205{display:grid;gap:10px;min-width:0}
+#app .assessment998 .assessmentMain1205{min-width:0;display:flex;flex-direction:column;gap:8px}
+#app .assessment998 .assessmentGuide1022{margin:0;background:linear-gradient(150deg,#f8e8f4,#fff7e7);border:1px solid #d9b5d4;padding:8px 10px}
+#app .assessment998 .assessmentGuideText1205{min-width:0;overflow-wrap:anywhere}
+#app .assessment998 .assessmentGuideText1205 strong{display:block;color:#75416e;font-size:14px;margin-bottom:4px}
+#app .assessment998 .assessmentQuestion1022{margin:0;padding:12px;border:1px solid #e1c5dc;background:#fffcf6;font-size:clamp(18px,2.5vw,24px)}
+#app .assessment998 .lessonChoices996{gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
+#app .assessment998 .lessonChoices996 button{margin:0;min-height:52px;padding:8px 6px;line-height:1.45}
+#app .assessment998 .assessmentActions1205{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+#app .assessment998 .assessmentActions1205 button{flex:1 1 120px;width:auto;margin:0;min-height:48px}
+#app .assessment998 .assessmentAbort1205{background:#fff8f4;color:#67475f;border:1px solid #c8adca}
+#app .assessment998 .assessmentNext1205{background:#963f83;border:1px solid #76316a;color:white;font-weight:bold;flex-grow:2}
+#app .assessment998 .assessmentFeedback1205{margin:0;border-radius:12px;padding:10px 12px;font-weight:bold;line-height:1.6}
+#app .assessment998 .assessmentFeedback1205[hidden]{display:none}
+#app .assessment998 .assessmentFeedback1205[data-result1205=correct]{background:#e5f5e8;color:#265b3b;border:1px solid #43815b}
+#app .assessment998 .assessmentFeedback1205[data-result1205=retry]{background:#fff0d9;color:#754618;border:1px solid #bd843c}
+#app .assessment998 .lessonChoices996 button[data-assessment-result1205]{opacity:1;border:2px solid;font-weight:bold}
+#app .assessment998 .lessonChoices996 button[data-assessment-result1205=correct]{background:#e5f5e8;color:#265b3b;border-color:#43815b}
+#app .assessment998 .lessonChoices996 button[data-assessment-result1205=correct]::after{content:" ✓"}
+#app .assessment998 .lessonChoices996 button[data-assessment-result1205=retry]{background:#fff0d9;color:#754618;border-color:#bd843c}
+#app .assessment998 .lessonChoices996 button[data-assessment-result1205=retry]::after{content:" ↻"}
+@media(orientation:landscape) and (min-width:700px){#app .assessment998 .assessmentBody1205{grid-template-columns:minmax(145px,22%) minmax(0,1fr);align-items:start}#app .assessment998 .assessmentGuide1022{display:grid;justify-items:center;text-align:center;gap:6px}#app .assessment998 .assessmentGuide1022 img{width:100%;max-width:144px;height:clamp(100px,30vh,170px);object-fit:contain}#app .assessment998 .assessmentGuideText1205 p{font-size:14px}#app .assessment998 .assessmentMain1205>svg{max-height:150px}}
+@media(max-width:360px){#app .assessment998 .assessmentGuide1022 img{width:68px;height:90px}#app .assessment998 .lessonChoices996{grid-template-columns:1fr}#app .assessment998 .assessmentActions1205 button{flex:1 1 0;min-width:0}#app .assessment998 .assessmentActions1205 .assessmentNext1205{flex-grow:1.4}}
+
+#app .assessment998 button.assessmentListen1205{min-height:44px;width:auto;align-self:flex-start;padding:7px 12px;margin:0;background:#f5e9f7;border:1px solid #c8adca;color:#57375e;font-weight:700;box-shadow:none}
+#app .assessment998 button.assessmentReturn1205{background:#fff8f4;color:#67475f;border:1px solid #c8adca}
+#app .assessment998 button.assessmentProceed1205,#app .assessment998 button.assessmentRetry1205{background:#963f83;color:#fff;border:1px solid #76316a;font-weight:700}
+#app .assessment998 button[hidden]{display:none!important}
+@media(max-width:360px){#app .assessment998 .assessmentActions1205 button{font-size:15px;line-height:1.45;padding:8px 4px;min-height:48px}}

@@ -417,3 +417,84 @@
  #app .roomEditor755:not(.roomView755) .roomActions755>.roomDone498{min-height:44px!important;white-space:normal!important;line-height:1.2!important}
  #app .roomEditor755:not(.roomView755) .roomActions755{min-height:0!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;align-content:start!important;box-sizing:border-box!important}
 }
+
+/* dev1201: make room theme preview and apply as accessible as furniture adjustments. */
+#app .roomEditor755 .roomControls755 .roomTheme902 button{min-height:44px!important;line-height:1.2!important}
+
+/* dev1204: keep the entire room visible while the separate action palette scrolls.
+   Preserve 44px controls; the 16:9 portrait stage must not collapse at 320x568. */
+#app .roomEditor755:not(.roomView755) .roomControls755{min-height:0!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important;align-content:stretch!important}
+#app .roomEditor755:not(.roomView755) .roomActions755{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:max-content!important;align-content:start!important;align-items:stretch!important;
+ align-self:stretch!important;min-height:0!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ gap:4px!important;padding:3px!important;box-sizing:border-box!important;scrollbar-width:thin;
+}
+#app .roomEditor755:not(.roomView755) .roomActions755>button:not([hidden]){min-height:44px!important;min-width:0!important;width:100%!important;white-space:normal!important;line-height:1.15!important}
+#app .roomEditor755:not(.roomView755) .roomActions755>.roomDone498,
+#app .roomEditor755:not(.roomView755) .roomActions755>.roomPlace926:not(:disabled),
+#app .roomEditor755:not(.roomView755) .roomActions755>.roomFigureLayers1061,
+#app .roomEditor755:not(.roomView755) .roomActions755>.roomFigureTools1014,
+#app .roomEditor755:not(.roomView755) .roomActions755>.roomTheme902{grid-column:1/-1!important;min-width:0!important}
+#app .roomEditor755:not(.roomView755) .roomActions755 .roomFigureLayers1061>label:has([data-room-placed1102]){
+ display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important;
+}
+#app .roomEditor755:not(.roomView755) .roomActions755 [data-room-placed1102]{width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;box-sizing:border-box!important}
+#app .roomEditor755:not(.roomView755) .roomTheme902 button,
+#app .roomEditor755:not(.roomView755) .roomFigureTools1014 button{min-height:44px!important}
+@media(orientation:portrait){
+ #app .roomEditor755:not(.roomView755) .roomBody755{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,min(calc(56.25vw + 8px),48%)) minmax(0,1fr)!important;
+ }
+ #app .roomEditor755:not(.roomView755) .roomControls755{
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;gap:3px!important;padding:4px!important;
+ }
+ #app .roomEditor755:not(.roomView755) .roomTabs755{min-height:44px!important}
+ #app .roomEditor755:not(.roomView755) .roomTabs755>button{min-height:44px!important}
+ #app .roomEditor755:not(.roomView755) .roomShelf755{min-height:64px!important;max-height:88px!important;overflow:hidden!important}
+ #app .roomEditor755:not(.roomView755) .roomItems755{min-height:0!important;overflow-y:hidden!important}
+ #app .roomEditor755 .roomTop755{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto auto!important;gap:3px!important;padding:4px!important}
+ #app .roomEditor755 .roomTop755 h2{grid-row:1!important;grid-column:1/-1!important;text-align:center!important;margin:0!important;min-width:0!important;line-height:1.25!important}
+ #app .roomEditor755 .roomTop755>button{grid-row:2!important;min-width:0!important;width:100%!important;min-height:44px!important;padding:3px 2px!important;white-space:normal!important;font-size:11px!important;line-height:1.15!important}
+}
+@media(orientation:landscape) and (min-width:560px){
+ #app .roomEditor755.roomWide755:not(.roomView755) .roomControls755{
+  grid-template-columns:minmax(0,1fr) minmax(220px,34%)!important;grid-template-rows:auto minmax(0,1fr)!important;max-height:min(180px,35vh)!important;
+ }
+ #app .roomEditor755.roomWide755:not(.roomView755) .roomActions755{grid-column:2!important;grid-row:2!important}
+ #app .roomEditor755.roomWide755:not(.roomView755) .roomShelf755{grid-column:1!important;grid-row:2!important;min-height:0!important}
+ #app .roomEditor755.roomWide755:not(.roomView755) .roomItems755>button{min-height:60px!important;max-height:100%!important}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:520px){
+ #app .roomEditor755.roomWide755:not(.roomView755) .roomControls755{max-height:min(132px,42vh)!important}
+}
+/* One complete motif strip, repeated in integer units across the straight wall.
+   Keep the original image as the catalogue art; do not stretch the heart motifs to the room width. */
+#app .roomFree499.flat816[data-flatwall816="original"] > .finishWall643{
+ background-image:url('../assets/room1204-heart-wall-repeat.webp')!important;
+ background-size:auto 100%!important;background-repeat:round no-repeat!important;background-position:left top!important;
+ box-shadow:inset 0 2px 0 #f8e5ca,inset 0 4px 0 #cfa681,inset 0 -3px 0 #f8e5ca,inset 0 -5px 0 #cfa681!important;
+}
+#app .roomFree499.flat816[data-flatwall816="pattern"] > .finishWall643{
+ background-size:auto 50%!important;background-repeat:round round!important;background-position:left top!important;
+ box-shadow:inset 0 2px 0 #f8e5ca,inset 0 4px 0 #cfa681,inset 0 -3px 0 #f8e5ca,inset 0 -5px 0 #cfa681!important;
+}
+#app .roomFree499.flat816[data-flatfloor816="pattern"] > .finishFloor643{background-repeat:round round!important;background-position:left top!important}
+
+/* dev1206: ordinary practice, not interactive clock/counting activities. */
+#app .practice1206 .practiceControls712 .choices button[id^="choice"]{min-height:52px!important;line-height:1.45!important;overflow-wrap:anywhere;color:#573451!important;background:#fffaf4!important;border:2px solid #c49abf!important;opacity:1!important}
+#app .practice1206 .choices button[data-answer1206="correct"]{color:#265b3b!important;background:#e5f5e8!important;border-color:#43815b!important}
+#app .practice1206 .choices button[data-answer1206="correct"]::after{content:" ✓"}
+#app .practice1206 .choices button[data-answer1206="retry"]{color:#754618!important;background:#fff0d9!important;border-color:#bd843c!important}
+#app .practice1206 .choices button[data-answer1206="retry"]::after{content:" ↻"}
+#app .practice1206 .hint1206,#app .practice1206 .voice1206{min-height:44px!important;color:#67475f!important;background:#fff8e7!important;border:1px solid #b88caa!important}
+#app .practice1206 #next button{min-height:48px!important;color:#fff!important;background:#963f83!important}
+#app .practice1206 #feedback:not(:empty){border-radius:10px;background:#fff0d9!important;color:#754618!important}
+#app .practice1206 #feedback[data-state1206="correct"]{background:#e5f5e8!important;color:#265b3b!important}
+#app .practice1206 .practiceHead712 .studyNav630 button{min-height:44px!important}
+@media(max-width:360px){#app .practice1206 .practiceControls712 .choices{grid-template-columns:1fr!important}#app .practice1206 .rehearsal712{height:clamp(145px,29vh,210px)!important}}
+
+/* dev1208: distinguish a retry, requested hint and unsuccessful save. */
+#app .practice1206 #feedback[data-state1206="hint"]{background:#f2ecfa!important;color:#563b70!important}
+#app .practice1206 #feedback[data-state1206="save-error"]{background:#fff0d9!important;color:#754618!important}

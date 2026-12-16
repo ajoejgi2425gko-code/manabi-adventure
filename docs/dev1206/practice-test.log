@@ -1,0 +1,10 @@
+320 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 1, 'opts': [3, 2, 1], 'v': '🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 320
+390 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 8, 'opts': [9, 8, 10], 'v': '🌷🌷🌷🌷🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 390
+844 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 7, 'opts': [9, 7, 8], 'v': '🌷🌷🌷🌷🌷🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 844
+1298 {'k': 'book1', 'q': {'t': 'いくつ あるかな？', 'c': 2, 'opts': [3, 4, 2], 'v': '🌷🌷', 'hint': 'ひとつずつ かぞえよう'}, 'marked': True}
+PASS 1298
+clock exclusion condition {'game': None, 'marked': True}
+errors []

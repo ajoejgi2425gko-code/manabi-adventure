@@ -1,0 +1,16 @@
+quests [{'id': 'c1e2', 'quest': 'garden', 'scene': 'garden'}, {'id': 'c1e4', 'quest': 'battle', 'scene': 'garden'}, {'id': 'c2e4', 'quest': 'expedition', 'scene': 'ball'}, {'id': 'c3e4', 'quest': 'expedition', 'scene': 'forest'}, {'id': 'c4e4', 'quest': 'expedition', 'scene': 'garden'}, {'id': 'c5e4', 'quest': 'expedition', 'scene': 'garden'}]
+c1e2 hmPanel compact734 story285 storyEnd1215 ['お花はなを たすける', '‹ もどる']
+after choice c1e2 hmPanel compact734 story285 storyEnd1215 ['お花はなを たすける', '‹ もどる']
+quest hmGarden(true)
+quest panel hmPanel compact734 screen734 screen1047 {'panel': 374, 'main': 390, 'view': 390, 'x': 8, 'background': 'url("https://hm-test.invalid/assets/royal-garden.webp")', 'scroll': 390}
+c1e4 hmPanel compact734 story285 storyEnd1215 ['12', '11', '10', '‹ もどる']
+after choice c1e4 hmPanel compact734 story285 storyEnd1215 ['12', '11', '10', '‹ もどる']
+c2e4 hmPanel compact734 story285 storyEnd1215 ['7', '8', '9', '‹ もどる']
+after choice c2e4 hmPanel compact734 story285 storyEnd1215 ['7', '8', '9', '‹ もどる']
+c3e4 hmPanel compact734 story285 storyEnd1215 ['1', '0', '2', '‹ もどる']
+after choice c3e4 hmPanel compact734 story285 storyEnd1215 ['1', '0', '2', '‹ もどる']
+c4e4 hmPanel compact734 story285 storyEnd1215 ['15', '17', '16', '‹ もどる']
+after choice c4e4 hmPanel compact734 story285 storyEnd1215 ['15', '17', '16', '‹ もどる']
+c5e4 hmPanel branch780 viewFrame1107 []
+after choice c5e4 hmPanel branch780 viewFrame1107 []
+errors []

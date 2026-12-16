@@ -1,0 +1,30 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "friend": "aqua",
+    "finish": "pass",
+    "furniture": "bedaqua",
+    "undo": "pass",
+    "ribbon_isolated": true,
+    "reentry": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "friend": "aqua",
+    "finish": "pass",
+    "furniture": "bedaqua-copy1012",
+    "undo": "pass",
+    "ribbon_isolated": true,
+    "reentry": true
+  },
+  {
+    "new_document_mock_snapshot": true,
+    "friend_and_ribbon": true
+  }
+]

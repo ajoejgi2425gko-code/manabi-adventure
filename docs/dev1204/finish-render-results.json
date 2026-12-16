@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "finish_conditions": 34,
+    "all_decoded": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "finish_conditions": 34,
+    "all_decoded": true
+  },
+  {
+    "new_document_mock_snapshot": true,
+    "friend_and_ribbon": true
+  }
+]

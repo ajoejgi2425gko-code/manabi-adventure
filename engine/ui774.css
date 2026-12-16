@@ -46,3 +46,6 @@
  #app .wardrobe774{height:100svh!important;max-height:100svh!important}
  #app .wardrobe774 .jewelAdjust774{max-height:65%;overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* dev1218: accessible named swatches, no extra modal */
+.jewelColors1218{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jewelColors1218 strong{flex-basis:100%}.jewelColors1218 button{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:6px 9px}.jewelColorDot1218{width:19px;height:19px;border:1px solid #9b7791;border-radius:50%;flex:none}.jewelColors1218 button[aria-pressed=true]{outline:2px solid #986397;outline-offset:-2px;font-weight:bold}
