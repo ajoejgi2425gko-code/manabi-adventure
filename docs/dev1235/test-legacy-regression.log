@@ -1,0 +1,71 @@
+normal 37000 / free-study 18000 / total 55000 independent calculations: PASS
+baseline generated 58 questions with fewer than 3 choices; now 0
+all 37 units and 3 difficulty levels for supported numeric free-study: varied answer magnitude rank, three unique choices; all non-option fields unchanged
+special activities, fallback and 3 remaining excluded units preserved
+add43 normal 0/1000/0 -> 300/321/379 short before 0
+sub43 normal 222/778/0 -> 352/344/304 short before 0
+carry43 normal 0/1000/0 -> 342/325/333 short before 0
+borrow43 normal 248/752/0 -> 335/319/346 short before 0
+mul44 normal 1000/0/0 -> 333/336/331 short before 0
+word44 normal 0/1000/0 -> 332/333/335 short before 0
+add344 normal 0/1000/0 -> 332/333/335 short before 0
+sub344 normal 1000/0/0 -> 332/333/335 short before 0
+length44 normal 0/1000/0 -> 332/333/335 short before 0
+time44 normal 0/1000/0 -> 332/333/335 short before 0
+volume44 normal 500/500/0 -> 341/341/318 short before 0
+div45 normal 0/1000/0 -> 335/333/332 short before 0
+area45 normal 15/342/643 -> 330/336/334 short before 58
+angle45 normal 1000/0/0 -> 329/335/336 short before 0
+avg45 normal 0/1000/0 -> 335/333/332 short before 0
+volume45 normal 0/1000/0 -> 335/333/332 short before 0
+circle45 normal 0/1000/0 -> 335/333/332 short before 0
+place46 normal 1000/0/0 -> 332/334/334 short before 0
+mul46 normal 1000/0/0 -> 332/336/332 short before 0
+dec46 normal 1000/0/0 -> 332/334/334 short before 0
+weight46 normal 1000/0/0 -> 332/334/334 short before 0
+div46 normal 1000/0/0 -> 332/336/332 short before 0
+decmul46 normal 1000/0/0 -> 332/334/334 short before 0
+decdiv46 normal 1000/0/0 -> 332/334/334 short before 0
+big46 normal 1000/0/0 -> 332/334/334 short before 0
+perim46 normal 1000/0/0 -> 332/334/334 short before 0
+percent46 normal 1000/0/0 -> 332/334/334 short before 0
+tri46 normal 1000/0/0 -> 332/334/334 short before 0
+unit46 normal 1000/0/0 -> 332/334/334 short before 0
+decprod46 normal 1000/0/0 -> 332/334/334 short before 0
+prop46 normal 1000/0/0 -> 332/334/334 short before 0
+speed46 normal 1000/0/0 -> 332/334/334 short before 0
+cyl46 normal 1000/0/0 -> 332/334/334 short before 0
+num79 normal 0/1000/0 -> 334/332/334 short before 0
+half79 normal 1000/0/0 -> 364/370/266 short before 0
+table79 normal 0/1000/0 -> 334/332/334 short before 0
+elapsed93 normal 1000/0/0 -> 361/355/284 short before 0
+mul44 grade 2 L0 600/0/0 -> 199/202/199 short before 0
+mul44 grade 2 L1 600/0/0 -> 199/202/199 short before 0
+mul44 grade 2 L2 600/0/0 -> 199/202/199 short before 0
+add344 grade 2 L0 600/0/0 -> 209/211/180 short before 0
+add344 grade 2 L1 600/0/0 -> 199/202/199 short before 0
+add344 grade 2 L2 600/0/0 -> 199/202/199 short before 0
+sub344 grade 2 L0 600/0/0 -> 209/211/180 short before 0
+sub344 grade 2 L1 600/0/0 -> 202/200/198 short before 0
+sub344 grade 2 L2 600/0/0 -> 209/211/180 short before 0
+div45 grade 3 L0 600/0/0 -> 209/216/175 short before 0
+div45 grade 3 L1 600/0/0 -> 209/216/175 short before 0
+div45 grade 3 L2 600/0/0 -> 199/202/199 short before 0
+mul46 grade 3 L0 600/0/0 -> 199/202/199 short before 0
+mul46 grade 3 L1 600/0/0 -> 199/202/199 short before 0
+mul46 grade 3 L2 600/0/0 -> 199/202/199 short before 0
+area45 grade 4 L0 600/0/0 -> 199/202/199 short before 0
+area45 grade 4 L1 600/0/0 -> 199/202/199 short before 0
+area45 grade 4 L2 600/0/0 -> 199/202/199 short before 0
+angle45 grade 4 L0 600/0/0 -> 199/202/199 short before 0
+angle45 grade 4 L1 600/0/0 -> 199/202/199 short before 0
+angle45 grade 4 L2 600/0/0 -> 196/206/198 short before 0
+avg45 grade 5 L0 0/600/0 -> 199/202/199 short before 0
+avg45 grade 5 L1 0/600/0 -> 199/202/199 short before 0
+avg45 grade 5 L2 0/600/0 -> 201/199/200 short before 0
+volume45 grade 5 L0 0/600/0 -> 201/199/200 short before 0
+volume45 grade 5 L1 0/600/0 -> 201/199/200 short before 0
+volume45 grade 5 L2 0/600/0 -> 201/199/200 short before 0
+circle45 grade 6 L0 0/600/0 -> 199/202/199 short before 0
+circle45 grade 6 L1 0/600/0 -> 199/202/199 short before 0
+circle45 grade 6 L2 0/600/0 -> 199/202/199 short before 0

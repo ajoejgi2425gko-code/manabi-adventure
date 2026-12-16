@@ -1,0 +1,239 @@
+{
+  "aqua": [
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-JOY",
+      "差分": "喜び",
+      "原画名": "EXP1178-AQUA-PAJAMA-JOY-original.png",
+      "ライブラリID": "libfile_e3884b9ea2448191a5176234c3da4eb4",
+      "サイズbytes": "2149297",
+      "原画SHA256": "a7ccaa837470f25dac6baa234048aef5178830b69b90542b7039a0a40337c036",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "dev1238原画比較合格・用途確定待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-joy.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        0,
+        3,
+        1023,
+        1509
+      ],
+      "display_size": [
+        1055,
+        1538
+      ],
+      "display_sha": "ce3a20be85563f8a5f9b6daa89bd8a105d0f2524b15540b58c1ca36bcb130162"
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-WORRIED",
+      "差分": "困り",
+      "原画名": "EXP1178-AQUA-PAJAMA-WORRIED-original.png",
+      "ライブラリID": "libfile_012f1b5f7960819189142de2b9536eff",
+      "サイズbytes": "2190225",
+      "原画SHA256": "4f5fa55c56054594646b30c844197628dbb582c965c9aa9c785d88f251f3df80",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "dev1238原画比較合格・用途確定待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-worried.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        38,
+        0,
+        1002,
+        1536
+      ],
+      "display_size": [
+        996,
+        1568
+      ],
+      "display_sha": "0ba50b43f82dcb5aef1665117555748439dc7b3f247e33a901a2956848db629b"
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-WAVE",
+      "差分": "手を振る",
+      "原画名": "EXP1178-AQUA-PAJAMA-WAVE-original.png",
+      "ライブラリID": "libfile_c62b4a80befc8191ac53d1512d196c16",
+      "サイズbytes": "1766481",
+      "原画SHA256": "e7e68af412485ee02addfc734805d1f15f28f78ae3149ad671f8491a54a1c6df",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "dev1238用途限定試験実装・実画面検収待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-wave.webp",
+      "再生成": "禁止",
+      "original_size": [
+        948,
+        1659
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        936,
+        1659
+      ],
+      "display_size": [
+        980,
+        1691
+      ],
+      "display_sha": "6472e680969e04e734a13dc00765aa96f0e90b21346080d7d74213753ac73c3a"
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-SURPRISE",
+      "差分": "驚き",
+      "原画名": "EXP1178-AQUA-PAJAMA-SURPRISE-original.png",
+      "ライブラリID": "libfile_fb2c9e5c47f48191801d9624f90e8a50",
+      "サイズbytes": "1869489",
+      "原画SHA256": "4c6ee4994867478868c9ce43cf74801f9547b4134660b56cd795fbc289c5b44d",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "納品済・採用判定待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-surprise.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        33,
+        13,
+        1004,
+        1508
+      ],
+      "display_size": null,
+      "display_sha": null
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-BOW",
+      "差分": "おじぎ",
+      "原画名": "EXP1178-AQUA-PAJAMA-BOW-original.png",
+      "ライブラリID": "libfile_a61c3a1f2c9c8191a7ac0cd76e4a7cbc",
+      "サイズbytes": "1843688",
+      "原画SHA256": "1651a72c35b0eb91e3b68c7ed641039a946199f3e6e84ab6590f69898d9ce356",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "納品済・採用判定待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-bow.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        0,
+        21,
+        1012,
+        1536
+      ],
+      "display_size": null,
+      "display_sha": null
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-GIFT",
+      "差分": "プレゼント",
+      "原画名": "EXP1178-AQUA-PAJAMA-GIFT-original.png",
+      "ライブラリID": "libfile_077e42cc891c81918e080e78050859ae",
+      "サイズbytes": "1461725",
+      "原画SHA256": "dcac7f92fd96bca333a110f2160c4ffb798aada15830247d6d0e9973bc2198df",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "納品済・採用判定待ち、表示用余白調整要",
+      "予定表示パス": "assets/exp1178/aqua-pajama-gift.webp",
+      "再生成": "禁止",
+      "original_size": [
+        948,
+        1659
+      ],
+      "alpha_bbox": [
+        0,
+        20,
+        922,
+        1643
+      ],
+      "display_size": null,
+      "display_sha": null
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-READ",
+      "差分": "読書",
+      "原画名": "EXP1178-AQUA-PAJAMA-READ-original.png",
+      "ライブラリID": "libfile_d2ee0adf6d088191919e91a988df1908",
+      "サイズbytes": "1874509",
+      "原画SHA256": "6d8206c0558da56455b031ec98a3e19de18b7a47eeb0b3fbc2a863839353d678",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "納品済・採用判定待ち",
+      "予定表示パス": "assets/exp1178/aqua-pajama-read.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        0,
+        29,
+        1010,
+        1536
+      ],
+      "display_size": null,
+      "display_sha": null
+    },
+    {
+      "発注ID": "EXP1178-AQUA-PAJAMA-THINK",
+      "差分": "考え中",
+      "原画名": "EXP1178-AQUA-PAJAMA-THINK-original.png",
+      "ライブラリID": "libfile_d9913a3a852081919f703ca2c6c64564",
+      "サイズbytes": "1955117",
+      "原画SHA256": "afca13a5b8beec5dbf1155257e563908498375618a385ab3e287e0277827bc7a",
+      "指定基準原画": "3099.png",
+      "指定基準SHA256": "103d3706d4691f3eb0e519a974b2d75cd91036d8c069bf54a265dc79b5948993",
+      "制作・納品": "納品済",
+      "採用・検収備考": "今回納品・採用判定待ち。1024×1536 RGBA、透過合成、全身、帽子・髪・靴余白確認",
+      "予定表示パス": "assets/exp1178/aqua-pajama-think.webp",
+      "再生成": "禁止",
+      "original_size": [
+        1024,
+        1536
+      ],
+      "alpha_bbox": [
+        0,
+        23,
+        1004,
+        1536
+      ],
+      "display_size": [
+        1036,
+        1545
+      ],
+      "display_sha": "ea7d64159681eb47ea0f3cff7ece7a51ccb77f361a8fbe6a57c7c6c6e4ffdcfd"
+    }
+  ],
+  "star": {
+    "original_sha": "c95fd421b152b45abdb9b00da6bdbcf2125abed225c6962d8976c69e9e6eb58f",
+    "display_sha": "1a27227503a2eb0fc2c338c675d44d3c07129174cebc332c002d1b5956de06ef",
+    "size": [
+      1568,
+      1568
+    ],
+    "bounds": [
+      303,
+      22,
+      1265,
+      1532
+    ],
+    "original_pixels_exact": true
+  }
+}

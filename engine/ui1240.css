@@ -1,0 +1,12 @@
+/* dev1240: practical readability and bounded menus, based on PC screenshots. */
+#app .lesson996 .lessonChoices996 button:disabled:not([data-lesson-result1201]),
+#app .lesson996 button.lessonGo996:disabled,
+#app .assessment998 button:disabled{color:#52385a!important;opacity:.83!important;-webkit-text-fill-color:#52385a!important}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="correct"]{color:#255b3d!important;-webkit-text-fill-color:#255b3d!important}
+#app .lesson996 .lessonChoices996 button[data-lesson-result1201="retry"]{color:#784719!important;-webkit-text-fill-color:#784719!important}
+#app .lesson996 .lessonFeedback996{color:#57375e;font-weight:700}
+#app .collection376 .previewChoices346 small{color:#5a3d58!important;opacity:1!important}
+/* Keep gesture menu within the viewport even when the right-side room controls are narrow. */
+#app details[class^="sprite"]{z-index:60!important}
+#app details[class^="sprite"] > [class^="spriteChoices"]{position:fixed!important;top:auto!important;bottom:clamp(12px,12vh,110px)!important;left:auto!important;right:12px!important;width:min(300px,calc(100vw - 24px))!important;max-height:min(56vh,360px)!important;overflow-y:auto!important;z-index:1000!important;box-sizing:border-box!important}
+#app details[class^="sprite"] > summary{min-height:44px;display:flex;align-items:center}

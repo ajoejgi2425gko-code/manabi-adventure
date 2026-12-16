@@ -1,0 +1,15 @@
+{
+  "base_version": "dev1231",
+  "expected_files": 7013,
+  "changed": [
+    "engine/dev980.js",
+    "engine/dev986.js",
+    "engine/dev990.js",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0,
+  "asset_sha_pass": 3722,
+  "prior_delta_sha256": "7d70189983079856b2569557b3bff663be00b2e45c00e0f07afc262766feb7fd",
+  "unchanged_files_crc_or_sha": 7008
+}

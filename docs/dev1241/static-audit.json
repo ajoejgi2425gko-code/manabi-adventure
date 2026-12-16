@@ -1,0 +1,39 @@
+{
+  "baseline_files": 7159,
+  "current_files_before_audit": 7180,
+  "assets_sha256_verified": 3731,
+  "core_exists": 620,
+  "changed": [
+    "engine/dev759.js",
+    "engine/ui376.js",
+    "index.html",
+    "sw.js"
+  ],
+  "added": [
+    "assets/bg-garden-before1241.webp",
+    "assets/bg-garden-partial1241.webp",
+    "docs/dev1241/test-story1241.cjs",
+    "docs/dev1241/test-story1241.log",
+    "docs/dev1241/test-sw1241.cjs",
+    "docs/dev1241/test-sw1241.log",
+    "docs/dev1241/共通管理・部門実行指示.md",
+    "docs/dev1241/品質検証報告.md",
+    "docs/dev1241/実ブラウザ検収手順.md",
+    "docs/dev1241/新規美術発注.csv",
+    "docs/dev1241/最新素材管理台帳-共通資料.csv",
+    "docs/dev1241/最新美術制作確定指示書-共通資料.md",
+    "docs/dev1241/残課題台帳.csv",
+    "docs/dev1241/納品検収.csv",
+    "docs/dev1241/販売用リリース判定.csv",
+    "docs/dev1241/開発引き継ぎ.md",
+    "docs/dev1241/音声再収録対象.csv",
+    "docs/dev1241/音声管理台帳.csv",
+    "engine/dev1241.js",
+    "engine/ui1240.css",
+    "engine/ui1241.css"
+  ],
+  "deleted": [],
+  "unchanged_crc_size": 7155,
+  "base_restored": "v1226 + 13 deltas to dev1239",
+  "actual_browser": "dev1239 user-PC verified partially; dev1241 not verified"
+}

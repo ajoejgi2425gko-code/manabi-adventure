@@ -63,17 +63,51 @@
  * The new expression is limited to the page where she discovers the blocked spring.
  * Existing casual story, other friends, CGs, rewards and checkpoints stay unchanged. */
 (()=>{
- const render=hmFriendStoryRender,normal='assets/art703-3099-01.webp',surprise='assets/exp1178/aqua-walk-surprise.webp';
+ const render=hmFriendStoryRender,normal='assets/art703-3099-01.webp',surprise='assets/exp1178/aqua-walk-surprise.webp',joy='assets/exp1178/aqua-walk-joy.webp',worried='assets/exp1178/aqua-walk-worried.webp';
  hmFriendStoryRender=function(...args){
   const result=render.apply(this,args),r=hmFriendRun;
   if(!r||r.owner!==s||r.f!=='aqua'||r.choice!==null||friendLook552('aqua')!=='art703-3099-01.webp'||Object.keys(friendJewels553('aqua')).length)return result;
   const imgs=app.querySelectorAll('.outing924 .hmScene > img');if(imgs.length!==2)return result;
   const img=imgs[1],previous=img.getAttribute('src');
-  const desired=r.step913===2?surprise:normal;
+  const desired=({0:joy,1:worried,2:surprise,3:joy})[r.step913]||normal;
   const fallback=()=>{if(!img.isConnected||hmFriendRun!==r||r.owner!==s){img.removeEventListener('error',fallback);return}
-   const failed=img.getAttribute('src');if(failed===surprise){delete img.dataset.aquaWalk1225;img.src=normal;return}
+   const failed=img.getAttribute('src');if([surprise,joy,worried].includes(failed)){delete img.dataset.aquaWalk1225;delete img.dataset.aquaWalk1237;img.src=normal;return}
    img.removeEventListener('error',fallback);if(failed===normal&&previous&&previous!==normal){delete img.dataset.aquaWalk1225;img.src=previous;}
   };
-  img.addEventListener('error',fallback);img.src=desired;if(desired===surprise)img.dataset.aquaWalk1225='surprise';return result;
+  img.addEventListener('error',fallback);img.src=desired;if(desired===surprise)img.dataset.aquaWalk1225='surprise';else if(desired!==normal)img.dataset.aquaWalk1237=desired===joy?'joy':'worried';return result;
+ };
+})();
+
+/* dev1238: Aqua's pajama greeting is exclusive to an existing completed room visit.
+ * Do not replace a different outfit, accessory composition, CG or failed visit. */
+(()=>{
+ const visit=hmGuestVisit, normal='assets/art703-3099-02.webp', wave='assets/exp1178/aqua-pajama-wave.webp';
+ hmGuestVisit=function(f,...args){
+  const result=visit.call(this,f,...args);
+  if(result!==true||f!=='aqua'||friendLook552(f)!=='art703-3099-02.webp'||Object.keys(friendJewels553(f)).length)return result;
+  const imgs=app.querySelectorAll('.outing924 .hmScene > img');
+  if(imgs.length!==2||imgs[1].getAttribute('src')!==normal)return result;
+  const img=imgs[1];
+  const recover=()=>{img.removeEventListener('error',recover);delete img.dataset.aquaPajama1238;if(img.isConnected&&img.getAttribute('src')===wave)img.src=normal};
+  img.addEventListener('error',recover);img.dataset.aquaPajama1238='wave';img.src=wave;
+  return result;
+ };
+})();
+
+/* dev1239: pose-specific pajama reactions in the existing indoor short conversation.
+ * CGs, other outfits, decorations and saved dialogue state are never rewritten. */
+(()=>{
+ const prior=friendshipRender510,normal='assets/art703-3099-02.webp';
+ friendshipRender510=function(...args){
+  const result=prior.apply(this,args),r=friendshipRun510;
+  if(!r||r.owner!==s||r.f!=='aqua'||friendLook552(r.f)!=='art703-3099-02.webp'||Object.keys(friendJewels553(r.f)).length)return result;
+  const pose=r.i===0?(r.choice===null?'worried':[0,1].includes(r.choice)?'joy':null):r.i===1&&r.choice===null?'think':null;
+  if(!pose)return result;
+  const imgs=app.querySelectorAll('.friendScene716 .hmScene > img');
+  if(imgs.length!==2||imgs[1].getAttribute('src')!==normal)return result;
+  const img=imgs[1],src='assets/exp1178/aqua-pajama-'+pose+'.webp';
+  const recover=()=>{img.removeEventListener('error',recover);delete img.dataset.aquaPajama1239;if(img.isConnected&&img.getAttribute('src')===src)img.src=normal};
+  img.addEventListener('error',recover);img.dataset.aquaPajama1239=pose;img.src=src;
+  return result;
  };
 })();

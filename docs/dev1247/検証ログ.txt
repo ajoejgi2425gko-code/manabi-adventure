@@ -1,0 +1,2 @@
+node --check engine/ui313.js: PASS
+PASS: legacy fallback, resize, listener cleanup, native observer, Array.at removal

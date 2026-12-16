@@ -1,0 +1,13 @@
+528 conditions PASS: 35 episode progress, answer preservation, safe contextualization, failure guards, original unrelated handlers, CG timing. Mock DOM, not browser.
+PASS 1024 catalog renders: 256 ownership sets x 4 outfit modes; count, paths, preview routes, free item, no state changes
+PASS c7e3 11 lines, 10th page challenge; 0/1/2 blocked, 3 unlocks rainbow
+PASS ribbon mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS aqua mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flare mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flora mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS luna mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS stella mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+96 combinations PASS: actual wrapper, success guard, outfit, accessory, image count, previous source, fallback and return value. No real DOM/browser.
+1152 combinations PASS: mood, other outfit, decoration, stale profile, CG/no images, source guard, fallback, unchanged state; simulated DOM only.
+45 mock cases PASS; actual wrapper, selection/guard, image-error fallback, replay and no step mutation. Browser NOT tested.
+290 conditions PASS: 5 friends x 2 choices; every checkpoint save failure, success, reload from mock serialized bytes, stale owner, replay no-write, completed-event rejection. Not real browser or end reward commit.

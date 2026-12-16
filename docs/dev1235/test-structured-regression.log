@@ -1,0 +1,17 @@
+frac45 normal 0 400/401/399
+frac45 3 0 199/202/199
+frac45 3 1 201/199/200
+frac45 3 2 201/199/200
+fracsub46 normal 0 402/400/398
+unlike46 normal 0 398/401/401
+fm46 normal 0 398/401/401
+fd46 normal 0 398/401/401
+ratio45 normal 0 402/400/398
+ratio45 6 0 199/202/199
+ratio45 6 1 199/202/199
+ratio45 6 2 199/202/199
+clock46 normal 0 398/401/401
+rem46 normal 0 398/402/400
+Normal 9600 / free 3600 / total 13200 independent solutions, exactly 3 distinct valid values: PASS
+Former remainder questions with out-of-range distractor: 1200; after 0.
+Non-choice fields identical, all three magnitude ranks represented: PASS

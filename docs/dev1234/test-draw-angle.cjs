@@ -1,0 +1,35 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
+const root=process.argv[2]||'.';
+const ctx=vm.createContext({});ctx.window=ctx;
+vm.runInContext(`const units={},grades45={4:[],6:[]};let session=null,box,choices,choiceButtons,baseCalls=0,grades=0,failSave=false;
+ const r=(a,b)=>a,make=(t,c,opts,v,hint)=>({t,c,opts:[c,...opts],v,hint});
+ let question=k=>({fallback:k});let renderQ=()=>{baseCalls++;return 'rendered'};
+ const app={contains:el=>el===box||choiceButtons.includes(el),querySelector:s=>s==='.hmDraw994'&&session?.k==='drawAngle994'?box:s==='.choices'?choices:null};
+ const document={getElementById:id=>choiceButtons[Number(id.slice(6))]};
+ function setup(k='drawAngle994'){
+  const q=question(k);session={k,q,miss:false,locked:false};
+  const input={value:'45',disabled:false},submit={disabled:false},arm={setAttribute(k,v){this[k]=v}},label={},feedback={};
+  box={isConnected:true,dataset:{target:String(q.c)},querySelector:s=>({'input':input,'.hmArm994':arm,'.hmValue994':label,'.hmFeedback994':feedback})[s]};
+  input.closest=submit.closest=()=>box;
+  choices={hidden:false,style:{},setAttribute(k,v){this[k]=v}};
+  choiceButtons=(q.opts||[]).map((v,i)=>({disabled:false,click(){grades++;if(!failSave&&v===q.c)session.locked=true}}));
+  return {q,input,submit,box,choices,arm,label,feedback};
+ }`,ctx);
+vm.runInContext(fs.readFileSync(path.join(root,'engine/dev994.js'),'utf8'),ctx);
+vm.runInContext(`
+ let t=setup();renderQ();
+ if(!t.choices.hidden||t.choices.style.display!=='none'||t.choices['aria-hidden']!=='true')throw Error('choices visible');
+ t.input.value='30';HMDraw994.update(t.input);
+ if(t.label.textContent!=='30'||!t.arm.d)throw Error('slider update');
+ HMDraw994.submit(t.submit);if(!session.miss||session.locked||grades!==0)throw Error('wrong angle graded/ignored');
+ t.input.value=String(t.q.c);HMDraw994.update(t.input);HMDraw994.submit(t.submit);
+ if(!session.locked||grades!==1||!t.input.disabled||!t.submit.disabled)throw Error('correct angle not committed');
+ HMDraw994.submit(t.submit);if(grades!==1)throw Error('double submission');
+ let stale=t;stale.box.isConnected=false;
+ t=setup();renderQ();HMDraw994.submit(stale.submit);if(grades!==1)throw Error('stale submit');
+ failSave=true;t.input.value=String(t.q.c);HMDraw994.submit(t.submit);if(session.locked||t.input.disabled||t.submit.disabled)throw Error('failed save locks controls');
+ failSave=false;HMDraw994.submit(t.submit);if(!session.locked||grades!==3)throw Error('retry');
+ t=setup('ordinary');renderQ();if(t.choices.hidden)throw Error('ordinary choices hidden');
+ HMDraw994.submit(t.submit);if(grades!==3)throw Error('unrelated session accepted');
+ `,ctx);
+console.log('Draw angle mock: ordinary choice list hidden; slider updates; wrong sets miss; correct invokes existing choice once; stale/double/unrelated ignored; failed commit remains retryable; ordinary choices unaffected. PASS');

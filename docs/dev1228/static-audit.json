@@ -1,0 +1,17 @@
+{
+  "base_version": "dev1227",
+  "expected_files": 6959,
+  "changed": [
+    "engine/dev774.js",
+    "engine/dev806.js",
+    "engine/dev808.js",
+    "engine/ui355.js",
+    "engine/ui806.css",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0,
+  "asset_sha_pass": 3722,
+  "palette_images_decoded": 27,
+  "prior_delta_sha256": "cf58e0723f4e12447b346ee86c047c0e6bc4acadb11f09e1b80bc8bd991b72d6"
+}

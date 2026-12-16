@@ -1,0 +1,20 @@
+{
+  "base_version": "dev1238",
+  "base_formal_files": 6947,
+  "restoration_delta_count": 12,
+  "expected_files": 7124,
+  "changed": [
+    "engine/dev1222.js",
+    "engine/memory319.js",
+    "engine/part-20.js",
+    "engine/ui292.js",
+    "engine/ui313.js",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0,
+  "asset_sha_pass": 3729,
+  "prior_delta_sha256": "342c152e2b3b40d21bea723054abd9587d6ff375e84a91e82cb6dbf9fc5162aa",
+  "unchanged_files_crc_or_sha": 7117,
+  "browser_verified": false
+}

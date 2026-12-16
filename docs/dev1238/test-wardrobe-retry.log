@@ -1,0 +1,1 @@
+PASS: accessory save false/throw rollback, reselect, purchase false/throw rollback, retry, absent-key restoration, warning

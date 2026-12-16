@@ -1,0 +1,8 @@
+#app .palette1244{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;padding:6px;flex:none;background:#fffaf5;border:1px solid #c6a16b;border-radius:14px}
+#app .palette1244 button{min-height:44px!important;padding:5px!important;margin:0!important;color:#482440!important;font-weight:700;font-size:14px!important;text-shadow:none!important;background:#fff8f5!important;border:2px solid transparent!important;border-radius:12px!important}
+#app .palette1244 [data-tone=sky]{background:#c2e7ff!important}
+#app .palette1244 [data-tone=lilac]{background:#e4ccfa!important}
+#app .palette1244 [data-tone=mint]{background:#b6f4e3!important}
+#app .palette1244 button[aria-pressed=true]{border-color:#702354!important;box-shadow:inset 0 0 0 2px white!important}
+#app .palette1244 small{grid-column:1/-1;color:#522944;text-align:center}
+#app .palette1244 small:empty{display:none}

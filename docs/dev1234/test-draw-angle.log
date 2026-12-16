@@ -1,0 +1,1 @@
+Draw angle mock: ordinary choice list hidden; slider updates; wrong sets miss; correct invokes existing choice once; stale/double/unrelated ignored; failed commit remains retryable; ordinary choices unaffected. PASS

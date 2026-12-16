@@ -1,0 +1,2 @@
+PASS: missing-image recovery, 8-second timeout, successful retry, stale choice/profile rejection, 27 existing palette assets
+PASS: 27 unique colour combination labels in saved favourites

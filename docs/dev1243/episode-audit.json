@@ -1,0 +1,290 @@
+[
+  {
+    "id": "c1e1",
+    "title": "窓辺の星",
+    "scene": "room",
+    "lines": 15,
+    "last": "うん。黒い バラの 謎も、きっと いっしょに 解き明かそう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c1e2",
+    "title": "色をなくした庭",
+    "quest": "garden",
+    "scene": "garden",
+    "lines": 12,
+    "last": "地図を 見れば、水が 止まった 場所が わかるかもしれないね。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c1e3",
+    "title": "水色の出会い",
+    "scene": "library",
+    "lines": 10,
+    "last": "手紙を よく 読んで、アクアに 会いに 行こう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c1e4",
+    "title": "はじめての共闘",
+    "quest": "battle",
+    "scene": "garden",
+    "lines": 9,
+    "last": "まず 庭の 花を 見に 行こう。約束したからね。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c1e5",
+    "title": "ふたりの約束",
+    "scene": "room",
+    "lines": 10,
+    "last": "ありがとう。次は お城へ 行こう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c2e1",
+    "title": "消えたランタン",
+    "scene": "ball",
+    "lines": 11,
+    "last": "あっ、広場から 小さな 声が 聞こえる！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c2e2",
+    "title": "赤いリボンの少女",
+    "scene": "ball",
+    "lines": 9,
+    "last": "手紙を 読んで、光を 届けよう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c2e3",
+    "title": "小さな火の精",
+    "scene": "ball",
+    "lines": 9,
+    "last": "花びらを 大切に 持っていこう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c2e4",
+    "title": "影の招待客",
+    "quest": "expedition",
+    "scene": "ball",
+    "lines": 8,
+    "last": "舞踏会に 間に合ったね。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c2e5",
+    "title": "星明かりのダンス",
+    "scene": "ball",
+    "lines": 9,
+    "last": "舞踏会が 終わったら、みんなで 森へ 行こう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c3e1",
+    "title": "森からの手紙",
+    "scene": "forest",
+    "lines": 8,
+    "last": "あの つるから、広場で 聞いた 歌が 聞こえるよ。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c3e2",
+    "title": "花冠の少女",
+    "scene": "forest",
+    "lines": 8,
+    "last": "手紙を 読んで、数の 魔法で 種を 集めよう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c3e3",
+    "title": "迷子の小鳥",
+    "scene": "forest",
+    "lines": 8,
+    "last": "誰かが 帰る 道を 探しているのかな？",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c3e4",
+    "title": "眠る大樹",
+    "quest": "expedition",
+    "scene": "forest",
+    "lines": 8,
+    "last": "これからも 一緒に 考えよう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c3e5",
+    "title": "森のありがとう",
+    "scene": "forest",
+    "lines": 9,
+    "last": "ありがとう。次は 月の 謎を 調べよう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c4e1",
+    "title": "眠れない夜",
+    "scene": "room",
+    "lines": 11,
+    "last": "一緒に 探そう。帰る 道も 見つけよう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c4e2",
+    "title": "月の少女",
+    "scene": "library",
+    "lines": 7,
+    "last": "手紙の 手がかりを 読んで、数の 魔法で 光を 集めよう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c4e3",
+    "title": "ルルの鈴",
+    "scene": "garden",
+    "lines": 8,
+    "last": "あそこにも 帰れない 誰かが いるのかな。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c4e4",
+    "title": "氷の夢",
+    "quest": "expedition",
+    "scene": "garden",
+    "lines": 9,
+    "last": "月の 魔法石が 光った！ 四枚目の 花びらも あるよ。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c4e5",
+    "title": "朝の約束",
+    "scene": "room",
+    "lines": 8,
+    "last": "星の 光と 帰る 道……次は 港へ 行こう！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c5e1",
+    "title": "星の手紙",
+    "scene": "room",
+    "lines": 8,
+    "last": "星の 位置を 調べれば、帰る 道が わかるかもしれない。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c5e2",
+    "title": "星の少女",
+    "scene": "library",
+    "lines": 7,
+    "last": "うん。手紙を 読んで、数の 魔法で 道を 照らそう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c5e3",
+    "title": "騎士の灯台",
+    "scene": "garden",
+    "lines": 8,
+    "last": "歌っている 人を 探そう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c5e4",
+    "title": "黒薔薇の歌",
+    "quest": "expedition",
+    "scene": "garden",
+    "lines": 8,
+    "last": "五枚目の 花びらだ！ 星の 魔法石も 光っているよ。",
+    "review": "特殊進行を維持・個別検証対象"
+  },
+  {
+    "id": "c5e5",
+    "title": "星の帰り道",
+    "scene": "room",
+    "lines": 8,
+    "last": "わたしも 行くよ。今度は みんなで 道を 見つけよう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c6e1",
+    "title": "黒い手紙",
+    "scene": "garden",
+    "lines": 11,
+    "last": "一緒に 行こう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c6e2",
+    "title": "影の門",
+    "scene": "garden",
+    "lines": 9,
+    "last": "……そんなことに なっていたのね。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c6e3",
+    "title": "ふたりの涙",
+    "scene": "garden",
+    "lines": 9,
+    "last": "わたしも 手伝うわ。自分で 始めたことだから。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c6e4",
+    "title": "女王の孤独",
+    "quest": "expedition",
+    "scene": "garden",
+    "lines": 10,
+    "last": "六つ目の 石も 戻ったわ。ありがとう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c6e5",
+    "title": "消えない灯",
+    "scene": "room",
+    "lines": 8,
+    "last": "まだ 知らない ことが あるんだね。みんなで お城へ 行こう。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c7e1",
+    "title": "六つの光",
+    "scene": "garden",
+    "lines": 8,
+    "last": "でも 地図の 真ん中が 暗いよ。七つ目の 石は どこ？",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c7e2",
+    "title": "最後の魔法石",
+    "scene": "garden",
+    "lines": 8,
+    "last": "地図に 新しい 道が 浮かんできたよ！",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c7e3",
+    "title": "夜明けの歌",
+    "scene": "garden",
+    "lines": 11,
+    "last": "見て！ 二つの お城の 間に 虹が かかったよ！",
+    "review": "特殊進行を維持・個別検証対象"
+  },
+  {
+    "id": "c7e4",
+    "title": "七色の約束",
+    "quest": "expedition",
+    "scene": "garden",
+    "lines": 8,
+    "last": "わたしも もっと 学んで、みんなの 力に なりたいな。",
+    "review": "固有演出対象"
+  },
+  {
+    "id": "c7e5",
+    "title": "おかえり、リボン",
+    "scene": "room",
+    "lines": 8,
+    "last": "うん！ わたしたちの 魔法の 毎日は まだまだ 続くよ。",
+    "review": "固有演出対象"
+  }
+]

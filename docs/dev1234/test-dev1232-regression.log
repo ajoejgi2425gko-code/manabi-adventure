@@ -1,0 +1,40 @@
+37 units × 1200 seeded questions = 44400; independent calculation and exactly 3 nonnegative unique options: PASS
+Problem, correct answer, hint, graphic and fallback identical for all seeds: PASS
+Correct numeric rank varies in all 37 units: PASS
+subdec980 1200/0/0 -> 395/407/398 unique 910
+mul3digit980 1200/0/0 -> 391/403/406 unique 1200
+length980 1200/0/0 -> 391/403/406 unique 1165
+time980 1200/0/0 -> 391/403/406 unique 217
+table980 1200/0/0 -> 391/403/406 unique 64
+big3digit980 1200/0/0 -> 391/403/406 unique 90
+adddec980 1200/0/0 -> 391/403/406 unique 945
+frac4sub980 1200/0/0 -> 496/498/206 unique 119
+round980 1200/0/0 -> 401/398/401 unique 1200
+areaunit980 1200/0/0 -> 416/422/362 unique 9
+angletri980 1200/0/0 -> 401/396/403 unique 61
+decdiv980 1200/0/0 -> 391/403/406 unique 64
+frac5sub980 1200/0/0 -> 401/396/403 unique 4
+multiple980 1200/0/0 -> 391/403/406 unique 64
+divisor980 1200/0/0 -> 391/403/406 unique 64
+para980 1200/0/0 -> 391/403/406 unique 121
+trap980 1200/0/0 -> 400/401/399 unique 343
+inverse980 1200/0/0 -> 391/403/406 unique 64
+ratio6part980 1200/0/0 -> 400/401/399 unique 128
+scale980 1200/0/0 -> 391/403/406 unique 56
+mean6data980 1200/0/0 -> 400/401/399 unique 128
+order6data980 1200/0/0 -> 391/403/406 unique 16
+mulrev986 1200/0/0 -> 391/403/406 unique 64
+mul223986 1200/0/0 -> 391/403/406 unique 344
+circle3986 1200/0/0 -> 401/396/403 unique 14
+areaL986 1200/0/0 -> 400/401/399 unique 1025
+fracmixed986 1200/0/0 -> 400/401/399 unique 144
+poly986 1200/0/0 -> 401/396/403 unique 5
+rhombus986 1200/0/0 -> 391/403/406 unique 64
+percentback986 1200/0/0 -> 391/403/406 unique 64
+prism986 1200/0/0 -> 391/403/406 unique 121
+circlelen986 1200/0/0 -> 401/396/403 unique 19
+mode986 1200/0/0 -> 401/396/403 unique 7
+bar990 0/1200/0 -> 351/406/443 unique 125
+line990 75/1125/0 -> 316/358/526 unique 375
+rate990 690/510/0 -> 401/396/403 unique 7
+frequency990 1200/0/0 -> 400/401/399 unique 64

@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const root=process.argv[2]||'game',read=f=>fs.readFileSync(root+'/engine/'+f,'utf8');
+const sprite=read('part-20.js').split('\n').find(x=>x.startsWith('const sprites240='));
+const bounds=read('ui313.js').split('\n').find(x=>x.startsWith('const HMDressBounds506='));
+const ui=read('ui292.js'),p=ui.slice(ui.indexOf('function learningPortrait292'),ui.indexOf('reactionArt27=function'));
+const c=vm.createContext({});vm.runInContext(sprite+'\n'+bounds+'\n'+p,c);
+const run=x=>vm.runInContext(x,c),star='assets/ribbon1217-star-base.webp',old='assets/art-e09316c4efec9c84.webp';
+assert.equal(run('sprites240[2]'),star);assert.equal(run('JSON.stringify(HMDressBounds506[2])'),'[1568,1568,303,22,1265,1532]');
+for(const mode of ['ready','hint','retry','success','practice','normal'])assert.equal(run('learningPortrait292(2,'+JSON.stringify(mode)+')'),star);
+assert.equal(run('sprites240[0]'),'assets/ch-ribbon-casual.webp');assert.equal(run('sprites240[3]'),'assets/ribbon818-moon.webp');
+const mem=require(require('path').resolve(root+'/engine/memory319.js'));let a=mem.add([], '',2,old);assert.equal(a[0].ribbonArt,old);a=mem.add(a,'',2,star);assert.equal(a[0].ribbonArt,old);assert.equal(a[1].ribbonArt,star);
+assert(fs.existsSync(root+'/'+old));assert(fs.existsSync(root+'/'+star));
+console.log('PASS star index/bounds, six modes use matching base, unrelated wardrobe keys, legacy and new album path retention. Actual layout/accessory position unverified.');

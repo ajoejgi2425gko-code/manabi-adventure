@@ -1,0 +1,16 @@
+{
+  "base_version": "dev1237",
+  "base_formal_files": 6947,
+  "restoration_delta_count": 11,
+  "expected_files": 7094,
+  "changed": [
+    "engine/dev1222.js",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0,
+  "asset_sha_pass": 3725,
+  "prior_delta_sha256": "cf6147572e3b4c11302eaa0c9922382c183faf989704902c7de1f347866227d9",
+  "unchanged_files_crc_or_sha": 7091,
+  "browser_verified": false
+}

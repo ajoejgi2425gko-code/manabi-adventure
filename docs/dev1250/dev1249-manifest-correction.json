@@ -1,0 +1,10 @@
+{
+  "delta_zip_sha256": "b4d6bd07ff298759d8319708ee1f2ec71c29ab26dea9c5513882dee9ccd90963",
+  "base_version": "dev1248",
+  "target_version": "dev1249",
+  "path": "sw.js",
+  "original_before_sha256": "e337d80f5d306b17dd8403bf315cc8bbc085b2401eace18d8789b2da7d84838f",
+  "correct_before_sha256": "231b98b8da1c7c44b62a85010419d1af72b96222dbca7da3f904f08ef1ac2c53",
+  "after_sha256": "b0ad1a93a501d736c1e739e0b8eba3ced2639897b307a742b9439814a66ca84a",
+  "verify": "accept only when ZIP hash and actual source hash match exactly; do not ignore other mismatches"
+}

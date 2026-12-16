@@ -61,11 +61,15 @@
   [JSON.stringify(['ミティ','リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。'])]:'リボンの こころから ひかりが！ これは おうこくの まほうせきと おなじ ひかりだ。'
  };
  const correction1215=(who,text)=>readings1215[key(who,text)];
+ const transformRead1244={
+  [JSON.stringify(['ミティ','リボンちゃん、心の ひかりを まほうに かえよう！'])]:'リボンちゃん、こころの ひかりを まほうに かえよう！',
+  [JSON.stringify(['リボン','ハートミネラル、へんしん！ みんなを まもるよ！'])]:'ハートミネラル、へんしん！ みんなを まもるよ！'
+ };
  const files=lines.map(([who,text])=>correction1215(who,text)?undefined:recorded1158(who,text));
  if(!files.some(Boolean)&&(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")){stopStoryVoice611();return false}
  stopStoryVoice611();const epoch=voiceEpoch,owner=s,panel=app.firstElementChild;let i=0;queuePanel=panel;queueOwner=owner;
  const valid=()=>epoch===voiceEpoch&&owner===s&&panel===app.firstElementChild&&s.voiceEnabled1107!==false;
- function fallback(who,text){if(!valid())return;let u;try{u=hmUtterance1015(correction1215(who,text)||String(text).replace(/月光の騎士/g,'げっこうのきし'),who)}catch{}if(!u||!window.speechSynthesis){next();return}let done=false;const finish=()=>{if(done)return;done=true;if(valid())next()};u.onend=finish;u.onerror=e=>{if(!valid())return;try{if(onerror)onerror(e)}catch{}finally{finish()}};try{speechSynthesis.speak(u)}catch{finish()}}
+ function fallback(who,text){if(!valid())return;let u;try{u=hmUtterance1015(correction1215(who,text)||transformRead1244[key(who,text)]||String(text).replace(/月光の騎士/g,'げっこうのきし'),who)}catch{}if(!u||!window.speechSynthesis){next();return}let done=false;const finish=()=>{if(done)return;done=true;if(valid())next()};u.onend=finish;u.onerror=e=>{if(!valid())return;try{if(onerror)onerror(e)}catch{}finally{finish()}};try{speechSynthesis.speak(u)}catch{finish()}}
  function next(){if(!valid())return;if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;return}const [who,text]=lines[i],file=files[i++];if(!file){fallback(who,text);return}let a;try{a=new Audio(file)}catch{fallback(who,text);return}audio=a;a.__hmPanel1108=panel;a.volume=volume();a.onended=()=>{if(audio===a&&valid()){audio=null;next()}};const fail=()=>{if(audio!==a||!valid())return;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}fallback(who,text)};a.onerror=fail;try{a.play().catch(fail)}catch{fail()}}
  next();return true};
 

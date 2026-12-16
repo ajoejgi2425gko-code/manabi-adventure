@@ -1,0 +1,15 @@
+{
+  "base_version": "dev1234",
+  "expected_files": 7049,
+  "changed": [
+    "engine/curriculum369.js",
+    "engine/dev980.js",
+    "engine/part-00.js",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0,
+  "asset_sha_pass": 3722,
+  "prior_delta_sha256": "7c363a13fa350068c64f05ad9c3fa45baf4b6ee66b2607eeaf02a1406b13e602",
+  "unchanged_files_crc_or_sha": 7044
+}

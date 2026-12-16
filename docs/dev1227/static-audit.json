@@ -1,0 +1,12 @@
+{
+  "base_sha256": "337fd5373c68c451f0e8ca968880b6f64f4e0a4bea23ce6940f702680b2b7079",
+  "files": 6947,
+  "asset_sha_pass": 3722,
+  "changed": [
+    "engine/dev774.js",
+    "engine/ui355.js",
+    "index.html",
+    "sw.js"
+  ],
+  "deleted": 0
+}

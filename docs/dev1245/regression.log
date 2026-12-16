@@ -1,0 +1,36 @@
+game/docs/dev1244/test-floral.cjs
+original 0 changed pixels / 0 eligible, alpha and protected samples intact
+sky 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+lilac 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+mint 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+bad 0 changed pixels / 0 eligible, alpha and protected samples intact
+PASS save, reload, stale profile, rollback, invalid value, reset, ownership
+game/docs/dev1244/test-voice.cjs
+PASS ミティ リボンちゃん、心の ひかりを まほうに かえよう！ リボンちゃん、こころのひかりをまほうにかえよう！
+PASS リボン ハートミネラル、へんしん！ みんなを まもるよ！ ハートミネラル、へんしん！ みんなをまもるよ！
+PASS muted and future recording priority, simulated speech only
+game/docs/dev1245/test-menu.cjs
+PASS mock menu: ownership, latest click, original, profile switch during render
+game/docs/dev1243/test-story.cjs
+528 conditions PASS: 35 episode progress, answer preservation, safe contextualization, failure guards, original unrelated handlers, CG timing. Mock DOM, not browser.
+game/docs/dev1243/test-catalog.cjs
+PASS 1024 catalog renders: 256 ownership sets x 4 outfit modes; count, paths, preview routes, free item, no state changes
+game/docs/dev1243/test-finale.cjs
+PASS c7e3 11 lines, 10th page challenge; 0/1/2 blocked, 3 unlocks rainbow
+game/docs/dev1242/test-poses.cjs
+PASS ribbon mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS aqua mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flare mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flora mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS luna mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS stella mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+game/docs/dev1239/test-star1239.cjs
+PASS star index/bounds, six modes use matching base, unrelated wardrobe keys, legacy and new album path retention. Actual layout/accessory position unverified.
+game/docs/dev1239/test-aqua1239.cjs
+1152 combinations PASS: mood, other outfit, decoration, stale profile, CG/no images, source guard, fallback, unchanged state; simulated DOM only.
+game/docs/dev1239/test-aqua-wave.cjs
+96 combinations PASS: actual wrapper, success guard, outfit, accessory, image count, previous source, fallback and return value. No real DOM/browser.
+game/docs/dev1238/test-aqua-walk.cjs
+45 mock cases PASS; actual wrapper, selection/guard, image-error fallback, replay and no step mutation. Browser NOT tested.
+game/docs/dev1238/test-story-checkpoint.cjs
+290 conditions PASS: 5 friends x 2 choices; every checkpoint save failure, success, reload from mock serialized bytes, stale owner, replay no-write, completed-event rejection. Not real browser or end reward commit.

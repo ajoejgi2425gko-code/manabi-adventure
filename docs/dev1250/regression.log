@@ -1,0 +1,18 @@
+PASS modern: round-trip rotation, same-size event, view return, last page
+PASS legacy: round-trip rotation, same-size event, view return, last page
+PASS resize: round-trip rotation, same-size event, view return, last page
+528 conditions PASS: 35 episode progress, answer preservation, safe contextualization, failure guards, original unrelated handlers, CG timing. Mock DOM, not browser.
+PASS garden before/rollback/retry/partial/redraw and 3 album listener variants
+assets/ribbon984-d1-think.webp original 0
+assets/ribbon984-d1-think.webp sky 25159
+assets/ribbon984-d1-think.webp lilac 25159
+assets/ribbon984-d1-think.webp mint 25159
+assets/ribbon984-d1-worried.webp original 0
+assets/ribbon984-d1-worried.webp sky 26687
+assets/ribbon984-d1-worried.webp lilac 26687
+assets/ribbon984-d1-worried.webp mint 26687
+assets/ribbon987-d1-joy.webp original 0
+assets/ribbon987-d1-joy.webp sky 34506
+assets/ribbon987-d1-joy.webp lilac 34506
+assets/ribbon987-d1-joy.webp mint 34506
+PASS src mutation, stale result rejection, cached pose, switching profile while rendering joy

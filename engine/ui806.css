@@ -23,3 +23,8 @@
 
 /* Keep errors visible without changing the wardrobe's scroll/selection state. */
 #app .wardrobeFailure815{position:absolute;z-index:50;top:48px;left:50%;transform:translateX(-50%);margin:0;padding:5px 12px;max-width:85%;width:max-content;border:1px solid #b96f7a;border-radius:12px;background:#fff6e8;color:#78334f;font-weight:bold;font-size:12px;pointer-events:none;box-shadow:0 2px 8px #51304a30}
+
+/* dev1228: keep loading/retry feedback compact and actionable. */
+#app .coord806 .coordLoad1228{margin:2px 0;font-size:13px;line-height:1.4;color:#73385e}
+#app .coord806 [data-coord-retry1228]{min-height:44px;white-space:normal}
+#app .coord806 .coordLoad1228[hidden],#app .coord806 [data-coord-retry1228][hidden]{display:none!important}

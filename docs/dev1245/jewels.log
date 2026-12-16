@@ -1,0 +1,6 @@
+pond 52 43 PASS default, clearance from eyes/mouth and two stars, saved position override
+lantern 64 55 PASS default, clearance from eyes/mouth and two stars, saved position override
+tree 37 54 PASS default, clearance from eyes/mouth and two stars, saved position override
+dream 39 15 PASS default, clearance from eyes/mouth and two stars, saved position override
+star 51 9 PASS default, clearance from eyes/mouth and two stars, saved position override
+PASS star index/bounds, six modes use matching base, unrelated wardrobe keys, legacy and new album path retention. Actual layout/accessory position unverified.

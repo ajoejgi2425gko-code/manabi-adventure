@@ -1,0 +1,6 @@
+original 0 changed pixels / 0 eligible, alpha and protected samples intact
+sky 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+lilac 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+mint 51058 changed pixels / 51058 eligible, alpha and protected samples intact
+bad 0 changed pixels / 0 eligible, alpha and protected samples intact
+PASS save, reload, stale profile, rollback, invalid value, reset, ownership

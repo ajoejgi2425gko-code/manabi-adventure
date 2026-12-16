@@ -1,0 +1,35 @@
+/* Story missions: no decorative overlap; responsive scenic frame and actual progress. */
+#app .storyEnd1215[data-story1241] .story285Frame .story285Choices{padding:12px 16px!important;margin-top:0!important;border:2px solid #c9a36b!important;border-radius:18px!important;background:#fffaf5f5!important;overflow:auto!important;max-height:60dvh!important}
+#app .storyEnd1215[data-story1241] .story285Choices::after{display:none!important}
+#app .storyEnd1215[data-story1241] .story285Choices>strong{position:static!important;inset:auto!important;display:block!important;margin:0 0 8px!important;color:#593751!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.5!important}
+#app .missionStory1241 .mission298{gap:7px;padding:10px 12px;border:0;background:transparent;min-width:0}
+#app .missionStory1241 .mission298 h3{font-size:clamp(17px,2.4vw,24px)!important;line-height:1.6!important;overflow-wrap:anywhere}
+#app .missionStory1241 .mission298 #missionPortrait487{width:72px!important;height:88px!important;object-fit:contain!important}
+#app .missionStory1241 .missionStagePortrait1241{height:95%!important;max-height:95%!important;width:auto!important;object-fit:contain!important}
+#app .missionStory1241 .missionObjective1241,#app .missionStory1241 .missionReaction1241{margin:0;line-height:1.6;color:#56334f;font-size:clamp(14px,1.8vw,19px)}
+#app .missionStory1241 .missionReaction1241{font-weight:700}
+.missionPath1241{display:flex;justify-content:center;align-items:center;gap:clamp(4px,1vw,12px);padding:5px}
+.missionPath1241 span{display:grid;place-items:center;width:clamp(27px,5vw,44px);aspect-ratio:1;background:#ede2e9;border:1px solid #8d7284;border-radius:50%;color:#71556a;font-size:clamp(19px,3vw,28px)}
+.missionPath1241 .lit1241{background:#ffeec0;border-color:#c48e37;color:#8b3e70;box-shadow:0 0 10px #ffcd63}
+.latest1241{animation:magicStep1241 .45s ease-out}
+@keyframes magicStep1241{from{transform:scale(.7);opacity:.5}to{transform:scale(1);opacity:1}}
+#app .missionStory1241 .hmScene,#app .missionStory1241 .hmCG259{position:relative;isolation:isolate}
+.magicLight1241{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 70%,#ffe4a955,transparent 47%);opacity:.05}
+[data-magic-progress1241="1"] .magicLight1241{opacity:.23}
+[data-magic-progress1241="2"] .magicLight1241{opacity:.4}
+[data-magic-progress1241="3"] .magicLight1241{opacity:.58}
+[data-magic-progress1241="4"] .magicLight1241{opacity:.8}
+[data-magic-progress1241="5"] .magicLight1241{opacity:1;background:radial-gradient(ellipse at 50% 58%,#fff8c7a0,transparent 62%)}
+#app .missionComplete1241 .story285Choices{max-height:60dvh!important}
+#app .storyEnd1215[data-story1241] .hmScene.success615,#app .storyEnd1215[data-story1241] .hmScene:has(.success615){background-size:cover!important;background-position:center!important}
+#app .story285[data-story1241] .hmDialog ruby{ruby-position:over;line-height:1.9}#app .story285[data-story1241] .hmDialog rt{font-size:.57em;line-height:1.1}
+#app .story285[data-story1241] .hmDialog p{line-height:1.9!important}
+#app .gardenHelpPanel1241 .list1047{width:min(100%,980px);padding:0!important;background:transparent!important}
+#app .gardenHelp1241{display:grid;gap:12px;min-width:0}
+.gardenHelpStage1241{aspect-ratio:16/9;min-height:0;max-height:58vh;border-radius:16px;background-position:center;background-size:cover;border:2px solid #c9a36b}
+.gardenHelpCard1241{padding:12px 16px;background:#fffaf5;border:2px solid #c9a36b;border-radius:16px;color:#56334f}
+.gardenHelpCard1241 p{margin:0 0 10px;line-height:1.7}.gardenHelpCard1241 button{width:100%!important;min-height:48px!important}
+.clearEnding1241{font-size:clamp(16px,2.2vw,22px);line-height:1.65;color:inherit}
+@media(orientation:landscape){#app .storyEnd1215[data-story1241].missionStory1241 .story285Frame{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px!important;padding:8px!important}#app .storyEnd1215[data-story1241].missionStory1241 .story285Choices{max-height:none!important;margin:0!important;align-self:stretch!important}}
+@media(orientation:landscape) and (max-height:520px){#app .gardenHelp1241{grid-template-columns:1fr 1fr;align-items:center}.gardenHelpStage1241{max-height:none}}
+@media(prefers-reduced-motion:reduce){.latest1241{animation:none}}

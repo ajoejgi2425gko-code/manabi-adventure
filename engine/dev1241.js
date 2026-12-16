@@ -1,0 +1,132 @@
+/* dev1241: integrate the 35 story missions without changing the five-question,
+   grade, answer checking, study record, replay, reward or checkpoint contracts. */
+const HMStory1241=(()=>{
+ const specs={
+ c3e1:{"title": "花時計の 音", "intro": "黒いつるの 奥で、止まった 針の 音を 探そう。", "math": "木の実", "steps": ["小道が 見えた", "つるが 少し 動いた", "時計の 印が 読めた", "葉の 下で 音が した", "花時計の 針を 見つけた！"], "ending": "針に 巻きついた つるの 上に、小さな 巣が あるよ。", "finish": "花時計の 針を 見つけた！", "icon": "✿"},
+ c3e2:{"title": "小鳥の 巣を 守ろう", "intro": "フローラと 種を 集めて、巣を 支える 枝を 育てよう。", "math": "花の種", "steps": ["種が 土に もぐった", "芽が 出た", "地図の 印が 読めた", "枝が 巣に 届いた", "巣を 守って 針を 動かせた！"], "ending": "カチ、コチ。小鳥が 時計に 合わせて 鳴いた。", "finish": "巣を 守って 針を 動かせた！", "icon": "✿"},
+ c3e3:{"title": "森の 子守歌", "intro": "小鳥の 声を たよりに、途切れた 子守歌を つなごう。", "math": "音の粒", "steps": ["小鳥が 鳴いた", "葉が 揺れた", "歌の 言葉が 読めた", "木の 奥で 音が 重なった", "子守歌が 森に 響いた！"], "ending": "大樹の 枝から、同じ 歌が 返ってきたよ。", "finish": "子守歌が 森に 響いた！", "icon": "✿"},
+ c3e4:{"title": "大樹の 根に 水を", "intro": "仲間と 根の 先まで 水を 分けよう。", "math": "水のしずく", "steps": ["土が しめった", "根が 水を 吸った", "幹の 印が 読めた", "枝に 芽が ついた", "大樹に 若葉が 広がった！"], "ending": "みんなで 育てた 緑が、森を 包んだ。", "finish": "大樹に 若葉が 広がった！", "icon": "✿"},
+ c3e5:{"title": "月を 指す 花冠", "intro": "花冠の 花びらに 月の 光を 映してみよう。", "math": "光の粒", "steps": ["花冠が 光った", "花びらに 影が 差した", "月の 印が 読めた", "細い 光が 伸びた", "月の 門の 方角が わかった！"], "ending": "フローラの 花冠を つけて、月の 謎を 追おう。", "finish": "月の 門の 方角が わかった！", "icon": "✿"},
+ c4e1:{"title": "夢から 帰る 目印", "intro": "ルーナと 目印を 置いて、夢の 中でも 帰れるように しよう。", "math": "月のかけら", "steps": ["門が 見えた", "足もとが 光った", "帰り道の 印が 読めた", "雲の 切れ間が 見えた", "帰り道に 光が 並んだ！"], "ending": "遠くで ちりん。ルルの 鈴かも！", "finish": "帰り道に 光が 並んだ！", "icon": "☾"},
+ c4e2:{"title": "鈴を 追う 月明かり", "intro": "手紙を 読んで、鈴の 音が する 方へ 光を 送ろう。", "math": "月のかけら", "steps": ["鈴が 鳴った", "月が 雲から 出た", "手紙の 文字が 読めた", "道が 銀色に 光った", "ルルへ 続く 道が できた！"], "ending": "「この 音、まちがいないよ」ルーナが 走り出した。", "finish": "ルルへ 続く 道が できた！", "icon": "☾"},
+ c4e3:{"title": "夢の お城の 輪郭", "intro": "鈴の 音に 合わせて、夢の 奥の お城を 照らそう。", "math": "銀の光", "steps": ["塔が 見えた", "窓が 光った", "門の 印が 読めた", "階段が 浮かんだ", "古い お城が 姿を 見せた！"], "ending": "門の 前に、冷たい 霧が 立ちこめている。", "finish": "古い お城が 姿を 見せた！", "icon": "☾"},
+ c4e4:{"title": "朝を 迎える 窓", "intro": "ルーナと 氷の 窓に 朝の 光を 通そう。", "math": "光の粒", "steps": ["窓が 温まった", "氷が しずくに なった", "窓の 文字が 読めた", "空が 桃色に 染まった", "夢の お城に 朝が 来た！"], "ending": "目を 開けても、友だちの 声は そばに あるよ。", "finish": "夢の お城に 朝が 来た！", "icon": "☾"},
+ c4e5:{"title": "港からの 手紙", "intro": "港の 手紙と 星の 地図を 重ね、船を 探そう。", "math": "星の光", "steps": ["手紙が 開いた", "波が 見えた", "港の 名前が 読めた", "帆が 見えた", "帰れない 船を 見つけた！"], "ending": "船を 導く はずの 灯台が 暗い。急いで 港へ 行こう。", "finish": "帰れない 船を 見つけた！", "icon": "☾"},
+ c5e1:{"title": "星を 結ぶ 航路", "intro": "ステラと 地図の 星を 結んで、船の 通る 道を 描こう。", "math": "星の光", "steps": ["北の 星が 光った", "港が 見えた", "海図の 印が 読めた", "星が 線に なった", "海図に 航路が 浮かんだ！"], "ending": "道の 先に、二つの お城の 印が あるよ。", "finish": "海図に 航路が 浮かんだ！", "icon": "✧"},
+ c5e2:{"title": "灯台へ 光を", "intro": "手紙の 順に 星の 光を 灯台へ 届けよう。", "math": "星の光", "steps": ["階段が 光った", "鏡が 動いた", "光の 順が 読めた", "光が レンズに 集まった", "灯台の 光が 海を 渡った！"], "ending": "波の 向こうから 船が 合図を 返したよ。", "finish": "灯台の 光が 海を 渡った！", "icon": "✧"},
+ c5e3:{"title": "波に 混じる 歌", "intro": "波の 音を 静めて、歌の 続きを 聞こう。", "math": "音の粒", "steps": ["波が 静まった", "高い 音が 聞こえた", "歌の 言葉が 読めた", "声の 方角が わかった", "歌声に たどりついた！"], "ending": "夜の お城へ 歌を 届けたいのは、だれだろう。", "finish": "歌声に たどりついた！", "icon": "✧"},
+ c5e4:{"title": "夜の お城へ 届く 歌", "intro": "星の 魔法石に 歌声を 集めて、海の 向こうへ 届けよう。", "math": "星の光", "steps": ["石が 響いた", "花びらが 浮いた", "歌の 続きが 読めた", "光が 波を 越えた", "夜の 岸に 歌が 届いた！"], "ending": "五枚の 花びらが 同じ 方へ 向いたよ。", "finish": "夜の 岸に 歌が 届いた！", "icon": "✧"},
+ c5e5:{"title": "黒い バラの 故郷", "intro": "花びらに 残った 星明かりで 夜の お城を 探そう。", "math": "光の粒", "steps": ["花びらが 光った", "海に 影が 映った", "地図の 名前が 読めた", "遠くに 塔が 見えた", "夜の お城の 場所が わかった！"], "ending": "どんな ことが あったのか、会って 話を 聞こう。", "finish": "夜の お城の 場所が わかった！", "icon": "✧"},
+ c6e1:{"title": "騎士の 守る 門", "intro": "セレナイトと 花びらの 光を たどって、古い 門を 照らそう。", "math": "月の光", "steps": ["石畳が 光った", "足跡が 見えた", "門の 文字が 読めた", "鍵穴が 光った", "影の お城への 門が 開いた！"], "ending": "セレナイトが 道を あけてくれた。さあ、中へ。", "finish": "影の お城への 門が 開いた！", "icon": "❀"},
+ c6e2:{"title": "届かなかった 声", "intro": "船や ルルに 起きた ことを、光の 絵に して 伝えよう。", "math": "光の粒", "steps": ["波が 映った", "船の 帆が 見えた", "手紙の 文字が 読めた", "鈴の 音が した", "遠い 場所の 声が 届いた！"], "ending": "女王さまは 小さな 鈴の 音に 耳を すませた。", "finish": "遠い 場所の 声が 届いた！", "icon": "❀"},
+ c6e3:{"title": "バラを 守る 手", "intro": "仲間と 力を 分けて、黒い バラの 根を 守ろう。", "math": "水のしずく", "steps": ["土が やわらいだ", "根が 見えた", "水路の 印が 読めた", "水の 通り道が できた", "バラの 根まで 道が 通った！"], "ending": "「少しずつね」アクアが そっと 手を 伸ばした。", "finish": "バラの 根まで 道が 通った！", "icon": "❀"},
+ c6e4:{"title": "帰っていく 光", "intro": "花びらから あふれた 光を 王国の 窓に 分けよう。", "math": "光の粒", "steps": ["塔に 光が ともった", "広場が 明るく なった", "家の 印が 読めた", "夜の 窓が 輝いた", "王国に 明かりが 戻った！"], "ending": "六つ目の 石の 中で、小さな 灯りが またたいた。", "finish": "王国に 明かりが 戻った！", "icon": "❀"},
+ c6e5:{"title": "ふたつの お城の 記録", "intro": "欠けた 地図を 合わせて、昔の 道を 探そう。", "math": "地図のかけら", "steps": ["紙の 端が 合った", "川が つながった", "お城の 印が 読めた", "古い 道が 見えた", "地図に 二つの お城が 並んだ！"], "ending": "真ん中に 残る 空白の 謎を 聞きに 行こう。", "finish": "地図に 二つの お城が 並んだ！", "icon": "❀"},
+ c7e1:{"title": "地図の 暗い 場所", "intro": "六つの 石で 地図を 照らし、光の 届かない 場所を 調べよう。", "math": "光の粒", "steps": ["森が 見えた", "海が 光った", "門の 名前が 読めた", "二つの 道が 見えた", "地図の 中央に バラの 影が 浮いた！"], "ending": "この 形、ずっと 持っていた 黒い バラに ぴったりだよ。", "finish": "地図の 中央に バラの 影が 浮いた！", "icon": "✦"},
+ c7e2:{"title": "光を 分ける 道", "intro": "新しい 道の 両側に、同じように 光を 届けよう。", "math": "光の粒", "steps": ["朝の 岸が 光った", "夜の 岸が 光った", "道の 印が 読めた", "両方の 門が 動いた", "二つの 門に 光が 届いた！"], "ending": "門の 向こうから、懐かしい 歌が 聞こえる。", "finish": "二つの 門に 光が 届いた！", "icon": "✦"},
+ c7e3:{"title": "虹を 渡る 歌", "intro": "みんなの 歌を 虹の 向こうまで 響かせよう。", "math": "音の粒", "steps": ["水の 音が 響いた", "小さな 火が 揺れた", "歌の 言葉が 読めた", "月と 星が またたいた", "虹の 向こうから 歌が 返ってきた！"], "ending": "二つの お城の 声が 一つに 重なった。", "finish": "虹の 向こうから 歌が 返ってきた！", "icon": "✦"},
+ c7e4:{"title": "七色の 約束を 記そう", "intro": "七つ目の 石に、仲間との 約束を 刻もう。", "math": "虹の光", "steps": ["石が 温まった", "仲間の 色が 集まった", "約束の 文字が 読めた", "光が 輪に なった", "七色の 石に 約束が 残った！"], "ending": "また 会おうね。帰り道にも 虹が 輝いている。", "finish": "七色の 石に 約束が 残った！", "icon": "✦"},
+ c7e5:{"title": "窓辺に 帰る 星", "intro": "冒険の 思い出を 星に こめて、ミティと 窓辺に 飾ろう。", "math": "星の光", "steps": ["泉の 青が 光った", "森の 緑が 映った", "手紙の 文字が 読めた", "仲間の 声が 響いた", "窓辺に 思い出の 星が ともった！"], "ending": "小さな 星が またたいた。明日は どんな 一日が 待っているかな。", "finish": "窓辺に 思い出の 星が ともった！", "icon": "✦"},
+
+ c2e5:{"title": "小鳥の 道しるべ", "intro": "小鳥の 手紙を 開いて、花時計の ある 森への 道を 探そう。", "math": "星の光", "icon": "✿", "steps": ["手紙に 星が 浮かんだ。", "木々の 影が 見えた。", "森の 名前が 読めた。", "小鳥が 道を 指した。", "花時計への 地図が できた！"], "finish": "花時計への 地図が できた！", "ending": "ダンスの 音が 遠ざかる。次は 森で 時計が 止まった 理由を 探そう。"},
+ c2e4:{"title": "みんなの 灯り", "intro": "フレアと 一緒に、舞踏会へ 来る 人の 足もとを 照らそう。", "math": "灯り", "icon": "✧", "steps": ["門の 下が 明るく なった。", "小道に 火が ともった。", "案内の 文字が 読めた。", "広場まで 灯りが 並んだ。", "舞踏会の 入り口が 輝いた！"], "finish": "舞踏会の 入り口が 輝いた！", "ending": "「小さな 火でも、こんなに 明るいね」フレアが 笑った。"},
+ c2e3:{"title": "花びらの 歌", "intro": "ふたつの 花びらが 奏でる 音を、光の 楽譜に 残そう。", "math": "音の粒", "icon": "♪", "steps": ["青い 音が 響いた。", "赤い 音が 重なった。", "楽譜の 印が 読めた。", "遠くの 声まで 聞こえた。", "花びらの 歌を 写せた！"], "finish": "花びらの 歌を 写せた！", "ending": "小さな 歌声を 忘れないように、楽譜を 大切に しまった。"},
+ c2e2:{"title": "火の 精の 逃げ道", "intro": "アクアが 熱を しずめる 間に、手紙の 道を 光で 示そう。", "math": "光の粒", "icon": "✦", "steps": ["手紙が 光った。", "曲がり角に 印が ついた。", "出口の 文字が 読めた。", "小さな 火が 動いた。", "出口まで 光が つながった！"], "finish": "出口まで 光が つながった！", "ending": "「こっちだよ！」フレアの 声を たよりに、小さな 火が 進む。"},
+ c2e1:{"title": "声の する 場所", "intro": "フレアと 広場を 照らして、小さな 声を 探そう。", "math": "火の粉", "icon": "✧", "steps": ["石だたみが 見えた。", "階段の 先で 声が した。", "広場の 印が 読めた。", "ガラスの 奥が 光った。", "声は ランタンの 中からだ！"], "finish": "声は ランタンの 中からだ！", "ending": "フレアが そっと 耳を 近づけた。「だれか いるの？」"},
+ c1e5:{"title": "赤い 手紙の ひみつ", "intro": "手紙の 黒い バラに 光を 当てて、消えかけた 案内を 読もう。", "math": "光の粒", "icon": "✉", "steps": ["封の バラが 光った。", "金色の 線が 浮かんだ。", "お城の 名前が 読めた。", "広場の 絵が 見えた。", "舞踏会への 道が わかった！"], "finish": "舞踏会への 道が わかった！", "ending": "明かりの 消えた 広場へ。今度は ふたりで 調べよう。"},
+ c1e4:{"title": "水の 光を 庭へ", "intro": "アクアと 水の 流れを たどって、庭の 噴水まで 光を 送ろう。", "math": "水のしずく", "icon": "◆", "steps": ["岸が 光った。", "小川を 光が 走った。", "水門の 印が 読めた。", "庭の 水路に 届いた。", "噴水に 水が 戻った！"], "finish": "噴水に 水が 戻った！", "ending": "アクア、聞こえる？ 庭の 方から 水の 音が するよ。", "next": "assets/royal-garden.webp"},
+ c1e1:{title:'王国への 星の道',intro:'ミティと 一緒に、門を 開く 五つの 光を 集めよう。',math:'星の光',icon:'✧',steps:['最初の 光が ともった。','星の道が つながった。','門の文字が 読めた。','門に 光が 届いた。','王国への 門が 開いた！'],finish:'王国への 門が 開いた！',ending:'ミティと 新しい 世界へ。黒い バラの 謎を 解き明かそう。',next:'assets/bg-castle-night.webp'},
+ c1e2:{title:'庭に 花の光を 届けよう',intro:'水を あげた 花に 魔法の光を 届けよう。泉の 水が 止まった 理由も 調べよう。',math:'花の光',icon:'✿',steps:['小さな 花に 光が 届いた。','葉が 少し 元気に なった。','花の魔法の 文字が 読めた。','つぼみが 光った。','小さな 花が 咲いた！'],finish:'花の魔法が 目を覚ました！',ending:'小さな 花が 元気に なったよ。噴水は まだ 止まっている。図書室で 泉の 地図を 探そう。'},
+ c1e3:{title:'泉への 道を 読み解こう',intro:'アクアの 手紙と 地図を たよりに、泉へ 行く 道を 見つけよう。',math:'水のしずく',icon:'◆',steps:['地図の 印を 見つけた。','水の道が 一つ わかった。','手紙の 文字が 読めた。','泉へ 続く 道が 見えた。','アクアと 泉へ 行く 道が わかった！'],finish:'泉への 道を 見つけた！',ending:'一人では こわくても、二人なら 大丈夫。アクアと 泉へ 向かおう。',next:'assets/bg-pond-before.webp'}
+ };
+ const gardenBefore='assets/bg-garden-before1241.webp',gardenPartial='assets/bg-garden-partial1241.webp';
+ function contextualQuestion(q,id){const spec=specs[id];if(!spec||!q||!['add','sub','add43','sub43'].includes(q.key))return q;
+  const m=String(q.text).normalize('NFKC').match(/^\s*(\d+)\s*([+−-])\s*(\d+)\s*は\s*[?？]\s*$/);
+  if(!m)return q;const a=+m[1],b=+m[3],plus=m[2]==='+';
+  if(String(plus?a+b:a-b)!==q.answer||a<b&&!plus)return q;
+  const noun=spec.math;
+  return {...q,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
+ }
+ return Object.freeze({specs,gardenBefore,gardenPartial,contextualQuestion});
+})();
+(()=>{
+ const {specs,gardenBefore,gardenPartial,contextualQuestion}=HMStory1241,make=(tag,cls='',txt)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt||''});
+ const oldQ=HMStoryMission298.question;
+ HMStoryMission298.question=function(i,j){const q=oldQ.call(this,i,j);return contextualQuestion(q,HMCore.episodes[i]?.id)};
+ // The original illustration contains flowing water. Retain its album identity; use after water is restored.
+ const storyCG=storyCG775;
+ storyCG775=function(e,i){if(e?.id==='c1e2')return null;if(e?.id==='c1e5'&&i===0)return 'cg-garden749.webp';return storyCG(e,i)};
+ // Replay has its own scene rendering; only select the garden background while showing the relevant story.
+ function stageGarden(panel,partial=false){if(!panel)return;const background=partial?gardenPartial:gardenBefore;
+  const stage=panel.querySelector('.story285Frame > .hmScene,.replayArt759 > .hmScene,.gardenHelpStage1241');
+  if(stage)stage.style.setProperty('background-image','url("'+background+'")','important');
+  const frame=panel.querySelector('.story285Frame');if(frame){frame.style.setProperty('--end-bg1215','url("'+background+'")');if(panel.classList.contains('story707')){frame.style.setProperty('background-image','url("'+background+'")','important');stage?.style.setProperty('background-image','none','important')}}
+ }
+ function milestone(spec,progress){const group=make('div','missionPath1241');group.setAttribute('role','group');group.setAttribute('aria-label',progress+' / 5');
+  for(let i=0;i<5;i++){const gem=make('span',i<progress?'lit1241':'',spec.icon);if(i===progress-1)gem.classList.add('latest1241');gem.setAttribute('aria-hidden','true');group.append(gem)}return group;}
+ function decorate(panel,r,ep){const spec=specs[r.id];if(!panel||!spec)return;
+  panel.dataset.story1241=r.id;const stage=panel.querySelector('.story285Frame > .hmScene,.story285Frame > .hmCG259');
+  if(r.id==='c1e2')stageGarden(panel,!!hmState().garden);
+  if(r.id==='c1e4'&&stage?.matches('.hmScene:not(.cgScene749)')){
+   stage.style.setProperty('background-image','url("assets/bg-pond-after.webp")','important');
+  }
+  if(r.line<ep.lines.length)return;
+  const box=panel.querySelector('.story285Choices');if(!box)return;
+  const mission=box.querySelector('.mission298'),complete=r.mission298&&r.progress484===5;
+  const isGardenHelp=!!box.querySelector('button[onclick="hmGarden(true)"]');
+  if(!mission&&!complete&&!isGardenHelp)return; // leave quest prompts and replay choices intact
+  const heading=box.querySelector(':scope > strong');
+  if(heading)heading.textContent=isGardenHelp?'庭の 花を 助けよう':spec.title;
+  const legacy=box.querySelector(':scope > p[role="status"]');if(legacy&&(mission||complete))legacy.hidden=true;else if(legacy&&!complete)legacy.textContent=isGardenHelp?'水を 持って、小さな 花に 届けよう。':spec.intro;
+  if(mission){panel.classList.add('missionStory1241');const done=Math.min(5,Math.max(0,r.progress484||0));
+   const path=milestone(spec,done);const objective=make('p','missionObjective1241',spec.intro);
+   const reaction=make('p','missionReaction1241',done?spec.steps[done-1]:'魔法の 光を 集めよう。');reaction.setAttribute('role','status');
+   mission.prepend(objective,path,reaction);
+   // The five problem answers remain exactly as generated/saved. Visual light is tied to completed steps.
+   if(stage){stage.dataset.magicProgress1241=String(done);stage.append(make('div','magicLight1241'))}
+  }else if(complete){
+   panel.classList.add('missionStory1241','missionComplete1241');
+   const reward=box.querySelector('p.reward295');if(reward)reward.textContent=spec.finish;else box.prepend(make('p','reward295',spec.finish));
+   box.prepend(milestone(spec,5));
+   const note=make('p','missionEnding1241',spec.ending);box.querySelector('button[onclick="hmFinish()"]')?.before(note);
+   if(stage){stage.dataset.magicProgress1241='5';stage.append(make('div','magicLight1241'));
+    if(r.id==='c1e2')stageGarden(panel,true);
+    if(spec.next){const frame=stage.parentElement;frame.style.setProperty('--end-bg1215','url("'+spec.next+'")');stage.style.setProperty('background-image','url("'+spec.next+'")','important')}
+   }
+  }
+ }
+ const render=hmRender;
+ hmRender=function(...args){const result=render.apply(this,args),r=hmRun,ep=HMCore.episodes.find(x=>x.id===r?.id);if(r?.owner===s&&ep)decorate(app.querySelector('.story285'),r,ep);return result};
+ // The help action remains a real persisted quest; it leads straight into the existing mission.
+ const oldGarden=hmGarden,oldWater=hmWater;
+ const activeGarden=back=>back===true&&hmRun?.owner===s&&hmRun.id==='c1e2'&&hmRun.line>=HMCore.episodes.find(e=>e.id==='c1e2').lines.length;
+ hmGarden=function(back=false){if(!activeGarden(back))return oldGarden.call(this,back);
+  hmPage('お花の おてつだい', '<section class="gardenHelp1241"><div class="gardenHelpStage1241" role="img" aria-label="色を失った庭"></div><div class="gardenHelpCard1241"><p>ミティ：噴水の 水は まだ 止まっているね。持ってきた 水を 小さな 花に あげよう。</p><button onclick="hmWater(true)">花に 水を あげる</button></div></section>');
+  HMShell1047('お花の おてつだい','bg-garden-before1241.webp',()=>hmRender(),'‹ おはなしへ');
+  const panel=app.querySelector('.hmPanel');panel?.classList.add('gardenHelpPanel1241');stageGarden(panel);window.scrollTo(0,0);
+ };
+ hmWater=function(back=false){if(!activeGarden(back))return oldWater.call(this,back);
+  if(!app.querySelector('.gardenHelp1241'))return false;
+  const n=hmState();n.garden=true;
+  if(!hmCommit865(n)){
+   // Keep the existing rollback alert next to the action, inside the scrolling card.
+   const card=app.querySelector('.gardenHelpCard1241'),alert=app.querySelector('.gardenHelpPanel1241 .friendSave865');
+   const button=card?.querySelector('button');
+   if(button){
+    if(alert)button.before(alert);
+    button.textContent='もういちど 水を あげる';
+    button.focus();
+   }
+   return false;
+  }
+  return hmRender();
+ };
+ const finish=hmFinish;
+ hmFinish=function(...args){const r=hmRun,owner=s,ret=finish.apply(this,args),spec=specs[r?.id];
+  if(ret===false||!spec||r?.owner!==owner||s!==owner||hmRun||!hmState().completed.includes(r.id))return ret;
+  const panel=app.querySelector('.storyClear775'),card=panel?.querySelector('.clearCard775'),title=card?.querySelector('h2');
+  if(!card||!title)return ret;title.textContent=spec.finish;card.querySelector('.clearEpisode775')?.after(make('p','clearEnding1241',spec.ending));
+  if(spec.next||r.id==='c1e2')panel.style.setProperty('background-image','url("'+(spec.next||gardenPartial)+'")','important');
+  const gem=card.querySelector('.clearGem775');if(gem)gem.textContent=spec.icon;return ret;
+ };
+})();

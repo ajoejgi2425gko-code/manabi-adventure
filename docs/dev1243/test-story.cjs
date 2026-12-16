@@ -1,0 +1,33 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('game/engine/dev1241.js','utf8');
+class Element {
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this._cl=new Set();this.classList={add:(...a)=>a.forEach(v=>this._cl.add(v)),contains:v=>this._cl.has(v)};this.style={v:{},setProperty:(k,v)=>this.style.v[k]=v};this.map={};this.attrs={};this.textContent='';}
+ querySelector(k){return this.map[k]||null;} append(...a){a.forEach(x=>{x.parentElement=this;this.children.push(x)})}
+ prepend(...a){this.children.unshift(...a)} before(x){this.beforeNode=x} after(x){this.afterNode=x}
+ setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}
+ matches(s){return s==='.hmScene'&&this.tagName==='stage'}
+}
+function fixture(id,progress,grade='1',opts={}){
+ const s={},e={id,lines:[['リボン','テスト']]},r={owner:s,id,line:opts.line??1,choice:0,progress484:progress,mission298:progress===5};
+ const stage=new Element('stage'),frame=new Element(),panel=new Element(),box=new Element(),head=new Element(),mission=progress<5&&!opts.help?new Element():null,legacy=new Element(),finishBtn=new Element(),reward=new Element(),garden=new Element(),clear=new Element(),card=new Element(),clearTitle=new Element();
+ frame.append(stage);panel.map={'.story285Frame > .hmScene,.story285Frame > .hmCG259':stage,'.story285Frame > .hmScene,.replayArt759 > .hmScene,.gardenHelpStage1241':stage,'.story285Frame':frame,'.story285Choices':box};box.map={':scope > strong':head,':scope > p[role="status"]':legacy,'.mission298':mission,'button[onclick="hmFinish()"]':finishBtn,'p.reward295':reward,'button[onclick="hmGarden(true)"]':opts.help?new Element():null};
+ if(mission){const portrait=new Element('img');mission.map['#missionPortrait487']=portrait}
+ let oldRender=0,oldWater=0,oldGarden=0,save=0,finished=0,quest=false;
+ const app={querySelector:k=>({'.story285':panel,'.hmPanel':garden,'.gardenHelp1241':garden,'.storyClear775':clear}[k]||null)};
+ garden.map['.story285Frame > .hmScene,.replayArt759 > .hmScene,.gardenHelpStage1241']=stage;clear.map['.clearCard775']=card;card.map.h2=clearTitle;card.map['.clearGem775']=new Element();
+ const c={s,hmRun:r,HMCore:{episodes:[e]},HMStoryMission298:{question:()=>({key:'add',text:'2 ＋ 3 は？',answer:'5',options:['5','4','6'],hint:'ヒント'})},storyCG775:(e,i)=>e.id==='c1e2'?'cg-garden749.webp':'original',hmRender:()=>++oldRender,hmGarden:()=>++oldGarden,hmWater:()=>++oldWater,hmState:()=>({garden:quest,completed:finished?[id]:[]}),hmCommit865:n=>{save++;if(opts.fail)return false;quest=n.garden;return true},hmPage:()=>{},HMShell1047:()=>{},hmFinish:()=>{if(opts.fail)return false;finished++;c.hmRun=null},document:{createElement:tag=>new Element(tag)},window:{scrollTo(){}},app};
+ vm.createContext(c);vm.runInContext(source,c);
+ return {c,r,panel,box,head,stage,frame,mission,reward,clearTitle,save:()=>save,counts:()=>[oldRender,oldGarden,oldWater,finished],quest:()=>quest};
+}
+let checks=0;
+for(const id of Array.from({length:35},(_,i)=>'c'+(1+Math.floor(i/5))+'e'+(1+i%5))){
+ for(let n=0;n<=5;n++){const f=fixture(id,n);f.c.hmRender();assert.equal(f.panel.dataset.story1241,id);assert.equal(f.stage.dataset.magicProgress1241,String(n));const target=n===5?f.box:f.mission;const path=target.children.find(x=>x.className==='missionPath1241');assert(path);assert.equal(path.children.filter(x=>x.className==='lit1241').length,n);assert.equal(f.r.progress484,n);if(id==='c1e2')assert(f.stage.style.v['background-image'].includes(n===5?'partial':'before'));checks++}
+ const q=fixture(id,0);let result=q.c.HMStoryMission298.question(0,0);assert.notEqual(result.text,'2 ＋ 3 は？');assert.equal(result.answer,'5');assert.deepEqual(result.options,['5','4','6']);checks++;
+ for(const [key,text,answer,expected] of [['sub','9 − 4 は？','5',true],['sub','4 − 9 は？','-5',false],['add43','12 ＋ 26 は？','38',true],['add','2 ＋ 3 は？','7',false],['read43','文字を 読もう','あ',false],['area45','面積は？','12',false]]){
+  q.c.q={key,text,answer,options:[answer],hint:'元のヒント'};q.c.id=id;const output=vm.runInContext('HMStory1241.contextualQuestion(q,id)',q.c);assert.equal(output.text!==text,expected);assert.equal(output.answer,answer);assert.equal(output.hint,'元のヒント');checks++;
+ }
+ for(const fail of [false,true]){const f=fixture(id,5,'1',{fail});f.c.hmFinish();assert.equal(!!f.c.hmRun,fail);assert.equal(!!f.clearTitle.textContent,!fail);checks++}
+}
+for(const fail of [false,true]){const f=fixture('c1e2',0,'1',{fail,help:true});f.c.hmGarden(true);assert.equal(f.counts()[1],0);f.c.hmWater(true);assert.equal(f.save(),1);assert.equal(f.quest(),!fail);assert.equal(f.counts()[0],fail?0:1);checks++}
+const other=fixture('outside',0);other.c.hmRender();other.c.hmGarden(false);other.c.hmWater(false);assert.deepEqual(other.counts(),[1,1,1,0]);assert(!other.panel.dataset.story1241);assert.equal(other.c.storyCG775({id:'c1e5'},0),'cg-garden749.webp');assert.equal(other.c.storyCG775({id:'c1e2'},7),null);checks++;
+console.log(checks+' conditions PASS: 35 episode progress, answer preservation, safe contextualization, failure guards, original unrelated handlers, CG timing. Mock DOM, not browser.');

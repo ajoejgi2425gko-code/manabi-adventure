@@ -13,7 +13,24 @@
   const preview=scene.querySelector('.coordPreview638'),commit=scene.querySelector('.coordCommit715');
   // Existing click guard requires an image that has completed loading. Additionally verify the
   // exact current choice, including after very rapid changes or a failed request.
-  if(preview&&commit){const owner=s,old=commit.onclick;commit.onclick=e=>{if(owner!==s||!scene.isConnected||!preview.complete||!preview.naturalWidth||preview.getAttribute('src')!==HMCoord704.art(roomDraft638))return;old?.call(commit,e)}}
+  if(preview&&commit){
+   const owner=s,old=commit.onclick;
+   const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.dataset.coordRetry1228='';retry.textContent='もういちど よみこむ';retry.hidden=true;
+   const status=document.createElement('p');status.className='coordLoad1228';status.setAttribute('role','status');status.hidden=true;
+   shelf.append(status,retry);
+   const live=()=>owner===s&&scene.isConnected;
+   const matching=()=>preview.getAttribute('src')===HMCoord704.art(roomDraft638);
+   const ready=()=>matching()&&preview.complete&&preview.naturalWidth>0;
+   let timer=0;
+   function clear(){clearTimeout(timer);timer=0}
+   function failed(){if(!live()||!matching()||ready())return;clear();commit.disabled=true;status.textContent='よみこめなかったよ。もういちど ためしてね。';status.hidden=false;retry.hidden=false}
+   function refresh(){clear();if(!live())return;retry.hidden=true;if(ready()){status.hidden=true;commit.disabled=false;return}commit.disabled=true;status.textContent='ふくを よみこんでいるよ…';status.hidden=false;if(matching()&&preview.complete){failed();return}timer=setTimeout(failed,8000)}
+   const observer=new MutationObserver(refresh);observer.observe(preview,{attributes:true,attributeFilter:['src']});
+   preview.addEventListener('load',refresh);preview.addEventListener('error',failed);
+   retry.onclick=()=>{if(!live()||retry.hidden)return;const path=HMCoord704.art(roomDraft638);if(!path)return;preview.removeAttribute('src');preview.setAttribute('src',path);refresh()};
+   commit.onclick=e=>{if(!live()||!ready()||commit.disabled)return;old?.call(commit,e)};
+   refresh();
+  }
   return r;
  };
 })();

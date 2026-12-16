@@ -1,0 +1,6 @@
+PASS ribbon mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS aqua mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flare mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS flora mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS luna mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset
+PASS stella mock save, reload, reset, persistence failure, invalid key, profile switch, failed reset

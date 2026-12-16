@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync('engine/ui313.js','utf8');
+assert(!src.includes('.at(-1)'),'legacy Array.at remains');
+assert.equal((src.match(/hmObserveSize1247\(stage,fit\)/g)||[]).length,3);
+const start=src.indexOf('function hmObserveSize1247('),end=src.indexOf('// Original vector');
+const fn=src.slice(start,end);let fitCount=0,cb,removed=false;
+const stage={clientWidth:100,clientHeight:100,isConnected:true};
+const ctx={window:{addEventListener:(event,f)=>{assert.equal(event,'resize');cb=f},removeEventListener:()=>{removed=true}}};
+vm.createContext(ctx);vm.runInContext(fn,ctx);
+ctx.hmObserveSize1247(stage,()=>fitCount++);
+cb();assert.equal(fitCount,0,'unchanged dimensions should not refit');
+stage.clientWidth=200;cb();assert.equal(fitCount,1,'resize should refit');
+stage.isConnected=false;cb();assert(removed,'removed stage should detach listener');
+let observed=false,disconnected=false,roCallback;
+ctx.ResizeObserver=class{constructor(f){roCallback=f}observe(){observed=true}disconnect(){disconnected=true}};
+stage.isConnected=true;ctx.hmObserveSize1247(stage,()=>fitCount++);assert(observed);
+stage.isConnected=false;roCallback();assert(disconnected);
+console.log('PASS: legacy fallback, resize, listener cleanup, native observer, Array.at removal');
