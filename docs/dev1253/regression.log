@@ -1,0 +1,10 @@
+528 conditions PASS: 35 episode progress, answer preservation, safe contextualization, failure guards, original unrelated handlers, CG timing. Mock DOM, not browser.
+PASS garden before/rollback/retry/partial/redraw and 3 album listener variants
+PASS modern: round-trip rotation, same-size event, view return, last page
+PASS legacy: round-trip rotation, same-size event, view return, last page
+PASS resize: round-trip rotation, same-size event, view return, last page
+PASS quota failure keeps old release and removes failed cache
+PASS install/activate; core 624 assets 3742 mandatory 965
+PASS offline core document, school JS/CSS and new artwork bytes
+PASS lazy WAV, 503, three offline ranges and invalid 416
+PASS optional cache quota failure and corrupt voice recovery

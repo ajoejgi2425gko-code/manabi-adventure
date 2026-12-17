@@ -1,0 +1,36 @@
+﻿話,イベント・冒頭,二人の変化,台詞CGと行（0始まり）,追加・候補,現行曲ID（本編タイトル一致）,音楽案
+c1e1,明日は どんな 一日に なるかな。窓の 外には、いつもと 同じ 星が 光っている。,直接交流なし,4 cg745-c1e1.webp,維持,story,未選定
+c1e2,庭の月光,憧れ,庭の専用演出,4行追加・CG発注なし,story,木管から高いピアノ
+c1e3,その 地図を 探しているの？ わたしは アクア。,直接交流なし,0 cg-aqua749.webp,維持,story,未選定
+c1e4,水が 流れ始めた！ 庭まで つながっているよ。,直接交流なし,1 cg745-c1e4.webp,維持,story,未選定
+c1e5,ただいま！ 花が 元気に なっている！,直接交流なし,0 cg-garden749.webp / 2 cg745-c1e5.webp,維持,story,未選定
+c2e1,暗い広場,再会の喜びと二人の合図,6 cg745-c2e1.webp,4行追加・CG発注なし,story,木管と短い二音
+c2e2,火の 精が ランタンから 出られなくなっている！,直接交流なし,0 cg834-lantern.webp / 1 cg807-lantern.webp / 5 cg745-c2e2.webp,維持,story,未選定
+c2e3,火の 精が 外に 出られたよ！,直接交流なし,1 cg745-c2e3.webp,維持,story,未選定
+c2e4,火の 魔法石が 光っている！,直接交流なし,4 cg836-friendship.webp,維持,story,未選定
+c2e5,わあ、広場も お城も きらきら！,直接交流なし,0 cg757-c2e5.webp,維持,story,未選定
+c3e1,森の入口,小鳥を驚かせず合図を返す,6 cg757-c3e1.webp,4行追加・CG発注なし,story,木管を休め二音
+c3e2,つるを 切れば 花時計は 動くかもしれない。でも 巣も 落ちてしまう。,直接交流なし,4 cg834-flora.webp,維持,story,未選定
+c3e3,花時計が 動き出した！,直接交流なし,0 cg808-clock.webp / 1 cg757-c3e3.webp,維持,story,未選定
+c3e4,緑の 魔法石が 光っている！,直接交流なし,3 cg810-tree.webp,維持,story,未選定
+c3e5,お礼に 花冠を 作ったよ。,直接交流なし,0 cg803-c3e5.webp / 1 cg801-c3e5.webp,維持,story,未選定
+c4e1,月の門,一緒に帰る約束,10 cg757-c4e1.webp,3行追加・CG発注なし,story,二音に弦が応答
+c4e2,夢の 中では、わたしは 何でも できる 魔法少女なの。,直接交流なし,0 cg808-luna.webp,維持,story,未選定
+c4e3,光の 道が できたよ！,直接交流なし,3 cg760-c4e3.webp,維持,story,未選定
+c4e4,朝が 来たら、みんな わたしを 忘れてしまう。,直接交流なし,7 cg813-ice.webp,維持,story,未選定
+c4e5,朝だね。失敗する 日も あるけど、もう 夢に 隠れないよ。,直接交流なし,0 cg813-promise.webp,維持,story,未選定
+c5e1,港の 灯台が 消えて、船が 帰れないんだ。,直接交流なし,1 cg760-c5e1.webp,維持,story,未選定
+c5e2,昔は 二つの お城を 結ぶ 航路が あったみたい。,直接交流なし,5 cg809-stella.webp,維持,story,未選定
+c5e3,灯台が 光った！ 船が 戻ってくるよ！,直接交流なし,0 cg760-c5e3.webp,維持,story,未選定
+c5e4,帰る 道を、星の 光で。夜の お城へ、歌を 届けて。,直接交流なし,—,維持,story,未選定
+c5e5,航路の光,合図の意味を取り違える,2 cg790-c5e5.webp,5行追加・CG発注なし,story,一音で途切れるピアノ
+c6e1,仮面を外す,怖さを伝え合い約束を結び直す,13 cg790-c6e1.webp,4行追加・CG発注なし,story,二音を弾き切るピアノ
+c6e2,ここが 影の お城だよ。,直接交流なし,1 cg791-c6e2.webp / 2 cg-eclipse.webp / 4 cg-eclipse.webp / 6 cg-eclipse.webp / 8 cg-eclipse.webp,維持,story,未選定
+c6e3,女王さま、わたしは 朝の 空を 見たいの。,直接交流なし,2 cg-eclipse.webp / 4 cg792-c6e3.webp / 8 cg-eclipse.webp,維持,story,未選定
+c6e4,水を 少しずつ 根に 届けるね。,直接交流なし,6 cg-eclipse.webp / 8 cg794-c6e4.webp / 9 cg-eclipse.webp,維持,story,未選定
+c6e5,光を 奪って ごめんなさい。壊れた 道を 直すのも 手伝います。,直接交流なし,0 cg803-hands.webp / 4 cg794-c6e5.webp / 6 cg-eclipse.webp,維持,story,未選定
+c7e1,六つの 魔法石が 戻りましたね。でも 二つの お城を 結ぶ 道は まだ 閉じています。,直接交流なし,0 cg795-c7e1.webp / 1 cg-eclipse.webp,維持,story,未選定
+c7e2,黒い バラを 地図の 真ん中に 置いてみよう。,直接交流なし,2 cg803-lantern.webp / 5 cg-eclipse.webp / 7 cg796-c7e2.webp,維持,story,未選定
+c7e3,門を支える,リボンが支え、二人で拍を取る,2 cg957-selenite-team.webp / 12 cg-eclipse.webp / 14 cg796-c7e3.webp,4行追加・CG発注なし,story,弦と打楽器で二拍
+c7e4,虹の 真ん中に 七つ目の 石が 生まれました。,直接交流なし,0 cg799-c7e4.webp / 1 cg-eclipse.webp / 2 cg803-heart.webp / 6 cg-eclipse.webp / 7 cg814-rainbow.webp,維持,story,未選定
+c7e5,ただいま、ミティ。やっと お部屋に 帰ってきたね。,直接交流なし,0 cg807-hug.webp / 3 cg799-c7e5.webp / 7 cg815-castle.webp,維持,story,未選定

@@ -1,0 +1,42 @@
+{
+  "セレナイト": {
+    "name": "玄野武宏",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0,
+    "intonationScale": 1.2,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  },
+  "ミティ": {
+    "name": "櫻歌ミコ",
+    "style": "ノーマル",
+    "speedScale": 1.15,
+    "pitchScale": 0.04,
+    "intonationScale": 1.6,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.85,
+    "prePhonemeLength": 0.1
+  },
+  "リボン": {
+    "name": "春日部つむぎ",
+    "style": "ノーマル",
+    "speedScale": 1.15,
+    "pitchScale": 0.07,
+    "intonationScale": 1.9,
+    "volumeScale": 1,
+    "pauseLengthScale": 0.85,
+    "prePhonemeLength": 0.1
+  },
+  "月光の騎士": {
+    "name": "玄野武宏",
+    "style": "ノーマル",
+    "speedScale": 0.95,
+    "pitchScale": 0,
+    "intonationScale": 1.2,
+    "volumeScale": 1,
+    "pauseLengthScale": 1,
+    "prePhonemeLength": 0.1
+  }
+}

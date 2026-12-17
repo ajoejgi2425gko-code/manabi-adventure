@@ -1,0 +1,68 @@
+[
+  {
+    "zip": "heart-mineral-v1251-to-dev1252-delta.zip",
+    "files": 28,
+    "before": 2,
+    "archive_sha256": "3cd1e8ec345a440847c7f75522087c2f196b94c00df62b9a07b7ba97e81b687e"
+  },
+  {
+    "zip": "heart-mineral-dev1252-to-dev1253-delta.zip",
+    "files": 45,
+    "before": 9,
+    "archive_sha256": "873d94517b5399a77826f8a184ad0fcf86c9255452357994bbdf9d9f665d6164"
+  },
+  {
+    "zip": "heart-mineral-dev1253-to-dev1254-delta.zip",
+    "files": 28,
+    "before": 5,
+    "archive_sha256": "b30f7e09a8dcf9c990821b24aecf5439d65ae5fdd3b9b6d552e6e24e1da870a4"
+  },
+  {
+    "zip": "heart-mineral-dev1254-to-dev1255-delta.zip",
+    "files": 15,
+    "before": 10,
+    "archive_sha256": "32245ec9a2d76fb0fb6cbd50c0531a7db71fc641e6f355b65a94052d303f380d"
+  },
+  {
+    "zip": "heart-mineral-dev1255-to-dev1256-delta.zip",
+    "files": 8,
+    "before": 4,
+    "archive_sha256": "2d7f30e4098bd91dee3d258330f199736dadd3bde4eef47d2147ffb10c567071"
+  },
+  {
+    "zip": "heart-mineral-dev1256-to-dev1257-delta.zip",
+    "files": 9,
+    "before": 5,
+    "archive_sha256": "8bf4beaeb7a6ca396c68d5f2de4a6b55b3f29dc4a4db2799066bffaf114a7ede"
+  },
+  {
+    "zip": "heart-mineral-dev1257-to-dev1258-delta.zip",
+    "files": 16,
+    "before": 5,
+    "archive_sha256": "ae2c3769485f015a0e262b6b60b2822415c4ad2dae9d41679477a8b77c4c44e7"
+  },
+  {
+    "zip": "heart-mineral-dev1258-to-dev1259-delta.zip",
+    "files": 13,
+    "before": 5,
+    "archive_sha256": "7996d5750d420671170cea6351fc0ec2a77d6f3ef52b5223434f5b3384f85db7"
+  },
+  {
+    "zip": "heart-mineral-dev1259-to-dev1260-delta.zip",
+    "files": 44,
+    "before": 4,
+    "archive_sha256": "ec6d6f7495e897bc49d7ff5b6ea16935a6e17615882a702619deaf303df935a9"
+  },
+  {
+    "zip": "heart-mineral-dev1260-to-dev1261-delta.zip",
+    "files": 25,
+    "before": 4,
+    "archive_sha256": "652d69c6cbdc15cd82f6c2101e52bb49c6d04e5c7c9f1a8f74ff2019454b8def"
+  },
+  {
+    "zip": "heart-mineral-dev1261-to-dev1262-delta.zip",
+    "files": 24,
+    "before": 4,
+    "archive_sha256": "dbbba8242959f54b2420f0b7bc4b7c0a163a5939a3ed79658dfc24147f7ce302"
+  }
+]

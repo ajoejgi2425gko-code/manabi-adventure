@@ -1,0 +1,15 @@
+shot q1 c1e1 15
+scene url("http://127.0.0.1:8471/assets/ribbon-room.webp") cover
+resumed c1e1
+shot clear1  undefined
+shot before c1e2 12
+shot retry c1e2 12
+shot q2 c1e2 12
+scene url("http://127.0.0.1:8471/assets/bg-garden-partial1241.webp") cover
+resumed c1e2
+shot clear2  undefined
+shot q3 c1e3 10
+scene url("http://127.0.0.1:8471/assets/magic-library.webp") cover
+resumed c1e3
+shot clear3  undefined
+DONE c1e1,c1e2,c1e3

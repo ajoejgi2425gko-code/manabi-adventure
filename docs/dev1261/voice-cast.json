@@ -1,0 +1,16 @@
+{
+  "レイディ先生": {
+    "id": 29,
+    "style": "No.7 / ノーマル",
+    "profile": {
+      "name": "No.7",
+      "style": "ノーマル",
+      "speedScale": 0.95,
+      "pitchScale": 0.01,
+      "intonationScale": 1.15,
+      "volumeScale": 1,
+      "pauseLengthScale": 1,
+      "prePhonemeLength": 0.1
+    }
+  }
+}

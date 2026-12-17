@@ -1,0 +1,9 @@
+14 poses OK
+PASS 3063 selections, 11 school clips and 89 fallback cues
+PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority
+PASS six tracks, switches, mute, hidden, levels, ducking, loop seeks, 44 school WAV range requests
+PASS six tracks, switches, mute, hidden, levels, ducking, loop seeks, 24 cache range requests
+PASS 35 episodes: resume, insert, terminal, failure/retry, double finish, reload, replay, wallet. Legacy boundaries: 7
+PASS 3808 asset SHA-256; 624 core paths
+PASS 14 pose alpha bounds (>128) and hashes
+PASS regression suite (simulated, not live browser)
