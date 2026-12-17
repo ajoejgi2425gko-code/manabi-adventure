@@ -8,7 +8,7 @@ const HMMusic={
  harmony:{kingdom:[[60,64,67],[57,60,64],[53,57,60],[55,59,62],[60,64,67],[57,60,64],[53,57,60],[55,59,62]],room:[[60,64,67],[55,59,62],[57,60,64],[53,57,60],[60,64,67],[57,60,64],[55,59,62],[60,64,67]],story:[[57,60,64],[55,59,62],[60,64,67],[52,55,59],[57,60,64],[53,57,60],[55,59,62],[57,60,64]],adventure:[[60,64,67],[55,59,62],[57,60,64],[53,57,60],[60,64,67],[57,60,64],[53,57,60],[55,59,62]]},
  ctx:null,timer:null,nodes:[],theme:null,step:0,bus1015:null,busContext1015:null,busLevel1015:null,
  level1015(){const v=typeof s!=='undefined'?s.musicLevel1015:null;return [35,65,100].includes(v)?v:65},
- syncGain1015(){if(!this.ctx)return null;if(this.busContext1015!==this.ctx||!this.bus1015){this.busContext1015=this.ctx;this.bus1015=this.ctx.createGain();this.bus1015.connect(this.ctx.destination);this.busLevel1015=null;}const speaking=!!window.HMRecordedSpeaking1109?.()||(typeof speechSynthesis!=='undefined'&&(speechSynthesis.speaking||speechSynthesis.pending)),v=this.level1015()/100*(speaking?.25:1);if(v!==this.busLevel1015){const g=this.bus1015.gain,t=this.ctx.currentTime;if(this.busLevel1015===null)g.setValueAtTime(v,t);else{g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.075)}this.busLevel1015=v;}return this.bus1015},
+ syncGain1015(){if(!this.ctx)return null;if(this.busContext1015!==this.ctx||!this.bus1015){this.busContext1015=this.ctx;this.bus1015=this.ctx.createGain();this.bus1015.connect(this.ctx.destination);this.busLevel1015=null;}const speaking=this.duck1259(),v=this.level1015()/100*(speaking?.25:1);if(v!==this.busLevel1015){const g=this.bus1015.gain,t=this.ctx.currentTime;if(this.busLevel1015===null)g.setValueAtTime(v,t);else{g.cancelScheduledValues(t);g.setTargetAtTime(v,t,speaking ? .012 : .16)}this.busLevel1015=v;}return this.bus1015},
  enabled(){try{return localStorage.getItem('hm-music-enabled')==='1'}catch(e){return false}},
  stop(){if(this.timer!==null)clearInterval(this.timer);this.timer=null;for(const o of this.nodes){try{o.stop()}catch(e){}}this.nodes=[];this.theme=null},
  tone(note,time,amp,length,box=true){if(!note)return;const c=this.ctx;if(!c)return;const base=440*2**((note-69)/12),partials=box?[[1,1,length],[2,.22,length*.42],[3,.07,length*.24]]:[[1,1,length],[2,.10,length*.46]];
@@ -20,9 +20,133 @@ const HMMusic={
  toggle(){try{localStorage.setItem('hm-music-enabled',this.enabled()?'0':'1')}catch(e){}if(this.enabled())this.start('kingdom');else this.stop()},
  forPage(title){if(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.title===title))return 'story';if(/ぼうけん|魔法の ぼうけん/.test(title))return 'adventure';if(/おへや|宝物/.test(title))return 'room';return 'kingdom'}
 };
-const hmMusicPage=hmPage;hmPage=function(title,body){hmMusicPage(title,body);HMMusic.start(HMMusic.forPage(title))};
+const hmMusicPage=hmPage;hmPage=function(title,body){hmMusicPage(title,body);const cue=HMMusic.forPage(title);
+ const pos=HMMusic.replayPosition1259||(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.id===hmRun.id&&e.title===title&&hmRun.line<e.lines.length)?hmRun:null);
+ HMMusic.start(cue,pos)};
 const hmMusicHome=home;home=function(){HMMusic.stop();return hmMusicHome.apply(this,arguments)};
 const hmMusicSettings=hmAudioSettings;hmAudioSettings=function(){hmMusicSettings();app.querySelector('.hmNav')?.insertAdjacentHTML('beforebegin',`<p>背景の 音楽：${HMMusic.enabled()?'オン':'オフ'}</p><button aria-pressed="${HMMusic.enabled()}" onclick="HMMusic.toggle();hmAudioSettings()">音楽を ${HMMusic.enabled()?'オフ':'オン'}にする</button>`)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)HMMusic.stop()});window.addEventListener('pagehide',()=>HMMusic.stop());
 // Stop on legacy screens; do not restart automatically after tab visibility changes.
 if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.querySelector('.hmPanel'))HMMusic.stop()}).observe(app,{childList:true});
+
+// dev1258: native looping media, with the existing speech and user gain bus.
+(()=>{
+ const M=HMMusic, legacyStart=M.start.bind(M), legacyStop=M.stop.bind(M);
+ const levels={acoustic32:-10.1,cyber31:-10.4,ethnic19:-8.8,fantasy15:-8.7,piano19:-10.7,piano39:-16.6};
+ // Seconds below -60 dBFS at the edges. Retain a safety margin on each side.
+ const edges={acoustic32:[.53,4.16],cyber31:[.52,2.06],ethnic19:[.52,3.29],fantasy15:[.52,2.05],piano19:[.52,.65],piano39:[.47,8.73]};
+ const aliases={room:'acoustic32',kingdom:'acoustic32',adventure:'cyber31',story:'acoustic32'};
+ const routes={
+  c1e2:[[3,'ethnic19'],[11,'cyber31']],
+  c2e1:[[1,'ethnic19'],[7,'acoustic32']],
+  c3e1:[[2,'piano39'],[6,'cyber31']],
+  c4e1:[[4,'ethnic19'],[7,'piano39'],[10,'cyber31']],
+  c5e5:[[8,'piano19']],
+  c6e1:[[0,'ethnic19'],[2,'piano39'],[9,'cyber31']],
+  c7e3:[[0,'fantasy15'],[2,'ethnic19'],[5,'fantasy15']]
+ };
+ M.storyCue1258=(id,i)=>{
+  let cue=/^c7e[12]/.test(id)?'fantasy15':/^c[3456]e|e4$/.test(id)?'cyber31':'acoustic32';
+  for(const [line,key] of routes[id]||[])if(i>=line)cue=key;
+  return cue;
+ };
+ const page=M.forPage.bind(M);
+ M.forPage=function(title){
+  if(this.replay1258)return this.replay1258;
+  if(title==='光を とどけよう'||title==='みんなの 光')return 'fantasy15';
+  if(typeof hmAdventureRun!=='undefined'&&hmAdventureRun?.run&&HMAdventure.find(hmAdventureRun.run.id)?.title===title)return 'cyber31';
+  if(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.id===hmRun.id&&e.title===title))return this.storyCue1258(hmRun.id,hmRun.line);
+  return page(title);
+ };
+ let current=null,outgoing=null,until=0;
+ M.duck1259=()=>Date.now()<until||window.HMRecordedSpeaking1109?.()||window.speechSynthesis?.speaking||window.speechSynthesis?.pending;
+ M.beforeVoice1259=function(){
+  until=Date.now()+220;
+  if(this.ctx)this.syncGain1015();
+  if(current&&!current.gain)update(current);
+  if(outgoing&&!outgoing.gain)update(outgoing);
+ };
+ function waiting(t){
+  return Date.now()-t.began<4000&&(!t.ready||t.audio.currentTime<2.95);
+ }
+ function dispose(t){
+  if(!t)return;
+  t.audio.onerror=null;t.audio.pause();t.source?.disconnect();t.gain?.disconnect();
+  t.audio.removeAttribute('src');t.audio.load();
+ }
+ M.stop=function(){
+  dispose(current);dispose(outgoing);current=outgoing=null;legacyStop();
+ };
+ function update(t){
+  if(!t)return;
+  const value=t.mix*10**((-24-levels[t.key])/20);
+  if(t.gain)t.gain.gain.setTargetAtTime(value,M.ctx.currentTime,.025);
+  else{
+   const duck=M.duck1259();
+   t.audio.volume=value*M.level1015()/100*(duck?.25:1);
+  }
+ }
+ function tick(){
+  if(!current)return;
+  if(document.hidden||!M.enabled()){M.stop();return}
+  if(current.after&&!waiting(current)){
+   const {theme,pos}=current.after;
+   current.after=null;M.start(theme,pos);return;
+  }
+  if(M.ctx)M.syncGain1015();
+  if(current.ready){
+   const {audio,key}=current;
+   const [head,tail]=edges[key];
+   if(!audio.seeking&&Number.isFinite(audio.duration)&&audio.duration>60&&audio.currentTime>=audio.duration-tail+.14){
+    try{audio.currentTime=head-.10}catch{} // native loop remains available
+   }
+   current.mix=Math.min(1,current.mix+.08);
+   if(outgoing){
+    outgoing.mix=Math.max(0,outgoing.mix-.08);
+    if(!outgoing.mix){dispose(outgoing);outgoing=null}
+   }
+  }
+  update(current);update(outgoing);
+ }
+ M.start=function(theme,pos){
+  if(!this.enabled()||document.hidden)return this.stop();
+  const key=aliases[theme]||theme;
+  const fallback=()=>legacyStart(key==='fantasy15'||key==='cyber31'?'adventure':key==='acoustic32'?'room':'story');
+  if(!Object.hasOwn(levels,key)||typeof Audio==='undefined')return fallback();
+  if(current)current.after=null;
+  if(current?.key===key)return;
+  if(current?.key==='ethnic19'&&pos&&current.episode===pos.id&&pos.line>current.line&&waiting(current)){
+   current.after={theme,pos:{id:pos.id,line:pos.line}};
+   return;
+  }
+  if(!current)legacyStop();
+  if(current?.ready){dispose(outgoing);outgoing=current}
+  else dispose(current);
+  const item=current={key,audio:new Audio(),mix:0,ready:false,began:Date.now(),episode:pos?.id,line:pos?.line};
+  this.theme=key;
+  const failed=err=>{
+   if(item!==current)return;
+   if(item.after){const {theme,pos}=item.after;this.stop();this.start(theme,pos);return}
+   this.stop();
+   if(err?.name!=='NotAllowedError')fallback();
+  };
+  try{
+   const audio=item.audio;
+   const A=window.AudioContext||window.webkitAudioContext;
+   if(A&&window.location?.protocol!=='file:'){
+    this.ctx=this.ctx||new A();
+    if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});
+    item.source=this.ctx.createMediaElementSource(audio);
+    item.gain=this.ctx.createGain();item.gain.gain.value=0;
+    item.source.connect(item.gain);item.gain.connect(this.syncGain1015());
+   }else audio.volume=0;
+   audio.addEventListener('loadedmetadata',()=>{
+    if(item===current&&audio.currentTime<.1)try{audio.currentTime=edges[key][0]-.10}catch{}
+   },{once:true});
+   audio.loop=true;audio.onerror=failed;
+   audio.src='assets/bgm/maou_bgm_'+key+'.mp3';
+   if(this.timer===null)this.timer=setInterval(tick,50);
+   Promise.resolve(audio.play()).then(()=>{if(item===current)item.ready=true},failed);
+  }catch(error){failed(error)}
+ };
+})();

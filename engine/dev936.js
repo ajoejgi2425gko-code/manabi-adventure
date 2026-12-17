@@ -18,8 +18,25 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
 
 /* dev972: checkpoint dialogue and branch result, without granting rewards or changing episode IDs. */
 (()=>{
+ function anchor1257(e,i){
+  if(i===e.lines.length)return 'end';
+  const key=JSON.stringify(e.lines[i]);
+  const occurrence=e.lines.slice(0,i).filter(l=>JSON.stringify(l)===key).length;
+  return JSON.stringify([key,occurrence]);
+ }
  function checkpoint971(){
-  const c=s.hmStoryResume971,e=HMCore.episodes.find(x=>x.id===c?.id);
+  let c=s.hmStoryResume971;
+  const e=HMCore.episodes.find(x=>x.id===c?.id);
+  if(!e||!Number.isInteger(c.line)||c.line<0)return null;
+  if(c.anchor1257==='end')c={...c,line:e.lines.length};
+  else if(typeof c.anchor1257==='string'){
+   const pos=e.lines.findIndex((_,i)=>anchor1257(e,i)===c.anchor1257);
+   if(pos>=0)c={...c,line:pos};
+  }else if(c.line<e.lines.length&&[0,1].includes(c.choice)){
+   // Before dev1255 a non-null choice was written only at the episode boundary.
+   const added={c1e2:4,c2e1:4,c3e1:4,c4e1:3,c5e5:5,c6e1:4,c7e3:4};
+   if(c.line===e.lines.length-added[e.id])c={...c,line:e.lines.length};
+  }
   if(!e||!Number.isInteger(c.line)||c.line<0||c.line>e.lines.length||!HMCore.unlocked(hmState(),e.id)||hmState().completed.includes(e.id))return null;
   if(c.line===e.lines.length&&c.choice!=null&&(!Number.isInteger(c.choice)||!e.choices[c.choice]))return null;
   return c;
@@ -35,8 +52,8 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   const dialogue=p.line<e.lines.length&&app.querySelector('.story285 .hmDialog');
   const branch=p.line===e.lines.length&&app.querySelector('.branch780,.mission298,.story285Choices,button[onclick^="hmChoose("],button[onclick="hmFinish()"],button[onclick="hmGarden(true)"],button[onclick="hmBattleStart(true)"],button[onclick="hmRescueStart()"]');
   if(!dialogue&&!branch)return result;
-  const next={id:p.id,line:p.line,choice:dialogue?null:p.choice??null,branchDone780:!dialogue&&p.branchDone780===true};
-  const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780)return result;
+  const next={id:p.id,line:p.line,anchor1257:anchor1257(e,p.line),choice:dialogue?null:p.choice??null,branchDone780:!dialogue&&p.branchDone780===true};
+  const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&old.anchor1257===next.anchor1257&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780)return result;
   // dev976: an unsaved story position must be visible and retryable without repeating dialogue or rewards.
   const owner=s, panel=app.querySelector('.hmPanel'), notice=document.getElementById('notice');
   const current=()=>owner===s&&hmRun===p&&panel?.isConnected&&p.id===next.id&&p.line===next.line&&(dialogue?null:p.choice??null)===next.choice&&(!dialogue&&p.branchDone780===true)===next.branchDone780;

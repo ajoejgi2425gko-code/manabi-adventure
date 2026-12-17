@@ -33,3 +33,31 @@
 @media(orientation:landscape){#app .storyEnd1215[data-story1241].missionStory1241 .story285Frame{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px!important;padding:8px!important}#app .storyEnd1215[data-story1241].missionStory1241 .story285Choices{max-height:none!important;margin:0!important;align-self:stretch!important}}
 @media(orientation:landscape) and (max-height:520px){#app .gardenHelp1241{grid-template-columns:1fr 1fr;align-items:center}.gardenHelpStage1241{max-height:none}}
 @media(prefers-reduced-motion:reduce){.latest1241{animation:none}}
+/* dev1252: keep the scenic frame in the second grid row even on compact layouts. */
+#app .hmPanel.story285.storyEnd1215[data-story1241]>.status299{display:none!important}
+#app .hmPanel.story285.storyEnd1215[data-story1241]>.missionTop740{position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;max-height:none!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;padding:5px 10px!important;gap:2px 8px!important}
+#app .storyEnd1215[data-story1241] .storyEndHead1215 .story285Meter{position:static!important;grid-column:1/-1!important;width:100%!important}
+#app .storyEnd1215[data-story1241] .story285Frame>.hmScene{background-color:transparent!important}
+#app .storyEnd1215[data-story1241] .story285Frame .story285Choices .mission298{padding:4px 0!important;gap:4px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app .storyEnd1215[data-story1241] .mission298>*{grid-column:1/-1}
+#app .storyEnd1215[data-story1241] .mission298>button[onclick^="hmMissionAnswer298("]:not([onclick="hmMissionAnswer298()"]){grid-column:auto!important;width:100%!important;min-width:0!important;padding:6px 2px!important;min-height:48px!important;margin:0!important;overflow-wrap:anywhere}
+#app .storyEnd1215[data-story1241] .mission298 :is(h3,p,small){margin:0!important}
+#app .storyEnd1215[data-story1241] .mission298 .missionPath1241{padding:2px}
+@media(orientation:landscape) and (max-height:520px){
+ #app .hmPanel.story285.storyEnd1215[data-story1241]>.missionTop740{grid-template-columns:auto 1fr 1fr auto!important;grid-template-rows:auto!important}
+ #app .storyEnd1215[data-story1241] .storyEndHead1215 .story285Meter{grid-column:3!important;grid-row:1!important}
+ #app .storyEnd1215[data-story1241] .storyEndHead1215 .top807{grid-column:4!important;grid-row:1!important}
+}
+#app .storyEnd1215[data-story1241] .story285Frame>.hmScene:not(.cgScene749){background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+#app .storyEnd1215[data-story1241]:not([data-story1241="c1e4"]) .story285Frame>.hmScene:not(.cgScene749){background-image:var(--end-bg1215)!important}
+body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveToast971{left:12px!important;right:auto!important;bottom:12px!important;pointer-events:none!important}
+@media(orientation:portrait){
+ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveToast971{top:92px!important;bottom:auto!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #app .storyEnd1215[data-story1241] .story285Frame .story285Choices:has(.mission298){padding:6px 12px!important}
+ #app .storyEnd1215[data-story1241] .story285Frame .story285Choices>strong{margin:0!important;font-size:16px!important;line-height:1.4!important}
+ #app .storyEnd1215[data-story1241] .story285Frame .story285Choices .mission298{margin:0!important;gap:3px!important}
+ #app .storyEnd1215[data-story1241] .mission298 :is(p,h3){font-size:16px!important;line-height:1.35!important}
+ #app .storyEnd1215[data-story1241] .mission298 .missionPath1241 span{width:26px;height:26px}
+}

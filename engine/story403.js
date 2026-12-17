@@ -9,3 +9,23 @@ if(typeof HMCore!=='undefined')HMChapter403.forEach((lines,i)=>{HMCore.episodes[
 
 // dev579: moonlight knight, preserving original episode and quest IDs.
 HMChapter403[0].splice(1,0,...[["月光の騎士", "また 会えたね。暗い 広場では 足もとに 気をつけて。"], ["リボン", "今度は わたしたちが 明かりを 取り戻すよ！"]]);
+
+// dev1255 c2e1
+HMChapter403[0].splice(2,0,...[
+  [
+    "リボン",
+    "わあ、会えた！ ……あのね、庭では ありがとう。"
+  ],
+  [
+    "月光の騎士",
+    "こんどは まっすぐ ぼくを 見て くれたね。"
+  ],
+  [
+    "リボン",
+    "暗くても わたしが わかるように、手を 二回 ふるね。"
+  ],
+  [
+    "月光の騎士",
+    "じゃあ、ぼくも 月の 光で 二回。ほら、ぴかっ、ぴかっ。"
+  ]
+]);

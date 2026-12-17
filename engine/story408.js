@@ -9,3 +9,23 @@ if(typeof HMCore!=='undefined')HMEnding408.forEach((lines,i)=>{HMCore.episodes[3
 
 // dev579: moonlight knight, preserving original episode and quest IDs.
 HMEnding408[2].splice(2,0,...[["セレナイト", "月の 光で 門を 支えるよ。もう だれも 一人に しないために。リボン、みんなの 光を つないで！"]]);
+
+// dev1255 c7e3
+HMEnding408[2].splice(3,0,...[
+  [
+    "リボン",
+    "まって、セレナイト。手が ふるえてる。わたしの 光も 半分、門に 送るね。"
+  ],
+  [
+    "セレナイト",
+    "あっ、軽く なった！ これなら ぼくも みんなに 合図を 送れるよ。"
+  ],
+  [
+    "リボン",
+    "じゃあ、わたしの 手に 合わせてね。いち、にっ！"
+  ],
+  [
+    "セレナイト",
+    "ぴかっ、ぴかっ！ みんな、今だよ！"
+  ]
+]);

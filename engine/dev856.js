@@ -3,7 +3,8 @@
  const finish=hmFinish;
  hmFinish=function(...args){
   const active=hmRun,owner=s;
-  if(active?.owner!==owner||!app.querySelector('button[onclick="hmFinish()"]'))return finish.apply(this,args);
+  if(active?.owner!==owner)return;
+  if(!app.querySelector('button[onclick="hmFinish()"]'))return false;
   const before=copyRecord(owner),run=copyRecord(Object.fromEntries(Object.entries(active).filter(([k])=>k!=='owner'))),persist=save;
   let requested=false,result,error;
   save=()=>{requested=true;return true};

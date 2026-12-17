@@ -1,26 +1,39 @@
-/* dev724: opt-in fullscreen/landscape, and native-aspect panoramic room.
-   No save-schema changes; incompatible painted finishes keep their original square scene. */
+/* dev1254: keep the live scene mounted during orientation changes. */
 (()=>{
  const media=matchMedia('(orientation: landscape)');
  const mobile=matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints>0;
- let dismissed=false,portraitPrompt,orientationNote;
+ const gate=document.getElementById('turn1254'),main=document.querySelector('main');
+ let lastFocus=null,wasInert=false,blocked=false;
  function refresh(){
-  if(!portraitPrompt)return;
-  portraitPrompt.hidden=!(mobile&&!media.matches&&!dismissed);
-  if(media.matches)orientationNote.textContent='';
+  const need=!media.matches;
+  if(need===blocked)return;
+  blocked=need;
+  if(need){
+   lastFocus=document.activeElement;wasInert=main.hasAttribute('inert');
+   main.setAttribute('inert','');
+   if(gate.showModal&&!gate.open)gate.showModal();else gate.setAttribute('open','');
+   gate.focus({preventScroll:true});
+  }else{
+   if(gate.close&&gate.open)gate.close();else gate.removeAttribute('open');
+   if(!wasInert)main.removeAttribute('inert');
+   if(lastFocus?.isConnected&&lastFocus!==document.body)lastFocus.focus({preventScroll:true});
+   lastFocus=null;
+  }
  }
  async function landscape(){
-  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(_){}
-  try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(_){}
-  if(!media.matches){dismissed=false;refresh();orientationNote.textContent='スマホの じどうかいてんを オンにして、よこにしてね。';}
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(_){}
+  try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(_){}
+  refresh();
+  if(!media.matches)gate.querySelector('[role=status]').textContent='じどうかいてんを オンにしてね。';
  }
  function init(){
-  portraitPrompt=document.createElement('aside');portraitPrompt.className='turn724';portraitPrompt.hidden=true;portraitPrompt.setAttribute('aria-label','よこむきで あそぶ');
-  portraitPrompt.innerHTML='<div class="turnCard724"><span class="turnIcon724" aria-hidden="true">↻</span><h2>よこむきで あそぼう！</h2><p>スマホを よこにすると、リボンと もっと ひろい がめんで あそべるよ。</p><button type="button" data-turn724>よこむき・ぜんがめん</button><button type="button" data-skip724>たてのまま あそぶ</button><p class="turnNote724" role="status"></p></div>';
-  document.body.append(portraitPrompt);orientationNote=portraitPrompt.querySelector('.turnNote724');
-  portraitPrompt.querySelector('[data-turn724]').onclick=landscape;
-  portraitPrompt.querySelector('[data-skip724]').onclick=()=>{dismissed=true;refresh()};
-  media.addEventListener?.('change',refresh);window.addEventListener('resize',refresh,{passive:true});refresh();
+  if(!mobile&&screen.width>900)gate.querySelector('[role=status]').textContent='ウィンドウを よこに ひろげてね。';
+  gate.addEventListener('cancel',e=>e.preventDefault());
+  gate.querySelector('button').onclick=landscape;
+  const guard=e=>{if(!media.matches&&!gate.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}};
+  for(const name of ['keydown','keyup','click','pointerdown','pointerup','touchstart','touchend','submit'])window.addEventListener(name,guard,{capture:true,passive:false});
+  if(media.addEventListener)media.addEventListener('change',refresh);else media.addListener?.(refresh);
+  window.addEventListener('resize',refresh,{passive:true});window.addEventListener('pageshow',refresh);refresh()
  }
  const homeBase=home;home=function(...a){homeBase(...a);const panel=app.querySelector('.sceneHome714'),nav=panel?.querySelector('.nav301');if(!panel||!mobile||!nav)return;const b=document.createElement('button');b.type='button';b.className='fullscreen724';b.textContent='⛶';b.setAttribute('aria-label','よこむき・ぜんがめん');b.title='よこむき・ぜんがめん';b.onclick=landscape;panel.append(b)};
  let wide=true,owner=null;

@@ -9,3 +9,19 @@ if(typeof HMCore!=='undefined')HMChapter405.forEach((lines,i)=>{HMCore.episodes[
 
 // dev579: moonlight knight, preserving original episode and quest IDs.
 HMChapter405[0].splice(4,0,...[["月光の騎士", "昔は 二つの お城を 結ぶ 道を 守っていたんだ。"], ["リボン", "あなたも 帰る 道を 探しているの？"], ["月光の騎士", "そうだよ。みんなの 力なら 道を 開けると 信じている。"]]);
+
+// dev1255 c4e1
+HMChapter405[0].splice(7,0,...[
+  [
+    "リボン",
+    "帰り道が 見つかったら、わたしを よんでね。"
+  ],
+  [
+    "月光の騎士",
+    "門の むこうから、二回 光らせるよ。"
+  ],
+  [
+    "リボン",
+    "きっとだよ。手を ふって、いっしょに 帰ろうね。"
+  ]
+]);

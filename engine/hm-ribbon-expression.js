@@ -11,4 +11,44 @@ hmScene=function(scene,cast=''){const list=Array.isArray(cast)?cast:[cast];retur
 function hmRibbonStoryKey(line,id,index){if(Number.isInteger(index)){const mood=hmRibbonDirectedMood(id,index);if(mood)return "storyRibbon:casual:"+mood;}if(id==='c1e5'&&HMRibbonExpression.detect(line)==='normal')return 'ribbonPose';return 'storyRibbon:casual:'+HMRibbonExpression.detect(line)}
 
 const HMRibbonStoryMoods=Object.freeze({"c1e1": ["surprise", "resolve"], "c1e2": ["think", "resolve"], "c1e3": ["smile", "resolve"], "c1e4": ["resolve"], "c1e5": ["joy"], "c2e1": ["resolve", "think"], "c2e2": ["smile", "relief"], "c2e3": ["relief", "resolve"], "c2e4": ["resolve", "think"], "c2e5": ["joy"], "c3e1": ["resolve", "worried"], "c3e2": ["smile", "resolve"], "c3e3": ["think", "think"], "c3e4": ["resolve", "resolve"], "c3e5": ["joy"], "c4e1": ["resolve", "worried"], "c4e2": ["smile", "relief"], "c4e3": ["resolve", "resolve"], "c4e4": ["plead", "relief"], "c4e5": ["relief"], "c5e1": ["resolve", "resolve"], "c5e2": ["smile", "resolve"], "c5e3": ["resolve", "think"], "c5e4": ["plead", "smile"], "c5e5": ["relief"], "c6e1": ["think"], "c6e2": ["resolve"], "c6e3": ["resolve"], "c6e4": ["relief"], "c6e5": ["relief", "resolve"], "c7e1": ["joy"], "c7e2": ["surprise"], "c7e3": ["joy"], "c7e4": ["smile"], "c7e5": ["joy"]});
-function hmRibbonDirectedMood(id,index){const e=HMCore.episodes.find(x=>x.id===id);if(!e||e.lines[index]?.[0]!=="リボン")return null;const ordinal=e.lines.slice(0,index).filter(l=>l[0]==="リボン").length;return HMRibbonStoryMoods[id]?.[ordinal]||null;}
+// Explicit dialogue cues do not consume the original ordinal cues.
+const ribbonCues1256 = {
+  "c1e2": {
+    "うん。なのに、まだ むねが どきどき してるの。": "shy",
+    "……うん。こんどは ちゃんと 顔を 見て、おれいを 言うの。": "smile"
+  },
+  "c2e1": {
+    "わあ、会えた！ ……あのね、庭では ありがとう。": "joy",
+    "暗くても わたしが わかるように、手を 二回 ふるね。": "smile"
+  },
+  "c3e1": {
+    "あっ。木の あいだから、ぴかっ、ぴかっ！": "surprise",
+    "ふふっ。わたしも 指だけで、ちょん、ちょん。見えた？": "wink"
+  },
+  "c4e1": {
+    "帰り道が 見つかったら、わたしを よんでね。": "shy",
+    "きっとだよ。手を ふって、いっしょに 帰ろうね。": "resolve"
+  },
+  "c5e5": {
+    "ぴかっ……あれ？ 一回だけ？": "surprise",
+    "いっしょに 帰るって、やくそく したのに。": "worried",
+    "わたしだって、あなたが 帰って こなかったら かなしいよ。": "sad"
+  },
+  "c6e1": {
+    "わたしは、もう 会いたくないって 言われた 気が したよ。": "sad",
+    "うん。ほら、わたしも。いち、にっ！": "relief"
+  },
+  "c7e3": {
+    "まって、セレナイト。手が ふるえてる。わたしの 光も 半分、門に 送るね。": "worried",
+    "じゃあ、わたしの 手に 合わせてね。いち、にっ！": "resolve"
+  }
+};
+function hmRibbonDirectedMood(id,index){
+ const lines=HMCore.episodes.find(e=>e.id===id)?.lines;
+ if(lines?.[index]?.[0]!=='リボン')return null;
+ const cues=ribbonCues1256[id]||{};
+ const text=lines[index][1];
+ if(Object.hasOwn(cues,text))return cues[text];
+ const ordinal=lines.slice(0,index).filter(([speaker,t])=>speaker==='リボン'&&!Object.hasOwn(cues,t)).length;
+ return HMRibbonStoryMoods[id]?.[ordinal]||null;
+}

@@ -28,7 +28,10 @@
  if(typeof orientation860.addEventListener==='function')orientation860.addEventListener('change',refreshAlbum1249);
  else if(typeof orientation860.addListener==='function')orientation860.addListener(refreshAlbum1249);
  else window.addEventListener('resize',refreshAlbum1249);
- function replay(e,i){if(!valid()||!hmState().completed.includes(e.id))return;stopStoryVoice611();const p=frame('replay759'),line=e.lines[i],f=storyCG775(e,i);
+ function replay(e,i){if(!valid()||!hmState().completed.includes(e.id))return;stopStoryVoice611();let p;
+ HMMusic.replayPosition1259={id:e.id,line:i};HMMusic.replay1258=HMMusic.storyCue1258(e.id,i);
+ try{p=frame('replay759')}finally{HMMusic.replay1258=null;HMMusic.replayPosition1259=null}
+ const line=e.lines[i],f=storyCG775(e,i);
  const name=line[0],text=line[1],cast=name==='アクア'?(e.id==='c1e4'?'aquaMagic':'aqua'):name==='フレア'?hmFlareStoryKey(text):name==='フローラ'?hmFloraStoryKey(text):name==='ルーナ'?hmLunaStoryKey(text):name==='ステラ'?hmStellaStoryKey(text):name==='ミティ'?hmMityExpression271(text):hmSpeakerKey636(name)==='リボン'?hmRibbonStoryKey(text,e.id,i):hmKnightSpeaker580(name)?[hmKnightListening581(text),hmKnightPortrait949(e.id,i,name,text)]:name==='ノア'?'noah':name==='クリスタル女王'?'queen':name==='ネージュ'?'neige':name==='ヴィオラ'?'viola':name==='エクリプス'?'eclipse':'';const stage=node('div','replayArt759');stage.innerHTML=hmScene(e.scene,cast);if(e.id==='c1e2')stage.querySelector('.hmScene')?.style.setProperty('background-image','url(assets/bg-garden-before1241.webp)','important');p.append(stage);if(f&&Object.hasOwn(HMCG710,f)){const im=image(f,HMCG710[f][0]);cgPresent959(im,stage,f,owner,valid)}
  p.append(btn('‹ もどる',gallery,'albumBack759'));const d=node('section','dialog759 replayDialog759'),controls=node('div','dialogControls759'),prev=btn('まえへ',()=>replay(e,i-1));prev.disabled=i===0;controls.append(prev,btn('よみあげ',()=>{if(valid())speak(line[1],line[0])}),btn(i===e.lines.length-1&&e.id!=='c5e4'?'おしまい':'つぎへ',()=>i===e.lines.length-1?(e.id==='c5e4'?branchReplay(e):gallery()):replay(e,i+1)));d.append(node('strong','dialogName759',line[0]),node('p','',line[1]),controls);p.append(d);}
  function branchReplay(e){if(!valid()||!hmState().completed.includes(e.id))return;HMBranch780.show({e,owner,mode:'replay',choice:null,back:()=>replay(e,e.lines.length-1),next:gallery});}
