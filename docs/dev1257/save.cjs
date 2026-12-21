@@ -9,7 +9,12 @@ function boot(){
  const run=s=>vm.runInContext(s,c);
  run(lines('part-07',1,23));run(fs.readFileSync(root+'/data/campaign.js','utf8'));
  for(const n of ['hm-life','hm-core','economy295',401,402,403,404,405,406,407,408])run(file(typeof n==='number'?'story'+n:n));
- run(lines('hm-ui',23,24)+'\n'+lines('hm-ui',36,36));run(lines('ui295',1,2));run(lines('ui298',4,4)+'\n'+lines('ui298',12,12));run(lines('ui341',5,5));run(file('dev856'));
+ run(lines('hm-ui',23,24)+'\n'+lines('hm-ui',36,36));run(lines('ui295',1,2));
+ const mission=file('ui298'),start=mission.indexOf('const HMStoryMission298='),end=mission.indexOf('function missionTick488(');
+ const finish=mission.indexOf('const finish298='),after=mission.indexOf('// Direct return',finish);
+ a.ok(start>=0&&end>start&&finish>end&&after>finish);
+ run(mission.slice(start,end)+'\n'+mission.slice(finish,after));
+ run(lines('ui341',5,5));run(file('dev856'));
  run(file('dev936').split('/* dev972:')[1].split('*/').slice(1).join('*/').split('/* dev973:')[0]);
  return Object.assign(c,{episodes:run('HMCore.episodes'),reload:id=>c.window.hmResumeStoryCheckpoint1216(id)});
 }

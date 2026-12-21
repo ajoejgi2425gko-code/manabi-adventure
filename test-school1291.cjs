@@ -1,0 +1,177 @@
+const fs=require('node:fs'), vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('engine/dev998.js','utf8');
+function build(){
+ const c={window:{},elapsed(){},gradeMenu45(){},next(){},s:{}};
+ vm.runInNewContext(source,c);
+ const api=c.window.HMAssessment998;
+ return Object.fromEntries(api.keys().map(k=>[k,[...api.questions(k,true),...api.questions(k,false)]]));
+}
+const all=build();
+// Derive answers from displayed prompts, without generator indexes or answer keys.
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function value(x){
+ const m=String(x).match(/^(\d+)\s*[/:]\s*(\d+)$/);
+ return m?+m[1]/+m[2]:Number(x);
+}
+function solve(k,p){
+ const [a,b,c,d,e,f,g,h]=p.match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+ const expr=p.match(/^(\d+(?:\.\d+|\/\d+)?)\s*([＋−×÷])\s*(\d+(?:\.\d+|\/\d+)?)\s*は？/);
+ if(expr){
+  const x=value(expr[1]),y=value(expr[3]);
+  return {'＋':x+y,'−':x-y,'×':x*y,'÷':x/y}[expr[2]];
+ }
+ switch(k){
+ case 'compare':return p.includes('おおきい')?Math.max(a,b):Math.min(a,b);
+ case 'big46':return a*1e4;
+ case 'ratio45':return a/gcd(a,b)+' : '+b/gcd(a,b);
+ case 'circle45':return a*a*b;
+ case 'circlelen986':return a*b;
+ case 'prism994':case 'prism986':case 'prop46':case 'scale980':
+ case 'order6data980':case 'area45':case 'para980':case 'cyl46':return a*b;
+ case 'fraction93':case 'half79':return a*c/b;
+ case 'rem46':return a%b;
+ case 'tri46':case 'rhombus986':return a*b/2;
+ case 'speed46':return p.startsWith('時速')?a*b:a/b;
+ case 'unit46':case 'inverse980':return a/b;
+ case 'length44':return p.includes('mm は')?a/10:a*10;
+ case 'time44':return p.includes('時間は')?a*60:a/60;
+ case 'volume44':return p.includes('dL は')?a/10:a*10;
+ case 'word44':return b*c/a;
+ case 'place46':return a*b+c*d+e*f;
+ case 'clock46':case 'elapsed93':return 60*(c-a)+d-b;
+ case 'num79':return a*b+c*d;
+ case 'weight46':return p.includes('kg は')?a*1000:a/1000;
+ case 'perim46':return 2*(a+b);
+ case 'mulrev986':return b/a;
+ case 'circle3986':return 2*a;
+ case 'areaL986':return a*b+c*d;
+ case 'fracmixed986':return a+b/c;
+ case 'poly986':return (a-2)*180;
+ case 'percentback986':return b*100/a;
+ case 'mode986':{
+  const nums=[a,b,c,d,e];return nums.find((v,i)=>nums.indexOf(v)!==i);
+ }
+ case 'book1':return p.includes('。りんご')?a:b;
+ case 'book2':return a-b+1;
+ case 'book3':case 'table980':return a+b;
+ case 'book4':case 'book7':return a-b;
+ case 'book5':case 'book15':return /みじかい|せまい/.test(p)?Math.min(a,b):Math.max(a,b);
+ case 'book6':return b-a;
+ case 'book8':return a+(c===6?'じはん':'じ');
+ case 'book9':return a+b+c;
+ case 'book10':return Math.abs(a-b);
+ case 'book14':return a*b+c;
+ case 'book16':return 5*(a%12);
+ case 'book17':return a+b-c;
+ case 'big3digit980':return a*b*10000+c*1000;
+ case 'multiple980':return a*b/gcd(a,b);
+ case 'divisor980':return gcd(a,b);
+ case 'ratio6part980':return a*d/(b+c);
+ case 'mean6data980':return [a,b,c].sort((x,y)=>x-y)[1];
+ case 'length980':return a*1000+b;
+ case 'time980':return a*60+b;
+ case 'round980':return Math.round(a/100)*100;
+ case 'areaunit980':return a*10000;
+ case 'angletri980':return 90-a;
+ case 'trap980':return (a+b)*c/2;
+ case 'count':return p.match(/●/g).length;
+ case 'avg45':return (a+b+c)/3;
+ case 'volume45':return a*b*c;
+ case 'percent46':return a/100;
+ case 'bar990':case 'table79':{
+  if(p.includes('ぜんぶ'))return a+b+c;
+  const max=p.includes('少ない')?Math.min(a,b,c):Math.max(a,b,c);
+  assert.equal([a,b,c].filter(n=>n===max).length,1,p);
+  return '赤青黄'[[a,b,c].indexOf(max)];
+ }
+ case 'line990':return p.includes('増えた')?b-a:b-c;
+ case 'rate990':return (p.includes('赤の割合')?a:b)*100/(a+b);
+ case 'frequency990':{
+  const groups=[...p.matchAll(/(\d+〜\d+)点:(\d+)/g)];
+  return groups.reduce((s,[,range,n])=>s+(p.includes('全部')||p.includes(range+'点は')?Number(n):0),0);
+ }
+ case 'hira':case 'kata':return Array.from(p.split('「')[1].split('」')[0],ch=>
+  /[ァ-ヶ]/.test(ch)&&k==='hira'?String.fromCharCode(ch.charCodeAt(0)-96):
+  /[ぁ-ゖ]/.test(ch)&&k==='kata'?String.fromCharCode(ch.charCodeAt(0)+96):ch).join('');
+ }
+}
+assert.equal(Object.keys(all).length,160);
+const reference=JSON.parse(fs.readFileSync('docs/dev1291/answers.json','utf8'));
+let reviewed=0,solved=0,errors=[],negative=[];
+for(const [k,rows] of Object.entries(all)){
+ assert.equal(rows.length,10,k);
+ assert.equal(new Set(rows.map(q=>q.prompt)).size,10,k);
+ for(const {prompt:p,c,opts} of rows){
+  assert.ok(p.trim()&&opts.length>=2&&opts.every(x=>String(x).trim()),p);
+  assert.equal(opts.filter(x=>x===c).length,1,p);
+  assert.equal(new Set(opts.map(x=>k!=='ratio45'&&Number.isFinite(value(x))?value(x):String(x).trim())).size,opts.length,p);
+  if(opts.some(x=>value(x)<0))negative.push(p);
+  const answer=solve(k,p);
+  if(answer===undefined){
+   if(!['protractor993','drawAngle994'].includes(k)){assert.equal(c,reference[k]?.[p],p);reviewed++}
+   continue;
+  }
+  solved++;
+  if(typeof answer==='number'?!(Math.abs(value(c)-answer)<1e-8):answer!==c)errors.push({k,p,c,answer});
+ }
+}
+console.log({solved,negative,errors:errors.slice(0,12)});
+assert.equal(errors.length,0);
+assert.equal(solved,1050);assert.equal(reviewed,530);console.log('PASS 530 reviewed answers');
+
+// Run the assessment screen against an in-memory element tree, without a browser.
+class El{
+ constructor(tag){Object.assign(this,{tag,children:[],style:{},dataset:{},attrs:{}})}
+ setAttribute(k,v){this.attrs[k]=v}
+ append(...nodes){for(const n of nodes){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);this.children.push(n);n.parent=this}}
+ replaceChildren(...nodes){this.children=[];this.append(...nodes)}
+ get nextSibling(){return this.parent.children[this.parent.children.indexOf(this)+1]}
+ get isConnected(){return this.tag==='app'||this.parent?.isConnected}
+ querySelectorAll(sel){return this.children.flatMap(n=>[...(sel.split(',').some(s=>s===n.tag||s==='.'+n.className)?[n]:[]),...n.querySelectorAll(sel)])}
+ querySelector(sel){return this.querySelectorAll(sel)[0]}
+ focus(){} scrollIntoView(){} addEventListener(){}
+}
+function sessionTest(k,challenge){
+ const app=new El('app'),find=x=>app.querySelector('.'+x);
+ let saved=null,attempts=0;
+ const ctx={app,window:{},s:{},elapsed(){},gradeMenu45(){},next(){},session:null,
+ document:{createElement:t=>new El(t),createElementNS:(_,t)=>new El(t)},
+ HMCourse995:{keys:()=>[k],metrics:()=>({state:'ready'})},units:{[k]:[k,k]},
+ studyLimitReached709:()=>false,setInterval(){},clearInterval(){},day:()=>1,
+ save(){if(!attempts++)return false;saved=JSON.stringify(ctx.s);return true}};
+ vm.runInNewContext(source,ctx);
+ const api=ctx.window.HMAssessment998;
+ assert.ok(api.open('4','math',k,challenge));
+ for(let i=0;i<5;i++){
+  const svg=app.querySelector('svg'),prompt=find('assessmentQuestion1022').textContent;
+  const rays=svg.querySelectorAll('line').map(e=>e.attrs).filter(a=>a.x1===160&&a.y1===155&&a.stroke!=='#555');
+  const degrees=r=>Math.round(Math.atan2(r.y1-r.y2,r.x2-r.x1)*180/Math.PI);
+  let answer;
+  if(k==='protractor993'){
+   assert.equal(rays.length,1);answer=String(degrees(rays[0]));
+  }else{
+   const target=Number(prompt.match(/\d+/)[0]);
+   const matches=rays.filter(r=>degrees(r)===target);
+   assert.equal(matches.length,1);
+   const labels=svg.querySelectorAll('text').filter(e=>['赤','青','緑'].includes(e.textContent));
+   assert.equal(labels.length,3);
+   answer=labels.find(e=>e.attrs.fill===matches[0].stroke).textContent;
+   for(const l of labels)for(const r of labels)if(l!==r)
+    assert.ok(Math.hypot(l.attrs.x-r.attrs.x,l.attrs.y-r.attrs.y)>=14,'color labels too close: '+prompt);
+  }
+  const button=find('lessonChoices996').children.find(b=>b.textContent===answer);
+  assert.ok(button,prompt);button.onclick();button.onclick();
+  if(challenge)find('assessmentNext1205').onclick();
+ }
+ assert.equal(ctx.s.assessment998,undefined);
+ const retry=find('assessmentRetry1205');retry.onclick();retry.onclick();
+ assert.equal(attempts,2);
+ ctx.s=JSON.parse(saved);
+ assert.equal(ctx.s.assessment998.length,1);
+ assert.equal(api.certified(k),!challenge);
+ const record=ctx.s.assessment998[0];
+ assert.equal(challenge?record.challengeCorrect:record.correct,5);
+}
+for(const k of ['protractor993','drawAngle994'])for(const challenge of [true,false])sessionTest(k,challenge);
+console.log('PASS 20 SVG answers, label spacing, failed saves, retry, reload and certification');
+assert.equal(negative.length,0);
