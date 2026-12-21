@@ -7,7 +7,7 @@
  const lastDialogue1162=new WeakMap();
  const volume=()=>{const v=Number(s.voiceVolume1107??80);return Number.isFinite(v)?Math.max(0,Math.min(1,v/100)):.8};
  window.HMRecordedSpeaking1109=()=>!!audio&&audio.volume>0&&!audio.paused&&!audio.ended;
- const speechText1153=text=>String(text??'').replace(/([ぁ-ゖァ-ヺ一-龯々ー])[\u0020\u3000\t]+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
+ const speechText1153=text=>String(text??'').replace(/宝物/g,'たからもの').replace(/([ぁ-ゖァ-ヺ一-龯々ー])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
  const utterance=hmUtterance1015;hmUtterance1015=function(text,who){const clean=speechText1153(storySpeech612(text));let u=utterance.call(this,clean,who);if(!u&&clean&&typeof SpeechSynthesisUtterance==='function'){u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP'}if(u){u.volume=volume();if(who==='リボン'){u.rate=1.02;u.pitch=1.12}}return u};
  const stop=stopStoryVoice611;stopStoryVoice611=function(){voiceEpoch++;queuePanel=null;queueOwner=null;if(audio){const a=audio;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}}return stop.apply(this,arguments)};
  function play(who,text){return hmSpeakLines1015([[who,text]])}
@@ -26,7 +26,23 @@
   if(frame.classList.contains('artOnly1107')||s.storyAutoVoice611===false)return;
   if(autoRead1160.get(d)!==signature){autoRead1160.set(d,signature);speak(text,name)}
  }
- function adapt(){const p=app.firstElementChild;if((audio&&audio.__hmPanel1108!==p)||(queuePanel&&(queuePanel!==p||queueOwner!==s)))stopStoryVoice611();if(active&&active!==p)active=null;if(!p)return;const c=configs.find(x=>p.matches(x[0])&&p.querySelector(x[1]));if(!c)return;const d=p.querySelector(c[1]),frame=c[2]?p.querySelector(c[2]):p,art=c[3].split(',').map(q=>frame?.querySelector(q)).find(Boolean);if(!d||!art||!frame)return;
+ // Short friend scenes have their own choice controls, separate from long story bubbles.
+ function readFriendScene(p){
+  const r=typeof friendshipRun510==='undefined'?null:friendshipRun510;
+  if(!r||r.owner!==s||document.hidden||s.storyAutoVoice611===false||s.voiceEnabled1107===false)return;
+  const {f,i,choice}=r,who=HMKingdomData.friends[f]?.name,row=friendship510[f]?.[i];
+  if(!who||!row||![null,0,1].includes(choice))return;
+  const signature=JSON.stringify([f,i,choice]);
+  if(autoRead1160.get(p)===signature)return;
+  const lines=choice===null?[[who,row[1]]]:[
+   ['リボン',row[2+choice]],[who,row[4]],[who,replies512[f]?.[i]?.[choice]]
+  ];
+  autoRead1160.set(p,signature);
+  hmSpeakLines1015(lines.filter(([,text])=>text));
+ }
+ function adapt(){const p=app.firstElementChild;if((audio&&audio.__hmPanel1108!==p)||(queuePanel&&(queuePanel!==p||queueOwner!==s)))stopStoryVoice611();if(active&&active!==p)active=null;if(!p)return;
+ if(p.matches('.friendScene716'))readFriendScene(p);
+ const c=configs.find(x=>p.matches(x[0])&&p.querySelector(x[1]));if(!c)return;const d=p.querySelector(c[1]),frame=c[2]?p.querySelector(c[2]):p,art=c[3].split(',').map(q=>frame?.querySelector(q)).find(Boolean);if(!d||!art||!frame)return;
  let toggle=frame.querySelector(':scope > .viewToggle1107');
  frame.classList.add('viewFrame1107');d.classList.add('viewDialog1107');for(const old of frame.querySelectorAll('.viewArt1107'))if(old!==art)old.classList.remove('viewArt1107');art.classList.add('viewArt1107');
  if(blocked(frame)){if(toggle)toggle.remove();frame.classList.remove('artOnly1107');if(d.hidden)d.hidden=false;return}
