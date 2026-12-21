@@ -1,0 +1,10 @@
+{
+  "from": "dev1269",
+  "to": "dev1270",
+  "files": [
+    "index.html",
+    "engine/story-readiness1270.js",
+    "docs/dev1270/開発引き継ぎ.md"
+  ],
+  "production_story_integrated": false
+}

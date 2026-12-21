@@ -1,0 +1,20 @@
+{
+  "version": "dev1277",
+  "base": "dev1276",
+  "formal_release": "v1263 (unchanged)",
+  "scope": "Flare chapter-two encounter and fire-spirit resolution rewritten",
+  "changed_episodes": [
+    "c2e2",
+    "c2e4"
+  ],
+  "preserved": [
+    "c2e3 adventure gate",
+    "chapter two IDs",
+    "existing episode rewards and choices",
+    "save schema",
+    "existing art",
+    "chapter 2 battle/rescue hooks"
+  ],
+  "caution": "This is an episode-dialogue overlay; it does not implement a new transformation CG or magical costume.",
+  "QA": "Node.js syntax and mocked episode tests only; no real browser or device tests."
+}

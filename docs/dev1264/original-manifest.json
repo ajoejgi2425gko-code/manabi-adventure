@@ -1,0 +1,52 @@
+{
+  "base_version": "v1263",
+  "target_version": "dev1264",
+  "base_formal_version": "v1263",
+  "changed": [
+    "sw.js",
+    "index.html",
+    "engine/reactions1253.js"
+  ],
+  "added": [
+    "docs/dev1264/HM_統合課題台帳_dev1264.csv",
+    "docs/dev1264/art.cjs",
+    "docs/dev1264/素材用途差分.csv",
+    "docs/dev1264/開発引き継ぎ.md"
+  ],
+  "deleted": [],
+  "before_sha256": {
+    "sw.js": "f4fa5264a532ce94bd8d299fd5354875cd91153b050dba02f4fcbd897e608a5e",
+    "index.html": "87db9ce91d13372e283716fce1f8a8303a8a5116b619c753ea5f1cfbadeb4991",
+    "engine/reactions1253.js": "f8641c087b8855a6f16c8a36cd02b8957afaf314a52a5391289615c25a93ac60"
+  },
+  "files": {
+    "sw.js": {
+      "size": 593824,
+      "sha256": "3843b6f62c94e437ca10cfae14660089d69fd740b25a9801d031f9a3a2e76fe2"
+    },
+    "index.html": {
+      "size": 84513,
+      "sha256": "55389733367137ec6180a392587e68e1cc23c3b178be8dd510509dabe10613fd"
+    },
+    "engine/reactions1253.js": {
+      "size": 31318,
+      "sha256": "1f539e577e4e044f32468f378bf94df439670a2de439bd50df0d7098f291ecaa"
+    },
+    "docs/dev1264/開発引き継ぎ.md": {
+      "size": 1046,
+      "sha256": "33269b61bf4304b0bac6acc102caa778adccdb9f8a93241b80d85af29c6e5014"
+    },
+    "docs/dev1264/HM_統合課題台帳_dev1264.csv": {
+      "size": 26482,
+      "sha256": "c6dd8bbb8a0ee41edc9d021251e2a9361ac7f916f1eb1ba0a0f1674d0427c480"
+    },
+    "docs/dev1264/art.cjs": {
+      "size": 6333,
+      "sha256": "0281a26fbfa5cfb36c93f4f10e7fee1462cac65927daba483f480102de575658"
+    },
+    "docs/dev1264/素材用途差分.csv": {
+      "size": 2463,
+      "sha256": "6638c732479f33a2b3ff0b39968ad8860c1f5bd8149b311e01b84fcc8cd7d2e4"
+    }
+  }
+}

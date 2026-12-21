@@ -1,0 +1,8 @@
+{
+  "version": "dev1278",
+  "base": "dev1277",
+  "change": "Flora awakening dialogue proposal added without modifying unverified canonical chapter-three episodes.",
+  "reason": "Existing Flora episode IDs, character entrance timing, and completion hooks have not yet been confirmed. Avoid overwriting story progression.",
+  "verified": "Syntax, mocked global export, ZIP CRC; no real browser/device QA.",
+  "remaining": "Inspect canonical chapter-three story and attach to verified episode IDs with art/voice validation."
+}

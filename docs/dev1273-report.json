@@ -1,0 +1,16 @@
+{
+  "version": "dev1273",
+  "base": "dev1272",
+  "changes": [
+    "CG displayed only at transformation beat 9",
+    "Magical costume retained for post-transformation beats 10-13",
+    "CG load callback restricted to beat 9",
+    "Earlier casual beats restored on back navigation"
+  ],
+  "tests": [
+    "JS syntax check pending",
+    "ZIP integrity pending"
+  ],
+  "browser_device_QA": "not performed per user request",
+  "notes": "Patch requires prior deltas and all base assets. Does not update official v1263."
+}

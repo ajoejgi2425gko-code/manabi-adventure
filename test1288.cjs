@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const eps=['c2e3','c2e4','c3e3','c3e4'].map(id=>({id,lines:[['元の台詞','保持']] }));
+const original={c2e3:eps[0].lines,c3e3:eps[2].lines};
+const ctx={HMCore:{episodes:eps}};ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('engine/story-continuity1288.js','utf8'),ctx);
+assert(ctx.HMContinuity1288.integrated);
+assert.strictEqual(eps[0].lines,original.c2e3);assert.strictEqual(eps[2].lines,original.c3e3);
+assert(eps[1].lines[0][1].includes('笑って'));assert(eps[3].lines[0][1].includes('動き出して'));
+assert(eps[1].lines.some(x=>x[1].includes('赤い魔法石よ')));
+assert(eps[3].lines.some(x=>x[1].includes('小さな命を守る力')));
+assert(eps[1].lines.length===10&&eps[3].lines.length===10);
+console.log('Continuity 8 checks passed');

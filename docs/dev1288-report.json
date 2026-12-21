@@ -1,0 +1,16 @@
+{
+  "version": "dev1288",
+  "base": "dev1287",
+  "issue": "Chapter 2 c2e3 already rescues fire spirit and chapter 3 c3e3 already restores flower clock; subsequent awakening scenes incorrectly repeated those actions.",
+  "fix": "Reframe c2e4 and c3e4 as post-rescue awakening and reflection. Preserve CG trigger phrases and episode IDs.",
+  "unchanged": [
+    "c2e3",
+    "c3e3",
+    "save schema",
+    "rewards",
+    "art assets"
+  ],
+  "limitations": [
+    "No real browser/device QA"
+  ]
+}

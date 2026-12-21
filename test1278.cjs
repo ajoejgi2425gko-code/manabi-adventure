@@ -1,0 +1,1 @@
+global.window=global;require('./engine/flora-proposal1278.js');if(HMFloraProposal1278.beats.length!==10||HMFloraProposal1278.status!=='proposal_not_integrated')process.exit(1);console.log('Flora proposal data verified');

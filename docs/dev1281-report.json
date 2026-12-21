@@ -1,0 +1,16 @@
+{
+  "version": "dev1281",
+  "base": "dev1280",
+  "implementation": "Awakening CG appears only on matching climax dialogue in c1e4/c2e4/c3e4",
+  "assets": {
+    "aqua": "cg-aqua749.webp + ch-aqua-magic.webp",
+    "flare": "cg-flare-magic.webp",
+    "flora": "cg-flora-magic.webp"
+  },
+  "limitations": [
+    "Flare/Flora magical portrait assets not present under expected filenames",
+    "No browser/device QA",
+    "CG placement requires DOM integration test"
+  ],
+  "saveWrites": false
+}

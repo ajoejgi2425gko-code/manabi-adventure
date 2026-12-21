@@ -1,0 +1,26 @@
+{
+  "version": "dev1283",
+  "base": "dev1282",
+  "verifiedOfficialAssets": {
+    "aqua": [
+      "assets/cg-aqua749.webp",
+      "assets/ch-aqua-magic.webp"
+    ],
+    "flare": [
+      "assets/cg-flare-magic.webp"
+    ],
+    "flora": [
+      "assets/cg-flora-magic.webp"
+    ]
+  },
+  "fixes": [
+    "Avoid overriding approved Aqua portrait (already selected by original hmRender)",
+    "Retain chapter dialogue and navigation above the CG scene",
+    "Do not substitute unknown Flare/Flora magic portraits",
+    "Only show CG on exact activation line"
+  ],
+  "limitations": [
+    "No browser/device QA",
+    "CG display requires real DOM verification"
+  ]
+}

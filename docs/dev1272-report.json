@@ -1,0 +1,14 @@
+{
+  "version": "dev1272",
+  "base": "dev1271",
+  "changes": [
+    "CG forward/back replay uses stable nodes",
+    "CG async load rerenders active beat",
+    "CG unlock only when image is valid"
+  ],
+  "limits": [
+    "static checks only",
+    "no browser/device QA",
+    "full game integration remains unverified"
+  ]
+}

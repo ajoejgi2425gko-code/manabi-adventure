@@ -1,0 +1,14 @@
+{
+  "from": "dev1265",
+  "to": "dev1266",
+  "type": "incremental-delta",
+  "files": {
+    "index.html": "da1059a091eeaa5844f80d39ba36d0d87a76552b2793e053970f62006b1469f7",
+    "engine/transform1266.js": "d2d346be00d9b1a019aef6fbe443b75677ee2d372afd361fccda4069ac9a78e6",
+    "docs/dev1266/開発引き継ぎ.md": "16b12572227f9ff83540c3b3e154f88ad908b32550eadf417cdb143cdd957977"
+  },
+  "limitations": [
+    "story/CG/costume/voice integration not implemented",
+    "requires dev1265 base"
+  ]
+}

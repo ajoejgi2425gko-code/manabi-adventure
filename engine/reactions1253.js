@@ -50,6 +50,21 @@
    "path": "assets/sprite878/read.webp",
    "label": "ほんを よむ",
    "limit": 600
+  },
+  "shy": {
+   "path": "assets/ribbon-casual-shy.webp",
+   "label": "てれる",
+   "limit": 880
+  },
+  "smile": {
+   "path": "assets/ribbon-casual-smile.webp",
+   "label": "まんめんの えがお",
+   "limit": 880
+  },
+  "cheer": {
+   "path": "assets/ribbon-casual-cheer.webp",
+   "label": "おうえん",
+   "limit": 880
   }
  },
  "assets/ch-aqua-casual.webp": {
@@ -87,6 +102,16 @@
    "path": "assets/sprite880/gift.webp",
    "label": "プレゼント",
    "limit": 520
+  },
+  "cheer": {
+   "path": "assets/art729-aqua-cheer.webp",
+   "label": "おうえん",
+   "limit": 880
+  },
+  "shy": {
+   "path": "assets/art729-aqua-shy.webp",
+   "label": "てれる",
+   "limit": 880
   }
  },
  "assets/ch-flare-casual.webp": {
@@ -119,6 +144,11 @@
    "path": "assets/sprite883/gift.webp",
    "label": "プレゼント",
    "limit": 360
+  },
+  "shy": {
+   "path": "assets/art733-flare-shy.webp",
+   "label": "てれる",
+   "limit": 880
   }
  },
  "assets/ch-flora-casual.webp": {
@@ -156,6 +186,11 @@
    "path": "assets/sprite884/cheer.webp",
    "label": "おうえん",
    "limit": 600
+  },
+  "shy": {
+   "path": "assets/art741-flora-shy.webp",
+   "label": "てれる",
+   "limit": 880
   }
  },
  "assets/ch-luna-casual.webp": {
@@ -241,6 +276,21 @@
   "worried": {
    "path": "assets/ribbon-magic-worried.webp",
    "label": "こまる",
+   "limit": 880
+  },
+  "shy": {
+   "path": "assets/ribbon-magic-shy.webp",
+   "label": "てれる",
+   "limit": 880
+  },
+  "smile": {
+   "path": "assets/ribbon-magic-smile.webp",
+   "label": "まんめんの えがお",
+   "limit": 880
+  },
+  "cheer": {
+   "path": "assets/ribbon-magic-cheer.webp",
+   "label": "おうえん",
    "limit": 880
   }
  },
@@ -335,6 +385,11 @@
   "surprise": {
    "path": "assets/mity-surprised.webp",
    "label": "びっくり",
+   "limit": 880
+  },
+  "worried": {
+   "path": "assets/mity-worried.webp",
+   "label": "こまった",
    "limit": 880
   }
  },
@@ -843,7 +898,7 @@
   }
  }
 };
- const bounds62={"assets/art703-3099-03.webp": [388, 484, 2, 1, 387, 483], "assets/exp1178/aqua-princess-think.webp": [1169, 1345, 91, 48, 1099, 1269], "assets/ribbon1217-star-base.webp": [1568, 1568, 303, 22, 1265, 1532], "assets/exp1178/ribbon-star-shy.webp": [1024, 1536, 30, 7, 993, 1516], "assets/exp1178/ribbon-star-surprise.webp": [1024, 1536, 31, 4, 993, 1515], "assets/ribbon818-moon.webp": [1024, 1536, 3, 29, 1021, 1524], "assets/exp1178/ribbon-moon-shy.webp": [1024, 1536, 12, 29, 1013, 1516], "assets/exp1178/ribbon-moon-surprise.webp": [1024, 1536, 71, 118, 959, 1443], "assets/ribbon818-ball.webp": [1024, 1536, 41, 8, 986, 1533], "assets/exp1178/ribbon-ball-shy.webp": [1024, 1536, 40, 11, 987, 1527], "assets/exp1178/ribbon-ball-surprise.webp": [1024, 1536, 48, 16, 976, 1525], "assets/ribbon818-floral.webp": [1024, 1536, 148, 9, 917, 1525], "assets/exp1178/ribbon-floral-shy.webp": [1024, 1536, 149, 5, 877, 1525], "assets/art729-ribbon-braid.webp": [1024, 1536, 200, 69, 823, 1467], "assets/exp1178/ribbon-braid-shy.webp": [1024, 1536, 190, 16, 816, 1462], "assets/exp1178/ribbon-braid-surprise.webp": [1024, 1536, 160, 14, 860, 1461], "assets/exp1178/ribbon-floral-surprise.webp": [1024, 1536, 147, 6, 887, 1526], "assets/exp1178/ribbon-star-smile.webp": [1024, 1536, 29, 5, 995, 1517], "assets/exp1178/aqua-princess-read.webp": [1169, 1345, 87, 50, 1086, 1268], "assets/exp1178/aqua-princess-gift.webp": [1169, 1345, 99, 59, 1091, 1262]};
+ const bounds62={"assets/art703-3099-03.webp": [388, 484, 2, 1, 387, 483], "assets/exp1178/aqua-princess-think.webp": [1169, 1345, 91, 48, 1099, 1269], "assets/ribbon1217-star-base.webp": [1568, 1568, 303, 22, 1265, 1532], "assets/exp1178/ribbon-star-shy.webp": [1024, 1536, 30, 7, 993, 1516], "assets/exp1178/ribbon-star-surprise.webp": [1024, 1536, 31, 4, 993, 1515], "assets/ribbon818-moon.webp": [1024, 1536, 3, 29, 1021, 1524], "assets/exp1178/ribbon-moon-shy.webp": [1024, 1536, 12, 29, 1013, 1516], "assets/exp1178/ribbon-moon-surprise.webp": [1024, 1536, 71, 118, 959, 1443], "assets/ribbon818-ball.webp": [1024, 1536, 41, 8, 986, 1533], "assets/exp1178/ribbon-ball-shy.webp": [1024, 1536, 40, 11, 987, 1527], "assets/exp1178/ribbon-ball-surprise.webp": [1024, 1536, 48, 16, 976, 1525], "assets/ribbon818-floral.webp": [1024, 1536, 148, 9, 917, 1525], "assets/exp1178/ribbon-floral-shy.webp": [1024, 1536, 149, 5, 877, 1525], "assets/art729-ribbon-braid.webp": [1024, 1536, 200, 69, 823, 1467], "assets/exp1178/ribbon-braid-shy.webp": [1024, 1536, 190, 16, 816, 1462], "assets/exp1178/ribbon-braid-surprise.webp": [1024, 1536, 160, 14, 860, 1461], "assets/exp1178/ribbon-floral-surprise.webp": [1024, 1536, 147, 6, 887, 1526], "assets/exp1178/ribbon-star-smile.webp": [1024, 1536, 29, 5, 995, 1517], "assets/exp1178/aqua-princess-read.webp": [1169, 1345, 87, 50, 1086, 1268], "assets/exp1178/aqua-princess-gift.webp": [1169, 1345, 99, 59, 1091, 1262], "assets/ch-ribbon-casual.webp": [1024, 1536, 105, 9, 920, 1518], "assets/ribbon-casual-shy.webp": [1024, 1536, 161, 2, 860, 1532], "assets/ribbon-casual-smile.webp": [1024, 1536, 161, 5, 871, 1532], "assets/ribbon-casual-cheer.webp": [1024, 1536, 163, 6, 966, 1534], "assets/ch-ribbon-magic.webp": [1024, 1536, 49, 4, 976, 1518], "assets/ribbon-magic-shy.webp": [1024, 1536, 36, 4, 975, 1518], "assets/ribbon-magic-smile.webp": [1024, 1536, 39, 5, 965, 1532], "assets/ribbon-magic-cheer.webp": [1024, 1536, 35, 3, 980, 1528], "assets/ch-aqua-casual.webp": [1088, 1600, 120, 40, 931, 1559], "assets/art729-aqua-cheer.webp": [1024, 1536, 114, 41, 909, 1495], "assets/art729-aqua-shy.webp": [1024, 1536, 119, 56, 906, 1479], "assets/ch-flare-casual.webp": [1088, 1600, 51, 38, 1039, 1556], "assets/art733-flare-shy.webp": [1024, 1536, 55, 39, 971, 1456], "assets/ch-flora-casual.webp": [1088, 1600, 49, 37, 1047, 1558], "assets/art741-flora-shy.webp": [720, 1040, 88, 35, 635, 1011], "assets/mity-normal.webp": [1254, 1254, 30, 6, 1183, 1251], "assets/mity-worried.webp": [1254, 1254, 26, 6, 1206, 1250]};
  window.hmBaseRatio1262=(base,src)=>bounds62[src]&&bounds62[base]?bounds62[base][0]/bounds62[base][1]:0;
  function bind62(im,base){
   const b=bounds62[base];if(!b||im._fit62)return;
@@ -952,7 +1007,7 @@
  refresh();
  window.hmHomePose1253=(im,initial,n)=>{
   const set=poses[initial];if(!set||!safe(im,initial)||s.hmCloset866?.active)return;
-  bind62(im,initial);const keys=(set.shy&&set.surprise&&bounds62[initial]?['shy','joy','surprise','smile','think']:['joy','wave','smile','wink','cheer','bow','gift','think']).filter(k=>set[k]);if(!keys.length)return;
+  bind62(im,initial);const keys=(set.shy&&set.surprise&&bounds62[set.surprise.path]?['shy','joy','surprise','smile','think']:['joy','wave','smile','wink','cheer','bow','gift','think']).filter(k=>set[k]);if(!keys.length)return;
   const src=set[keys[n%keys.length]].path;
   if(!im._recover1253){im._recover1253=true;im.addEventListener('error',()=>{if(im.getAttribute('src')!==initial)im.src=initial})}im.src=src
  };

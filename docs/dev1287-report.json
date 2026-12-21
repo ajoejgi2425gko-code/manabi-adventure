@@ -1,0 +1,8 @@
+{
+  "version": "dev1287",
+  "base": "dev1286",
+  "fix": "Aqua c1e4 no longer displays magical costume before her activation dialogue",
+  "tests": "6 mock scene transitions; Node syntax; ZIP CRC",
+  "unchanged": "save schema, rewards, story text, art files",
+  "limitation": "Real browser/device QA not performed"
+}

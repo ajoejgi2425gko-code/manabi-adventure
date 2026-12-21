@@ -1,0 +1,29 @@
+{
+  "base_version": "dev1264",
+  "target_version": "dev1265",
+  "changed": [
+    "index.html"
+  ],
+  "added": [
+    "engine/text1265.js",
+    "docs/dev1265/開発引き継ぎ.md"
+  ],
+  "deleted": [],
+  "before_sha256": {
+    "index.html": "55389733367137ec6180a392587e68e1cc23c3b178be8dd510509dabe10613fd"
+  },
+  "files": {
+    "index.html": {
+      "size": 84555,
+      "sha256": "b048bc82946f8f6bff023885886004d410b940159c67c0f6e4b8237712f6fe1f"
+    },
+    "engine/text1265.js": {
+      "size": 1474,
+      "sha256": "a21e830d882162cf87bfc5c14d28c9523b7793de702a62b0a4f5840f35eb42fa"
+    },
+    "docs/dev1265/開発引き継ぎ.md": {
+      "size": 690,
+      "sha256": "a70053026a9173c1d2d570834adcae301890fc1316ac0542cdf4ddd1c9a409c0"
+    }
+  }
+}

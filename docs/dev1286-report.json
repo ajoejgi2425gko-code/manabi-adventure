@@ -1,0 +1,19 @@
+{
+  "version": "dev1286",
+  "base": "dev1285",
+  "changes": [
+    "Prevent duplicate CG overlays on repeated hmRender calls",
+    "Preserve original renderer return value",
+    "Verify per-episode CG triggers with executable Node DOM mocks",
+    "Keep approved CG assets and story progress unchanged"
+  ],
+  "tests": [
+    "3 episodes x repeated render and unrelated-dialogue checks passed",
+    "Node syntax passed",
+    "Official v1263 assets present"
+  ],
+  "limitations": [
+    "Browser/device QA not performed",
+    "Real DOM positioning not verified"
+  ]
+}

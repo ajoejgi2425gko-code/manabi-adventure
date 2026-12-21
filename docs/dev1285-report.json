@@ -1,0 +1,8 @@
+{
+  "version": "dev1285",
+  "base": "dev1284",
+  "scope": "Story expression matching for Flare and Flora",
+  "verified": "Six approved portrait files exist in official v1263; selectors match new dialogue; fallback unchanged",
+  "saveSchema": "unchanged",
+  "browserQA": "not performed"
+}

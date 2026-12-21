@@ -1,0 +1,58 @@
+{
+  "version": "dev1275",
+  "base": "dev1274",
+  "formal_base": "v1263",
+  "chapter_audit": [
+    {
+      "file": "engine/story342.js",
+      "characters": {
+        "リボン": 18,
+        "アクア": 9,
+        "フレア": 0,
+        "フローラ": 0
+      },
+      "explicit_transformation_mentions": 0
+    },
+    {
+      "file": "engine/story343.js",
+      "characters": {
+        "リボン": 13,
+        "アクア": 3,
+        "フレア": 12,
+        "フローラ": 0
+      },
+      "explicit_transformation_mentions": 0
+    },
+    {
+      "file": "engine/story344.js",
+      "characters": {
+        "リボン": 21,
+        "アクア": 1,
+        "フレア": 0,
+        "フローラ": 9
+      },
+      "explicit_transformation_mentions": 0
+    },
+    {
+      "file": "engine/story345.js",
+      "characters": {
+        "リボン": 14,
+        "アクア": 2,
+        "フレア": 2,
+        "フローラ": 1
+      },
+      "explicit_transformation_mentions": 0
+    }
+  ],
+  "assets_checked": {
+    "assets/cg-transform743.webp": true,
+    "assets/cg-aqua749.webp": true,
+    "assets/cg-flare-magic.webp": true,
+    "assets/cg-flora-magic.webp": true,
+    "assets/ch-ribbon-casual.webp": true,
+    "assets/ch-ribbon-magic.webp": true
+  },
+  "finding": "Chapter scripts 342-345 introduce Aqua, Flare, and Flora without explicit transformation wording; CG availability alone does not establish canonical transformation timing.",
+  "next": "Review actual runtime routing and character arcs before rewriting chapter events.",
+  "browser_device_QA": "not performed"
+}

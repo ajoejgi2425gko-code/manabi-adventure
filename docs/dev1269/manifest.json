@@ -1,0 +1,15 @@
+{
+  "from": "dev1268",
+  "to": "dev1269",
+  "type": "incremental-delta",
+  "files": {
+    "index.html": "5c4bad5e150a91dac58f1c0be74c88fa05dc743cd97fa0fd76a771aadfc8b5c8",
+    "engine/awakening1269.js": "93d74b495eedc201dd10097b4e515fdf999c0ff0bc5c9b2055fe1e4bb8138c1e",
+    "docs/dev1269/開発引き継ぎ.md": "d5ae579e43ca7cb15b442efaa35b633e54f40b4c6321d896a2afd23d1d488c56"
+  },
+  "limitations": [
+    "development-only",
+    "not wired to story",
+    "canon not verified"
+  ]
+}

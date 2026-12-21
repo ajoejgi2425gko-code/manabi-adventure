@@ -1,0 +1,19 @@
+{
+  "version": "dev1284",
+  "base": "dev1283",
+  "changes": [
+    "Replaces previous CG overlay with stable per-render attachment",
+    "Image load error removes overlay safely",
+    "Accessible alt text and reduced-motion support",
+    "No alteration to chapter progression, choices, rewards or saves"
+  ],
+  "staticQA": [
+    "Official v1263 CG paths exist",
+    "All three dialogue trigger phrases present in applied story overlays",
+    "JavaScript syntax and ZIP integrity pass"
+  ],
+  "notVerified": [
+    "Actual browser appearance",
+    "Real-device behavior"
+  ]
+}

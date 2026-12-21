@@ -1,0 +1,18 @@
+{
+  "base_version": "dev1267",
+  "target_version": "dev1268",
+  "files": {
+    "index.html": {
+      "size": 84708,
+      "sha256": "e769d6f2988661fac722f29c71eeddc53df01e8a4148d8492505d38eeb3df03f"
+    },
+    "engine/first-transform1268.js": {
+      "size": 5387,
+      "sha256": "c9010aa1004faf5aacdf542bc1bc82bad3fd05c845e53700a8b132a0cfe62402"
+    },
+    "docs/dev1268/開発引き継ぎ.md": {
+      "size": 1155,
+      "sha256": "bdcfcce8e5e50dd45dd67400c573625cb6fe7c69c1dc4669d565d422ccf8fc81"
+    }
+  }
+}

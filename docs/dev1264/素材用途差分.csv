@@ -1,0 +1,12 @@
+﻿owner,base,pose,path,sha256,id,use,status
+ribbon,assets/ch-ribbon-casual.webp,shy,assets/ribbon-casual-shy.webp,d3ad49e631f98508a015247217aa291a355193aa6750d0e594b95d596d2bed36,ribbon-casual-shy,お部屋のしぐさ,dev1264 用途追加・模擬検証
+ribbon,assets/ch-ribbon-casual.webp,smile,assets/ribbon-casual-smile.webp,deff5bc6beb7bf008bdcb8fce61d26a09cec09919dd969280c7e5e630be55c2d,ribbon-casual-smile,お部屋のしぐさ,dev1264 用途追加・模擬検証
+ribbon,assets/ch-ribbon-casual.webp,cheer,assets/ribbon-casual-cheer.webp,c04f9975f84984cbea99f51b81443202b303deee0523edb0690d9c1fa9930ed1,ribbon-casual-cheer,お部屋のしぐさ,dev1264 用途追加・模擬検証
+ribbon,assets/ch-ribbon-magic.webp,shy,assets/ribbon-magic-shy.webp,1bf25a05388849baa60566215f3fd36f686875825d214d288e6c52657476ca8e,RIBBON-MAGIC-SHY,お部屋のしぐさ,dev1264 用途追加・模擬検証
+ribbon,assets/ch-ribbon-magic.webp,smile,assets/ribbon-magic-smile.webp,adf3f6b1479ee300bbc79dbde0a920c6e6e3efd4cce8d92a9026ffac0b9caa60,RIBBON-MAGIC-SMILE,お部屋のしぐさ,dev1264 用途追加・模擬検証
+ribbon,assets/ch-ribbon-magic.webp,cheer,assets/ribbon-magic-cheer.webp,161e7c822baf6ce11aa9da21a109ba1bd0218f28622eccae1ac85af8f9c89589,RIBBON-MAGIC-CHEER,お部屋のしぐさ,dev1264 用途追加・模擬検証
+aqua,assets/ch-aqua-casual.webp,cheer,assets/art729-aqua-cheer.webp,19b97660accc698751e443287aa8d5dafa6b6b2f705e4df07b5377eceadae26e,DELIVERY729-PLAN651-AQUA-POSE-1,お部屋のしぐさ・仲間の反応,dev1264 用途追加・模擬検証
+aqua,assets/ch-aqua-casual.webp,shy,assets/art729-aqua-shy.webp,f99ab2f5eefb0064c04d009f1891d3c47a4b6c207ada77f587d90ba454d672aa,DELIVERY729-PLAN651-AQUA-FACE-6,お部屋のしぐさ・仲間の反応,dev1264 用途追加・模擬検証
+flare,assets/ch-flare-casual.webp,shy,assets/art733-flare-shy.webp,2aadca9fb8eb3f13b6eb1d28472a8cfc410cc91db23a55e46376103d64ae4f5f,DELIVERY733-flare-shy,お部屋のしぐさ・仲間の反応,dev1264 用途追加・模擬検証
+flora,assets/ch-flora-casual.webp,shy,assets/art741-flora-shy.webp,9c365b71bcf410a8a8ca07744f2dfb0d9d9e0c6d92a79d4cada9b7db74b40fb1,art741-flora-shy,お部屋のしぐさ・仲間の反応,dev1264 用途追加・模擬検証
+mity,assets/mity-normal.webp,worried,assets/mity-worried.webp,b1b08332765c8b5529240102a07460be647a1854d1184ee4bed489581cfcef0d,mity-worried,仲間の反応,dev1264 用途追加・模擬検証

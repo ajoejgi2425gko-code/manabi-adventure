@@ -1,0 +1,21 @@
+{
+  "version": "dev1279",
+  "base": "dev1278",
+  "canonical_reference": "v1263 engine/story344.js",
+  "revised": [
+    "c3e2",
+    "c3e4"
+  ],
+  "preserved": [
+    "c3e3 tree rescue route",
+    "episode IDs",
+    "completion/reward handlers",
+    "save format",
+    "approved art"
+  ],
+  "limitations": [
+    "new transformation CG not connected",
+    "no browser/device QA",
+    "other script ordering needs integrated runtime confirmation"
+  ]
+}

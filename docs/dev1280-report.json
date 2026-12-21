@@ -1,0 +1,19 @@
+{
+  "version": "dev1280",
+  "base": "dev1279",
+  "type": "integration regression audit",
+  "reference": "original v1263 engine/story342.js story343.js story344.js",
+  "result": {
+    "chapters": 3,
+    "episodes": 15,
+    "rewritten": 6,
+    "preserved": 9,
+    "status": "pass"
+  },
+  "change": "HTML script boundary normalized; added reproducible Node VM regression audit",
+  "limits": [
+    "no real browser/device QA",
+    "no save or UI integration verified",
+    "transformation art still not integrated for Aqua/Flare/Flora"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": "dev1282",
+  "base": "dev1281",
+  "fixes": [
+    "Aqua activation moved to water-light spell rather than mismatching phrase",
+    "Prior overlay replaced, not duplicated",
+    "Error listener handles missing CG"
+  ],
+  "verified": [
+    "official assets exist",
+    "exact dialogue triggers exist",
+    "JavaScript syntax",
+    "ZIP CRC"
+  ],
+  "not_verified": [
+    "DOM integration in real browser",
+    "save-game visual continuity"
+  ]
+}

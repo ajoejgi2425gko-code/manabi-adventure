@@ -1,0 +1,12 @@
+{
+  "version": "dev1274",
+  "base": "dev1273",
+  "scope": "first transformation UI safeguards",
+  "changes": [
+    "Accessible live dialogue and scene progress label",
+    "Avoid unlocking CG again in album replay",
+    "Fallback navigation if optional entrypoint missing",
+    "Keep CG restricted to transformation beat and costume in subsequent beats"
+  ],
+  "browser_device_QA": "not performed by user request"
+}
