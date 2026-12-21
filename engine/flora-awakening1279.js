@@ -2,7 +2,7 @@
    Source: v1263 engine/story344.js; no modification of story IDs, rescue gates or rewards. */
 (()=>{'use strict';
 const ids=['c3e2','c3e4'];
-const episodes=globalThis.HMCore?.episodes;
+const episodes=typeof HMCore==='undefined' ? undefined : HMCore.episodes;
 if(!Array.isArray(episodes)){
  window.HMFlora1279={integrated:false,reason:'HMCore missing'};return;
 }

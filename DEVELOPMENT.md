@@ -15,9 +15,10 @@
 ## dev1288 の検証と残課題
 
 - 取り込み時点の差分は git diff --shortstat cab72fe 36f6229 で76ファイル。照合には受領ZIP内の HANDOFF.cjs と HANDOFF.json を使用した。以降の変更は取り込みコミットと分ける。
-- index.html は data/campaign.js、engine/hm-core.js、engine/story-continuity1288.js の順で読み込む。タイトルは dev1265、sw.js のキャッシュ名は dev1264 のまま。追加スクリプトのキャッシュ対象と併せて見直す。
-- node test1288.cjs は仮データで8項目合格。本編の上記3ファイルを同じ順で Node.js の同一 VM コンテキストに読み込むと、HMCore.episodes は35話あるが、HMContinuity1288 は integrated: false、reason: 'episodes missing' となる。
-- 次の優先課題は const HMCore と globalThis.HMCore の参照方法の不一致を直し、本編データで回帰テストを追加すること。第2章・第3章の第4話で救出と復旧が重複せず、既存の選択肢と変身演出が保たれることを確認する。
+- 取り込み後の修正（dev1288）。本編の定数 HMCore を直接参照し、フローラ初登場と第2・3章第4話の会話が反映されない問題を修正。表示とキャッシュ名を dev1288 に統一し、追加スクリプト19本を登録（計643件）。HTMLに残った改行文字列を除去。
+- node test-integration.cjs で本編データと関連スクリプトを読み込み順に検証。35話のうち変更は予定の6話。選択肢などのメタデータ、覚醒CG3点の発火台詞と素材、キャッシュ登録を確認。画面表示は未検収。
+- HM-STORY-LEARN-FUSION / HM-STORY-GARDEN は node docs/dev1250/test-story.cjs で528条件と庭の復旧・再試行を模擬検証。旧dev1241テストはパス調整後も第2章第1話を対象外とする旧仕様で失敗。現行は35話が対象。旧資料は保持。
+- 次は初変身の衣装切替と、後続話で噴水の復旧が保存・再開後にも維持されるかを検証する。
 - 実ブラウザ・実機検収は未実施。既存課題は [v1263の統合課題台帳](docs/v1263/HM_統合課題台帳_dev1262_独立QA.csv) のIDを継承する。全25課題と開発差分の突き合わせは未完了。
 
 ## 理想UIの参照資料

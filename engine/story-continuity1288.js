@@ -2,7 +2,7 @@
    c2e3 already rescues fire spirit, c3e3 already restarts flower clock.
    The following episodes now depict reflection and awakening, not repeat rescues. */
 (()=>{'use strict';
-const episodes=globalThis.HMCore?.episodes;
+const episodes=typeof HMCore==='undefined' ? undefined : HMCore.episodes;
 if(!Array.isArray(episodes)){window.HMContinuity1288={integrated:false,reason:'episodes missing'};return;}
 const fixes={
  c2e4:[
