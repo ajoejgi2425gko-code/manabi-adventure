@@ -47,7 +47,12 @@ const HMStory1241=(()=>{
   const noun=spec.math;
   return {...q,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
  }
- return Object.freeze({specs,gardenBefore,gardenPartial,contextualQuestion});
+ function pondBackground(lines,line){
+  const spell=globalThis.HMAquaCostume1287?.spell;
+  const cue=spell?lines.findIndex(([speaker,text])=>speaker==='アクア'&&text.includes(spell)):-1;
+  return cue>=0&&line<=cue?specs.c1e3.next:'assets/bg-pond-after.webp';
+ }
+ return Object.freeze({specs,gardenBefore,gardenPartial,contextualQuestion,pondBackground});
 })();
 (()=>{
  const {specs,gardenBefore,gardenPartial,contextualQuestion}=HMStory1241,make=(tag,cls='',txt)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt||''});
@@ -68,7 +73,7 @@ const HMStory1241=(()=>{
   panel.dataset.story1241=r.id;const stage=panel.querySelector('.story285Frame > .hmScene,.story285Frame > .hmCG259');
   if(r.id==='c1e2')stageGarden(panel,!!hmState().garden);
   if(r.id==='c1e4'&&stage?.matches('.hmScene:not(.cgScene749)')){
-   stage.style.setProperty('background-image','url("assets/bg-pond-after.webp")','important');
+   stage.style.setProperty('background-image','url("'+HMStory1241.pondBackground(ep.lines,r.line)+'")','important');
   }
   if(r.line<ep.lines.length)return;
   const box=panel.querySelector('.story285Choices');if(!box)return;

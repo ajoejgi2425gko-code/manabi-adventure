@@ -23,11 +23,19 @@ function scene(replay){
  const dialog=document.createElement('div');dialog.className='introDialog740';dialog.setAttribute('role','group');dialog.setAttribute('aria-label','リボンの初変身');const who=document.createElement('strong');const line=document.createElement('p');line.setAttribute('aria-live','polite');const controls=document.createElement('div');controls.className='transformControls1271';
  const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',fn);return el};
  let i=0,choice=null,cgShown=false;
- const cg=new Image();let cgFailed=false;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
+ const cg=new Image();let cgFailed=false,waitTimer=null;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
  const back=()=>{if(owner!==s)return;if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof home==='function')home()};
  function render(){if(owner!==s||!app.contains(panel))return;
   const [speaker,text]=beats[i];who.textContent=speaker;line.textContent=i===7&&choice==='together'?'ミティと一緒なら、わたしも前に進める！':text;
-  if(i===9){
+  if(waitTimer!==null){clearTimeout(waitTimer);waitTimer=null}
+  const waiting=i===9&&!cgFailed&&!(cg.complete&&cg.naturalWidth>0);
+  if(waiting){
+   waitTimer=setTimeout(()=>{
+    if(owner!==s||i!==9||!app.contains(panel))return;
+    cgFailed=true;render();
+   },3000);
+  }
+  if(i===9&&!waiting){
    portrait.src='assets/ch-ribbon-magic.webp';portrait.alt='魔法少女リボン';
    if(!cgFailed&&cg.complete&&cg.naturalWidth>0){
     if(portrait.parentNode===panel)portrait.replaceWith(cg);
@@ -49,9 +57,12 @@ function scene(replay){
   controls.replaceChildren();controls.setAttribute('aria-label','場面 '+(i+1)+' / '+beats.length);
   if(i===7&&choice===null){controls.append(button('みんなを守りたい',()=>{choice='protect';render()}),button('ミティと一緒なら',()=>{choice='together';render()}));}
   else controls.append(button(i===beats.length-1?(replay?'アルバムへ':'つぎへ'):'つぎへ',()=>{if(owner!==s)return;if(i===beats.length-1){if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof hmIntro302==='function')hmIntro302();else back();return;}i++;if(i===9&&!replay&&typeof HMAudio!=='undefined'&&typeof HMAudio.play==='function')HMAudio.play('transform');render()}));
+  if(waiting){
+   const next=controls.children[0];next.disabled=true;next.textContent='まほうの じゅんび中…';
+  }
   controls.append(button('‹ もどる',()=>{if(i===0){back();return;}i--;if(i===7)choice=null;render()}));
  }
- cg.addEventListener('load',()=>{if(owner===s&&i===9&&app.contains(panel))render()});
+ cg.addEventListener('load',()=>{cgFailed=false;if(owner===s&&i===9&&app.contains(panel))render()});
  cg.addEventListener('error',()=>{cgFailed=true;if(owner===s&&i===9&&app.contains(panel))render()});
  dialog.append(who,line,controls);panel.append(portrait,dialog);if(typeof HMMusic!=='undefined')HMMusic.start('story');render();
 }
