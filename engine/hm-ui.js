@@ -51,7 +51,7 @@ function hmLifeAct(){/* Retired legacy time/petal actions. Current friend and gi
 function hmLifeJournal(){return hmDiary()}
 let hmRescue=null;
 function hmRescueStart(){if(hmRun?.owner!==s)return;hmRescue={owner:s,id:hmRun.id,steps:[]};hmRescueRender()}
-function hmRescueRender(){const r=hmRescue;if(r?.owner!==s||hmRun?.id!==r.id)return;const i=r.steps.length;hmPage('みんなの 光',hmScene(HMCore.episodes.find(e=>e.id===r.id)?.scene||'garden','ribbon')+`<progress max="3" value="${i}"></progress><p>${['影の 中から 小さな 声が するよ。','やさしい 光で てらそう。','なかまの 手を とろう。','影が 光に かわったよ！'][i]}</p>`+(i===3?'<button onclick="hmRescueFinish()">おはなしに もどる</button>':`<button onclick="hmRescueStep('${['listen','light','join'][i]}')">${['耳を すます','ハートの 光','力を あわせる'][i]}</button>`))}
+function hmRescueRender(){const r=hmRescue;if(r?.owner!==s||hmRun?.id!==r.id)return;const i=r.steps.length;hmPage('みんなの 光',hmScene(HMCore.episodes.find(e=>e.id===r.id)?.scene||'garden','storyRibbon:magic:resolve')+`<progress max="3" value="${i}"></progress><p>${['影の 中から 小さな 声が するよ。','やさしい 光で てらそう。','なかまの 手を とろう。','影が 光に かわったよ！'][i]}</p>`+(i===3?'<button onclick="hmRescueFinish()">おはなしに もどる</button>':`<button onclick="hmRescueStep('${['listen','light','join'][i]}')">${['耳を すます','ハートの 光','力を あわせる'][i]}</button>`))}
 function hmRescueStep(k){const r=hmRescue;if(r?.owner!==s||hmRun?.id!==r.id||k!==['listen','light','join'][r.steps.length])return;r.steps.push(k);hmRescueRender()}
 function hmRescueFinish(){const r=hmRescue;if(r?.owner!==s||hmRun?.id!==r.id)return;const n=hmState(),l=HMLife.rescue(n,r.id,r.steps);if(!l)return;n.life=l;hmSave(n);hmRescue=null;hmRender()}
 

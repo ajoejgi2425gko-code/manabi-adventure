@@ -19,6 +19,7 @@ function costume(ep,index,cast){
   const cue=ep.lines.findIndex(([who,t])=>who==='ステラ'&&t.includes('ステラ・プリズムチェンジ'));
   if(cue<0||index<cue)return 'stellaCasual';
  }
+ if(ep.id==='c3e2'&&index<=6&&cast.startsWith('aqua'))return 'aquaCasual';
  if(ep.id==='c1e3'&&index===0&&cast.startsWith('storyRibbon:'))return [cast,'aquaCasual'];
  if(/^c2e[1-4]$/.test(ep.id)&&cast.startsWith('flare')){
   const cue=ep.lines.findIndex(([who,t])=>who==='フレア'&&t.includes('フレア・プリズムチェンジ'));
