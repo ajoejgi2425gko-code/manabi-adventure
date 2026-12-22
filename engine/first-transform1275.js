@@ -23,23 +23,39 @@ if(typeof hmNext==='function'){
  hmNext=function(d){
   const run=hmRun;
   if(d!==1||run?.owner!==s||run.id!=='c1e2'||run.line!==1||run.transformed1294)return advance.call(this,d);
-  scene(false,done=>{
-   if(run.owner!==s)return;
-   hmRun=run;
-   if(done){run.transformed1294=true;advance(1)}else hmRender();
-  });
+  start(run);
  };
+ window.hmResumeTransform1295=(run,state)=>{
+  const {beat,choice}=state;
+  if(!Number.isInteger(beat)||beat<0||beat>=beats.length)return false;
+  if(choice!==null&&choice!=='protect'&&choice!=='together')return false;
+  if((beat<7&&choice!==null)||(beat>7&&choice===null))return false;
+  start(run,state);return true;
+ };
+ function start(run,state){
+  scene(false,done=>{
+   if(run.owner!==s||hmRun!==run)return;
+   delete run.transform1295;
+   if(done){run.transformed1294=true;advance(1)}else hmRender();
+  },state,run);
+ }
 }
-function scene(replay,resume){
+function scene(replay,resume,state,run){
  const owner=s;hmPage('','');const panel=app.querySelector('.hmPanel');if(!panel)return;
  panel.className='hmPanel intro740 transform742 transform1271';panel.style.backgroundImage="url('assets/royal-garden.webp')";panel.replaceChildren();
  const portrait=document.createElement('img');portrait.src='assets/ch-ribbon-casual.webp';portrait.alt='リボン（変身前）';
  const dialog=document.createElement('div');dialog.className='introDialog740';dialog.setAttribute('role','group');dialog.setAttribute('aria-label','リボンの初変身');const who=document.createElement('strong');const line=document.createElement('p');line.setAttribute('aria-live','polite');const controls=document.createElement('div');controls.className='transformControls1271';
- const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',fn);return el};
- let i=0,choice=null,cgShown=false;
+ const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',()=>{if(owner===s&&app.contains(panel)&&el.parentNode===controls&&(!run||hmRun===run))fn()});return el};
+ let i=state?.beat??0,choice=state?.choice??null,cgShown=false;
  const cg=new Image();let cgFailed=false,waitTimer=null;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
  const back=()=>{if(owner!==s)return;if(resume)return resume(false);if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof home==='function')home()};
  function render(){if(owner!==s||!app.contains(panel))return;
+  if(run){
+   if(run!==hmRun)return;
+   dialog.querySelector?.('.storySaveRetry976')?.remove();
+   run.transform1295={beat:i,choice};
+   window.hmSaveTransform1295?.(run,run.transform1295);
+  }
   const [speaker,text]=beats[i];who.textContent=speaker;line.textContent=i===7&&choice==='together'?'ミティと一緒なら、わたしも前に進める！':text;
   if(waitTimer!==null){clearTimeout(waitTimer);waitTimer=null}
   const waiting=i===spellIndex&&!cgFailed&&!(cg.complete&&cg.naturalWidth>0);
@@ -74,7 +90,7 @@ function scene(replay,resume){
   if(waiting){
    const next=controls.children[0];next.disabled=true;next.textContent='まほうの じゅんび中…';
   }
-  controls.append(button('‹ もどる',()=>{if(i===0){back();return;}i--;if(i===7)choice=null;render()}));
+  controls.append(button('‹ もどる',()=>{if(i===0){back();return;}i--;if(i<=7)choice=null;render()}));
  }
  cg.addEventListener('load',()=>{cgFailed=false;if(owner===s&&i===spellIndex&&app.contains(panel))render()});
  cg.addEventListener('error',()=>{cgFailed=true;if(owner===s&&i===spellIndex&&app.contains(panel))render()});
@@ -82,6 +98,6 @@ function scene(replay,resume){
 }
 if(typeof firstMagic373==='function'&&typeof replayMagic374==='function'){
  firstMagic373=()=>scene(false);replayMagic374=()=>scene(true);
- window.HMFirstTransform1271=Object.freeze({integrated:true,revision:1275,beatCount:beats.length,asset:'assets/cg-transform743.webp',saveWrites:false});
+ window.HMFirstTransform1271=Object.freeze({integrated:true,revision:1295,beatCount:beats.length,asset:'assets/cg-transform743.webp',saveWrites:'story-checkpoint'});
 }else window.HMFirstTransform1271=Object.freeze({integrated:false,reason:'intro entrypoints unavailable'});
 })();

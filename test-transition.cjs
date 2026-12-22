@@ -93,3 +93,63 @@ for(const e of core.episodes.slice(0,5)){
 }
 assert.ok(core.unlocked(state,'c2e1'));
 console.log('PASS revised expressions, chapter one save round trips and repeat completions');
+
+// Drive the actual checkpoint and story entry points without a browser.
+{
+ const panel=new Element();
+ panel.isConnected=true;
+ panel.querySelector=q=>q==='.introDialog740'?panel.children[1]:null;
+ let failed=false,writes=0,completed=[];
+ const ep={id:'c1e2',lines:[['a'],['b'],['c']]};
+ const ctx={s:{},profileBlocked971:false,HMCore:{episodes:[ep],unlocked:()=>true},
+  hmState:()=>({completed}),save(){writes++;return !failed},
+  hmPage(){},hmTitle293(){},hmChapters(){},hmRender(){panel.replaceChildren()},
+  hmNext(d){ctx.hmRun.line+=d;ctx.hmRender()},
+  app:{contains:p=>p===panel,querySelector:q=>q==='.title293'?null:panel},
+  document:{getElementById:()=>null,createElement:()=>Object.assign(new Element(),{isConnected:true,remove(){this.isConnected=false}})},
+  Image:class extends Element{constructor(){super();this.complete=true;this.naturalWidth=100}}};
+ ctx.window=ctx;
+ const run=src=>vm.runInNewContext(src,ctx);
+ run(read('engine/dev936.js').split('/* dev972:')[1].split('*/').slice(1).join('*/').split('/* dev973:')[0]);
+ run(read('engine/first-transform1275.js'));
+ const start=()=>{ctx.hmRun={id:ep.id,owner:ctx.s,line:1};ctx.hmRender();ctx.hmNext(1)};
+ const dialog=()=>panel.children[1],line=()=>dialog().children[1].textContent;
+ const click=(i=0)=>dialog().children[2].children.at(i).events.click();
+ const reload=()=>{
+  ctx.s=JSON.parse(JSON.stringify(ctx.s));ctx.hmRun=null;
+  assert.ok(ctx.hmResumeStoryCheckpoint1216(ep.id));
+ };
+ start();
+ for(let i=0;i<7;i++)click();
+ reload();click(1);
+ const chosen=line();assert.match(chosen,/ミティと一緒/);reload();assert.equal(line(),chosen);
+ click(-1);reload();click();click(1);assert.equal(line(),chosen);
+ failed=true;click();
+ assert.equal(ctx.s.hmStoryResume971.transform1295.beat,7);
+ const retry=dialog().children[3].children[1];
+ failed=false;retry.onclick();assert.equal(ctx.s.hmStoryResume971.transform1295.beat,8);
+ click();retry.onclick();reload();assert.equal(line(),'ピンクの魔法石よ、心に光を！');
+ click();reload();assert.equal(line(),'ハート・プリズムチェンジ！');
+ for(let i=0;i<5;i++)click();
+ reload();assert.equal(ctx.hmRun.line,2);ctx.hmNext(-1);reload();ctx.hmNext(1);assert.equal(ctx.hmRun.line,2);
+ ctx.s.hmStoryResume971={id:ep.id,line:1,transform1295:{beat:88,choice:null}};
+ reload();assert.equal(ctx.hmRun.line,1);assert.equal(ctx.s.hmStoryResume971.transform1295,undefined);
+ ctx.hmNext(1);click(-1);assert.equal(ctx.s.hmStoryResume971.transform1295,undefined);
+ // Old saves have no transformation fields. Reload every beat on both paths.
+ for(const pick of [0,1]){
+  ctx.s.hmStoryResume971={id:ep.id,line:1};
+  reload();ctx.hmNext(1);
+  for(let beat=0;beat<15;beat++){
+   const text=line();
+   reload();assert.equal(line(),text);
+   assert.equal(ctx.s.hmStoryResume971.transform1295.beat,beat);
+   if(beat===7){click(pick);const reply=line();reload();assert.equal(line(),reply)}
+   click();
+  }
+  assert.equal(ctx.s.hmStoryResume971.line,2);
+  assert.equal(ctx.s.hmStoryResume971.transform1295,undefined);
+ }
+ completed=[ep.id];ctx.s.hmStoryResume971={id:'c1e3',line:3};
+ const before=writes;start();click();assert.equal(writes,before);assert.equal(ctx.s.hmStoryResume971.id,'c1e3');
+ console.log('PASS transformation resume, choice, retry, rollback, replay protection');
+}

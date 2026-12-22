@@ -44,7 +44,12 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  function resume971(){const c=checkpoint971();if(!c||profileBlocked971)return false;
   // The title and chapter-list resume actions must obey the same adventure gate as hmStart.
   if(window.hmStoryResumeGate1216?.(c.id))return true;
-  hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};hmRender();return true}
+  hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};
+  if(c.id==='c1e2'){
+   if(c.transformed1294===true)hmRun.transformed1294=true;
+   else if(c.line===1&&c.transform1295&&window.hmResumeTransform1295?.(hmRun,c.transform1295))return true;
+  }
+  hmRender();return true}
  window.hmResumeStoryCheckpoint1216=id=>checkpoint971()?.id===id&&resume971();
  const render=hmRender;hmRender=function(...args){
   const result=render.apply(this,args),p=hmRun,e=HMCore.episodes.find(x=>x.id===p?.id);
@@ -52,19 +57,30 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   const dialogue=p.line<e.lines.length&&app.querySelector('.story285 .hmDialog');
   const branch=p.line===e.lines.length&&app.querySelector('.branch780,.mission298,.story285Choices,button[onclick^="hmChoose("],button[onclick="hmFinish()"],button[onclick="hmGarden(true)"],button[onclick="hmBattleStart(true)"],button[onclick="hmRescueStart()"]');
   if(!dialogue&&!branch)return result;
+  persistPosition(p,e,dialogue);
+  return result;
+ };
+ window.hmSaveTransform1295=(p,transform)=>{
+  if(p!==hmRun||p.owner!==s||p.id!=='c1e2'||p.line!==1||hmState().completed.includes(p.id))return;
+  persistPosition(p,HMCore.episodes.find(e=>e.id===p.id),true,transform);
+ };
+ function persistPosition(p,e,dialogue,transform){
   const next={id:p.id,line:p.line,anchor1257:anchor1257(e,p.line),choice:dialogue?null:p.choice??null,branchDone780:!dialogue&&p.branchDone780===true};
-  const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&old.anchor1257===next.anchor1257&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780)return result;
+  if(transform)next.transform1295=transform;
+  if(p.id==='c1e2'&&p.transformed1294)next.transformed1294=true;
+  const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&old.anchor1257===next.anchor1257&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780&&
+    old.transformed1294===next.transformed1294&&old.transform1295?.beat===transform?.beat&&old.transform1295?.choice===transform?.choice)return;
   // dev976: an unsaved story position must be visible and retryable without repeating dialogue or rewards.
   const owner=s, panel=app.querySelector('.hmPanel'), notice=document.getElementById('notice');
-  const current=()=>owner===s&&hmRun===p&&panel?.isConnected&&p.id===next.id&&p.line===next.line&&(dialogue?null:p.choice??null)===next.choice&&(!dialogue&&p.branchDone780===true)===next.branchDone780;
+  const current=()=>owner===s&&hmRun===p&&(!transform||p.transform1295===transform)&&panel?.isConnected&&p.id===next.id&&p.line===next.line&&(dialogue?null:p.choice??null)===next.choice&&(!dialogue&&p.branchDone780===true)===next.branchDone780;
   const savePosition=()=>{if(!current())return false;const before=owner.hmStoryResume971;owner.hmStoryResume971=next;if(save()===false){if(before===undefined)delete owner.hmStoryResume971;else owner.hmStoryResume971=before;return false}return true};
   const clearNotice=()=>{if(notice?.textContent==='プロフィールを保存できません。保護者画面からバックアップしてください。')notice.textContent=''};
   if(!savePosition()){
-   const target=panel?.querySelector('.hmDialog,.branchBox780,.mission298,.story285Choices');
+   const target=transform?panel?.querySelector('.introDialog740'):panel?.querySelector('.hmDialog,.branchBox780,.mission298,.story285Choices');
    if(target){const warning=document.createElement('div');warning.className='storySaveRetry976';warning.setAttribute('role','group');const message=document.createElement('span');message.setAttribute('role','alert');message.textContent='つづきの ほぞんが できなかったよ。';const retry=document.createElement('button');retry.type='button';retry.textContent='もういちど ほぞん';retry.onclick=()=>{if(!current()||!warning.isConnected)return;if(savePosition()){warning.remove();clearNotice()}else clearNotice()};warning.append(message,retry);target.append(warning);clearNotice()}
   }
-  return result;
- };
+ }
+
  const title=hmTitle293;hmTitle293=function(){title();const c=checkpoint971(),p=app.querySelector('.titleActions293');if(!c||!p||profileBlocked971)return;const b=document.createElement('button');b.type='button';b.className='resumeStory971';b.textContent='ものがたりの つづき';b.onclick=resume971;p.querySelector('button')?.after(b)};
  const chapters=hmChapters;hmChapters=function(...args){const result=chapters.apply(this,args),c=checkpoint971(),p=app.querySelector('.hmPanel');if(c&&p){const b=document.createElement('button');b.type='button';b.className='resumeStory971 resumeStory972';b.textContent='ものがたりの つづき';b.onclick=resume971;(p.querySelector('.storySide734')||p).prepend(b)}return result};
  if(app.querySelector('.title293'))hmTitle293();
