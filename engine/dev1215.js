@@ -45,7 +45,7 @@
   for(const b of p.querySelectorAll('button[onclick^="hmStart("]')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];if(id&&!n.completed.includes(id)&&pendingBefore(n,id))b.disabled=true}
   for(const b of p.querySelectorAll('button.linked330')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1],d=HMAdventure.find(id);if(!d)continue;
    b.removeAttribute('onclick');b.onclick=()=>enterAdventure(id);b.disabled=!HMAdventure.available(n,id)||!!pendingBefore(n,d.unlock);
-   const saved=s.hmAdventure685?.run?.id===id;const label=n.adventure.cleared.includes(id)?'（クリア）':saved?'（つづき）':'（まほうの おはなし）';b.textContent='✧ '+d.title+' '+label;
+   const saved=window.hmSavedAdventure1299?.()===id;const label=saved?'（つづき）':n.adventure.cleared.includes(id)?'（クリア）':'（まほうの おはなし）';b.textContent='✧ '+d.title+' '+label;
   }
   // The existing resume button must not bypass an unresolved adventure via a stale story checkpoint.
   labelResume(p.querySelector('.resumeStory972'));

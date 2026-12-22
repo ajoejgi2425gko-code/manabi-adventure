@@ -51,11 +51,34 @@ if(typeof app!=='undefined'){
  // Use the checkpoint-aware pause directly when the retired adventure directory redirects to the story list.
  window.hmPauseAdventure1216=capture684;
  function resume684(){const a=checkpoint685();if(!a)return;hmAdventureRun=a;hmAdventureEffect='';hmAdventureRender(a.run.phase==='done'?'クリアしたよ！ つづきへ すすもう！':'つづきから はじめよう！')}
- function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ つづきへ すすもう':'かげの HP '+a.simple338.hp+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
+ function resumeCard685(){const a=checkpoint685();if(!a)return '';const done=a.run.phase==='done';return `<section class="journey330 resume685"><p>${HMAdventure.find(a.run.id).title}・${done?'クリア！ つづきへ すすもう':'とどけた 光 '+(6-a.simple338.hp)+' / 6'}</p><button onclick="resume684()">ぼうけんの つづき</button><button class="secondary" onclick="discard684()">おわる</button></section>`}
  const hub684=hmAdventureHub;hmAdventureHub=function(){if(!capture684())return false;hub684();app.querySelector('.hmPanel h2')?.insertAdjacentHTML('afterend',resumeCard685())};
  function clearCheckpoint857(){const old=s.hmAdventure685;delete s.hmAdventure685;if(save()!==false)return true;s.hmAdventure685=old;alert('ほぞん できなかったよ。ぼうけんの きろくは のこしたよ。');return false;}
  function discard684(){if(checkpoint685()&&confirm('とちゅうの ぼうけんを おわる？ ジュエルは のこるよ。')){if(!clearCheckpoint857())return;hmAdventureRun=null;hmAdventureHub()}}
- const start684=hmAdventureStart;hmAdventureStart=function(id){if(!HMAdventure.available(hmState(),id))return;if(checkpoint685()){if(!confirm('とちゅうの ぼうけんを おわって、あたらしく はじめる？'))return;if(!clearCheckpoint857())return}start684(id)};
+ // Choosing a destination must not erase the previous checkpoint. Commit the
+ // replacement together with the first valid question, after partner selection.
+ const start684=hmAdventureStart;
+ hmAdventureStart=function(id){
+  if(!HMAdventure.available(hmState(),id))return;
+  const saved=checkpoint685();
+  if(saved?.run.id===id)return resume684();
+  if(saved&&!confirm('なかまを えらぶと、まえの ぼうけんの つづきは きえるよ。すすむ？'))return;
+  return start684(id);
+ };
+ const choose685=hmAdventureChoose;
+ hmAdventureChoose=function(friend){
+  const a=hmAdventureRun;
+  if(a?.owner!==s||a.run.phase!=='choose')return;
+  if(!HMLife.available(hmState(),friend))return choose685(friend);
+  return atomic685(()=>choose685(friend));
+ };
+ const switchMode685=mode338;
+ mode338=function(hard){
+  const a=hmAdventureRun,z=a?.simple338,b=app.querySelector('.battle338');
+  if(a?.owner!==s||a.run.phase!=='cast'||!z||typeof hard!=='boolean'||hard===z.hard||!b||b.hidden)return;
+  return atomic685(()=>switchMode685(hard));
+ };
+ window.hmSavedAdventure1299=()=>checkpoint685()?.run.id;
  const home684=home;home=function(...a){if(!capture684())return false;const result=home684(...a);const panel=app.querySelector('.dock231 .journey330')||app.querySelector('.dock231');if(panel&&checkpoint685())panel.insertAdjacentHTML('beforebegin',resumeCard685());return result};
  const kingdom684=hmHub;hmHub=function(...a){if(!capture684())return false;return kingdom684(...a)};
  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||hmAdventureRun?.owner!==s)return;if(b.closest('.hmNav,.dock299,.nav299')||b.getAttribute('onclick')?.match(/^(home|hmHub|hmWorldMap)\(/)){if(!capture684()){e.preventDefault();e.stopImmediatePropagation()}}},true);
