@@ -42,7 +42,8 @@ if(typeof hmNext==='function'){
 }
 function scene(replay,resume,state,run){
  const owner=s;hmPage('','');const panel=app.querySelector('.hmPanel');if(!panel)return;
- panel.className='hmPanel intro740 transform742 transform1271';panel.style.backgroundImage="url('assets/royal-garden.webp')";panel.replaceChildren();
+ panel.className='hmPanel intro740 transform742 transform1271';panel.style.backgroundImage="url('assets/royal-garden.webp')";
+ panel.style.setProperty?.('background','url("assets/royal-garden.webp") center / cover no-repeat','important');panel.replaceChildren();
  const portrait=document.createElement('img');portrait.src='assets/ch-ribbon-casual.webp';portrait.alt='リボン（変身前）';
  const dialog=document.createElement('div');dialog.className='introDialog740';dialog.setAttribute('role','group');dialog.setAttribute('aria-label','リボンの初変身');const who=document.createElement('strong');const line=document.createElement('p');line.setAttribute('aria-live','polite');const controls=document.createElement('div');controls.className='transformControls1271';
  const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',()=>{if(owner===s&&app.contains(panel)&&el.parentNode===controls&&(!run||hmRun===run))fn()});return el};

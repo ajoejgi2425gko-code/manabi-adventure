@@ -11,6 +11,10 @@
  const limit=600, duration=1350, cached=new Map();
  const oldKey=hmAdventureFriendKey;
  hmAdventureFriendKey=function(friend,phase){
+  const id=hmAdventureRun?.run?.id;
+  if(id==='pond'&&friend==='aqua')return 'aquaCasual';
+  if(id==='lantern'&&friend==='flare')return 'flareCasual';
+  if(id==='tree'&&friend==='flora')return 'floraCasual';
   if(phase==='cast'&&friend==='flare')return 'flareNormal';
   if(phase==='cast'&&friend==='flora')return 'floraNormal';
   return oldKey.apply(this,arguments);

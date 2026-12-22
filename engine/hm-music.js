@@ -39,9 +39,9 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
  const routes={
   c1e2:[[3,'ethnic19'],[11,'cyber31']],
   c2e1:[[1,'ethnic19'],[7,'acoustic32']],
-  c3e1:[[2,'piano39'],[6,'cyber31']],
+  c3e1:[[2,'ethnic19'],[6,'cyber31']],
   c4e1:[[4,'ethnic19'],[7,'piano39'],[10,'cyber31']],
-  c5e5:[[8,'piano19']],
+  c5e5:[[8,'piano19'],[9,'ethnic19']],
   c6e1:[[0,'ethnic19'],[2,'piano39'],[9,'cyber31']],
   c7e3:[[0,'fantasy15'],[2,'ethnic19'],[5,'fantasy15']]
  };
@@ -114,7 +114,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   const fallback=()=>legacyStart(key==='fantasy15'||key==='cyber31'?'adventure':key==='acoustic32'?'room':'story');
   if(!Object.hasOwn(levels,key)||typeof Audio==='undefined')return fallback();
   if(current)current.after=null;
-  if(current?.key===key)return;
+  if(current?.key===key&&!(key==='ethnic19'&&pos&&current.episode!==pos.id))return;
   if(current?.key==='ethnic19'&&pos&&current.episode===pos.id&&pos.line>current.line&&waiting(current)){
    current.after={theme,pos:{id:pos.id,line:pos.line}};
    return;

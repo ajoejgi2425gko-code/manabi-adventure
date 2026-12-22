@@ -23,7 +23,7 @@ async function test(){
  await new Promise(setImmediate);for(let j=0;j<16;j++)tick();a.equal(active.length,1);on=false;tick();a.equal(active.length,0);on=true;
  m.start('room');c.document.hidden=true;tick();a.equal(active.length,0);
  a.equal(m.forPage('光を とどけよう'),'fantasy15');
- for(const [id,i,key] of [['c1e2',3,'ethnic19'],['c4e1',7,'piano39'],['c5e5',8,'piano19'],['c7e3',2,'ethnic19'],['c7e3',5,'fantasy15']])a.equal(m.storyCue1258(id,i),key);
+ for(const [id,i,key] of [['c1e2',3,'ethnic19'],['c2e1',1,'ethnic19'],['c3e1',2,'ethnic19'],['c4e1',4,'ethnic19'],['c5e5',9,'ethnic19'],['c6e1',0,'ethnic19'],['c4e1',7,'piano39'],['c5e5',8,'piano19'],['c7e3',2,'ethnic19'],['c7e3',5,'fantasy15']])a.equal(m.storyCue1258(id,i),key);
  const scope='https://test.invalid/game/',sw=vm.createContext({self:{registration:{scope},addEventListener(){}},URL,crypto:require('crypto').webcrypto,Request,Response});
  const serve=vm.runInContext(read('sw.js')+'\nvoiceResponse1151',sw);
  for(const f of fs.readdirSync(root+'/assets/bgm')){

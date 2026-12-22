@@ -2,7 +2,7 @@
    Existing hmRender, episode completion, choices, saves and approved art unchanged. */
 (()=>{'use strict';
 const scenes=Object.freeze({
- c1e4:{speaker:'アクア',phrase:'アクア・プリズムチェンジ！',asset:'assets/ch-aqua-magic.webp'},
+ c1e4:{speaker:'アクア',phrase:'アクア・プリズムチェンジ！',asset:'assets/cg-aqua-transform1298.png'},
  c2e4:{speaker:'フレア',phrase:'赤い魔法石よ',asset:'assets/cg-flare-magic.webp'},
  c3e4:{speaker:'フローラ',phrase:'小さな命を守る力',asset:'assets/cg-flora-magic.webp'}
 });

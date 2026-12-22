@@ -7,7 +7,7 @@
  const lastDialogue1162=new WeakMap();
  const volume=()=>{const v=Number(s.voiceVolume1107??80);return Number.isFinite(v)?Math.max(0,Math.min(1,v/100)):.8};
  window.HMRecordedSpeaking1109=()=>!!audio&&audio.volume>0&&!audio.paused&&!audio.ended;
- const speechText1153=text=>String(text??'').replace(/宝物/g,'たからもの').replace(/([ぁ-ゖァ-ヺ一-龯々ー])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
+ const speechText1153=text=>String(text??'').replace(/放って/g,'ほうって').replace(/宝物/g,'たからもの').replace(/([ぁ-ゖァ-ヺ一-龯々ー])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
  const utterance=hmUtterance1015;hmUtterance1015=function(text,who){const clean=speechText1153(storySpeech612(text));let u=utterance.call(this,clean,who);if(!u&&clean&&typeof SpeechSynthesisUtterance==='function'){u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP'}if(u){u.volume=volume();if(who==='リボン'){u.rate=1.02;u.pitch=1.12}}return u};
  const stop=stopStoryVoice611;stopStoryVoice611=function(){voiceEpoch++;queuePanel=null;queueOwner=null;if(audio){const a=audio;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}}return stop.apply(this,arguments)};
  function play(who,text){return hmSpeakLines1015([[who,text]])}

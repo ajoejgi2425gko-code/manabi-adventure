@@ -25,9 +25,9 @@
   return start.call(this,id,...args);
  };
  const routeAfter=(id,n=hmState(),fromStory=false)=>{
-  if(fromStory&&id==='c1e3'){
-   const pond=HMAdventureData.find(d=>d.id==='pond');
-   if(pond)return {title:pond.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pond.id)};
+  if(fromStory){
+   const adventure=HMAdventureData.find(d=>d.unlock===id&&HMAdventure.available(n,d.id));
+   if(adventure)return {title:adventure.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(adventure.id)};
   }
   const ep=nextEpisode(id),pending=pendingBefore(n,ep?.id);
   if(pending)return {title:pending.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pending.id)};

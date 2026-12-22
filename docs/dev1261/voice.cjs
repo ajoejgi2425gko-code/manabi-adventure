@@ -53,6 +53,10 @@ async function check(){
   delta[k]=v.file;
  }
  const updates=JSON.parse(read('docs/dev1294/voice.json'));
+ for(const [key,v] of Object.entries(JSON.parse(read('docs/dev1298/voice.json')))){
+  if(updates[key])a.equal(updates[key].file,v.old);
+  updates[key]={...v,old:updates[key]?.old??v.old};
+ }
  for(const [key,v] of Object.entries(updates)){
   a.equal(c.window.HMVoice1107[key],v.file);
   a.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(root+'/'+v.file)).digest('hex'),v.sha256);
@@ -77,7 +81,7 @@ async function check(){
   a.equal(spoken,null);a.equal(recorded,school[JSON.stringify(['レイディ先生',text])]);clip.onerror();recorded=null;a.equal(spoken?.replaceAll(' ',''),r.replaceAll(' ',''));a.equal(recorded,null)
  }
  const cues=JSON.parse(read('docs/dev1261/代替読み.json'));
- a.equal(Object.keys(c.window.HMVoice1107).length,3141);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3164);
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
@@ -86,7 +90,7 @@ async function check(){
    if(t.includes('/'))a(!spoken.includes('/'));
   }
  }
- console.log('PASS 3141 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3164 selections, 11 school clips and 89 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')

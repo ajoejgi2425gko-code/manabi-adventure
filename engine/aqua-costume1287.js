@@ -6,18 +6,38 @@ if(typeof hmScene!=='function'||typeof HMCore==='undefined'){
 }
 const original=hmScene;
 const activation='水の光よ、みんなを守って！';
+// Shared by the story and album. Keep attacks tied to the actual dialogue.
 function costume(ep,index,cast){
- if(ep?.id==='c1e3'&&cast==='aqua')return 'aquaCasual';
- if(ep?.id==='c1e4'&&cast==='aquaMagic'){
+ if(!ep)return cast;
+ if(Array.isArray(cast))return cast.map(k=>costume(ep,index,k));
+ if(typeof cast!=='string')return cast;
+ if(ep.id==='c1e3'&&index===0&&cast.startsWith('storyRibbon:'))return [cast,'aquaCasual'];
+ if(/^c2e[1-4]$/.test(ep.id)&&cast.startsWith('flare')){
+  const cue=ep.lines.findIndex(([who,t])=>who==='フレア'&&t.includes('フレア・プリズムチェンジ'));
+  if(cue<0||index<cue)return cast==='flareWorried'?'flareCasualWorried':'flareCasual';
+ }
+ if(/^c3e[1-4]$/.test(ep.id)&&cast.startsWith('flora')){
+  const cue=ep.lines.findIndex(([who,t])=>who==='フローラ'&&t.includes('小さな命を守る力'));
+  if(cue<0||index<cue)return cast==='floraWorried'?'floraCasualThink':'floraCasual';
+ }
+ if(ep.id==='c1e3'&&(cast==='aqua'||cast==='aquaMagic'))return 'aquaCasual';
+ if(ep.id==='c1e4'&&(cast==='aquaMagic'||cast==='aqua')){
   const cue=ep.lines.findIndex(([who,t])=>who==='アクア'&&t.includes(activation));
   if(cue>=0&&index<cue)return 'aquaCasual';
  }
  return cast;
 }
-hmScene=function(key,cast,replay){
+hmScene=function(key,cast,position){
  const p=typeof hmRun==='undefined'?null:hmRun;
- const ep=replay?.episode??(p?.owner===s&&typeof cast==='string'&&cast.startsWith('aqua')?HMCore.episodes.find(e=>e.id===p.id):null);
- return original.call(this,key,costume(ep,replay?.index??p?.line,cast));
+ const ep=position?.episode??(p?.owner===s?HMCore.episodes.find(e=>e.id===p.id):null);
+ const index=position?.index??p?.line;
+ const scene=original.call(this,key,costume(ep,index,cast));
+ const text=ep?.lines?.[index]?.[1]||'';
+ const enemy=text.includes('池の底から黒いつる')?'en-water-shadow':text.includes('広場の子どもたちを追ってる')?'en-lantern-shadow678':null;
+ if(position&&enemy&&typeof scene==='string'){
+  return scene.replace('</div>','<img alt="おそいかかる かげ" src="assets/'+enemy+'.webp" style="position:absolute!important;right:3%!important;left:auto!important;top:12%!important;width:31%!important;height:48%!important;object-fit:contain!important;transform:none!important"></div>');
+ }
+ return scene;
 };
 window.HMAquaCostume1287=Object.freeze({integrated:true,episode:'c1e4',spell:activation,saveWrites:false});
 })();

@@ -1,0 +1,602 @@
+{
+  "[\"フレア\",\"わたしは フレア。火の 魔法が ちょっぴり にがてなの。\"]": {
+    "old": "assets/voice1107/95fa9bd2136576e78b62a7e7c37fba4445aaa354e8be2332df527b3953c2902d.wav",
+    "file": "assets/voice1107/85f138bd45f46d40b1602b2bc126e5bcff55c1f3d8dbc72c7c41af14058dedbf.wav",
+    "sha256": "79bd3ea97857b32a64a72bcc1ddad9c3804ae68e4dd74a5bc54fdc1aca4a6988",
+    "reading": "わたしはフレア。火の魔法がちょっぴりにがてなの。"
+  },
+  "[\"フレア\",\"失敗して ドレスを こがしたら どうしよう。\"]": {
+    "old": "assets/voice1107/6247d6fd495c72c5c5703a5a15410825abf70c096a1a521e29624054e16beba3.wav",
+    "file": "assets/voice1107/6ebd840b6f44324ed4faaf082c062f93b2c268a21304edbff3830838cbd6a988.wav",
+    "sha256": "c9396573a547ef5e05b9b809b0c291da2b82fa11676f389c2e6d8d7d1671ae03",
+    "reading": "失敗してドレスをこがしたらどうしよう。"
+  },
+  "[\"フレア\",\"火の 精が ひとりで ないているよ。\"]": {
+    "old": "assets/voice1107/0c11417a33133d3ef1f7a57baf8df01aa4395e2a7fb71e7a50057e4ca60feb1d.wav",
+    "file": "assets/voice1107/4646dd7eea921243e60f71d05627fcea17b61c4266eb1fef5af6794763e9282c.wav",
+    "sha256": "a900062834cad8d6307947f57e896cb08e63a48ddcee415eda3ef8ae1e6bb744",
+    "reading": "火の精がひとりでないているよ。"
+  },
+  "[\"フレア\",\"この子も 火を 出すのが こわいのかな。\"]": {
+    "old": "assets/voice1107/d274d25eae05d56651d92029d5508ef3e3db83dc276c6121fb90826c9cf92574.wav",
+    "file": "assets/voice1107/a6a5e9ea567a8009e07320cf1ac4a0b3ffa1314dda1427629c5dd9994f7daa9b.wav",
+    "sha256": "60c7b89112e9cac0f54065a415db8f3f8d9ce0426d78b0afc9bc474d7e3dd6e7",
+    "reading": "この子も火を出すのがこわいのかな。"
+  },
+  "[\"フレア\",\"黒い バラが ランタンを つつんでいる！\"]": {
+    "old": "assets/voice1107/2039901c53f095c81a1d15010a6fea998b3659d7a89b24866fbc7aa8b5a06b2b.wav",
+    "file": "assets/voice1107/d996a6e6a7d5980fe7db23e0a1a89ea6bd4379acbfbda1239096a9c6e106eaf5.wav",
+    "sha256": "ef999d37d6df7835480a186f5558847414ebee1dafbbb2f17b947fef910cfaab",
+    "reading": "黒いバラがランタンをつつんでいる！"
+  },
+  "[\"フレア\",\"火の 精が バラの 中に とじこめられている！\"]": {
+    "old": "assets/voice1107/e854a8e99af0046d39556311c7ba2d6013c717dcac73bf38f6bcf1d4bda42b57.wav",
+    "file": "assets/voice1107/7ccf598e70a19435b47d1e4923a43029da2cdb19cb18f63e73616474f5927579.wav",
+    "sha256": "0589699c0f7a4120a33b925605bd328a94eabbc5edb703740e1df40e71c2f2af",
+    "reading": "火の精がバラの中にとじこめられている！"
+  },
+  "[\"フレア\",\"あかりが もどったね！\"]": {
+    "old": "assets/voice1107/6125de61329cc168b2a4d6c04b15524c6b94bccb9f3ffb39409fe7f697abfe15.wav",
+    "file": "assets/voice1107/bbfb2656fb041e649856827be08314afde603407ba866e24e44ae333a5be801b.wav",
+    "sha256": "a5dc6788f3698342788d0728fbfd6e7f67798d54c0d9f24bfbeaf724f7bd15d6",
+    "reading": "あかりがもどったね！"
+  },
+  "[\"フレア\",\"小さな 火でも みんなを 笑顔に できるんだね。\"]": {
+    "old": "assets/voice1107/6b54137b40edd0b69a09998682390e039e2d3b8bd79ad2385e2e8585e9b4c0ce.wav",
+    "file": "assets/voice1107/fb4fdd528f0a37b9c0f41d647a80f7956b8df05e4a675739a63dfb612465255d.wav",
+    "sha256": "0d5f95fc098078d7184193e6cc41ada7899c7dd74b220f36a5202dc920ce0fab",
+    "reading": "小さな火でもみんなを笑顔にできるんだね。"
+  },
+  "[\"フレア\",\"火も 水も 花も 月も 星も、みんな ちがうね。\"]": {
+    "old": "assets/voice1107/ada36ac84bcc4c68c3bc3dd70bb254396545c9b478f513cb2d5810d96ad023c0.wav",
+    "file": "assets/voice1107/361925630f7ef88f8943020fce05513e639dfa287d0ccde962b1aaa63f617186.wav",
+    "sha256": "14054afb4c4a359e4c5a26af595cb4720e2fc9b108503b39c7faf6f407904c32",
+    "reading": "火も水も花も月も星も、みんなちがうね。"
+  },
+  "[\"フレア\",\"ランタンを 作ろう！ どんな 光が いい？\"]": {
+    "old": "assets/voice1107/d94a6e3b0ddca48d4fb2af1d56796fcaa89f1384b705ac719a261083b347a072.wav",
+    "file": "assets/voice1107/16e158cbf35e69a42608d605785c453c0c97e5cd47524feb439f44c5578d4c94.wav",
+    "sha256": "282e44f1872614d0a86e0452405f09bfc38970fa507007938698e3c4ce931e96",
+    "reading": "ランタンを作ろう！どんな光がいい？"
+  },
+  "[\"フレア\",\"きみと 作ると 楽しいね！\"]": {
+    "old": "assets/voice1107/6964959401a446fb02a49a95f6ab0f198bbcf651e19adbda0c6fee9c1d621365.wav",
+    "file": "assets/voice1107/1d36a477d353e8cc93383a05f2002c859ae2d41b5427a4414a09b10f82ddb6ee.wav",
+    "sha256": "4ca47cd3f5a9514d7a3ce59c85af7e9aec50e3297f6c97d00ac12ac5da3bf952",
+    "reading": "きみと作ると楽しいね！"
+  },
+  "[\"フレア\",\"あたたかい 光なら、ほっと するね。きみと 作ると 楽しいね！\"]": {
+    "old": "assets/voice1107/60f1677a4e9346bd33198cf2e4729b9f16a664f56a6ad33e09e20e528c007ce2.wav",
+    "file": "assets/voice1107/84d6777507c94a2592fae1a1d6aa40d7a835111dd59862bcc7d0855a0295f5a5.wav",
+    "sha256": "3e3434db979cebe0894f02b1e890b2e10fe85c3b25ad492e4617171109dc5b9c",
+    "reading": "あたたかい光なら、ほっとするね。きみと作ると楽しいね！"
+  },
+  "[\"フレア\",\"きらきらの 光、星みたい！ きみと 作ると 楽しいね！\"]": {
+    "old": "assets/voice1107/0c65c2b42e9752055be812266e13cb3088e5c12ed2309f9f5cb2c4083aa7bba5.wav",
+    "file": "assets/voice1107/f3e6d8957a5fd83affa058dbd842ed3a6bbf2177701de1bb316a92cb8713c674.wav",
+    "sha256": "a6fce21858e9bb85926ea3f335e80ac09e580ca3ca0721c8549682fb7f8d5f30",
+    "reading": "きらきらの光、星みたい！きみと作ると楽しいね！"
+  },
+  "[\"フレア\",\"きょうは みんなの ために 星の ランタンを 作るんだ！\"]": {
+    "old": "assets/voice1107/c7fe9c2d7b3ff0a8501c40fcdd25f6c3b916571a238ee82af380c43711651bd3.wav",
+    "file": "assets/voice1107/689f8d5cfe7e9e7659207a6f3fd03e947037b94c25a0b79c05428b5d7eff2e05.wav",
+    "sha256": "4f1581564c0e582b6a1ff5d1876ec7f3da8a29754a8ac4a6733a1d0e253991c6",
+    "reading": "きょうはみんなのために星のランタンを作るんだ！"
+  },
+  "[\"フレア\",\"あれ？ ひとりで 作った ランタンが すぐに きえちゃう。\"]": {
+    "old": "assets/voice1107/422adbeb0ef3702b169520a194c958349c2f7d8eed0168a3519c790b20bdba7c.wav",
+    "file": "assets/voice1107/cbd0db43e0d3abc70f0e1291c55e0249c346ed506bfed6d38f4d48e4a3cdf2f4.wav",
+    "sha256": "f5240fdcea05db12c41b93c80f1a6d9f63146e5f4b374fda14796031961129e0",
+    "reading": "あれ？ひとりで作ったランタンがすぐにきえちゃう。"
+  },
+  "[\"フレア\",\"じゃあ、わたしは 火の 魔法を そっと いれるよ。\"]": {
+    "old": "assets/voice1107/6c8f91f3c29884af096ebac6fd2d538c656f687a65f533f01c025dafc6f4a6e6.wav",
+    "file": "assets/voice1107/2f53220de3c171c37adb779c74be34f510d78c7ff6a86f0569d6824666c61b2a.wav",
+    "sha256": "852cfdb06ecc41c2fac013b98cc42258d3a0db271ef5ada5d9b209ad482e64ca",
+    "reading": "じゃあ、わたしは火の魔法をそっといれるよ。"
+  },
+  "[\"フレア\",\"やった！ 小さな 光が ずっと ついているよ。\"]": {
+    "old": "assets/voice1107/88231f884c8e799f873fd0b4b26c9bd370893e65920ba6f48a4e113347df141a.wav",
+    "file": "assets/voice1107/40ea46ebf780835d7fa1306a33f2d1406716d759f26b8f132726023ede0baa38.wav",
+    "sha256": "d13ee7e5372dd4f08092c314426a36ab54d0582504cca2ec5fd5f67d7a4f58bc",
+    "reading": "やった！小さな光がずっとついているよ。"
+  },
+  "[\"フレア\",\"できたよ！ ふたりで 作った ランタンだね。\"]": {
+    "old": "assets/voice1107/fc58f5da915a306b7cb6ef9899a7732edb1addf0e242dfbcb5944ca124649aaa.wav",
+    "file": "assets/voice1107/af78e714d8170abfc47f7b7c165652cb5edbd67b90c4c94d5d92a1f70e66de97.wav",
+    "sha256": "c40fbe9059b0acd449970ade85f5b45a9c7e2022fcfc192668625acce0895def",
+    "reading": "できたよ！ふたりで作ったランタンだね。"
+  },
+  "[\"フレア\",\"こんどは みんなにも この 光を とどけよう！\"]": {
+    "old": "assets/voice1107/7c73fd24b84f72276906d7bb848e7faf1aa24f9a5e88c1ebe4d97abfb9474e81.wav",
+    "file": "assets/voice1107/99346d0d1d49a1d6987bd1eb49b29f01927afb7ebecc1861bec5abbadd031d69.wav",
+    "sha256": "ecd729023a783fad5c3a20925c08f0b29506aa9f8fc27902b0392ad383426831",
+    "reading": "こんどはみんなにもこの光をとどけよう！"
+  },
+  "[\"フレア\",\"あの 木の そばは まだ 暗いね。\"]": {
+    "old": "assets/voice1107/2b3b4f7c98c7cfea086b94a13893dd71a76c28b83777968bafbac2fcd2d8ab53.wav",
+    "file": "assets/voice1107/ae9725f6598be3c83028fa09009fa8eda18d48b2d6b7a74c5cc2940ad2b12ab2.wav",
+    "sha256": "98e8963c9e1b1d299de33a77f9c305446fc4585f19620194041307c036e9c2d9",
+    "reading": "あの木のそばはまだ暗いね。"
+  },
+  "[\"フレア\",\"道が 明るくなった！ これなら みんなも 安心だね。\"]": {
+    "old": "assets/voice1107/906004b4c78e0b76364d27aa1359d4296c9717a2ba26899d7ae0365de998124b.wav",
+    "file": "assets/voice1107/d29316d3c089c5ca3fc41fe7c738d2d1797779cdfcd064a0af15de7caf91bb87.wav",
+    "sha256": "566b5e0e88ed4b709d5486ddc3c6bb3676cd6a22ca2ec98831c4adc1b44f2b5b",
+    "reading": "道が明るくなった！これならみんなも安心だね。"
+  },
+  "[\"フレア\",\"あたたかい 光を ベンチの そばに おこう。\"]": {
+    "old": "assets/voice1107/9b52e7c8ec0f824ad5659b80820532033fcefe847d16aca0cf675b66816a5003.wav",
+    "file": "assets/voice1107/4ab5fc66c26c280831f8e0e8fa3069cb9e2af158e98adc109d6c79830d8f47c7.wav",
+    "sha256": "64de4b16464b343d568eb6fb446f96644fa625c52b3f5b09ceea7d61024cc677",
+    "reading": "あたたかい光をベンチのそばにおこう。"
+  },
+  "[\"フレア\",\"きらきらの 光を 木の そばに かざろう！\"]": {
+    "old": "assets/voice1107/ba368a61f130eabb3f9d5ede6f62567e35de9696f81d76d0126a46da77063299.wav",
+    "file": "assets/voice1107/67ae2d456f5a0d09ef9c371a9e9957327041109f01d85d86fd3354056aaf6a6e.wav",
+    "sha256": "5346d082a2b2795fb423eb96a80a2f4f7917b6ef2988c62c1d4931566618b042",
+    "reading": "きらきらの光を木のそばにかざろう！"
+  },
+  "[\"フレア\",\"あたらしい ステップを おぼえたよ！\"]": {
+    "old": "assets/voice1107/4742cd483c4c9b628b8b0b07a43ffbb25fba24723884a9c77f43efa91039a376.wav",
+    "file": "assets/voice1107/5b8f4830e356220a1538f6cb75da88338c47ba88b530fedce2664a1610542b04.wav",
+    "sha256": "066ad8dcb692385e974cf29d341b03adb6881c6e5f4fbcaf2fcfd3ad0ee8e7ce",
+    "reading": "あたらしいステップをおぼえたよ！"
+  },
+  "[\"フレア\",\"ありがとう。たいせつに するね。\"]": {
+    "old": "assets/voice1107/e13be78431f2c42651d8731e7c898cc71d7c0eceb306d68553ea5718525bd8b1.wav",
+    "file": "assets/voice1107/e8617fa6f969c3aaeafd4cc05710f6ff83cf40eec4b7d94077cf791c0fc1196e.wav",
+    "sha256": "2e32fdefa555e7ab0e0abe9cad8e9c72128b53abf0aa9a5de3f609f57752e622",
+    "reading": "ありがとう。たいせつにするね。"
+  },
+  "[\"フレア\",\"ありがとう。でも わたしの 仕事だから。\"]": {
+    "old": "assets/voice1107/dde03e453e2578e9055fba6561691991f9e83912f230bf21e118c554dbd9108a.wav",
+    "file": "assets/voice1107/0704f4526733d7fba71c429f95177824eef9da46d18569998c96e63b771ca3e8.wav",
+    "sha256": "361af896a6d1bd4ca07139102fe9605a9cd4ac24bbe19c957e394a3f94923efb",
+    "reading": "ありがとう。でもわたしの仕事だから。"
+  },
+  "[\"フレア\",\"ありがとう！ おいしいね。 また いっしょに おどろうね！\"]": {
+    "old": "assets/voice1107/a9d2959ce178a5940d45febe884cd1160b077ed34108d690d5cd1de6e37e80a3.wav",
+    "file": "assets/voice1107/969573ec6012329c74f2ca5d516dc88648e02876343b7e20b0c5b4a4a435ecd0.wav",
+    "sha256": "55dd410c349903d4b68c036e4929880c06838b88d1498422357f24f2dbe944e2",
+    "reading": "ありがとう！おいしいね。またいっしょにおどろうね！"
+  },
+  "[\"フレア\",\"ありがとう！ おいしいね。\"]": {
+    "old": "assets/voice1107/d9ab4566d86aaa616a22458699a041ed847a7e331f4534ebc0cc2f930e873697.wav",
+    "file": "assets/voice1107/1f810a80513a9f99a86abd9d9c4e2cecaecfcd5a085ad1c4a3689dd4b2b0bdcb.wav",
+    "sha256": "46f5c0d642dec0b5a3d4462939b3808e071005fe43d9d9e89ec961708c5ccf26",
+    "reading": "ありがとう！おいしいね。"
+  },
+  "[\"フレア\",\"うん。それに、困ったら 仲間に 頼っても いいんだね。\"]": {
+    "old": "assets/voice1107/b922c2800c599fefcb8af75828542ce66e3bd6e9b9ff70b806df53a7055c25b9.wav",
+    "file": "assets/voice1107/1a91f3b9ca4331aadd422e7ee27e0479469992f14b5a0a533b82381394987e3e.wav",
+    "sha256": "6eca272416133690cf61ce27f326f3f6690e3aec794dfaa7b84aca0d3df2b23b",
+    "reading": "うん。それに、困ったら仲間に頼ってもいいんだね。"
+  },
+  "[\"フレア\",\"お願い。みんなの 力を 貸して。\"]": {
+    "old": "assets/voice1107/f6fa11784a1b70a49dc1f38634e84513cd39e94967c8079c6e0e5fd7611c1e45.wav",
+    "file": "assets/voice1107/d79ca9cdce10592f6752e1ce5f698c23dea8a9b12d05b949580034accb15d78e.wav",
+    "sha256": "b941135dc834c8f2638668f61a6c6da3db27d177cc21ab158500e85ac259efb1",
+    "reading": "お願い。みんなの力を貸して。"
+  },
+  "[\"フレア\",\"ごめんね。早く 明かりを 戻したくて、声に 気づかなかった。\"]": {
+    "old": "assets/voice1107/69f4d2493b281fb6ccfd5a7507b44c2d1f0ff738c561dd92dd1b1d8f876d8dc2.wav",
+    "file": "assets/voice1107/ecb9cfd1f4e52b3f0be6988bd70e9163499f2dfeb5fb392bdf8d5850e0dd9b9e.wav",
+    "sha256": "aeaae4436d2563cf7e395e25ccde7ad7e32ccd0641dbc330402689ace9337888",
+    "reading": "ごめんね。早く明かりを戻したくて、声に気づかなかった。"
+  },
+  "[\"フレア\",\"すぐに 火を 使わなくて よかった。\"]": {
+    "old": "assets/voice1107/2d1b3841a881d18aa0579e102ab4b01549c1bef86d0de9702247674877748c5d.wav",
+    "file": "assets/voice1107/22eb8463891a973d5a288b64ac9ca3f5cbe119d9d89184c1742d3a913c164adc.wav",
+    "sha256": "0a3d7b0c0909f98eee8cfdca7118408f256717a1be1c16713fc48d78b344face",
+    "reading": "すぐに火を使わなくてよかった。"
+  },
+  "[\"フレア\",\"つるが 自分から ほどけていく！\"]": {
+    "old": "assets/voice1107/8f231b05b1bc929a210544c4e6a00dd29d0970dcd84c5f9dc37ee22e15139149.wav",
+    "file": "assets/voice1107/f228447e21911142ebab7fd28e9c1d7c3717c84aa897bf79b131464e583519e8.wav",
+    "sha256": "a7dda13d14b38dca40bdf3d5d1bf24e4cc088e619a1e334092c0cb4e37444582",
+    "reading": "つるが自分からほどけていく！"
+  },
+  "[\"フレア\",\"どのおやつに しようかな？\"]": {
+    "old": "assets/voice1107/f523fd4b7cc656a54dc66af199b2e08003ad035a1dfaab794e96950cdcdcfd0a.wav",
+    "file": "assets/voice1107/9057cc3b3d38b15086919265af1cf755588909c320dae5ff88bfebc833324069.wav",
+    "sha256": "4fdc3c29c4a8f308ad229b07b593c83f4030f66bb28f49f0c19a9503b24652e2",
+    "reading": "どのおやつにしようかな？"
+  },
+  "[\"フレア\",\"ふふっ、似合っているよ。\"]": {
+    "old": "assets/voice1107/ba2abcba920ce02a30719c94a6c347315252c156f0ea26158c0330eccc6432a2.wav",
+    "file": "assets/voice1107/7b33dafd922ccafb6837b5114d47218de4ad68a01f80507414a9afbe95471c27.wav",
+    "sha256": "0c8ccef06fb48126e277dfbca8fa3e66e7a8262c993024bf09edce7c2fc9fb24",
+    "reading": "ふふっ、似合っているよ。"
+  },
+  "[\"フレア\",\"みんなで おどれる おまつりを ひらきたいな。\"]": {
+    "old": "assets/voice1107/c9e43b75a069f2d88ac37d1cf7e138e11625d29719b72a1019d6c19cf35a7fcd.wav",
+    "file": "assets/voice1107/b998d30d656e029f19cdd82602f9d154ca7f4e1f4afceef898d3db6c9c2c2a5f.wav",
+    "sha256": "7d56a7a4abb4a036464d3449bf2dfd9f3e2272bf912948e72ba9474132bb9c2e",
+    "reading": "みんなでおどれるおまつりをひらきたいな。"
+  },
+  "[\"フレア\",\"もちろん！ 今夜は みんなで 踊ろう。\"]": {
+    "old": "assets/voice1107/bc50ce9b9571fca71b529e9ac5d5666d49e62ce66ad7ba7d7a31329c7d83b3eb.wav",
+    "file": "assets/voice1107/78385bf392997bff07576bacfa78f2470fd8b44a0650dd8fc3bbbaadfb89a258.wav",
+    "sha256": "620db892527ec66495ac17dc59d6ec596737060b67207b8e1ef3d607c281492c",
+    "reading": "もちろん！今夜はみんなで踊ろう。"
+  },
+  "[\"フレア\",\"わあ！ だいすきな 宝物だよ！\"]": {
+    "old": "assets/voice1107/9a488963bf12eece3b6e345f7b122704bf788608793a5366f9dc4ebf485f6183.wav",
+    "file": "assets/voice1107/5e1b3b011752238d1695c32a2a352da3ec8300ebce4420729c22208c19040927.wav",
+    "sha256": "e49ee0fb852c1a58f429aab035bbcde55102ea2081b03fad7e71d6aa9486684b",
+    "reading": "わあ！だいすきな宝物だよ！"
+  },
+  "[\"フレア\",\"わたしが 何度も 火を ともしたから……？\"]": {
+    "old": "assets/voice1107/eb7dae7dc3c94141d80496aa692ec6406ed01bcaccf7dac25503094f6669d019.wav",
+    "file": "assets/voice1107/2bae6ff60b9a99f31fb4326d4ec0d13eedad2fe7bdb5d555b335aeeb326a3197.wav",
+    "sha256": "f06ae97dffbe955b816b79de76a6ea6ee515f733351e6e2e59c4a697a71ca22e",
+    "reading": "わたしが何度も火をともしたから……？"
+  },
+  "[\"フレア\",\"わたしたちだけの 問題じゃ ないのかも。\"]": {
+    "old": "assets/voice1107/bfd5536283233e4da0a680de58698f8fae456078b8fa32f50b7147f18ab737e9.wav",
+    "file": "assets/voice1107/56fe1ca3a4d085b7b5a4ed10060843d79cb98c56773e5714be995adcd083ac2e.wav",
+    "sha256": "fb8a577de33c25f5808b9bba7b685803a40a84726e5380943ddba09e2bdbc2aa",
+    "reading": "わたしたちだけの問題じゃないのかも。"
+  },
+  "[\"フレア\",\"わたしも 舞踏会で 同じ 失敗を したよ。\"]": {
+    "old": "assets/voice1107/42ddc6b8fc10eef6b294409ab83a086c464d1d6f567307de5bdcb13592ce0bfa.wav",
+    "file": "assets/voice1107/52e96b07b39c09e4f465a245e10b12612b698590259e56862e04df02437908a7.wav",
+    "sha256": "784dfb7ce8695bfe9e8b9b2900321d82db54954c1f812c3420ede17118565a41",
+    "reading": "わたしも舞踏会で同じ失敗をしたよ。"
+  },
+  "[\"フレア\",\"ケーキだ！ ダンスの あとは おなかが すくね。 また いっしょに おどろうね！\"]": {
+    "old": "assets/voice1107/636cd603dedee4ea47b23b209b384ec16a51f429c9748fed8b3c2d2a4d4ac24e.wav",
+    "file": "assets/voice1107/4cb648027857727c6458a63bef7266ea687b671c8deadd1fa045267b369d345a.wav",
+    "sha256": "30c95335cc7fc9b67baae1db945991665069757ea9d3d76d11a4efaafc89ca98",
+    "reading": "ケーキだ！ダンスのあとはおなかがすくね。またいっしょにおどろうね！"
+  },
+  "[\"フレア\",\"ケーキだ！ ダンスの あとは おなかが すくね。\"]": {
+    "old": "assets/voice1107/8dc228c0c62a2e39ee1cfbfaf84491f381af22bf5d7845fe80267962acc51873.wav",
+    "file": "assets/voice1107/ddf5a99f5a2d3e15a32a6ea290dd96c281e4f371fb8f20d061b087c6add90e9b.wav",
+    "sha256": "ef1ca8d0aef5f9a24a0e05c9ecc7cbd157ff83f1786f32f57b3afd4c7d8ef2e3",
+    "reading": "ケーキだ！ダンスのあとはおなかがすくね。"
+  },
+  "[\"フレア\",\"ダンスなら まかせて！\"]": {
+    "old": "assets/voice1107/f2b3975d47f5c5227cb54938b16e29d1a10529134520950b46f05e4fed5f1c5e.wav",
+    "file": "assets/voice1107/4e7d9813e577c1456f16190c763cd2b1b2a5f6769a74e8c7ca36685bc9824105.wav",
+    "sha256": "247af8be07ef16b4c1a4b5a589e7b2b33c71b36dbb99063aae849e1c29e7d744",
+    "reading": "ダンスならまかせて！"
+  },
+  "[\"フレア\",\"ベンチで ひと休み する 子が 笑っているよ。\"]": {
+    "old": "assets/voice1107/0f7e805705a30a923674cfbb4753105e182a21eaf06c22adc42ab684fea9ddce.wav",
+    "file": "assets/voice1107/e008f66fd68891342294d26c0aabd4753db950ae2353026e14e86d8a6e32bd7c.wav",
+    "sha256": "cd3f65816079ea1f57feff042a7858ee6ec66e294aa0fb563b94bc862b2573ca",
+    "reading": "ベンチでひと休みする子が笑っているよ。"
+  },
+  "[\"フレア\",\"ランタンの 光も 届いた！\"]": {
+    "old": "assets/voice1107/bf13f2468a1e83b1524c369b442f3e8536f6fd357cb2bb460c8921e5cdd08765.wav",
+    "file": "assets/voice1107/b0b8d7fbe1da04929ed85f8c5ecd2720509988f5801ab506bb8cfd70b10401ed.wav",
+    "sha256": "0f7f574d7164dde6ed11adb6d84e4c526d03765475d99c90a5122a68fa2bb8b2",
+    "reading": "ランタンの光も届いた！"
+  },
+  "[\"フレア\",\"リボン、次は わたしが あなたを 手伝う番だよ。\"]": {
+    "old": "assets/voice1107/8978d6d79d3ed01771f35b11069114faf48ca6a5464a8a35b69f19f35369f19f.wav",
+    "file": "assets/voice1107/da418bac514664b6c4e2d093e1b11b2747d3f7fb376c4853c9f457fabc14e595.wav",
+    "sha256": "2821b4b9cd90bc42741e95eb9493d471fa6c4c23fdfeaf3330da010a6911e9aa",
+    "reading": "リボン、次はわたしがあなたを手伝う番だよ。"
+  },
+  "[\"フレア\",\"今夜の 舞踏会は わたしが 守る。火の 魔法なら 任せて！\"]": {
+    "old": "assets/voice1107/d950424d2ea569fc4a3702b3dfa2a6209c701923d9259a8013003e1d72e130bb.wav",
+    "file": "assets/voice1107/24394999f3f65c0a3ef7cb7e8c9907c8821ab7ef0a290c1fd27926f0330286de.wav",
+    "sha256": "3ae9c566267312b847678d6dbdd37f9748b6a01cd456ca381ef8b2da2f196cf0",
+    "reading": "今夜の舞踏会はわたしが守る。火の魔法なら任せて！"
+  },
+  "[\"フレア\",\"冷えた 土を あたためるね。\"]": {
+    "old": "assets/voice1107/fc442e1c5841eb8fe8f524948dbaf56a2a49168ecde9b9842087ee46254ae870.wav",
+    "file": "assets/voice1107/5b666098472fc120ec82ef75ddaca2c60295cdc8ba3be62ae92b88a56862f79e.wav",
+    "sha256": "d0be84cfd291900d233cb5caa3af49be266e9bbe831971291fae64ba5eef72b3",
+    "reading": "冷えた土をあたためるね。"
+  },
+  "[\"フレア\",\"失敗しても いっしょなら また がんばれるね。\"]": {
+    "old": "assets/voice1107/3c460722e37f204d59932c1b0de6d366a8e549b3d9db9c5e75e7250b7126e6fc.wav",
+    "file": "assets/voice1107/3e44c7e784c15d19abe747e63b454ea40dd4e1ce74e4b7680ce9fe4bf1c533f4.wav",
+    "sha256": "c5bcec73710b09053a4c8fc71881567fb11af18a6ed74a2745c50d2e8c413c22",
+    "reading": "失敗してもいっしょならまたがんばれるね。"
+  },
+  "[\"フレア\",\"小鳥が 同じ 木の まわりを 飛んでいる！\"]": {
+    "old": "assets/voice1107/fa8c24849b25d9fe1ee73916a6aca4632f9e680248220604609701c781d32358.wav",
+    "file": "assets/voice1107/1a4973d532490048c594e081eded958b70a608c02873fb3b4aec097d157e1c96.wav",
+    "sha256": "fd1075e300caf9cb0bde238171f8dc71664e23d1d418083110fc7213906b0e2a",
+    "reading": "小鳥が同じ木のまわりを飛んでいる！"
+  },
+  "[\"フレア\",\"強い 火を 出すことが 一番 大切だと 思っていた。\"]": {
+    "old": "assets/voice1107/925dd8eb6320e965035e49db734e2c008f55a8fb099ab7aae73f5c82585874a8.wav",
+    "file": "assets/voice1107/5331458352316dfb3743d192b2cc794ba889b5cd2960e5d7f90a50421f66346a.wav",
+    "sha256": "67ad257cf488d464e54cc16b2f41493de9f197d3fa8860b4d4b67e93e1079865",
+    "reading": "強い火を出すことが一番大切だと思っていた。"
+  },
+  "[\"フレア\",\"手紙に 安全な 道を 書くよ。広場で 待っているね。\"]": {
+    "old": "assets/voice1107/9d26d48bd515e0fc2f0c864d325f247ff177d89ef789cb0b626242b7673b42b9.wav",
+    "file": "assets/voice1107/d3e9db1ec909b8dc6c5767145c760c3d1ed306a8ae9bb153004a6a67fbb248f5.wav",
+    "sha256": "30b0568b1b90c846e1e0b26415423ad943656e1f4c17cab0ac46debef8419e74",
+    "reading": "手紙に安全な道を書くよ。広場で待っているね。"
+  },
+  "[\"フレア\",\"手紙には 黒い バラの 印が ないね。\"]": {
+    "old": "assets/voice1107/06124884c0b1843c46fe714c112ce2534636c36cbaf3f999222e13172c6eb5ee.wav",
+    "file": "assets/voice1107/7a1c917e7d353027fa1674c6e45e38b0c86ee8f4d10a835c63137e8b650babd9.wav",
+    "sha256": "ff21526d354772c79cbca8102b39452770a103249083dec8084d3b7f775bb363",
+    "reading": "手紙には黒いバラの印がないね。"
+  },
+  "[\"フレア\",\"昨日から 何度も 火を ともしたのに、すぐ 消えてしまうの。\"]": {
+    "old": "assets/voice1107/75a9c8d4926ee9479fc4671d704d389d2184f2b14e58891867a500668a1bde32.wav",
+    "file": "assets/voice1107/757f545341119a92658cb5a1902fe49b6e4d929f94106209555ab02f4c157732.wav",
+    "sha256": "e750758ca671cf01d1f024d32a3383ea43d42eb947f2ea80731f46c548bb8111",
+    "reading": "昨日から何度も火をともしたのに、すぐ消えてしまうの。"
+  },
+  "[\"フレア\",\"木の 星を 見て、みんなが 集まってきたよ！\"]": {
+    "old": "assets/voice1107/e315b4d800686e0a2b85d084381684ea30ddcdf25853ba6f31c8616a03f1f4d2.wav",
+    "file": "assets/voice1107/3cdd2b423fbe5206a4e4f24f397f82c54a340832b117bc354b7b218201e86165.wav",
+    "sha256": "be5cbb3e2afe206ca7855e4125aca6817d8d66f3d29c1191a0888fe7ba56b586",
+    "reading": "木の星を見て、みんなが集まってきたよ！"
+  },
+  "[\"フレア\",\"泉の 花びらと 同じだね。\"]": {
+    "old": "assets/voice1107/d2a85dd24513d8914e375ea3be32bb5d7b5541d66761982a72b31b9bc4613ed2.wav",
+    "file": "assets/voice1107/4a57452708d5a6beb5576f4a10468ed2b8f393b37c8d98fb9f75bd94b6018430.wav",
+    "sha256": "ac9574fd25d92b53dac5dc965d45c182765a1497f0c34239d92bafca5cea6913",
+    "reading": "泉の花びらと同じだね。"
+  },
+  "[\"フレア\",\"火の 精が ランタンから 出られなくなっている！\"]": {
+    "old": "assets/voice1107/c5d3258de58cee2f45d04eafd66fc37a7b2eb585171ca5ce9b6538ad022ce73d.wav",
+    "file": "assets/voice1107/dace418b5c7c525261d67f2b46396f80f4d8aa5fe32e89c2e3ffbc86e6173157.wav",
+    "sha256": "ffa4c00f7422774b94f5a55f766b69472fe5d5c77e439492dcd343a7253e11d2",
+    "reading": "火の精がランタンから出られなくなっている！"
+  },
+  "[\"フレア\",\"火の 魔法で あたたかい お茶を いれたよ。\"]": {
+    "old": "assets/voice1107/2fcda79dd1c62f2d403b7747e6b1ff2be97e3227eeee899b375191e5728b5360.wav",
+    "file": "assets/voice1107/dcc1250067484a1fdc89a1089fe021a69cd200333ddcfb86a4a54dd49ec65fe2.wav",
+    "sha256": "c54db1d77e16722ebb4473d4061123315d36d9d0cc5d0de8cb7a3de982f9e9f0",
+    "reading": "火の魔法であたたかいお茶をいれたよ。"
+  },
+  "[\"フレア\",\"火の 魔法で 焼くのは だめだね。\"]": {
+    "old": "assets/voice1107/07656c0c290f70bec0e2ded25a45843996194bc8fce995a615c61d486710aafb.wav",
+    "file": "assets/voice1107/97227c4d546c2ab586518d3541efe8f3ceeb262d32b9aecd6ec1b540d5a9abea.wav",
+    "sha256": "ceb0f7425c9c294fcb7d3f764fd05fae4b28f55eb021217596b02741df24df3c",
+    "reading": "火の魔法で焼くのはだめだね。"
+  },
+  "[\"フレア\",\"火の 魔法石が 光っている！\"]": {
+    "old": "assets/voice1107/29a5135f1c6faaa48eb91ef8bd958a5c01309530aaa5c2647feeee4c0a8d0680.wav",
+    "file": "assets/voice1107/7cbf5fa6b1d41f40c66c389955e977e353bab5c9ec351ff20b9f1dddea4f9e0c.wav",
+    "sha256": "d30c85b975de3f7ccc1ff557997681c585fd9d2289c6810c83e4dbdebbcf86bb",
+    "reading": "火の魔法石が光っている！"
+  },
+  "[\"フレア\",\"灯りを 絶やさないように するよ。\"]": {
+    "old": "assets/voice1107/70f593eaceab6839cfd7bede9eeedbfc1cd2d2b56956817cb3348922e46697f8.wav",
+    "file": "assets/voice1107/c1d3faad623062b65c6f7c60f7c8da092af6abbd48a18032838674b668e53ec1.wav",
+    "sha256": "739880ad5829afcd0c4f00d307c7dc0a46d335d97eab52a998b95fdea8c47908",
+    "reading": "灯りを絶やさないようにするよ。"
+  },
+  "[\"フレア\",\"舞踏会が 終わったら、みんなで 森へ 行こう！\"]": {
+    "old": "assets/voice1107/da9c52369191b7448010c485b7eff0480c2b12707077a5e7196f654825d31e29.wav",
+    "file": "assets/voice1107/c30c00c3e5bf687a284aeef53e986b482bab6459dd26dcfd1ccc690bd6a38d2d.wav",
+    "sha256": "582cef7bd03abf76da47a9b9d58c14f3e874583735fd0846504662a344e6a72e",
+    "reading": "舞踏会が終わったら、みんなで森へ行こう！"
+  },
+  "[\"フレア\",\"花の かげに 鈴が あるよ！\"]": {
+    "old": "assets/voice1107/870fec0f9a630e40d9d7c876744666364cab715e427e165671f0dcc1b6a95d36.wav",
+    "file": "assets/voice1107/1d9d4ebc46436055b4cfd7c65e4d74d8b23bc0931239b062a52d17a25cb76b32.wav",
+    "sha256": "3dc3d0682186bef7080164a40a8b4f3f8f7ad0bc6d150cb9e44cca18e174dd0a",
+    "reading": "花のかげに鈴があるよ！"
+  },
+  "[\"フレア\",\"調べる 時間なんて ないよ。みんなが 楽しみに しているんだもの。\"]": {
+    "old": "assets/voice1107/068163e102a5b9b5b44b5694c5262fc74fd244c2935c54c4826fea8e2cf20f44.wav",
+    "file": "assets/voice1107/eb46e05066b9f3a0aa11bf416c75d2ea4686dce2d351da09d6d73f53fa959dda.wav",
+    "sha256": "2ea9d5f5efb82cec5b07aff195b410718f83b378eb26ff4a5eda2c80bc6c3fac",
+    "reading": "調べる時間なんてないよ。みんなが楽しみにしているんだもの。"
+  },
+  "[\"リボン\",\"わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。\"]": {
+    "old": "assets/voice1107/7af3b9e62d1695b1dcdf9173f8abbb274cf865c38f17484eefd3971ec24884ce.wav",
+    "file": "assets/voice1107/7cccd94306248480327a80caca9cbb889fc7419f613c83a10de6e47cd8de800f.wav",
+    "sha256": "d51771cb95ff77d581bc41dae3fa9fa8827f83f5df9b3cbe7ee5951bc066a142",
+    "reading": "わたしに何ができるかわからない。でも、ひとりで泣いているミティをほうっておけないよ。"
+  },
+  "[\"フレア\",\"わたしはフレア。お城の明かりを守る役目なの。\"]": {
+    "old": "assets/voice1107/f88e6db5bbb527b598940c283791f4869bd00700015b410932e3bd981f21df8d.wav",
+    "file": "assets/voice1107/ce95e144a320c0d997d9c7536aba689ad10a3daab3de41818e76e42b690e11de.wav",
+    "sha256": "923d40b292f486c6a0ac5eba32c2fe7c293255fb576c5a2efcd7d58b12d37dc4",
+    "reading": "わたしはフレア。お城の明かりを守る役目なの。"
+  },
+  "[\"フレア\",\"でも、火の魔法は強すぎると危ないの。失敗したら、みんなを傷つけるかもしれない。\"]": {
+    "old": "assets/voice1107/94f8be826f73412914478d7f7cb68c798d8a175991c18a80289c3102750558a7.wav",
+    "file": "assets/voice1107/a75d82811640c983f06132b6ff34e8eacc767d31cbb93dbab2422f7b834ff88c.wav",
+    "sha256": "212a3ebc78584b7c17bc7b6d1c9548801b657a1f1035c99e07474e1c6f3d063c",
+    "reading": "でも、火の魔法は強すぎると危ないの。失敗したら、みんなを傷つけるかもしれない。"
+  },
+  "[\"フレア\",\"わたしは一人でできる。……できるはずなのに。\"]": {
+    "old": "assets/voice1107/d3508060a3a925f39cd59fa5a2d6dd9e03cb17753baf05f7cb6cdcd3d33a345b.wav",
+    "file": "assets/voice1107/6e2b06d475c78b353120f99e7ffd65dd33c001ea774b18bc086c0947301b89c1.wav",
+    "sha256": "b27b7d59a4891decba44552f72cdeaa85ad3fcaae16b4ca3a89c974a3850fbb5",
+    "reading": "わたしは一人でできる。……できるはずなのに。"
+  },
+  "[\"フレア\",\"あの子は、わたしの小さな友達なの。放っておけない！\"]": {
+    "old": "assets/voice1107/b6f38a805c9db31a53e7313e76584d6632c6c2ff0ca9cf24fe6e8c8477ed249b.wav",
+    "file": "assets/voice1107/fb2f8f9045a763e893aef3bcddb769aa46b86eba1ca1f59ad7b2b40b54786729.wav",
+    "sha256": "aa179fa32169035db60132893c5f7ca3d8919aa82626bcc40fbbc4611e4d85b9",
+    "reading": "あの子は、わたしの小さな友達なの。ほうっておけない！"
+  },
+  "[\"フレア\",\"……わかった。みんな、力を貸して！\"]": {
+    "old": "assets/voice1107/efb0e8af7020932ea555909b5a95569005854d75759bad3a520167e330ea1916.wav",
+    "file": "assets/voice1107/1d18b1071142dddb971b5c551ee8dffd343aacf366453124dfd41fda9257ceca.wav",
+    "sha256": "a90a3877a35f6bf33f417a984052c287c1e387128d5523474932e550625f778f",
+    "reading": "……わかった。みんな、力を貸して！"
+  },
+  "[\"フレア\",\"火の精が笑ってくれて、ほっとしたよ。\"]": {
+    "old": "assets/voice1107/f989b1c924f4a9afa3019ef65ddfd0087cd6a5dadc9c8973ca90a5fd6fcf51e1.wav",
+    "file": "assets/voice1107/3a7efcc67457ca0e734575cfe9331251d115481867020e9d1cbfdcc052db1f6d.wav",
+    "sha256": "8bffd70efd258a07f84d28dd30707ae649b40f78991299ed2e90cc5c67d4e910",
+    "reading": "火の精が笑ってくれて、ほっとしたよ。"
+  },
+  "[\"フレア\",\"でも……わたし一人だったら、きっと助けられなかった。\"]": {
+    "old": "assets/voice1107/5710515722e438a55af4a214f07030ee74241b3f5ba55e65e6c7e166d2e5b294.wav",
+    "file": "assets/voice1107/66c0ac7cd5f2166052fea69616bb93924b7bfc447c40068ef27946ef4d015fee.wav",
+    "sha256": "24a81dab5731d492e562e0187899978f87c013ec1c8cf22319ca04b70f096c52",
+    "reading": "でも……わたし一人だったら、きっと助けられなかった。"
+  },
+  "[\"フレア\",\"誰かを頼るのは、弱いことじゃないんだね。\"]": {
+    "old": "assets/voice1107/a58d2b40890befd927aac094ea0d0d7c44023d62465f2f67ada9eedd79d1dd01.wav",
+    "file": "assets/voice1107/022ed7d2e47bfcf3035a545631cc69eb077363705b7cefd83a8835dcd5517ea1.wav",
+    "sha256": "0c1a3390ebc26cfb28d21380dd512c91ea1213fbeb681e4e0d8279e310b9bcea",
+    "reading": "誰かを頼るのは、弱いことじゃないんだね。"
+  },
+  "[\"フレア\",\"赤い魔法石よ、みんなを照らす、あたたかな炎になって！\"]": {
+    "old": "assets/voice1107/156b7c4b0b17826b81c780a05d63609333d35b511ddbf425ed9468ea00939b52.wav",
+    "file": "assets/voice1107/4e94b9c503a6f2b7a6a45ce4cb362b9b93273fc4fb12d7dc97dd0bc88f72c53c.wav",
+    "sha256": "d41899bc4dc7612966a7a865acd291f15819e0b70c05a86117a866421f6b1567",
+    "reading": "赤い魔法石よ、みんなを照らす、あたたかな炎になって！"
+  },
+  "[\"フレア\",\"ありがとう。これからは、みんなと一緒にこの光を守るね。\"]": {
+    "old": "assets/voice1107/0a7c9e16f754d6beb72776371df7a3ca1441239bd5d30e928df250691ebdaa37.wav",
+    "file": "assets/voice1107/836444439445619e43514e14ee77dc54cb0d63b033ba83d44ad7c148437d0992.wav",
+    "sha256": "a9bc514b127aedc219830c2cb1188974993accfed750c4b1769654fc00a3d9fd",
+    "reading": "ありがとう。これからは、みんなと一緒にこの光を守るね。"
+  },
+  "[\"フレア\",\"わたしは冷たい影が来ないように見張るね！\"]": {
+    "old": "assets/voice1107/eb4d06ed4374377179451604e9b837f814efb010c1e41b7909d1dc806fa61cff.wav",
+    "file": "assets/voice1107/bbf21c01074e3d136227ea16b9d400c4fffa53e8622291b160984c3e5c68a7dd.wav",
+    "sha256": "fe6292634e40bb3069f6500c8bc42538bf283770df43d83ac65a1fced8151e37",
+    "reading": "わたしは冷たい影が来ないように見張るね！"
+  },
+  "[\"ミティ\",\"泉から水が来ないんだ。あっ、池の底から黒いつるが！ リボン、逃げて！\"]": {
+    "old": null,
+    "file": "assets/voice1107/fa98b17d71b2049cbe61032b16a164f62b49e88759e0c5add0414e79b52842e2.wav",
+    "sha256": "1ee9d950f8467ab1039463ddf9d01bd7ed1e70331776668c2004afc621544007",
+    "reading": "泉から水が来ないんだ。あっ、池の底から黒いつるが！リボン、逃げて！"
+  },
+  "[\"月光の騎士\",\"月の盾よ！ ……間に合った。ぼくがつるを押さえる。きみの杖で、ミティを助けて！\"]": {
+    "old": null,
+    "file": "assets/voice1107/e7f0f4a1da8611db60075d2f06fde9cff9908504eed8c52a56ff53afe231ded3.wav",
+    "sha256": "1133940f132356470fe32d0506caf84eb8455229e3c711e990df0ecf2619206a",
+    "reading": "月の盾よ！……間に合った。ぼくがつるを押さえる。きみの杖で、ミティを助けて！"
+  },
+  "[\"リボン\",\"ハートの光よ、つるをほどいて！ ……ミティ、もう大丈夫。助けてくれたあなたは、だれ？\"]": {
+    "old": null,
+    "file": "assets/voice1107/b7fbacde39c2eef1f8393aebffb078bbeba05fa28da0e0e7116eebcb25a72135.wav",
+    "sha256": "2793ed4d40e420cab42fe52c82c4d14a748e5c08730f9dba18d4ad551ba50540",
+    "reading": "ハートの光よ、つるをほどいて！……ミティ、もう大丈夫。助けてくれたあなたは、だれ？"
+  },
+  "[\"月光の騎士\",\"ぼくは月光の騎士。つるは水の通り道から来た。泉を調べてみて。ぼくは影を追うよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/4a111154d21712fe479aab1a54273a9404fabe8f449320bc2535b8cf7e436684.wav",
+    "sha256": "92e6b3b47bead97cf12fabc690c32ec424d39936f6f16dbde411130145cb9ca0",
+    "reading": "ぼくは月光の騎士。つるは水の通り道から来た。泉を調べてみて。ぼくは影を追うよ。"
+  },
+  "[\"ミティ\",\"リボン？ もう、つるは消えたよ。手、まだ震えてる？\"]": {
+    "old": null,
+    "file": "assets/voice1107/92261a439376342c7e2ef55048fb38aebf49517a99721e9ab90697cebab18b05.wav",
+    "sha256": "9c39b0d2fc5641900eb7404aedb809be16281e969bb3b2b428586a35a3f35741",
+    "reading": "リボン？もう、つるは消えたよ。手、まだ震えてる？"
+  },
+  "[\"リボン\",\"招待状に黒いバラの印……あっ！ ランタンから飛び出した影が、広場の子どもたちを追ってる！\"]": {
+    "old": null,
+    "file": "assets/voice1107/90be1b9d3512d3a3d6f05a8eece22949be6cc5952f56b41e705daa6ef463bdb0.wav",
+    "sha256": "5c0b8c23073611ed9dc4073e6c619f86861cdc82e65c3056ef0ea484fb04f1b1",
+    "reading": "招待状に黒いバラの印……あっ！ランタンから飛び出した影が、広場の子どもたちを追ってる！"
+  },
+  "[\"月光の騎士\",\"リボン！ ぼくが影を引きつける。子どもたちをお城の中へ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/ce95eac07e9ae59e2050c0f13f7c0f72c8342395b5a3fe7533302f7d11d7be3d.wav",
+    "sha256": "bb51a18724f75d56175ac23804a04c1f41d66d8c9ab49935fbbcba1231f1e129",
+    "reading": "リボン！ぼくが影を引きつける。子どもたちをお城の中へ！"
+  },
+  "[\"リボン\",\"みんな、こっち！ ……全員入れたよ！ 騎士さん、庭のときも、ありがとう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/25abae17d856c134e6730b23200acddb0ae55ebad9739ec1817fbcb79c734bed.wav",
+    "sha256": "09348e0fc46c14204e73edec5f67a831ede9b5267b558ac5aa601252277bd856",
+    "reading": "みんな、こっち！……全員入れたよ！騎士さん、庭のときも、ありがとう。"
+  },
+  "[\"月光の騎士\",\"よかった。だけど、暗いとお互いの場所がわからないね。二人だけの合図を決めよう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/27a7b08373e4900e3993be0f9493c0d26de3f2678990c873c4e3772be34940ad.wav",
+    "sha256": "af1371f6e3bf1df794f249384c98fb21433f6222a6ad649f375240dfefdc4b64",
+    "reading": "よかった。だけど、暗いとお互いの場所がわからないね。二人だけの合図を決めよう。"
+  },
+  "[\"リボン\",\"二回光ったら、そこにいるんだね。……あれ？ 赤いリボンの子が、一人で火をつけてる！\"]": {
+    "old": null,
+    "file": "assets/voice1107/378be33a2be75683675240bb888511837ba3c86f29e56bbb618cf85a59d728b6.wav",
+    "sha256": "ad5b8569908cbd23fd381183f54cb0f210d0424750e10dff4b3d97b4dac9f54e",
+    "reading": "二回光ったら、そこにいるんだね。……あれ？赤いリボンの子が、一人で火をつけてる！"
+  },
+  "[\"フレア\",\"わたし、フレア！ お城の明かりを守ってるの。今夜の舞踏会は、絶対に中止させないよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/ed820d6e6c7c8173facc6d335ed6fd7bdb03ec328fd8215a84589f8913fb2c22.wav",
+    "sha256": "4b6504f294cd5046d6a9571df3905ba416c64c4ca47de362463913c08f52c0cd",
+    "reading": "わたし、フレア！お城の明かりを守ってるの。今夜の舞踏会は、絶対に中止させないよ！"
+  },
+  "[\"フレア\",\"さっきはごめんね。あのランタン、火をつけるたびに、中から泣き声がするの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/c49cc01624f6f88709349805133cb0e27d6b59cc757953151f549e40e5e33c09.wav",
+    "sha256": "bc6f2c030bc07cf76088d157f7d00cc6027398792214d5d2d348cbae7abe1fa7",
+    "reading": "さっきはごめんね。あのランタン、火をつけるたびに、中から泣き声がするの。"
+  },
+  "[\"フレア\",\"赤い魔法石よ、みんなを照らす炎になって！ フレア・プリズムチェンジ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/6ad81cdabf5b9cef84ca975a8c031214ca7695878be0ce59135da3e147067c82.wav",
+    "sha256": "f8965cab4f8856d57634f3030c138265bcc879950d14c038ebabb89ab64706d0",
+    "reading": "赤い魔法石よ、みんなを照らす炎になって！フレア・プリズムチェンジ！"
+  },
+  "[\"リボン\",\"木の間で月の光が二回！ 広場で決めた合図だ。騎士さん、そこにいるの？\"]": {
+    "old": null,
+    "file": "assets/voice1107/6403c3056825231ad1244ad6a721ec7c9b7d8a49d647043361c02daefc60a4cb.wav",
+    "sha256": "df1897dfb0014149ab82325db7c0d1c5bfba4838172dab6d402069c196e93aa6",
+    "reading": "木の間で月の光が二回！広場で決めた合図だ。騎士さん、そこにいるの？"
+  },
+  "[\"月光の騎士\",\"しーっ。黒いつるが小鳥の巣を囲んでる。ぼくが枝を支えるから、巣が見えたら合図して。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b49bbd85b31c47dc258821624cd8515abbbc7b3dd6b67d0ba5a0119a59379091.wav",
+    "sha256": "f65f9e4d9a8474f3a033e7428bc0d149336b02d5f41ddee3f439f2f7e63b8161",
+    "reading": "しーっ。黒いつるが小鳥の巣を囲んでる。ぼくが枝を支えるから、巣が見えたら合図して。"
+  },
+  "[\"リボン\",\"見つけた！ 鳥を驚かせないように、指を二回ふるね。見える？\"]": {
+    "old": null,
+    "file": "assets/voice1107/a7c281ca1e463259b7e5f7026f9d68f4c36d83f12885d421300c13159691c3c4.wav",
+    "sha256": "2c40570347f093956b0c564afadc8cef018afc86a3528cd70d4885d87a4cea7d",
+    "reading": "見つけた！鳥を驚かせないように、指を二回ふるね。見える？"
+  },
+  "[\"月光の騎士\",\"うん、見えたよ。……よし、枝を持ち上げた。小鳥たちが飛び出したぞ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/4e22e1aa9b113b948e617292f10fc8fd4285da1b5e3105f2384523c6c7ad4243.wav",
+    "sha256": "1d0dfe3ed234ee254fd09171905339f28151e074b602e499d2f469f477c8c38b",
+    "reading": "うん、見えたよ。……よし、枝を持ち上げた。小鳥たちが飛び出したぞ！"
+  },
+  "[\"フレア\",\"泣き声がするのは、あっちだ！ わたしの指先に、小さな火よ、ともれ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/af2ba64355bb1b49014d25532a0e6d134df46cf847d48104987bf3ec9dacdd5d.wav",
+    "sha256": "0cf15c848a20461822884f70ed9fe8ab7cb21e0bc0103a6f27847b8f6fa1aa74",
+    "reading": "泣き声がするのは、あっちだ！わたしの指先に、小さな火よ、ともれ！"
+  },
+  "[\"月光の騎士\",\"うん。あの門が閉じた日から、向こうのお城に帰れない人がいる。ぼくは道を開けて、みんなを迎えに行きたい。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f9a83a2f5a23f493b1bc99fd0451f41c255fb0462fc06609f5229c03ce74c61e.wav",
+    "sha256": "7af2d5fc725282f96f03f0c6dc4feedd4e3982d200944feb9f8b24e3da51e44b",
+    "reading": "うん。あの門が閉じた日から、向こうのお城に帰れない人がいる。ぼくは道を開けて、みんなを迎えに行きたい。"
+  },
+  "[\"月光の騎士\",\"じゃあ、門の向こうで道を見つけたら、月の光を二回。広場で決めた、きみを呼ぶ合図だよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/2861fcb60b0af49388d6d77b264eb7efda4bb3ca36eaeb64598529484042c37f.wav",
+    "sha256": "8edb771b8d45d7134714df1bd91f17e4f8295136fa697a1978d2191548640ce0",
+    "reading": "じゃあ、門の向こうで道を見つけたら、月の光を二回。広場で決めた、きみを呼ぶ合図だよ。"
+  },
+  "[\"リボン\",\"ぴかっ……あれ？ 一回だけ？ 二回光ったら、いっしょに門をくぐる約束なのに。\"]": {
+    "old": null,
+    "file": "assets/voice1107/c8aefe30f78466d97a80e90f542d285664baa6b9acb276484a9c168bb40a92d4.wav",
+    "sha256": "e340020a59b25333fdffffcd9c0fafea7d3872dcb9173922a3cce7acfc63e500",
+    "reading": "ぴかっ……あれ？一回だけ？二回光ったら、いっしょに門をくぐる約束なのに。"
+  },
+  "[\"月光の騎士\",\"……二回目は光らせない。門の先が真っ暗なんだ。リボン、ここからはぼくがひとりで行くよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/42b4d8b83025b66eb777b179b81f2aff863712843b588c007feb8867e73127d0.wav",
+    "sha256": "4110558ed2b46a18e8a23a9bd687b70e3423b847f16b5cb1af541938791108af",
+    "reading": "……二回目は光らせない。門の先が真っ暗なんだ。リボン、ここからはぼくがひとりで行くよ。"
+  },
+  "[\"セレナイト\",\"ごめんね。あのとき、二回目の光を消したんだ。きみがぼくを追って、暗い門の中に閉じこめられるのがこわくて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/69abdaa15066dd98f392df029624c1bdc3d2d456f0863211f6e041d0bb1b10aa.wav",
+    "sha256": "804346571e954ebfd04bcd6e50489801376dc5ae213880a9680ba3f5850606a3",
+    "reading": "ごめんね。あのとき、二回目の光を消したんだ。きみがぼくを追って、暗い門の中に閉じこめられるのがこわくて。"
+  }
+}

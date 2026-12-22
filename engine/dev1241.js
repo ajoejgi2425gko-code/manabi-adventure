@@ -60,7 +60,12 @@ const HMStory1241=(()=>{
  HMStoryMission298.question=function(i,j){const q=oldQ.call(this,i,j);return contextualQuestion(q,HMCore.episodes[i]?.id)};
  // The original illustration contains flowing water. Retain its album identity; use after water is restored.
  const storyCG=storyCG775;
- storyCG775=function(e,i){if(e?.id==='c1e2')return null;if(e?.id==='c1e5'&&i===0)return 'cg-garden749.webp';return storyCG(e,i)};
+ storyCG775=function(e,i){
+  // The original group illustrations already show the friends in magical costumes.
+  if(['c1e2','c1e3','c2e1','c2e2','c2e3','c3e2','c3e3'].includes(e?.id))return null;
+  if(e?.id==='c2e4')return i===8?'cg836-friendship.webp':null;
+  if(e?.id==='c3e4')return i===7?'cg810-tree.webp':null;
+  if(e?.id==='c1e5'&&i===0)return 'cg-garden749.webp';return storyCG(e,i)};
  // Replay has its own scene rendering; only select the garden background while showing the relevant story.
  function stageGarden(panel,partial=false){if(!panel)return;const background=partial?gardenPartial:gardenBefore;
   const stage=panel.querySelector('.story285Frame > .hmScene,.replayArt759 > .hmScene,.gardenHelpStage1241');
