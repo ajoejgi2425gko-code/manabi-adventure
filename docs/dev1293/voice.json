@@ -1,0 +1,20 @@
+{
+  "[\"リボン\",\"うん。なのに、まだ むねが どきどき してるの。\"]": {
+    "old": "assets/voice1107/cabb69d5255a0866728e365cccc86ddd7bda03646a0ecc37ff02e1388648f702.wav",
+    "file": "assets/voice1107/31b7bf81f222859d05e49a8465c8a69e2e4b8240d42af22bb2361bdc1a981c03.wav",
+    "sha256": "9082bdc7730c838c60e03446ccb233115ed36228a6ef6158a90ab9e4b397fbda",
+    "reading": "うん。なのに、まだむねがどきどきしてるの。"
+  },
+  "[\"ミティ\",\"ふふっ。あの 人に また 会いたいんだね。\"]": {
+    "old": "assets/voice1107/8a4e6714e85a4bfee5a058a37f0bffd9ff9b14ee828c9b73973628452a0ebda9.wav",
+    "file": "assets/voice1107/d9333e0bdb1d2d2556b6fab34cf270d682174793392cc24e4abde2f32135bf50.wav",
+    "sha256": "9a7e10f4e6ce58d1cc72b989a273ac2e3c4571b86b229b07648c20b4c3bcb78c",
+    "reading": "ふふっ。あのひとにまたあいたいんだね。"
+  },
+  "[\"リボン\",\"……うん。こんどは ちゃんと 顔を 見て、おれいを 言うの。\"]": {
+    "old": "assets/voice1107/d7aed262b23cf8656456b8604476c7d32afe92da3dbc0f60e43bad6bc2601874.wav",
+    "file": "assets/voice1107/96cdbe2dde7b077a4b3d7a9a88b7a117a978b8c090b71167198fe96b185168c2.wav",
+    "sha256": "1a9e6065449b74542cc6bc0baa3c08e0fa0c9ae09f55a7d09081e277a1a74231",
+    "reading": "……うん。こんどはちゃんとかおをみて、おれいをいうの。"
+  }
+}

@@ -45,6 +45,13 @@ async function check(){
  const v=read('engine/dev1107.js');vm.runInContext(v.slice(0,v.indexOf(' const configs='))+v.slice(v.indexOf(' const careLine1162='),v.indexOf(' next();return true};')+21)+'\n})();',c);
  const rows=read('docs/dev1259/voice/voice.csv').trim().split(/\r?\n/).slice(1);
  a.equal(rows.length,32);
+ const replacements=JSON.parse(read('docs/dev1293/voice.json'));
+ a.equal(Object.keys(replacements).length,3);
+ for(const [k,v] of Object.entries(replacements)){
+  a.equal(delta[k],v.old);
+  a.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(root+'/'+v.file)).digest('hex'),v.sha256);
+  delta[k]=v.file;
+ }
  for(const row of rows){
   const [who,text,reading,mood,id,line]=row.split(',');spoken=null;recorded=null;
   if(line!=='')a.equal(JSON.stringify(eps.find(e=>e.id===id).lines[+line]),JSON.stringify([who,text]));

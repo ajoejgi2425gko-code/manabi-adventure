@@ -45,6 +45,6 @@ const paths=JSON.parse(sw.split('const corePaths = ')[1].split(';')[0]);
 for(const file of paths) assert.ok(fs.existsSync(file),file);
 for(const file of scripts.filter(f=>/^(engine|data)\//.test(f))) assert.ok(paths.includes(file),file);
 assert.ok(!html.includes('</script>\\n<script'));
-const version=html.match(/<title>[^<]*((?:dev|v)\d+)<\/title>/)[1];
+const version=html.match(/<title>[^<]*?((?:dev|v)\d+)<\/title>/)[1];
 assert.ok(sw.includes('manabi-network-first-'+version+':'));
 console.log('PASS cache coverage',paths.length,version);
