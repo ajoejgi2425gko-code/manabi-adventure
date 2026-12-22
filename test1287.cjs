@@ -3,8 +3,8 @@ const lines=[['アクア','怖い'],['リボン','一緒だよ'],['アクア','�
 const ctx={HMCore:{episodes:[{id:'c1e4',lines}]},s:{},hmRun:null,hmScene:(key,cast)=>cast};ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('engine/aqua-costume1287.js','utf8'),ctx);
 const p={owner:ctx.s,id:'c1e4',line:0};ctx.hmRun=p;
-assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aqua');
-p.line=1;assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aqua');
+assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aquaCasual');
+p.line=1;assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aquaCasual');
 p.line=2;assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aquaMagic');
 p.line=3;assert.strictEqual(ctx.hmScene('pond','aquaMagic'),'aquaMagic');
 p.id='c2e4';assert.strictEqual(ctx.hmScene('garden','aquaMagic'),'aquaMagic');

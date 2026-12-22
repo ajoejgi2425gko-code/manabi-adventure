@@ -1,0 +1,626 @@
+{
+  "[\"リボン\",\"泉のことがわかる本はあるかな？\"]": {
+    "old": null,
+    "file": "assets/voice1107/16b244bcff6d1064b50df4d582ad6ff4e37101e9a29c1c33263f568909c02c08.wav",
+    "sha256": "f831554b47b803dce961c5a790e9ce9ce47f557e217142395644403424052735",
+    "reading": "泉のことがわかる本はあるかな？"
+  },
+  "[\"アクア\",\"その本なら、わたしも探していたの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/c2735ebfdd1686b4ac87c08631322fc6e8c9c1ef8cd9b07f78b1e9cc9b29e1da.wav",
+    "sha256": "c9bcba83c34629101caca1510a4b5ae5efc4c021e23768c5a43906f0e474a9c3",
+    "reading": "その本なら、わたしも探していたの。"
+  },
+  "[\"リボン\",\"こんにちは！ わたしはリボン。\"]": {
+    "old": null,
+    "file": "assets/voice1107/ccba38691142f5ce8bc21a43ce485b6908ebc97a213f77ea54c4bf7b18a3440b.wav",
+    "sha256": "1340df0a5915cd5bd354dd5248d2351a64f4a8f6be5d9250a9661b91f0c6125c",
+    "reading": "こんにちは！わたしはリボン。"
+  },
+  "[\"アクア\",\"わたしはアクア。水の魔法が好きなの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/e5191500b3736edcb96fd1cacdf9e4c50f6efa5eea5399a192f1c9dabf7b1ed8.wav",
+    "sha256": "c718d57fb269a66495eba0c6d2a51d7b1f95def6e56fceb41ca684c78f79a271",
+    "reading": "わたしはアクア。水の魔法が好きなの。"
+  },
+  "[\"アクア\",\"でも、泉の影が怖くて……。魔法を使おうとすると手が震えるの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/fd49ecbe4d0bdb928fefdd8a787dcdbbd9a515a39929618b804a0a0610153049.wav",
+    "sha256": "7c90df7a01889b7d27cb9fa098463d4e771ea4bda7d1149ee84f947d2ce4d2be",
+    "reading": "でも、泉の影が怖くて……。魔法を使おうとすると手が震えるの。"
+  },
+  "[\"リボン\",\"怖くてもいいよ。わたしも初めて変身したときは怖かった。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9690fb4def1c54e61c457b3063e25fdfedd834b207edf30316b840fe7c334b00.wav",
+    "sha256": "c93a516db15ec8303ee3dc341e03a8e314a3f2f7657b9b0e6b170f7cde12a9f1",
+    "reading": "怖くてもいいよ。わたしも初めて変身したときは怖かった。"
+  },
+  "[\"ミティ\",\"アクアの水の魔法石は、優しい心に応えるはずだよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/cc0656928fd1176fea81823dbb2b081ed87204bf988d787fdd3acc92f60c6111.wav",
+    "sha256": "73e28b9d1026de662eba18ed5ccf4fd6127426ed939804b7724e3af4b9579b63",
+    "reading": "アクアの水の魔法石は、優しい心に応えるはずだよ。"
+  },
+  "[\"アクア\",\"もし失敗したら、泉のお花まで枯れちゃうかもしれない。\"]": {
+    "old": null,
+    "file": "assets/voice1107/cde7964f813f9ff39974f31d7575a2f84ee29ca02e63212d1a08773a50c7fbfe.wav",
+    "sha256": "a84548bbc20477de99f0fd7707742c00388fe391eb4f5500d2ac57e22ad9020e",
+    "reading": "もし失敗したら、泉のお花まで枯れちゃうかもしれない。"
+  },
+  "[\"リボン\",\"一人で頑張らなくていいよ。わたしも一緒に行くから。\"]": {
+    "old": null,
+    "file": "assets/voice1107/fd1653550fcc193e434097585c5923f407d4897eb771b47ad4103fac73a3defc.wav",
+    "sha256": "7e6d5ee5f579b1cfe7a4c9eaf102c09a9115f2df0ee09073347e0fefe4dfd5a7",
+    "reading": "一人で頑張らなくていいよ。わたしも一緒に行くから。"
+  },
+  "[\"アクア\",\"……うん。今度は逃げない。泉を守りたい！\"]": {
+    "old": null,
+    "file": "assets/voice1107/445f53e0b42a56236365e46bc800bf1e7e3d22ee5a845aee40c0bfd25861c953.wav",
+    "sha256": "168f235a5442c10e7efcfa3c37646177feff11974722102ae14cc4bacbbaad29",
+    "reading": "……うん。今度は逃げない。泉を守りたい！"
+  },
+  "[\"ミティ\",\"泉へ行こう！ アクアの勇気が、きっと道を照らすよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f0bd18aa53f6c5df4be2683c81711a8c1ef68a0e8c47284852ad50c7a17353e3.wav",
+    "sha256": "b973d45600403d4226f29348b40b09f976ea6e20754130d3bcac9554023f5307",
+    "reading": "泉へ行こう！アクアの勇気が、きっと道を照らすよ。"
+  },
+  "[\"アクア\",\"泉の影がまた広がってる……！\"]": {
+    "old": null,
+    "file": "assets/voice1107/0dbe68c505dbac5434abfd8886a15ce29198dcd365ec6d42087b270a741694b6.wav",
+    "sha256": "668f6fc8b5a22eb24d981b3983cbc8258f3dd9e1a3405075c0fcfa85a2981995",
+    "reading": "泉の影がまた広がってる……！"
+  },
+  "[\"リボン\",\"アクア、わたしがそばにいるよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/e7ac0d6610a11a1203b998551fc2fd58690ce37a50e4ba454c13f4dc53524a92.wav",
+    "sha256": "ad7a037a18d69ab6e218b867306fb9056bee1cd1a617590afc6f853c66920f18",
+    "reading": "アクア、わたしがそばにいるよ！"
+  },
+  "[\"アクア\",\"もう怖さに負けない。水の魔法石、わたしに力を貸して！\"]": {
+    "old": null,
+    "file": "assets/voice1107/75c19a85b9d8cadeb56385faabc2570bfaf233c78a8eec9a2acf6f48e8e7f859.wav",
+    "sha256": "bd4c11de4212ba869ef7c5eb9a0641c8153d192ac902e03d2d57137c82673887",
+    "reading": "もう怖さに負けない。水の魔法石、わたしに力を貸して！"
+  },
+  "[\"ミティ\",\"光が集まってきた！ アクア、今だよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/cd2c7a4c2cbdc14a8b86d2a264d46a9aa6a2594fc5f4ec6375c2e215a03814b6.wav",
+    "sha256": "8ef9f118b8a67b4cfb0e91579dafbe03930cd16ce3a8858a696faf89985b57d3",
+    "reading": "光が集まってきた！アクア、今だよ！"
+  },
+  "[\"アクア\",\"水の光よ、みんなを守って！\"]": {
+    "old": null,
+    "file": "assets/voice1107/4469f8d12e461881503d49b03295be78c751d7454ca4c1ad76a29c59f669cbbe.wav",
+    "sha256": "475d24869562d93db9b38ae547011449010cba323a063d550548820419300572",
+    "reading": "水の光よ、みんなを守って！"
+  },
+  "[\"リボン\",\"きれい……！ アクアの魔法が泉を包んでる！\"]": {
+    "old": null,
+    "file": "assets/voice1107/31d4167c43431ee4c4a0ef728a3e868ceed03f5b687ab2ea9f4422fe3730021f.wav",
+    "sha256": "afeb91ee1ef2713a7e551db4ea7a37ece2bd167c64be266cdba21c319d128d8a",
+    "reading": "きれい……！アクアの魔法が泉を包んでる！"
+  },
+  "[\"アクア\",\"泉を救えたね！ お水がきらきらしてる。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d0e235c393b2af0cf5d2757cc3c5571b6a2e2db6fb6759897200fbc499d8d928.wav",
+    "sha256": "ed0aa1dac99166c9acca3262b53bc23a01285def1d1cf706feda6d8657f48f11",
+    "reading": "泉を救えたね！お水がきらきらしてる。"
+  },
+  "[\"ミティ\",\"水の魔法石の光が戻ったんだね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/c4d0017e1e44a65a42bd9f1dd3b33daeb42e66c0577056296ce11d35fe2d3c3d.wav",
+    "sha256": "e3fbf6b2f1271b5639d8e54c44ddfb9228541be8679e7c3ee1279530dd1e88cc",
+    "reading": "水の魔法石の光が戻ったんだね。"
+  },
+  "[\"アクア\",\"一人ではできなかったよ。ありがとう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d1d7ecd246f9320d8b78a5479071dd2883d38c78276a7e903f240861b3d17dcf.wav",
+    "sha256": "7e04f637f19524dc46603b77425d2d41d2438eff01ab4340fd2b483856402bce",
+    "reading": "一人ではできなかったよ。ありがとう。"
+  },
+  "[\"リボン\",\"わたしもアクアがいてくれてうれしかった！\"]": {
+    "old": null,
+    "file": "assets/voice1107/153f86435c169dc35ab5864ef960757d89fadbe5a51b00fdaed0edc7b3fcfc7e.wav",
+    "sha256": "95331a93459d80d47d1160d4eccdd2553a59337a587b12a14dba055a62da3cc0",
+    "reading": "わたしもアクアがいてくれてうれしかった！"
+  },
+  "[\"ミティ\",\"二人の心がつながったからだね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/cd82e26c3da3f189a9089ceb92442c7a76e3e24e80f3dcf2862b27c62cc50731.wav",
+    "sha256": "71196ba3e8995d155261b0aa9e2eeb687696e4aae322ae8ce1f5751723876bca",
+    "reading": "二人の心がつながったからだね。"
+  },
+  "[\"フレア\",\"わたしはフレア。お城の明かりを守る役目なの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f88e6db5bbb527b598940c283791f4869bd00700015b410932e3bd981f21df8d.wav",
+    "sha256": "4e6096a58701fefcfa680b40c06444ecdf32e95ff145b814c79ba41ffcece76c",
+    "reading": "わたしはフレア。お城の明かりを守る役目なの。"
+  },
+  "[\"リボン\",\"すごい！ 火の魔法を使えるんだね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/7ca5a411a66805e45e184bb8bbb05d01653e117a8d1279905250e054c40e9234.wav",
+    "sha256": "9e92b6e2f88652f4b4097824e13e180f8d3ddca6245824dabe742fc6a3625100",
+    "reading": "すごい！火の魔法を使えるんだね。"
+  },
+  "[\"フレア\",\"でも、火の魔法は強すぎると危ないの。失敗したら、みんなを傷つけるかもしれない。\"]": {
+    "old": null,
+    "file": "assets/voice1107/94f8be826f73412914478d7f7cb68c798d8a175991c18a80289c3102750558a7.wav",
+    "sha256": "ab67bc2c48acad4fc66baf1beb96f3239340691e860fd86a19cb5a10d46df87d",
+    "reading": "でも、火の魔法は強すぎると危ないの。失敗したら、みんなを傷つけるかもしれない。"
+  },
+  "[\"アクア\",\"わたしも泉で怖くなったよ。でも、リボンがそばにいてくれたの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/737beb9a05b993a14badefcb32c2a8c0ee5e54ba6142d316d25b706f6d1cc7bc.wav",
+    "sha256": "f558fa951fe8165deb0fae95711ef53511190187fd43fe42c45b5e712c460af2",
+    "reading": "わたしも泉で怖くなったよ。でも、リボンがそばにいてくれたの。"
+  },
+  "[\"フレア\",\"わたしは一人でできる。……できるはずなのに。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d3508060a3a925f39cd59fa5a2d6dd9e03cb17753baf05f7cb6cdcd3d33a345b.wav",
+    "sha256": "e0912c73ee31729f76a44cda4683f81d3f67b2d8b79fff8ad66a31aa03fdf993",
+    "reading": "わたしは一人でできる。……できるはずなのに。"
+  },
+  "[\"ミティ\",\"お庭から火の精の声がする！ 助けを呼んでいるよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/775b3a1a7f61de8ba2c74ef332086ce2b29de83eba40c6ce7d259188eb567b7d.wav",
+    "sha256": "229a770ac7d17311086f8366e7b1b765fdfb721db780578e1ac74e3f91872c9e",
+    "reading": "お庭から火の精の声がする！助けを呼んでいるよ！"
+  },
+  "[\"フレア\",\"あの子は、わたしの小さな友達なの。放っておけない！\"]": {
+    "old": null,
+    "file": "assets/voice1107/b6f38a805c9db31a53e7313e76584d6632c6c2ff0ca9cf24fe6e8c8477ed249b.wav",
+    "sha256": "2dad2e8b6660bc64751777341512f31e18242b3100db1c64feffdfef47dfa3af",
+    "reading": "あの子は、わたしの小さな友達なの。放っておけない！"
+  },
+  "[\"リボン\",\"一緒に行こう。力を合わせればきっと大丈夫！\"]": {
+    "old": null,
+    "file": "assets/voice1107/69964b11f539c6eae989178c74b2943c60c7945b3d130bc898ce73b22bdeaf4a.wav",
+    "sha256": "f396920346a29d6dae8c01308926aee753562474c71db6bbae13f2df702bcaca",
+    "reading": "一緒に行こう。力を合わせればきっと大丈夫！"
+  },
+  "[\"フレア\",\"……わかった。みんな、力を貸して！\"]": {
+    "old": null,
+    "file": "assets/voice1107/efb0e8af7020932ea555909b5a95569005854d75759bad3a520167e330ea1916.wav",
+    "sha256": "f32d9e54e813e177508eaf464c4cca0d8f896cba8dadd3e0009a3688ee7457bc",
+    "reading": "……わかった。みんな、力を貸して！"
+  },
+  "[\"ミティ\",\"火の精を助けに、お庭へ向かおう！\"]": {
+    "old": null,
+    "file": "assets/voice1107/273119d294992af9864ab15371fc886fc8df734cd1e2e8fe7feaaed519757b7e.wav",
+    "sha256": "f1c77a00604ef556274cd58dbab9b89de1a8a14f9ed93711767962079c93befa",
+    "reading": "火の精を助けに、お庭へ向かおう！"
+  },
+  "[\"フレア\",\"火の精が笑ってくれて、ほっとしたよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f989b1c924f4a9afa3019ef65ddfd0087cd6a5dadc9c8973ca90a5fd6fcf51e1.wav",
+    "sha256": "818ddb2de351add87638054e336c2af234492738d78c6735eb6198e88314c29d",
+    "reading": "火の精が笑ってくれて、ほっとしたよ。"
+  },
+  "[\"リボン\",\"ランタンも、もう明るいね！\"]": {
+    "old": null,
+    "file": "assets/voice1107/2684a565f24bb19e59bff3ec8a7acbb42ad6077f4f2d17a2bd12ccc6ed81162d.wav",
+    "sha256": "760a6f8024004dbfc173092b3526d8bcc356515c1528dca6c5bf04ff22c0eee6",
+    "reading": "ランタンも、もう明るいね！"
+  },
+  "[\"フレア\",\"でも……わたし一人だったら、きっと助けられなかった。\"]": {
+    "old": null,
+    "file": "assets/voice1107/5710515722e438a55af4a214f07030ee74241b3f5ba55e65e6c7e166d2e5b294.wav",
+    "sha256": "f79636ef253890e2c21d98671495e72dbbfa197f8f1c50896d0b0c14331ca5c1",
+    "reading": "でも……わたし一人だったら、きっと助けられなかった。"
+  },
+  "[\"アクア\",\"わたしたちがいるよ。水の魔法も、炎の魔法も、力を合わせられるから。\"]": {
+    "old": null,
+    "file": "assets/voice1107/6118ff28fa08274328f755c9fb70f54eabfe09464c3428623d1e65c9938460bd.wav",
+    "sha256": "5c2a88c2cdd42116095c660f6d2cc0709cff9aba33d752ad20fcb8db74dc715b",
+    "reading": "わたしたちがいるよ。水の魔法も、炎の魔法も、力を合わせられるから。"
+  },
+  "[\"フレア\",\"誰かを頼るのは、弱いことじゃないんだね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a58d2b40890befd927aac094ea0d0d7c44023d62465f2f67ada9eedd79d1dd01.wav",
+    "sha256": "0ab147112750fa4b73f3b0dbe4fabe1ebbaa8fbc15670af9b99503f83b54a77b",
+    "reading": "誰かを頼るのは、弱いことじゃないんだね。"
+  },
+  "[\"ミティ\",\"見て、赤い魔法石が光っている！\"]": {
+    "old": null,
+    "file": "assets/voice1107/b7030906d1072d6c9a6d79a2d4eeefae79b09f963da0fd0680423938dc1fee26.wav",
+    "sha256": "94751e13b68ce0ec62cb3e148da5fff96752e793ac72160c7178c503066b91c4",
+    "reading": "見て、赤い魔法石が光っている！"
+  },
+  "[\"フレア\",\"赤い魔法石よ、みんなを照らす、あたたかな炎になって！\"]": {
+    "old": null,
+    "file": "assets/voice1107/156b7c4b0b17826b81c780a05d63609333d35b511ddbf425ed9468ea00939b52.wav",
+    "sha256": "633dfd95e7c362bb978ee11f856a8d630368daecc98a5a16df5a49020c08db7b",
+    "reading": "赤い魔法石よ、みんなを照らす、あたたかな炎になって！"
+  },
+  "[\"リボン\",\"わあ！ お城の灯りが、もっとやさしい色になったよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3bb7397f206723091b629b1db83c3e2676a136ef101d71e4d0632e8602472e7c.wav",
+    "sha256": "759e3d87255b8b62f6464792a7604543350725691152e0d2364c4823341160ba",
+    "reading": "わあ！お城の灯りが、もっとやさしい色になったよ。"
+  },
+  "[\"フレア\",\"ありがとう。これからは、みんなと一緒にこの光を守るね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/0a7c9e16f754d6beb72776371df7a3ca1441239bd5d30e928df250691ebdaa37.wav",
+    "sha256": "9c807119ea9edf276ae5a583e63db9a77239344d00eee6663824b871fd4af3e9",
+    "reading": "ありがとう。これからは、みんなと一緒にこの光を守るね。"
+  },
+  "[\"ミティ\",\"黒いバラの花びら……。まだ王国のどこかに影があるみたい。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d2459ed3fc0fd91028ac00516eed47402f1b72dc1925bee5b77aa722dff87343.wav",
+    "sha256": "dc0dc9995e40937304ce1c4f8668f1e805e2dba4577289828dca2d6be7a525f2",
+    "reading": "黒いバラの花びら……。まだ王国のどこかに影があるみたい。"
+  },
+  "[\"フローラ\",\"わたしはフローラ。花を育てるのが大好きなの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/470375ada22174b6e5907d4b180d3f13d0298efec581e0d6ca0725425cd65ba3.wav",
+    "sha256": "0106268be15bd7ec471db201ce109d4806fcda0e1460accba64a5a4cad3a98e4",
+    "reading": "わたしはフローラ。花を育てるのが大好きなの。"
+  },
+  "[\"リボン\",\"よろしくね、フローラ！ 森の花時計が止まったって聞いたよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/beb54cca4c6214019b61d1c59f3504b76f0293d95217e05bf4dd8c4dcb5fd328.wav",
+    "sha256": "cc1c17584eedc3c35a693e9f9a12d9a7e6f4edc4d622adc8a2265387dbcc2351",
+    "reading": "よろしくね、フローラ！森の花時計が止まったって聞いたよ。"
+  },
+  "[\"フローラ\",\"花たちの声が、少しずつ小さくなっているの。鳥たちも帰り道が分からなくて……。\"]": {
+    "old": null,
+    "file": "assets/voice1107/bb886b2692608159a888353774173c12ac0c3c8cd9250268c25aab4630bc7443.wav",
+    "sha256": "3c949fa61de3ff67e7d4f5803486287125bf74c88835d191ac38b2c95cf61449",
+    "reading": "花たちの声が、少しずつ小さくなっているの。鳥たちも帰り道が分からなくて……。"
+  },
+  "[\"アクア\",\"根っこが乾いているみたい。わたしの水で支えられるかな。\"]": {
+    "old": null,
+    "file": "assets/voice1107/ad65cac8861526cc28dfde4134c0adc5829560fe56de196ad00045a55e06bfa0.wav",
+    "sha256": "3d1ebd294097005d9a78e8d3c47477ffad0b055233e20020f9db902c39f72ce2",
+    "reading": "根っこが乾いているみたい。わたしの水で支えられるかな。"
+  },
+  "[\"フローラ\",\"ありがとう。でも、花時計を守れなかったのは、わたしのせいかもしれない。\"]": {
+    "old": null,
+    "file": "assets/voice1107/8377d62db18b0a04e05191c2c445fe21a7504c61e37290f2c1b9c3e4141467ec.wav",
+    "sha256": "c78a0f26a9e648bcf2f4371868d3f6685991455a03d231642115a402f322b0ea",
+    "reading": "ありがとう。でも、花時計を守れなかったのは、わたしのせいかもしれない。"
+  },
+  "[\"リボン\",\"一人で背負わなくていいよ。一緒に原因を探そう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9a772c7818a96bb89c94c8df06a89be331cb6d04dfba5efafcc95a7a0725c656.wav",
+    "sha256": "d1c540b295aa3992c05a1d590cd260722ff9fb6d86b9067e9026d4dc225c4400",
+    "reading": "一人で背負わなくていいよ。一緒に原因を探そう。"
+  },
+  "[\"ミティ\",\"花時計のそばに影がいるよ！ まずはみんなを安全な場所へ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/fbafb4dd1b5cd3c73241c18f800ef83503fdd0f0e28e2c48eaab638a84ccd392.wav",
+    "sha256": "2a8bbe786785f1fba7d9a4ee729042b20d16c4f907e9f5bcd2af615011a34796",
+    "reading": "花時計のそばに影がいるよ！まずはみんなを安全な場所へ！"
+  },
+  "[\"フローラ\",\"怖いけど、花も鳥も守りたい。わたしも行くわ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a287f7ff80dde4d0e2f1f3dc4920e6bfbfdc3e5f5e2f4a2b81a008169d4ac427.wav",
+    "sha256": "69708dfb7bcdf0363da434c66a179b13bdedf9e3b9d09676d50293ef8a76cab0",
+    "reading": "怖いけど、花も鳥も守りたい。わたしも行くわ。"
+  },
+  "[\"リボン\",\"うん！ 力を合わせよう！\"]": {
+    "old": null,
+    "file": "assets/voice1107/b3a50c46fe6615a1b78d23c974cb2877c6663db65445880b4b434167f8da42e1.wav",
+    "sha256": "2be64a537b2d44d0c0d2d43da986d571c59a65b21844e1371e2c09475d30e9f1",
+    "reading": "うん！力を合わせよう！"
+  },
+  "[\"フローラ\",\"花時計が動き出して、鳥たちも帰れたね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9d0a77abe72d567416f544a518c2e128985d6e710477fba25595d2379d9d80f8.wav",
+    "sha256": "ea3431e636667e71acaa888ba7495d4fd69f74b4dd165cfb2033dd7e52ca23f8",
+    "reading": "花時計が動き出して、鳥たちも帰れたね。"
+  },
+  "[\"リボン\",\"みんなで守れたんだよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/4091bc7227d4070aa85316ef9deb3b590e6494cf2f9dea44777999643a92f648.wav",
+    "sha256": "9fb883265f357b3f0d8c787b12d65112e281003a027ebf67d5aa6fc848fe43a7",
+    "reading": "みんなで守れたんだよ！"
+  },
+  "[\"フローラ\",\"うん。でも、また花が元気をなくしたらって、少し心配なの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/037c1d693f6b6602635cf4a76593c6ab4b0d8880c5fbd165e89b733c2d29652e.wav",
+    "sha256": "d7d5ea5c3668f35303cf30dbe97ead98f2d718c02c050a7b132a5bdc980de0d0",
+    "reading": "うん。でも、また花が元気をなくしたらって、少し心配なの。"
+  },
+  "[\"アクア\",\"水の魔法で根っこを支えるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/76d62ecc8833fb1a963c4aab5fd19d646661367630e6154ded04f82ecd0d2fae.wav",
+    "sha256": "e7d37524600ee04bcc4be21d649820bd371458a3f120b60fcccc8960afa2fea3",
+    "reading": "水の魔法で根っこを支えるよ。"
+  },
+  "[\"フレア\",\"わたしは冷たい影が来ないように見張るね！\"]": {
+    "old": null,
+    "file": "assets/voice1107/eb4d06ed4374377179451604e9b837f814efb010c1e41b7909d1dc806fa61cff.wav",
+    "sha256": "8f8e30586cec8509b89286e4609c25623d69a8edc900b44a38b22be86b538821",
+    "reading": "わたしは冷たい影が来ないように見張るね！"
+  },
+  "[\"ミティ\",\"緑の魔法石が、フローラの優しさに応えているよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/adbadbd3b78988200124e4328f60663f839e08a2427cb9f6f3b3538afe491880.wav",
+    "sha256": "ab311f7684e1daae54bff5861044da460df2d3e2e5f102f04934aab9dfbc4566",
+    "reading": "緑の魔法石が、フローラの優しさに応えているよ。"
+  },
+  "[\"フローラ\",\"緑の魔法石よ、小さな命を守る力を、これからもわたしに！\"]": {
+    "old": null,
+    "file": "assets/voice1107/aabffcb7a930b0bcc03b6c58f3218e1764e8ecfc57718c64a8ccb1a0cee24cbc.wav",
+    "sha256": "d0df43f249c13e7d43f85bc7574631d3222e01bd8f9b90e03429fdfd818469d4",
+    "reading": "緑の魔法石よ、小さな命を守る力を、これからもわたしに！"
+  },
+  "[\"リボン\",\"見て！ 花時計のまわりに、新しいつぼみが咲いた！\"]": {
+    "old": null,
+    "file": "assets/voice1107/8689726c2ca080de133504dcb705b263ed1db7dfc805865e0ecfcf648079d816.wav",
+    "sha256": "77010d4dd592eb33cdd536d3b900824616a1a7f7756822d410fa8cde289e9826",
+    "reading": "見て！花時計のまわりに、新しいつぼみが咲いた！"
+  },
+  "[\"フローラ\",\"ありがとう。困ったときは、一人で抱えずに相談するね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/8590bc6a9b24a2fcab2362bfcd18743c39e4bed8436e0f443862469103066de5.wav",
+    "sha256": "6df0f764687b10c798817ec3827c5c43c431b748eb81a23f70957f0303c4d7c9",
+    "reading": "ありがとう。困ったときは、一人で抱えずに相談するね。"
+  },
+  "[\"ミティ\",\"緑の光が森じゅうに広がっていくよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/4003b9738538fe4d14e57a9fec0e3c4d79d4087a5878b267c4555886bc2583c0.wav",
+    "sha256": "8bf295da8f30e327c7c4802b3e44d4e478a4cbb6d5f8f7bfff28cafc2b0d1a01",
+    "reading": "緑の光が森じゅうに広がっていくよ！"
+  },
+  "[\"リボン\",\"このままじゃ、お花も、みんなの笑顔も消えちゃう……。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3ced9fa4a144ac2e1f681f264485f5bbc8d4155590e97d8f4759d1a1f3a32a02.wav",
+    "sha256": "b41cfb78e36d22e986e3048032ac6af05b26bc2efe9f74b0108125614b5ef6fa",
+    "reading": "このままじゃ、お花も、みんなの笑顔も消えちゃう……。"
+  },
+  "[\"ミティ\",\"リボン！ これを受け取って！\"]": {
+    "old": null,
+    "file": "assets/voice1107/6f70e99f981380224bc3bc1fa2e9108ca32ea0991dbc5025d22b1c663fd720ef.wav",
+    "sha256": "0bd2270a3b02506f19c38ace632a1001c211170bfb1aa6a02ea510527fb25ba8",
+    "reading": "リボン！これを受け取って！"
+  },
+  "[\"ミティ\",\"これはピンクの魔法石。大切な人を思う心に応えてくれるんだ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/da98a815aedf8350f01aa9eb7fa0ec095c05b97bc079112b5637dacaa5307d6b.wav",
+    "sha256": "c38b7078940ec9eb729fa2337a8a0616e7168fc4c13094e044f4c241ee245d3a",
+    "reading": "これはピンクの魔法石。大切な人を思う心に応えてくれるんだ。"
+  },
+  "[\"リボン\",\"わたしに……？ でも、魔法なんて使えないよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/70ae7132aa5e85476c06627ff2b1faf389e7d5161c79d8412349f4562399d712.wav",
+    "sha256": "7307ba3d81ea82de1febcf109395bf278661d218385f1447acb5369affa0817b",
+    "reading": "わたしに……？でも、魔法なんて使えないよ。"
+  },
+  "[\"ミティ\",\"大丈夫。魔法は強い人だけのものじゃないよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/8ad708097c9eaafff769112c04e4feedd8874d0d63fb64b0283c7a2dd51444c9.wav",
+    "sha256": "b4f3574d878488d789ca4ea21993b8b9bc8cbb3d4fd8035423dae60e84c6e504",
+    "reading": "大丈夫。魔法は強い人だけのものじゃないよ。"
+  },
+  "[\"リボン\",\"もし失敗したら……？\"]": {
+    "old": null,
+    "file": "assets/voice1107/8e255bb423f8da90fceb822dd3b976f42cc3f6712b5c1139fe506f97885d96fd.wav",
+    "sha256": "91b9f56ec99bec2eb6744c772e1c061f95acbebe4d2a51f28e0f899c9adb7ec2",
+    "reading": "もし失敗したら……？"
+  },
+  "[\"ミティ\",\"ひとりじゃないよ。わたしもいる。リボンはどうしたい？\"]": {
+    "old": null,
+    "file": "assets/voice1107/e6ff149d35064fd2d28b6bbae598ebac517c6c1de97dbbd5d37fff67af6c8d54.wav",
+    "sha256": "389d55880ab8f433ebfe9544c2d05fe8d6692147ff5421f43d2ff000bee86a3d",
+    "reading": "ひとりじゃないよ。わたしもいる。リボンはどうしたい？"
+  },
+  "[\"リボン\",\"怖いけど……みんなを守りたい！\"]": {
+    "old": null,
+    "file": "assets/voice1107/02733ae57bf25d00e4f3274816f50ab0df5b6dd6fe1234ec2c9ad4b99e17d8bb.wav",
+    "sha256": "2c95cf6beed04b2633027fb7c5e532c786f71487054849fe9221657347cb8a84",
+    "reading": "怖いけど……みんなを守りたい！"
+  },
+  "[\"ミティ\",\"魔法石を胸に当てて、「ハート・プリズムチェンジ！」って言うの！\"]": {
+    "old": null,
+    "file": "assets/voice1107/81ca2aa438b545c5bc828f770df467f71a5c63a130812af7c5213f33993b1677.wav",
+    "sha256": "b10bebb2cffb5df0c76ada9afda4f5695fd8401af2e54153cc95a4afd26f77be",
+    "reading": "魔法石を胸に当てて、「ハート・プリズムチェンジ！」って言うの！"
+  },
+  "[\"リボン\",\"ハート・プリズムチェンジ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/045a858eb50f9757e7663a394de84601e04b54892c5cc5977e04fdd7b9f82d18.wav",
+    "sha256": "1be8d6c4f0ab6505d537d758be58fb33cf2387999a110ea528d4e2a35ee8c74f",
+    "reading": "ハート・プリズムチェンジ！"
+  },
+  "[\"リボン\",\"これが……わたしの魔法……！\"]": {
+    "old": null,
+    "file": "assets/voice1107/439eefdc6c745567e9f086223a4f360cd4880c61c24ea6fdf509c7b3f2197e1a.wav",
+    "sha256": "f982b79bed0611ebde4326360ee6503db55fa5020266b4c44f98365a5f054407",
+    "reading": "これが……わたしの魔法……！"
+  },
+  "[\"ミティ\",\"やったね、リボン！\"]": {
+    "old": null,
+    "file": "assets/voice1107/3eacdeedda690b277244d89eaecf192aa9e339f41b6f383f6f2efc004ab006f9.wav",
+    "sha256": "ee04edb4d960bf5e119caabccbb2bf014bd15ecf1a4263adc3d263e782671541",
+    "reading": "やったね、リボン！"
+  },
+  "[\"リボン\",\"みんなの心を結ぶ、愛と勇気の魔法！ 魔法少女リボン！\"]": {
+    "old": null,
+    "file": "assets/voice1107/d89f8e998d216534cd4cfdafa5d865b5141a370ba3a4b0979f843f9543147c85.wav",
+    "sha256": "dde0a46835c288df4140f2d6d7f78188a7cdce4ab4411c0bc9baa0fc9f5d85f9",
+    "reading": "みんなの心を結ぶ、愛と勇気の魔法！魔法少女リボン！"
+  },
+  "[\"リボン\",\"今度はわたしが、みんなを守る番だよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/f75c187378f571b32580ea2bc8b682bd9f61578008a4976332192b7d51056fc6.wav",
+    "sha256": "1197f94d88de98f0aec84593cd849590d65baf6b7e39901af70939c01c71320c",
+    "reading": "今度はわたしが、みんなを守る番だよ！"
+  },
+  "[\"リボン\",\"ピンクの魔法石よ、心に光を！\"]": {
+    "old": null,
+    "file": "assets/voice1107/45c7a0e24227a4fd3430b776761a3b1041f54c62aa3cd6e3d8c5da89b6df1a3d.wav",
+    "sha256": "083ed0fbd39c05ea13d2f0ca90459c241c45b7a33792975920cf5861a635be39",
+    "reading": "ピンクの魔法石よ、心に光を！"
+  },
+  "[\"アクア\",\"アクア・プリズムチェンジ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/ca108279b1703d287e6fc0333f3eb2ac2d4df0ee2db8dd8681e9bf91d0c5bf3e.wav",
+    "sha256": "d30195ff27f30ca7d8d2e50eee000d71545574058581a4f6b3a538aba4dec5a3",
+    "reading": "アクア・プリズムチェンジ！"
+  },
+  "[\"リボン\",\"ミティと一緒なら、わたしも前に進める！\"]": {
+    "old": null,
+    "file": "assets/voice1107/d9a849e84ea924598b41d7e08db35a2d8fefea7bd12dda53479c94a6b349f5a5.wav",
+    "sha256": "4753f72d200a0bd71c484555839b834e727f841e892120d270383fd42fc88edc",
+    "reading": "ミティと一緒なら、わたしも前に進める！"
+  },
+  "[\"セレナイト\",\"（仮面を そっと 外す）もう かくれなくて いいんだね。きみたちが 光を 届けるのを 見て、ぼくも もう一度 門を 守りたいと 思ったんだ。\"]": {
+    "old": "assets/voice1107/f4df553ddd4291d6c61c16ab95cc7be41721297449e22796d38008f959690ddb.wav",
+    "file": "assets/voice1107/5319e4bdc1ee0c27faf109917e227061fdeb68d6c94e29ef03481e696d638864.wav",
+    "sha256": "42b1376eaa0aa1e8d2692c318244c097aa260a7ad9b477d7fd019e2dd2ce5b0e",
+    "reading": "もうかくれなくていいんだね。きみたちが光を届けるのを見て、ぼくももう一度門を守りたいと思ったんだ。"
+  },
+  "[\"リボン\",\"わあ、会えた！ ……あのね、庭では ありがとう。\"]": {
+    "old": "assets/voice1107/ee95fd0cb8ab7592a088381e66b10778b0d774d011e1f4cc32db8369808f0450.wav",
+    "file": "assets/voice1107/5f131794b5e6c3033ba22aae40965c2b0ca189a629d352458751a4f64c46000c.wav",
+    "sha256": "17468a30f33e86f884b91af546e261cc9adf06d2d286681a44050960969f0028",
+    "reading": "わあ、あえた！……あのね、にわではありがとう。"
+  },
+  "[\"月光の騎士\",\"こんどは まっすぐ ぼくを 見て くれたね。\"]": {
+    "old": "assets/voice1107/1be725aa23606efe22f2be844ae70319a28867a280e2aede3036199cd3e6dbd7.wav",
+    "file": "assets/voice1107/baaae0c81149d05c770bb3d03f6495c5b5122adecda3c891bb2b6e271f2fad6f.wav",
+    "sha256": "2738c01a1bc472eae031a08d4d47566b4588164cbc8d942b97c99c9414baa2a3",
+    "reading": "こんどはまっすぐぼくをみてくれたね。"
+  },
+  "[\"リボン\",\"暗くても わたしが わかるように、手を 二回 ふるね。\"]": {
+    "old": "assets/voice1107/8b487f2641e6127ddfb5ffa5dd841f6bd46ad7c478bb919af78dc88da27adc94.wav",
+    "file": "assets/voice1107/4398268bd6ef0b66f4b079039cd15bc3a001bb23bc1ac0f0544519cafbef4716.wav",
+    "sha256": "4349ea4892410bf0b79f2e1a822855dee2e57970dab51908d7e42a760f57fbe4",
+    "reading": "くらくてもわたしがわかるように、てをにかいふるね。"
+  },
+  "[\"月光の騎士\",\"じゃあ、ぼくも 月の 光で 二回。ほら、ぴかっ、ぴかっ。\"]": {
+    "old": "assets/voice1107/d389d965e1063ac7fd5c63b102aa46a889a96276a819d3f87b7b52db5600b921.wav",
+    "file": "assets/voice1107/07608c878faec9017b6517ee07333d4824ad9159e5f0b381cb8813ac4edfaf39.wav",
+    "sha256": "b4dbe25ed19390a6b1f8aab8fed45133fd549e5484b38b0de4d114cf26e925cf",
+    "reading": "じゃあ、ぼくもつきのひかりでにかい。ほら、ぴかっ、ぴかっ。"
+  },
+  "[\"リボン\",\"あっ。木の あいだから、ぴかっ、ぴかっ！\"]": {
+    "old": "assets/voice1107/a6493f1a0a52c4cc6dd9dead198c581465cdf1fd1a9cdd28929ee68bdbbaaf74.wav",
+    "file": "assets/voice1107/28c616af3e994ce7508f3b80327e3f2ca6c215cb43ecdc836ea4e2bbb694804a.wav",
+    "sha256": "9afe9950ae1fa922484698ecac0105af4b82b1f0c68920404863880b5a29bbf4",
+    "reading": "あっ。きのあいだから、ぴかっ、ぴかっ！"
+  },
+  "[\"月光の騎士\",\"しーっ。小鳥が いるから、小さな 声でね。\"]": {
+    "old": "assets/voice1107/b26c20fc98d0bdf3b96a1b16f1aee995019753db7188149546e0a5151b40d6e8.wav",
+    "file": "assets/voice1107/c01e106d1af708a99d72a391dfcb691f035b0e4888085b325c3991452ec354f6.wav",
+    "sha256": "66ab253aa8572be73fb7c512af5fd53950fb42e54f399172a6260ac3a375af9e",
+    "reading": "しーっ。ことりがいるから、ちいさなこえでね。"
+  },
+  "[\"リボン\",\"ふふっ。わたしも 指だけで、ちょん、ちょん。見えた？\"]": {
+    "old": "assets/voice1107/56d656ca092b5f135545851958e5c83467a65eca19543d0677492b1a906efbb5.wav",
+    "file": "assets/voice1107/9a8ad1f4f345d57c008592d4b8f08d3c813974d53e415451e67168704ff682ed.wav",
+    "sha256": "46695e004c5723753fc33990c7aa93bbfd82fb5ac4ef773fc11c09c0af8bd6b7",
+    "reading": "ふふっ。わたしもゆびだけで、ちょん、ちょん。みえた？"
+  },
+  "[\"月光の騎士\",\"うん。リボンの 合図は、こんなに 小さくても わかるよ。\"]": {
+    "old": "assets/voice1107/781e0d8b207007b2713985e7b2d45c6e339898f2bcaf61652c5d34c3f3d8c611.wav",
+    "file": "assets/voice1107/f65d58c0c39bd603fca4ae9d398177f5e40bffd10807c19122a65989492dda30.wav",
+    "sha256": "03ae016682f3d85c34d4e43343142fad57f0beeb53fffae1b169eb31e72df957",
+    "reading": "うん。リボンのあいずは、こんなにちいさくてもわかるよ。"
+  },
+  "[\"リボン\",\"帰り道が 見つかったら、わたしを よんでね。\"]": {
+    "old": "assets/voice1107/ada832845c0dd2d7a8ec9b3ea9a33bd581d68ab0162d936c35c4c2c0dfcfd9fa.wav",
+    "file": "assets/voice1107/9b6647aa6ec965c7c9e4fd7485527fd8693234ec8df5f2c0d4a8fff6d5561f3e.wav",
+    "sha256": "7ba0c7da3a8bc694cb41f0d74ff304877053aa5ba524cc8b893e40017ae849d0",
+    "reading": "かえりみちがみつかったら、わたしをよんでね。"
+  },
+  "[\"月光の騎士\",\"門の むこうから、二回 光らせるよ。\"]": {
+    "old": "assets/voice1107/7ace39c3b37ffcaead6811382b4fed150de3ab999c6d9f03e9c40fb56e1a5bb3.wav",
+    "file": "assets/voice1107/06811c432e5382d626ce16931ec3f4332e73c35d6852a1a9bfafc733144d132e.wav",
+    "sha256": "8c9ae86d75d63f6281544daa1e7770788194dbc9e528537c14524c3f775fd08a",
+    "reading": "もんのむこうから、にかいひからせるよ。"
+  },
+  "[\"リボン\",\"きっとだよ。手を ふって、いっしょに 帰ろうね。\"]": {
+    "old": "assets/voice1107/699b1023cb11d10faef905e8e33df2bbcbf6ff7b17b03525a4c42aa877a4cbef.wav",
+    "file": "assets/voice1107/0bc46e5bb577c35c1129d8e50074567b0dbfe7c26e91f4a81cd455ddc2904261.wav",
+    "sha256": "cd0eb74d0dc16e4a392d4f08bb30553c4fe1fa6ddcd83c53dcc04c4dfda2cf8e",
+    "reading": "きっとだよ。てをふって、いっしょにかえろうね。"
+  },
+  "[\"月光の騎士\",\"リボン、ここからは ぼくが ひとりで 行くよ。\"]": {
+    "old": "assets/voice1107/9557ddcbc62adda6e5e2d2137dd11cb67c7a3712c0998b00972049889836b428.wav",
+    "file": "assets/voice1107/81fe9a58fe39b1a6af171b03d98f806da67707921e3be4aa9ad742dbc0d3db49.wav",
+    "sha256": "b81936588c84a9e3dd215cd8bd823b4a7c1d5f587658fff5348a65e8bdb4661d",
+    "reading": "リボン、ここからはぼくがひとりでいくよ。"
+  },
+  "[\"リボン\",\"いっしょに 帰るって、やくそく したのに。\"]": {
+    "old": "assets/voice1107/226b7e079c68fb1b61f1d52abb574160e6af3d05568935c983895124d7a79abb.wav",
+    "file": "assets/voice1107/f7a7c24d5c9956c2accf866062e41371f1307d399f5eae2d532707a992a0679e.wav",
+    "sha256": "12dfe947864831b6efcf728a4d4b66a332aa8a411534aa9b4dfa7e422faf6723",
+    "reading": "いっしょにかえるって、やくそくしたのに。"
+  },
+  "[\"月光の騎士\",\"きみまで 帰れなく なったら、ぼくは……。\"]": {
+    "old": "assets/voice1107/2c4edf36ac1b03b55007373bd0516f35963f854ac4ddd746062f808fdb1c02cc.wav",
+    "file": "assets/voice1107/78d79fe6b77e767897414ef9cc1aacc6e704914068dea99cf45a9499b24e2d2f.wav",
+    "sha256": "2cbd5f7c79eb9f8599f85bdb41c47a043c8c7e7d20797d89293e291c46b30381",
+    "reading": "きみまでかえれなくなったら、ぼくは……。"
+  },
+  "[\"リボン\",\"わたしだって、あなたが 帰って こなかったら かなしいよ。\"]": {
+    "old": "assets/voice1107/0121a6e505b7aa98e2f31c86b2bd3b0f7d86024bf4ad5e320a0b8e717ff9854f.wav",
+    "file": "assets/voice1107/22c825b8469e230426033ca580b214e66e69286ace797eea5f94f6f7dca3469b.wav",
+    "sha256": "832bd37c0d5b70d3b97098bde9c691e3201c4befaa500b9d22e6bd1cf4523092",
+    "reading": "わたしだって、あなたがかえってこなかったらかなしいよ。"
+  },
+  "[\"セレナイト\",\"ごめんね。二回目を 光らせたら、きみが 来てくれる。だから、こわく なったんだ。\"]": {
+    "old": "assets/voice1107/e4d9bc46a7dc7c5af8a73c423f3bb60701f7d7b375e0942342c1ae3767bd6879.wav",
+    "file": "assets/voice1107/c86573d80dce5995a1caa48b55df97dbcb9d37932dc2508a85bf337666db0860.wav",
+    "sha256": "1c10e993a25c637c9277b9cd44af04875d405e6ff659ddcba93b800006f7fe7a",
+    "reading": "ごめんね。にかいめをひからせたら、きみがきてくれる。だから、こわくなったんだ。"
+  },
+  "[\"リボン\",\"わたしは、もう 会いたくないって 言われた 気が したよ。\"]": {
+    "old": "assets/voice1107/24d392aab512119267d62faca1acb412033cfd012195373358119e36cd94f018.wav",
+    "file": "assets/voice1107/708bbba15bbbf2b2d15e36b87a288813c1fc50a8f2b13383185c8dec5d0a8017.wav",
+    "sha256": "969021b59d3e6911a5290f512679a7ee788d4f5fbf368bca4dc2a482a9a663e4",
+    "reading": "わたしは、もうあいたくないっていわれたきがしたよ。"
+  },
+  "[\"セレナイト\",\"会いたかったよ。……今、手を ふっても いい？\"]": {
+    "old": "assets/voice1107/615ee86d204663faba8142c974000cbc961936a13d1bab748857b10c26e346de.wav",
+    "file": "assets/voice1107/e06e8c35380b030595a1779e831c68c47bd1913fa27f3b3233d7982349c5338e.wav",
+    "sha256": "b3b94cd93138ac1bd795f0bfa3d3ede8cf0f860ce5355b61d2973a59205301a5",
+    "reading": "あいたかったよ。……いま、てをふってもいい？"
+  },
+  "[\"リボン\",\"まって、セレナイト。手が ふるえてる。わたしの 光も 半分、門に 送るね。\"]": {
+    "old": "assets/voice1107/38908cc2c37e183a9b94086f96354382831137ee19b82ff4a95a6039d5ad7d65.wav",
+    "file": "assets/voice1107/5cd0d62c1260f5d94b743414d131a7218ab5582df5c3626af87571fe0fbaa615.wav",
+    "sha256": "64e54bd4b8ea908be2225459364fa7416b16e586a500137a250e8cfac7575b8f",
+    "reading": "まって、セレナイト。てがふるえてる。わたしのひかりもはんぶん、もんにおくるね。"
+  },
+  "[\"セレナイト\",\"あっ、軽く なった！ これなら ぼくも みんなに 合図を 送れるよ。\"]": {
+    "old": "assets/voice1107/50339b18319b6426ef721ffd1de3a590baeca882080794e437c14dab97d80172.wav",
+    "file": "assets/voice1107/665610abef61a4dc07150cac6b1e4087a71d6696cfcfe125f505535bb1484099.wav",
+    "sha256": "06bf4c73d5249e7920eb8bd5b21d07e1319f219a55f09d960c8137aa1162c8b4",
+    "reading": "あっ、かるくなった！これならぼくもみんなにあいずをおくれるよ。"
+  },
+  "[\"リボン\",\"じゃあ、わたしの 手に 合わせてね。いち、にっ！\"]": {
+    "old": "assets/voice1107/cd39eb9043eaac3965131511813724c8376163145135d60505d88665c3d14d71.wav",
+    "file": "assets/voice1107/e1f7b83fc832bc707cea0aaa95b63faf24fd85223d98895097dfa3cee771ef5a.wav",
+    "sha256": "a3a3da7e2bb758d4fce1925f0735272ae4515d48bb09bb24c244acd31576bfae",
+    "reading": "じゃあ、わたしのてにあわせてね。いち、にっ！"
+  },
+  "[\"リボン\",\"わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。\"]": {
+    "old": "assets/voice1107/fb21395e40ee27fe8bdb25f34572c2e078b08fccdb217a9c450c0ef5b909ee78.wav",
+    "file": "assets/voice1107/7af3b9e62d1695b1dcdf9173f8abbb274cf865c38f17484eefd3971ec24884ce.wav",
+    "sha256": "f00c016f8e40f3e2231b28bfd0d653cdbe96b710ed4653f2e1c4b460481bdcb5",
+    "reading": "わたしになにができるかわからない。でも、ひとりでないているミティをほうっておけないよ。"
+  },
+  "[\"ミティ\",\"リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。\"]": {
+    "old": "assets/voice1107/cdd50ab12a8ae1aefcd18228f70cc266345b5ff6e6923047968829a2770a2396.wav",
+    "file": "assets/voice1107/c4b2cfe2f92076caf5230b03560620eebe1c98df3d0c5bbbc9698630646b3349.wav",
+    "sha256": "4793178721624fbddddda2b907457dfffaab71e465b082380bed32a8334a872d",
+    "reading": "リボンのこころからひかりが！これはおうこくのまほうせきとおなじひかりだ。"
+  },
+  "[\"ミティ\",\"リボンちゃん、心の ひかりを まほうに かえよう！\"]": {
+    "old": "assets/voice1107/2a039c50c01dd8d81091b43ea24bb276989dc52a10262a891c79c7565fb8b50a.wav",
+    "file": "assets/voice1107/0873c0a73b80dcd71eede4457587d21d5d1e9e20f073a1516d0fd8a0dc442664.wav",
+    "sha256": "e9b9cf9d10e77a7cd090baaad856a7ec8af809ab1b99f2c5cda975e92b494d12",
+    "reading": "リボンちゃん、こころのひかりをまほうにかえよう！"
+  },
+  "[\"リボン\",\"ハートミネラル、へんしん！ みんなを まもるよ！\"]": {
+    "old": "assets/voice1107/04d4f34fe75513393ce99bcede8d90efd684b5db18cb992c55072620878de30f.wav",
+    "file": "assets/voice1107/784e992bd9e18e077ebb9350dafc05418d6ca1e2d918c691e47736ebceeed6a0.wav",
+    "sha256": "520e7d9717ea33012be5c6b1a5f90a65bae978745769fcf8de049ec9edb757b7",
+    "reading": "ハートミネラル、へんしん！みんなをまもるよ！"
+  }
+}

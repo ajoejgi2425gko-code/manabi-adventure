@@ -24,7 +24,11 @@
   const d=pendingBefore(n,id);if(d&&!n.completed.includes(id))return enterAdventure(d.id);
   return start.call(this,id,...args);
  };
- const routeAfter=(id,n=hmState())=>{
+ const routeAfter=(id,n=hmState(),fromStory=false)=>{
+  if(fromStory&&id==='c1e3'){
+   const pond=HMAdventureData.find(d=>d.id==='pond');
+   if(pond)return {title:pond.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pond.id)};
+  }
   const ep=nextEpisode(id),pending=pendingBefore(n,ep?.id);
   if(pending)return {title:pending.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pending.id)};
   if(ep&&HMCore.unlocked(n,ep.id))return {title:ep.title,label:'つぎの おはなしへ',run:()=>{if(!window.hmResumeStoryCheckpoint1216?.(ep.id))hmStart(ep.id)}};
@@ -68,7 +72,7 @@
  };
  const finishStory=hmFinish;
  hmFinish=function(...args){const old=hmRun,owner=s;const ret=finishStory.apply(this,args);if(ret===false||old?.owner!==owner||s!==owner||hmRun||!hmState().completed.includes(old.id))return ret;
-  const p=app.querySelector('.storyClear775'),next=p?.querySelector('.clearNext775');if(next){const route=routeAfter(old.id);next.textContent=route.label+' ›';next.onclick=()=>{if(s===owner&&p.isConnected)route.run()};const label=next.nextElementSibling;if(label?.tagName==='SMALL')label.textContent=route.title}return ret;
+  const p=app.querySelector('.storyClear775'),next=p?.querySelector('.clearNext775');if(next){const route=routeAfter(old.id,hmState(),true);next.textContent=route.label+' ›';next.onclick=()=>{if(s===owner&&p.isConnected)route.run()};const label=next.nextElementSibling;if(label?.tagName==='SMALL')label.textContent=route.title}return ret;
  };
  // The pause and return callbacks still use the checkpoint-aware hub wrapper.
  const renderAdventure=hmAdventureRender;

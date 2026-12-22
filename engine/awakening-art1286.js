@@ -2,7 +2,7 @@
    Existing hmRender, episode completion, choices, saves and approved art unchanged. */
 (()=>{'use strict';
 const scenes=Object.freeze({
- c1e4:{speaker:'アクア',phrase:'水の光よ、みんなを守って！',asset:'assets/cg-aqua749.webp'},
+ c1e4:{speaker:'アクア',phrase:'アクア・プリズムチェンジ！',asset:'assets/ch-aqua-magic.webp'},
  c2e4:{speaker:'フレア',phrase:'赤い魔法石よ',asset:'assets/cg-flare-magic.webp'},
  c3e4:{speaker:'フローラ',phrase:'小さな命を守る力',asset:'assets/cg-flora-magic.webp'}
 });
@@ -24,6 +24,12 @@ hmRender=function(){
  const img=document.createElement('img');
  img.className='hmAwakeningCG1286';img.alt=cfg.speaker+'の魔法覚醒';img.decoding='async';
  img.addEventListener('error',()=>{img.remove();panel.classList.remove('hmAwakening1286')},{once:true});
+ const layout={position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'100%','max-height':'100%',margin:'0',transform:'none','object-fit':'contain','z-index':'3'};
+ if(run.id==='c1e4')layout.background='url("assets/bg-pond-after.webp") center / cover no-repeat';
+ for(const [key,value] of Object.entries(layout))img.style?.setProperty(key,value,'important');
+ img.addEventListener('load',()=>{
+  if(img.parentNode===panel)for(const other of panel.querySelectorAll('img'))if(other!==img)other.style.setProperty('visibility','hidden','important');
+ },{once:true});
  panel.appendChild(img);panel.classList.add('hmAwakening1286');img.src=cfg.asset;
  return result;
 };

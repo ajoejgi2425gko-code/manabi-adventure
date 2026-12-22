@@ -8,7 +8,7 @@ class Element {
  addEventListener(name,fn){this.events[name]=fn}
  setAttribute(){}
 }
-function scene(mode,replay=false){
+function scene(mode,replay=false,story=false){
  const panel=new Element();
  let image,timer,unlocks=0;
  const ctx={s:{},firstMagic373(){},replayMagic374(){},hmPage(){},cgUnlock710(){unlocks++},
@@ -16,13 +16,18 @@ function scene(mode,replay=false){
   app:{contains:p=>p===panel,querySelector:()=>panel},document:{createElement:()=>new Element()},
   Image:class extends Element{constructor(){super();image=this;this.complete=mode==='ready';this.naturalWidth=this.complete?100:0}}};
  ctx.window=ctx;
+ if(story){
+  ctx.hmRun={owner:ctx.s,id:'c1e2',line:1};
+  ctx.hmNext=d=>ctx.hmRun.line+=d;
+ }
  vm.runInNewContext(read('engine/first-transform1275.js'),ctx);
- if(replay)ctx.replayMagic374();else ctx.firstMagic373();
+ if(story)ctx.hmNext(1);else if(replay)ctx.replayMagic374();else ctx.firstMagic373();
  const [,dialog]=panel.children, [,line,buttons]=dialog.children;
  function click(j=0){const b=buttons.children.at(j);assert.ok(!b.disabled);b.events.click()}
  const src=()=>panel.children[0].src;
  for(let i=0;i<7;i++){assert.match(src(),/casual/);click()}
  click(replay?1:0);click();assert.match(line.textContent,/言うの/);click();
+ assert.equal(line.textContent,'ピンクの魔法石よ、心に光を！');click();
  assert.equal(line.textContent,'ハート・プリズムチェンジ！');
  if(mode!=='ready'){
   assert.match(src(),/casual/);assert.ok(buttons.children[0].disabled);
@@ -34,11 +39,16 @@ function scene(mode,replay=false){
  const cg=mode==='ready'||mode==='late';
  assert.match(src(),cg?/cg-transform743/:/ribbon-magic/);
  click();assert.match(src(),/ribbon-magic/);
+ if(story){
+  for(let i=0;i<4;i++)click();
+  assert.equal(ctx.hmRun.line,2);
+  return;
+ }
  click(-1);click(-1);assert.match(src(),/casual/);
  assert.equal(unlocks,cg&&!replay?1:0);
 }
 for(const mode of ['late','ready','error','timeout','back'])scene(mode);
-scene('ready',true);
+scene('ready',true);scene('ready',false,true);
 console.log('PASS first transformation load, navigation, fallback, replay');
 const c={};c.window=c;vm.createContext(c);
 const run=code=>vm.runInContext(code,c);
@@ -64,7 +74,7 @@ const cue=aqua.findIndex(([s,t])=>s==='アクア'&&t.includes(c.HMAquaCostume128
 assert.ok(cue>0);
 for(const line of [0,cue-1,cue,cue+1,0,aqua.length]){
  c.hmRun={owner:c.s,id:'c1e4',line};
- assert.equal(c.hmScene('garden','aquaMagic'),line<cue?'aqua':'aquaMagic');
+ assert.equal(c.hmScene('garden','aquaMagic'),line<cue?'aquaCasual':'aquaMagic');
  const pond=story.pondBackground(aqua,line);
  assert.equal(pond,line<=cue?'assets/bg-pond-before.webp':'assets/bg-pond-after.webp');
  assert.ok(fs.existsSync(pond));

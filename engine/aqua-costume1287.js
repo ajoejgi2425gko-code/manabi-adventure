@@ -8,11 +8,12 @@ const original=hmScene;
 const activation='水の光よ、みんなを守って！';
 hmScene=function(key,cast){
  const p=typeof hmRun==='undefined'?null:hmRun;
+ if(p?.owner===s&&p.id==='c1e3'&&cast==='aqua')cast='aquaCasual';
  if(p&&p.owner===s&&p.id==='c1e4'&&cast==='aquaMagic'){
   const e=HMCore.episodes.find(e=>e.id===p.id);
   const lines=e?.lines||[];
   const spell=lines.findIndex(line=>line[0]==='アクア'&&line[1].includes(activation));
-  if(spell>=0&&p.line<spell)cast='aqua';
+  if(spell>=0&&p.line<spell)cast='aquaCasual';
  }
  return original.call(this,key,cast);
 };
