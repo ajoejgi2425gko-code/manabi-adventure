@@ -76,7 +76,7 @@ for(const line of [0,cue-1,cue,cue+1,0,aqua.length]){
  c.hmRun={owner:c.s,id:'c1e4',line};
  assert.equal(c.hmScene('garden','aquaMagic'),line<cue?'aquaCasual':'aquaMagic');
  const pond=story.pondBackground(aqua,line);
- assert.equal(pond,line<=cue?'assets/bg-pond-before.webp':'assets/bg-pond-after.webp');
+ assert.equal(pond,line<cue?'assets/bg-pond-before.webp':'assets/bg-pond-after.webp');
  assert.ok(fs.existsSync(pond));
 }
 assert.equal(story.specs.c1e4.next,'assets/royal-garden.webp');
@@ -152,4 +152,58 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  completed=[ep.id];ctx.s.hmStoryResume971={id:'c1e3',line:3};
  const before=writes;start();click();assert.equal(writes,before);assert.equal(ctx.s.hmStoryResume971.id,'c1e3');
  console.log('PASS transformation resume, choice, retry, rollback, replay protection');
+}
+
+// Run the album renderer with a different active story cursor and no save API.
+{
+ const pending={owner:c.s,id:'c1e4',line:0};
+ let panel,stage,art,portrait;
+ const node=(tag,cls)=>{
+  const el=new Element();
+  el.style.setProperty=(k,v)=>el.style[k]=v;
+  el.classList.remove=()=>{};
+  el.appendChild=x=>el.append(x);
+  el.remove=()=>{el.parentNode=null};
+  if(cls==='replayArt759'){
+   stage=el;art=node('div');portrait=node('img');
+   el.querySelector=()=>art;
+   art.querySelector=()=>art.children[0];
+   art.querySelectorAll=()=>[portrait,...art.children];
+  }
+  return el;
+ };
+ Object.assign(c,{hmRun:pending,hmRender(){},document:{head:node('head'),createElement:node},
+  valid:()=>true,hmState:()=>({completed:core.episodes.map(e=>e.id)}),
+  HMMusic:{storyCue1258(){}},stopStoryVoice611(){},frame:()=>panel=node('section'),
+  node,btn:(label,click)=>({label,click}),gallery(){},
+  hmRibbonStoryKey:()=>'ribbon',hmSpeakerKey636:n=>n,hmMityExpression271:()=>'mity'});
+ run(read('engine/awakening-art1286.js'));
+ const storyArt=read('engine/dev753.js');
+ const start=storyArt.indexOf('const storyArt753=');
+ run(storyArt.slice(start,storyArt.indexOf('if(typeof app',start)));
+ const src=read('engine/dev759.js');
+ run(src.slice(src.indexOf('function replay(e,i)'),src.indexOf('function branchReplay')));
+ for(const [id,file] of [['c1e4','ch-aqua-magic'],['c2e4','cg-flare-magic'],['c3e4','cg-flora-magic']]){
+  const ep=core.episodes.find(e=>e.id===id);
+  const cue=ep.lines.findIndex(([,t])=>/アクア・プリズムチェンジ|赤い魔法石よ|小さな命を守る力/.test(t));
+  assert.ok(cue>0);
+  c.replay(ep,cue);
+  const controls=()=>panel.children.at(-1).children.at(-1).children;
+  const img=art.children[0];
+  assert.equal(img.src,'assets/'+file+'.webp');
+  assert.equal(portrait.style.visibility,undefined);
+  img.events.error();assert.equal(portrait.style.visibility,undefined);
+  controls()[0].click();assert.equal(art.children.length,0);
+  controls()[2].click();art.children[0].events.load();assert.equal(portrait.style.visibility,'hidden');
+  controls()[2].click();assert.equal(art.children.length,0);
+  if(id==='c1e4'){
+   assert.equal(stage.innerHTML,'aquaMagic');
+   assert.match(art.style['background-image'],/pond-after/);
+   c.replay(ep,0);assert.equal(stage.innerHTML,'aquaCasual');
+   assert.match(art.style['background-image'],/pond-before/);
+  }
+ }
+ c.replay(core.episodes.find(e=>e.id==='c1e3'),1);assert.equal(stage.innerHTML,'aquaCasual');
+ assert.equal(c.hmRun,pending);assert.equal(pending.line,0);
+ console.log('PASS album awakenings, load failure, navigation, pond and cursor isolation');
 }

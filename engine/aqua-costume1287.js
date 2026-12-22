@@ -6,16 +6,18 @@ if(typeof hmScene!=='function'||typeof HMCore==='undefined'){
 }
 const original=hmScene;
 const activation='水の光よ、みんなを守って！';
-hmScene=function(key,cast){
- const p=typeof hmRun==='undefined'?null:hmRun;
- if(p?.owner===s&&p.id==='c1e3'&&cast==='aqua')cast='aquaCasual';
- if(p&&p.owner===s&&p.id==='c1e4'&&cast==='aquaMagic'){
-  const e=HMCore.episodes.find(e=>e.id===p.id);
-  const lines=e?.lines||[];
-  const spell=lines.findIndex(line=>line[0]==='アクア'&&line[1].includes(activation));
-  if(spell>=0&&p.line<spell)cast='aquaCasual';
+function costume(ep,index,cast){
+ if(ep?.id==='c1e3'&&cast==='aqua')return 'aquaCasual';
+ if(ep?.id==='c1e4'&&cast==='aquaMagic'){
+  const cue=ep.lines.findIndex(([who,t])=>who==='アクア'&&t.includes(activation));
+  if(cue>=0&&index<cue)return 'aquaCasual';
  }
- return original.call(this,key,cast);
+ return cast;
+}
+hmScene=function(key,cast,replay){
+ const p=typeof hmRun==='undefined'?null:hmRun;
+ const ep=replay?.episode??(p?.owner===s&&typeof cast==='string'&&cast.startsWith('aqua')?HMCore.episodes.find(e=>e.id===p.id):null);
+ return original.call(this,key,costume(ep,replay?.index??p?.line,cast));
 };
 window.HMAquaCostume1287=Object.freeze({integrated:true,episode:'c1e4',spell:activation,saveWrites:false});
 })();

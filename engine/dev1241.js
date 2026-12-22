@@ -50,7 +50,7 @@ const HMStory1241=(()=>{
  function pondBackground(lines,line){
   const spell=globalThis.HMAquaCostume1287?.spell;
   const cue=spell?lines.findIndex(([speaker,text])=>speaker==='アクア'&&text.includes(spell)):-1;
-  return cue>=0&&line<=cue?specs.c1e3.next:'assets/bg-pond-after.webp';
+  return cue>=0&&line<cue?specs.c1e3.next:'assets/bg-pond-after.webp';
  }
  return Object.freeze({specs,gardenBefore,gardenPartial,contextualQuestion,pondBackground});
 })();
