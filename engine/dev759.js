@@ -11,7 +11,9 @@
  for(const [chapter,files] of [
   ['c1e4',['cg-aqua749.webp']],
   ['c2e4',['cg745-c2e1.webp','cg745-c2e2.webp','cg745-c2e3.webp','cg834-lantern.webp','cg807-lantern.webp']],
-  ['c3e4',['cg834-flora.webp','cg808-clock.webp','cg757-c3e3.webp']]
+  ['c3e4',['cg834-flora.webp','cg808-clock.webp','cg757-c3e3.webp']],
+  ['c4e1',['cg757-c4e1.webp']],
+  ['c5e1',['cg760-c5e1.webp']]
  ])for(const file of files)bonusAfter.set(file,chapter);
  const availableArt=(file,unlocked,completed)=>unlocked.includes(file)||completed.includes(bonusAfter.get(file));
  const valid=()=>owner===s;

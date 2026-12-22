@@ -1,4 +1,4 @@
-const HMRestore388={pond:['泉の 光','💧','水が きれいに なってきたよ！'],lantern:['道の あかり','🏮','道が あかるく なってきたよ！'],tree:['花時計の 花','🌸','花が ひらいてきたよ！'],dream:['朝の 光','🌙','夢の 道が ひらいてきたよ！'],star:['星の 道','⭐','船の 道が 見えてきたよ！']};
+const HMRestore388={pond:['泉の 光','💧','水が きれいに なってきたよ！'],lantern:['道の あかり','🏮','道が あかるく なってきたよ！'],tree:['花時計の 花','🌸','花が ひらいてきたよ！'],dream:['月の 光','🌙','夢の 道が ひらいてきたよ！'],star:['星の 道','⭐','船の 道が 見えてきたよ！']};
 function restore388(id,hp){const m=HMRestore388[id];if(!m)return null;return {name:m[0],symbol:m[1],message:m[2],count:Math.max(0,Math.min(6,6-hp))}}
 if(typeof module!=='undefined')module.exports=restore388;
 if(typeof hmAdventureRender!=='undefined'){

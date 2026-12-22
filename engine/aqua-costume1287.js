@@ -11,6 +11,14 @@ function costume(ep,index,cast){
  if(!ep)return cast;
  if(Array.isArray(cast))return cast.map(k=>costume(ep,index,k));
  if(typeof cast!=='string')return cast;
+ if(/^c4e[12]$/.test(ep.id)&&cast.startsWith('luna')){
+  const cue=ep.lines.findIndex(([who,t])=>who==='ルーナ'&&t.includes('ルーナ・プリズムチェンジ'));
+  if(cue<0||index<cue)return 'lunaCasual';
+ }
+ if(/^c5e[12]$/.test(ep.id)&&cast.startsWith('stella')){
+  const cue=ep.lines.findIndex(([who,t])=>who==='ステラ'&&t.includes('ステラ・プリズムチェンジ'));
+  if(cue<0||index<cue)return 'stellaCasual';
+ }
  if(ep.id==='c1e3'&&index===0&&cast.startsWith('storyRibbon:'))return [cast,'aquaCasual'];
  if(/^c2e[1-4]$/.test(ep.id)&&cast.startsWith('flare')){
   const cue=ep.lines.findIndex(([who,t])=>who==='フレア'&&t.includes('フレア・プリズムチェンジ'));

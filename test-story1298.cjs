@@ -62,3 +62,34 @@ battle.hmAdventureRun.owner=battle.s;
 vm.runInContext(read('clue398'),battle);battle.hmAdventureRender();
 assert.match(section.letter,/フローラ/);assert.ok(!section.hidden);
 console.log('PASS costumes, dialogue, reading, pond damage, letters and all replay routes');
+
+// Load the same gallery and story illustration selector that runs after dev753.
+const chapterArt=read('dev1241');
+const sourceArt=read('dev753');
+run(sourceArt.slice(sourceArt.indexOf('const storyArt753='),sourceArt.indexOf('if(typeof app',sourceArt.indexOf('const storyArt753='))));
+run(chapterArt.slice(chapterArt.indexOf('const storyCG=storyCG775'),chapterArt.indexOf('// Replay has its own scene')));
+for(const [chapter,who,key,file,early] of [
+ [4,'ルーナ','luna','cg808-luna.webp','cg757-c4e1.webp'],
+ [5,'ステラ','stella','cg809-stella.webp','cg760-c5e1.webp']
+]){
+ const first=ep('c'+chapter+'e1'),event=ep('c'+chapter+'e2');
+ const cue=event.lines.findIndex(([speaker,text])=>speaker===who&&text.includes(who+'・プリズムチェンジ！'));
+ assert.ok(cue>0);
+ assert.ok(first.lines.some(([speaker,text])=>speaker===who&&text.includes(who)));
+ assert.ok(canView(early,[],[first.id]));
+ for(const line of first.lines.keys()){
+  assert.equal(c.storyCG775(first,line),null);
+  assert.equal(cast(first.id,line,key)[0],key+'Casual');
+ }
+ for(const line of [0,cue-1,cue,cue+1,cue-1,cue]){
+  assert.equal(c.storyCG775(event,line),line===cue?file:null);
+  assert.equal(cast(event.id,line,key)[0],line<cue?key+'Casual':key);
+ }
+ assert.ok(fs.existsSync('assets/'+file));
+ assert.ok(c.HMVoice1107[JSON.stringify(event.lines[cue])]);
+}
+assert.match(ep('c3e4').lines[6][1],/フローラ・プリズムチェンジ/);
+const dream=adventures.find(d=>d.id==='dream');
+assert.doesNotMatch(JSON.stringify(dream.steps),/朝が|扉を 開こう/);
+assert.match(dream.steps.at(-1)[2],/ルル/);
+console.log('PASS Flora, Luna and Stella transformation cues, costumes, album art and dream rescue');
