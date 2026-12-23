@@ -8,4 +8,4 @@ HMOpening383.forEach((lines,i)=>{HMCore.episodes[i].lines=lines});
 // Contextual arithmetic keeps the existing answer and reward engine unchanged.
 const HMContext383={pond:['泉の 水','はい'],lantern:['ランタン','こ'],tree:['花の たね','こ'],dream:['月の 光','こ'],star:['星の 光','こ']};
 function context383(id,q){const m=q.text.match(/^(\d+)\s*([＋−])\s*(\d+)\s*=\s*\?$/),c=HMContext383[id];if(!m||!c)return '';return `${c[0]}が ${m[1]}${c[1]} あるよ。${m[3]}${c[1]} ${m[2]==='＋'?'ふえたら ぜんぶで':'つかったら のこりは'} いくつ？`}
-const adventure383=hmAdventureRender;hmAdventureRender=function(message=''){adventure383(message);const a=hmAdventureRun,p=app.querySelector('.battle338 h2');if(!p||!a?.simple338)return;const t=context383(a.run.id,a.simple338.q);if(t){const el=document.createElement('p');el.className='context383';el.textContent=t;p.before(el)}};
+const adventure383=hmAdventureRender;hmAdventureRender=function(message=''){adventure383(message);const a=hmAdventureRun,p=app.querySelector('.battle338 h2');if(!p||!a?.simple338)return;const t=context383(a.run.id,a.simple338.q,a.simple338.hp);if(t){const el=document.createElement('p');el.className='context383';el.textContent=t;p.before(el)}};
