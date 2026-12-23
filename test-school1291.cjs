@@ -98,6 +98,19 @@ function solve(k,p){
   if(p.includes('いくつ'))return n+'つ';
   break;
  }
+ case 'parallel992':
+  if(p.includes('距離'))return '一定';
+  if(p.includes('両方延ばす'))return '交わらない';
+  if(/直角に交わる|横線と縦線|隣り合う/.test(p))return '垂直';
+  if(/交わらず|異なる横線|向かい合う|同じ間隔|上辺と下辺/.test(p))return '平行';
+  break;
+ case 'book12':
+  if(/床で|横に ねかせて/.test(p))return 'ころがる';
+  if(p.includes('つみかさね'))return 'たいらな めんが ある';
+  if(p.includes('つみやすい'))return '箱';
+  if(p.includes('角が ない'))return 'ボール';
+  if(p.includes('ボールのよう'))return 'ビー玉';
+  return Object.entries({'さいころ':'立方体','みかん':'球','ティッシュ箱':'直方体','缶':'円柱'}).find(([object])=>p.startsWith(object))?.[1];
  case 'book14':return a*b+c;
  case 'book16':return 5*(a%12);
  case 'book17':return a+b-c;
@@ -163,7 +176,7 @@ for(const [k,rows] of Object.entries(all)){
 }
 console.log({solved,negative,errors:errors.slice(0,12)});
 assert.equal(errors.length,0);
-assert.equal(solved,1100);assert.equal(reviewed,480);console.log('PASS 480 reviewed answers');
+assert.equal(solved,1120);assert.equal(reviewed,460);console.log('PASS 460 reviewed answers');
 
 // Run the assessment screen against an in-memory element tree, without a browser.
 class El{

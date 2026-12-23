@@ -45,7 +45,7 @@
  hmChapters=function(...args){const ret=chapters.apply(this,args),n=hmState(),p=app.querySelector('.heartStory766');if(!p)return ret;
   const side=p.querySelector('.storySide734');
   // Replace the obsolete directory with a direct growth destination; keep the album distinct.
-  for(const b of side?.querySelectorAll('button')||[]){if(b.textContent.includes('ぼうけん・')){b.replaceChildren(document.createTextNode('まほうの せいちょう'));b.onclick=()=>hmGrowth304()}}
+  for(const b of side?.querySelectorAll('button')||[]){if(b.textContent.includes('ぼうけん・')){b.replaceChildren(document.createTextNode('まほうの せいちょう'));b.onclick=()=>{if(b.isConnected)hmGrowth304('story')}}}
   for(const b of p.querySelectorAll('button[onclick^="hmStart("]')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];if(id&&!n.completed.includes(id)&&pendingBefore(n,id))b.disabled=true}
   for(const b of p.querySelectorAll('button.linked330')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1],d=HMAdventure.find(id);if(!d)continue;
    b.removeAttribute('onclick');b.onclick=()=>enterAdventure(id);b.disabled=!HMAdventure.available(n,id)||!!pendingBefore(n,d.unlock);

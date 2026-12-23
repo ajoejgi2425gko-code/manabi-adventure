@@ -143,3 +143,8 @@ const gate=missions.c6e1;
 a.equal(gate.steps.length,5);a.equal(gate.steps[4],gate.finish);
 a.match(gate.steps[1],/リボン.*左/);a.match(gate.steps[2],/セレナイト.*右/);
 a.match(gate.ending,/同時に 門を くぐった/);
+
+a.match(missions.c3e4.ending,/枝に、深い ひび/);
+a.match(missions.c4e4.ending,/まだ 星の 空/);
+a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
+a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
