@@ -93,3 +93,24 @@ const dream=adventures.find(d=>d.id==='dream');
 assert.doesNotMatch(JSON.stringify(dream.steps),/朝が|扉を 開こう/);
 assert.match(dream.steps.at(-1)[2],/ルル/);
 console.log('PASS Flora, Luna and Stella transformation cues, costumes, album art and dream rescue');
+
+ // Verify all seven chapters after the awakening and continuity scripts have run.
+ const revised1302=JSON.parse(fs.readFileSync('docs/dev1302/voice.json','utf8'));
+ const used1302=new Set();
+ assert.equal(eps.length,35);
+ for(const episode of eps)for(const line of episode.lines){
+   const key=JSON.stringify(line.slice(0,2)), file=c.HMVoice1107[key];
+   assert.ok(file && fs.existsSync(file),episode.id+' '+key);
+   if(revised1302[key]){
+     assert.equal(revised1302[key].file,file);
+     used1302.add(key);
+   }
+ }
+ assert.equal(used1302.size,31);
+ for(const [id,index,phrase] of [
+   ['c1e1',14,'ハンカチ'],['c7e5',1,'ハンカチ'],
+   ['c4e4',2,'椅子'],['c4e5',2,'窓ぎわ'],['c7e2',5,'窓ぎわ'],
+   ['c6e3',5,'港でステラ'],['c6e3',6,'森のつる'],
+   ['c6e1',4,'返事を待つ'],['c7e1',3,'合図']
+ ])assert.ok(ep(id).lines[index][1].includes(phrase),id);
+ console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and 31 revisions');
