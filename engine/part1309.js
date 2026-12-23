@@ -655,6 +655,102 @@ const HMPart1309=(()=>{
    "joy",
    "shy"
   ]
+ },
+ "p1-echo": {
+  "bg": "bg-star-after",
+  "lines": [
+   [
+    "リボン",
+    "歌が上から聞こえる！　灯台のてっぺんまで競争ね！"
+   ],
+   [
+    "リボン",
+    "はあ、はあ……うそ。今度は下から？"
+   ],
+   [
+    "ステラ",
+    "リボン、もう一度、下で手をたたいてくれる？"
+   ],
+   [
+    "リボン",
+    "……わたし、今日だけで灯台三本分は登ってるよ。"
+   ],
+   [
+    "ステラ",
+    "ごめん、今度はわたしが走る。上で、音が返ってくるまでの時間を計って。"
+   ],
+   [
+    "リボン",
+    "手をたたくと一秒後にもう一度。歌も、同じところが一秒遅れて聞こえるよ。"
+   ],
+   [
+    "ステラ",
+    "やっぱり！　上から聞こえたのは、壁に跳ね返った音よ。下の窓を開けてみて。"
+   ],
+   [
+    "リボン",
+    "……潮風と一緒に、歌の続きが入ってくる。あそこ！　防波堤に、黒いバラを持った人がいる！"
+   ]
+  ],
+  "ask": 5,
+  "faces": [
+   "resolve",
+   "surprise",
+   "",
+   "worried",
+   "",
+   "think",
+   "",
+   "surprise"
+  ]
+ },
+ "p1-watch": {
+  "bg": "bg-star-after",
+  "lines": [
+   [
+    "ナレーション",
+    "港に最後の船が着いた。岸で待っていた子が、船長の胸に飛びこんだ。"
+   ],
+   [
+    "リボン",
+    "あの子、ずっと海を見てたの。やっと、お父さんに会えたんだね。"
+   ],
+   [
+    "ナレーション",
+    "けれど、その子は父親の胸を小さなこぶしで何度もたたいた。"
+   ],
+   [
+    "ナレーション",
+    "「明日の朝には帰るって言ったじゃない！　朝、もう三回も来たよ！」"
+   ],
+   [
+    "リボン",
+    "……あ、あの子の上着が落ちた。袖に、小さな船の刺しゅうがあったよね。"
+   ],
+   [
+    "ナレーション",
+    "騎士は上着の砂を払い、子どもの肩にかけた。何か言いかけて、口を閉じた。"
+   ],
+   [
+    "リボン",
+    "……わたしも、あんなふうに怒るかも。無事に帰ってきてくれたら、きっと、ほっとして。"
+   ],
+   [
+    "ナレーション",
+    "騎士は黙ったまま、リボンの手の中の黒い花びらを見つめていた。"
+   ]
+  ],
+  "ask": 5,
+  "faces": [
+   "",
+   "joy",
+   "",
+   "",
+   "worried",
+   "",
+   "sad",
+   ""
+  ]
  }
 };
  const rows=order.map(([id,title],i)=>({id,title,number:i+1,extra:id.startsWith('p1-')}));
@@ -690,6 +786,8 @@ const HMPart1309=(()=>{
   return false;
  }
  const quizzes={
+  'p1-echo':['手をたたくと 1秒後に 音が返ったよ。歌の「星」は 2秒と 3秒に 聞こえたよ。間は 何秒？',['3秒','2秒','1秒'],2,'2秒から 3秒まで、何秒 進んだかな？'],
+  'p1-watch':['船長の子の 上着を 探そう。どの印が そでに あった？',['小さな船','白い星','赤いバラ'],0,'港に 帰ってきた 乗り物だよ。'],
   'p1-sleep':['リボンたち 4人と ミティに 毛布を 1枚ずつ。全部で 何枚？',['4枚','5枚','6枚'],1,'4人の分に ミティの 1枚を 足そう。'],
   'p1-chair':['5人が 座っていて、ネージュも 来るよ。椅子は 全部で いくつ？ ミティは ひざの上だよ。',['7つ','5つ','6つ'],2,'今の 5人に ネージュを 加えよう。'],
   'p1-dawn':['時計は 5時55分。6時の 交代まで あと 何分？',['5分','10分','55分'],0,'6時は 5時から 60分たった 時刻だよ。'],
@@ -730,8 +828,13 @@ const HMPart1309=(()=>{
    stopStoryVoice611();
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
-   const cast=who==='ミティ'?hmMityExpression271(text):'aquaCasual';
-   let src=who==='リボン'?'assets/ch-ribbon-casual.webp':HMArt254[cast][0];
+   let src='';
+   if(who==='リボン')src='assets/ch-ribbon-casual.webp';
+   if(who==='ミティ')src=HMArt254[hmMityExpression271(text)][0];
+   if(who==='アクア')src=HMArt254.aquaCasual[0];
+   if(who==='ステラ')src='assets/ch-stella-casual.webp';
+   const knight=who==='ナレーション'&&id==='p1-watch'&&at>=5;
+   if(knight)src='assets/ch-selenite-mask.webp';
    if(story.faces){
     if(who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':story.faces[at])+'.webp';
     if(who==='フレア')src='assets/ch-flare-casual-joy.webp';
@@ -750,7 +853,8 @@ const HMPart1309=(()=>{
      HMMusic.start(theme,{id,line:i});
     }
    }
-   panel.innerHTML='<header></header><img alt="'+who+'" src="'+src+'"><article><strong></strong><p></p><div role="status"></div><footer></footer></article>';
+   const portrait=src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
+   panel.innerHTML='<header></header>'+portrait+'<article><strong></strong><p></p><div role="status"></div><footer></footer></article>';
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
     const b=document.createElement('button');b.type='button';b.textContent=label;
