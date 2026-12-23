@@ -41,8 +41,13 @@ async function test(){
  a.equal(m.forPage('泉'),'orchestra12');
  m.start('cyber31');
  const end=m.team1304(6);a.equal(m.theme,'team');
- const song=active.find(t=>t.loop);song.meta();a.equal(song.currentTime,12);
+ const song=active.find(t=>t.loop);song.currentTime=.2;song.meta();a.equal(song.currentTime,12);
  a(fs.existsSync(root+'/'+song.src));end(true);a.equal(m.theme,'cyber31');m.stop();
+ // A detached transformation must not stop a later one with the same track.
+ m.start('room');const stale=m.team1304(2);m.stop();
+ m.start('cyber31');const fresh=m.team1304(3);
+ stale(false);a.equal(m.theme,'team');a(active.some(t=>t.src.endsWith('magical10.mp3')));
+ fresh(true);a.equal(m.theme,'cyber31');m.stop();
  on=false;
  for(const id of ['01','10','25','31']){
   m.effect1304(id);a.equal(active.length,1);a(active[0].src.endsWith('magical'+id+'.mp3'));

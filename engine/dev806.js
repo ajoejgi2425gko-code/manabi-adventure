@@ -20,15 +20,33 @@
    shelf.append(status,retry);
    const live=()=>owner===s&&scene.isConnected;
    const matching=()=>preview.getAttribute('src')===HMCoord704.art(roomDraft638);
-   const ready=()=>matching()&&preview.complete&&preview.naturalWidth>0;
+   const ready=()=>matching()&&preview.complete&&preview.naturalWidth>0&&
+    (!preview.currentSrc||preview.currentSrc===preview.src);
+   const originalLabel=commit.textContent;
+   let failedDraft=null;
+   function clearSaveError(){
+    if(failedDraft===null)return;
+    failedDraft=null;
+    commit.textContent=originalLabel;
+    scene.closest('.hmPanel')?.querySelector('.wardrobeFailure815')?.remove();
+   }
    let timer=0;
    function clear(){clearTimeout(timer);timer=0}
-   function failed(){if(!live()||!matching()||ready())return;clear();commit.disabled=true;status.textContent='よみこめなかったよ。もういちど ためしてね。';status.hidden=false;retry.hidden=false}
-   function refresh(){clear();if(!live())return;retry.hidden=true;if(ready()){status.hidden=true;commit.disabled=false;return}commit.disabled=true;status.textContent='ふくを よみこんでいるよ…';status.hidden=false;if(matching()&&preview.complete){failed();return}timer=setTimeout(failed,8000)}
+   function failed(){if(!live()||ready())return;clear();commit.disabled=true;status.textContent='よみこめなかったよ。もういちど ためしてね。';status.hidden=false;retry.hidden=false}
+   function refresh(){clear();if(!live())return;if(failedDraft!==roomDraft638)clearSaveError();retry.hidden=true;if(ready()){status.hidden=true;commit.disabled=false;return}commit.disabled=true;status.textContent='ふくを よみこんでいるよ…';status.hidden=false;if(!matching()||preview.complete){failed();return}timer=setTimeout(failed,8000)}
    const observer=new MutationObserver(refresh);observer.observe(preview,{attributes:true,attributeFilter:['src']});
    preview.addEventListener('load',refresh);preview.addEventListener('error',failed);
    retry.onclick=()=>{if(!live()||retry.hidden)return;const path=HMCoord704.art(roomDraft638);if(!path)return;preview.removeAttribute('src');preview.setAttribute('src',path);refresh()};
-   commit.onclick=e=>{if(!live()||!ready()||commit.disabled)return;old?.call(commit,e)};
+   commit.onclick=e=>{
+    if(!live()||commit.disabled)return;
+    if(!ready()){refresh();return}
+    clearSaveError();
+    old?.call(commit,e);
+    if(live()&&scene.closest('.hmPanel')?.querySelector('.wardrobeFailure815')){
+     failedDraft=roomDraft638;
+     commit.textContent='もういちど ほぞん';
+    }
+   };
    refresh();
   }
   return r;

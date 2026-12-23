@@ -43,7 +43,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
 (()=>{
  const M=HMMusic, legacyStart=M.start.bind(M), legacyStop=M.stop.bind(M);
  const files={prism:'inst_32_tokimeki_labyrinth',team:'inst_41_honeybaby_magicalgirl'};
- let trial=false,effect=null;
+ let trial=false,effect=null,teamSession=null;
  try{trial=localStorage.getItem('hm-score1304')==='trial'}catch{}
  M.trial1304=()=>trial;
  M.toggle1304=()=>{
@@ -65,8 +65,11 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   if(!trial)return;
   const previous=M.theme,key=count===1?'prism':'team';
   M.start(key);
+  const session=teamSession={};
   M.effect1304('10');
   return proceed=>{
+   if(teamSession!==session)return;
+   teamSession=null;
    M.stopEffect1304();
    if(M.theme===key){
     if(proceed&&previous)M.start(previous);
@@ -125,6 +128,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   t.audio.removeAttribute('src');t.audio.load();
  }
  M.stop=function(){
+  teamSession=null;M.lastEffect1304=null;
   M.stopEffect1304();dispose(current);dispose(outgoing);current=outgoing=null;legacyStop();
  };
  function update(t){
@@ -161,6 +165,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
  M.start=function(theme,pos){
   if(!this.enabled()||document.hidden)return this.stop();
   const key=aliases[theme]||theme;
+  if(teamSession&&current?.key!==key)teamSession=null;
   const fallback=()=>legacyStart(key==='fantasy15'||key==='cyber31'?'adventure':key==='acoustic32'?'room':'story');
   if(!Object.hasOwn(levels,key)||typeof Audio==='undefined')return fallback();
   if(current)current.after=null;
@@ -191,7 +196,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
     item.source.connect(item.gain);item.gain.connect(this.syncGain1015());
    }else audio.volume=0;
    audio.addEventListener('loadedmetadata',()=>{
-    if(item===current&&audio.currentTime<.1)try{audio.currentTime=edges[key][0]-.10}catch{}
+    if(item===current&&(files[key]||audio.currentTime<.1))try{audio.currentTime=edges[key][0]-.10}catch{}
    },{once:true});
    audio.loop=true;audio.onerror=failed;
    audio.src='assets/bgm/maou_'+(files[key]||'bgm_'+key)+'.mp3';
