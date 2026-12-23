@@ -6,6 +6,7 @@ class Node {
  append(...xs){this.children.push(...xs)}
  set innerHTML(html){
   if(this.nodes)for(const n of Object.values(this.nodes))for(const child of n.children)if(typeof child==='object')child.isConnected=false;
+  const art=html.match(/src="(assets\/[^"]+)"/)?.[1];if(art)a(fs.existsSync(art),art);
   this.nodes={};draws++;
  }
  querySelector(k){return this.nodes[k]??=new Node()}
@@ -16,14 +17,14 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
-const voices={...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
  a.equal(story.lines.length,8);a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
-a.equal(part.progress(n),'2 / 43');
+a.equal(part.progress(n),'2 / 46');
 a.equal(part.pending('c1e3',n).id,'p1-library');
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
@@ -44,7 +45,7 @@ a(!part.available('p1-tart',n));
 part.saveStep('p1-lesson',9,true);a.equal(part.pending('c1e5',n).id,'p1-tart');
 part.saveStep('p1-lesson',9,true);a.equal(c.s.part1309.read.length,2);
 n.completed.push('c1e5');a(!part.pending('c1e5',n));a(part.available('p1-tart',n));
-c.s={};a.equal(part.progress(n),'5 / 43');a(!part.pending('c1e3',n));
+c.s={};a.equal(part.progress(n),'5 / 46');a(!part.pending('c1e3',n));
 a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 8');
 part.open('p1-tart');const stale=buttons().at(-1);c.s={};stale.onclick();a(!c.s.part1309);
 const src=read('engine/dev1215.js');
@@ -89,3 +90,23 @@ for(let i=0;i<7;i++)click();
 buttons()[2].onclick();click();
 a.equal(next,'menu');a.equal(c.s.hmStoryResume971.line,3);
 console.log('PASS forest quizzes, resume and later chapter protection');
+
+n.completed.push('c3e5');c.s={};
+const ch=num=>episodes.filter(e=>e.id.startsWith('c'+num+'e'));
+a.equal(part.progress(n,ch(3)),'5 / 7');a.equal(part.progress(n,ch(4)),'0 / 8');
+const items=[],first={getAttribute:()=>"hmStart('c4e1')",before:b=>items.push(b)};
+part.decorate({querySelectorAll:()=>[first]},n);
+a(first.disabled);a.equal(items.length,1);a.equal(items[0].textContent,'ひみつのお泊まり会');
+for(const [id,base,answer] of [['p1-sleep','c4e1',1],['p1-chair','c4e5',2],['p1-dawn','c4e5',0]]){
+ a.equal(part.pending(base,n).id,id);part.open(id);
+ const ask=part.stories[id].ask;
+ for(let i=0;i<ask;i++)click();
+ buttons()[1+(answer+1)%3].onclick();a(scene.querySelector('[role=status]').textContent);
+ part.open(id);buttons()[answer+1].onclick();
+ for(let i=ask+1;i<=8;i++)click();
+ a.equal(next,base);a(c.s.part1309.read.includes(id));
+ if(id==='p1-sleep')n.completed.push('c4e1','c4e2','c4e3','c4e4');
+}
+a.equal(part.progress(n,ch(4)),'7 / 8');
+a(!part.pending('c4e5',n));
+console.log('PASS chapter four entry, portraits, quizzes, resume and order');

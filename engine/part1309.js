@@ -511,6 +511,150 @@ const HMPart1309=(()=>{
    ]
   ],
   "ask": 2
+ },
+ "p1-sleep": {
+  "bg": "bg-castle-night",
+  "lines": [
+   [
+    "フローラ",
+    "月の門、ここから見えるね。今夜はこの小屋に泊まろうよ。"
+   ],
+   [
+    "アクア",
+    "毛布を出すわね。ミティの分も忘れずに。"
+   ],
+   [
+    "フレア",
+    "ねえリボン。寝る前にひとつだけ。好きな人、いる？"
+   ],
+   [
+    "リボン",
+    "左足！"
+   ],
+   [
+    "フレア",
+    "……右足とは、友だち？"
+   ],
+   [
+    "リボン",
+    "ちがうの！　踊るとき、どっちの足から出すんだっけって……もう、寝る！"
+   ],
+   [
+    "アクア",
+    "ふふ。おやすみ、リボン。……次は、踏まれないといいわね。"
+   ],
+   [
+    "リボン",
+    "……みんな寝た？　いち、に、さん。今度は、わたしから手を……あれ？　門のところに、誰かいる。"
+   ]
+  ],
+  "ask": 2,
+  "faces": [
+   "",
+   "",
+   "",
+   "surprise-strong",
+   "",
+   "shy",
+   "",
+   "sleepy"
+  ]
+ },
+ "p1-chair": {
+  "bg": "bg-dream-after",
+  "lines": [
+   [
+    "ルーナ",
+    "もうすぐ朝だ。ネージュと空を見るなら、あの窓がいいな。"
+   ],
+   [
+    "リボン",
+    "あっ、その椅子！　わたしのかばんと、上着と……あれ、こんなにお菓子持ってきたっけ？"
+   ],
+   [
+    "ルーナ",
+    "ふふっ。窓ぎわの席、ひとつ空けてもいい？"
+   ],
+   [
+    "リボン",
+    "もちろん！　みんなの椅子も並べよう。ミティは、わたしのひざね。"
+   ],
+   [
+    "ルーナ",
+    "……椅子を並べる音って、隣の部屋まで聞こえるんだね。"
+   ],
+   [
+    "リボン",
+    "ネージュ、あの朝も、この音を聞いてたのかな。"
+   ],
+   [
+    "ルーナ",
+    "リボン、ちょっと紐を貸して。ここに、ネージュの名前を書いた札を結びたいの。"
+   ],
+   [
+    "ルーナ",
+    "これなら、扉を開けたときにわかるでしょ。自分の場所が、ちゃんとあるって。"
+   ]
+  ],
+  "ask": 4,
+  "faces": [
+   "",
+   "surprise",
+   "",
+   "smile",
+   "",
+   "worried",
+   "",
+   ""
+  ]
+ },
+ "p1-dawn": {
+  "bg": "bg-castle-night",
+  "lines": [
+   [
+    "リボン",
+    "見張り、代わりに来たよ。六時に交代でしょ？"
+   ],
+   [
+    "月光の騎士",
+    "おや、今夜はずいぶん早いね。時計を見てごらん。"
+   ],
+   [
+    "リボン",
+    "……五分くらい、早く来ないと。交代したら、あなた、すぐ行っちゃうもの。"
+   ],
+   [
+    "月光の騎士",
+    "……ぼくも、ここの時計が少し遅れればいいと思ってた。"
+   ],
+   [
+    "リボン",
+    "あっ。……ふふ、二人とも手を引っこめちゃった。"
+   ],
+   [
+    "月光の騎士",
+    "では、改めまして。……お嬢さん、一曲いかがですか？"
+   ],
+   [
+    "リボン",
+    "そんなに深くお辞儀して……左足、ずいぶん後ろに隠したね。"
+   ],
+   [
+    "リボン",
+    "いいよ、踏んでも。……今度は、手を離さないでね。"
+   ]
+  ],
+  "ask": 2,
+  "faces": [
+   "smile",
+   "",
+   "shy",
+   "",
+   "surprise",
+   "",
+   "joy",
+   "shy"
+  ]
  }
 };
  const rows=order.map(([id,title],i)=>({id,title,number:i+1,extra:id.startsWith('p1-')}));
@@ -546,6 +690,9 @@ const HMPart1309=(()=>{
   return false;
  }
  const quizzes={
+  'p1-sleep':['リボンたち 4人と ミティに 毛布を 1枚ずつ。全部で 何枚？',['4枚','5枚','6枚'],1,'4人の分に ミティの 1枚を 足そう。'],
+  'p1-chair':['5人が 座っていて、ネージュも 来るよ。椅子は 全部で いくつ？ ミティは ひざの上だよ。',['7つ','5つ','6つ'],2,'今の 5人に ネージュを 加えよう。'],
+  'p1-dawn':['時計は 5時55分。6時の 交代まで あと 何分？',['5分','10分','55分'],0,'6時は 5時から 60分たった 時刻だよ。'],
   'p1-quarrel':['巣箱の屋根には 20cm 以上の板がいるよ。使えるのはどれ？',['18cm','21cm','19cm'],1,'20cm と同じか、もっと長い板を探そう。'],
   'p1-nest':['巣箱をひとつ作るのに板が 6枚。ふたつ作るには全部で何枚？',['8枚','10枚','12枚'],2,'ひとつ分の 6枚 に、もうひとつ分を足そう。'],
   'p1-dress':['右足には靴、もう片方には靴下だけ。探していたのは？',['右の靴','左の靴','両方の靴'],1,'靴をはいていないのは右の反対だよ。'],
@@ -556,7 +703,7 @@ const HMPart1309=(()=>{
   'p1-tart':['タルトは4切れ。3切れ食べたら、残りは？',['1切れ','2切れ','3切れ'],0,'4本の指を立てて、3本おってみよう。']
  };
  function progress(n,chapter){
-  const list=rows.filter(r=>!r.extra||stories[r.id]).filter(r=>!chapter||chapter.some(e=>e.id===(r.extra?around(r.id).prev.id:r.id)));
+  const list=rows.filter(r=>!r.extra||stories[r.id]).filter(r=>!chapter||chapter.some(e=>e.id===(r.extra?around(r.id).next.id:r.id)));
   return list.filter(r=>r.extra?read().includes(r.id):n.completed.includes(r.id)).length+' / '+list.length;
  }
  function available(id,n){
@@ -585,6 +732,13 @@ const HMPart1309=(()=>{
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    const cast=who==='ミティ'?hmMityExpression271(text):'aquaCasual';
    let src=who==='リボン'?'assets/ch-ribbon-casual.webp':HMArt254[cast][0];
+   if(story.faces){
+    if(who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':story.faces[at])+'.webp';
+    if(who==='フレア')src='assets/ch-flare-casual-joy.webp';
+    if(who==='ルーナ')src='assets/ch-luna-casual.webp';
+    if(who==='フローラ')src='assets/ch-flora-casual.webp';
+    if(who==='月光の騎士')src='assets/'+(at===5?'selenite951-smile':'ch-selenite-mask')+'.webp';
+   }
    if(story.bg==='bg-forest'&&who==='フレア')
     src='assets/ch-flare-casual'+(at===7&&id==='p1-nest'?'-joy':'-worried')+'.webp';
    if(story.bg==='bg-ball'){
@@ -640,13 +794,14 @@ const HMPart1309=(()=>{
   for(const b of buttons){
    const id=b.getAttribute('onclick').match(/'([^']+)'/)?.[1];
    if(pending(id,n))b.disabled=true;
-   let anchor=b;
-   for(const row of group(id)){
+   const prev=around(id).prev;
+   if(!prev)continue;
+   for(const row of group(prev.id)){
     const btn=document.createElement('button'),done=read().includes(row.id);
     btn.type='button';btn.disabled=!available(row.id,n);btn.className=b.className;
     btn.textContent=(done?'♡ ':s.part1309?.positions?.[row.id]!=null?'つづき　':alreadyReached(around(row.id).next,n)?'あとから読める　':'')+row.title;
     const owner=s;btn.onclick=()=>{if(owner===s&&btn.isConnected)open(row.id)};
-    anchor.after(btn);anchor=btn;
+    b.before(btn);
    }
   }
  }
