@@ -183,7 +183,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  run(storyArt.slice(start,storyArt.indexOf('if(typeof app',start)));
  const src=read('engine/dev759.js');
  run(src.slice(src.indexOf('function replay(e,i)'),src.indexOf('function branchReplay')));
- for(const [id,file] of [['c1e4','cg-aqua-transform1298'],['c2e4','cg-flare-magic'],['c3e4','cg-flora-magic']]){
+ for(const [id,file] of [['c1e4','cg-aqua-smile1306'],['c2e4','cg-flare-magic'],['c3e4','cg-flora-magic']]){
   const ep=core.episodes.find(e=>e.id===id);
   const cue=ep.lines.findIndex(([,t])=>/アクア・プリズムチェンジ|赤い魔法石よ|小さな命を守る力/.test(t));
   assert.ok(cue>0);
