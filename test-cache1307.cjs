@@ -1,0 +1,56 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const scope='https://game.invalid/dev/',events={},old='manabi-network-first-dev1298:'+scope;
+const image='assets/cg-aqua-smile1306.png',bytes=fs.readFileSync(image);
+let activated=false,online=true,downloads=0,quota=false;
+const data=new Map(),removed=[];
+const target={
+ async addAll(reqs){assert.deepEqual(Array.from(reqs,r=>r.url),[scope+'index.html'])},
+ async put(req,r){
+  if(quota&&req.url.endsWith('.wav'))throw Object.assign(Error(),{name:'QuotaExceededError'});
+  data.set(req.url,Buffer.from(await r.arrayBuffer()));
+ },
+ async match(req){if(data.has(req.url))return new Response(data.get(req.url))},
+ async delete(req){data.delete(req.url)}
+};
+const prior=new Map();
+const previous={
+ async keys(){return Array.from(prior.keys(),url=>new Request(url))},
+ async match(req){if(req.url===scope+image)throw Error('damaged');return prior.get(req.url)?.clone()}
+};
+const ctx=vm.createContext({Request,Response,URL,crypto:require('node:crypto').webcrypto,
+ self:{registration:{scope},addEventListener:(k,v)=>events[k]=v,skipWaiting(){activated=true},clients:{async claim(){}}},
+ caches:{async keys(){return [old,old+'other/']},async open(k){return k===old?previous:target},async delete(k){removed.push(k)}},
+ async fetch(req){downloads++;assert.equal(req.url,scope+image);if(!online)throw Error('offline');return new Response(bytes)}});
+const sw=fs.readFileSync('sw.js','utf8');
+const [a,b,c]=vm.runInContext(sw+'\nObject.keys(assetHashes).filter(p=>p.endsWith(".wav")&&!legacyVoicePaths1151.has(p)).slice(0,3)',ctx);
+const wav=fs.readFileSync(a);
+prior.set(scope+a,new Response(wav));
+prior.set(scope+b,new Response('bad'));
+prior.set(scope+c,new Response(fs.readFileSync(c),{status:206}));
+prior.set(scope+'obsolete.wav',new Response(wav));
+prior.set(scope+'other/'+a,new Response(wav));
+// Run the actual event handlers with a small subset of the release manifest.
+const minimal=sw.replace(/^const assetHashes = .*$/m,'const assetHashes = Object.freeze(subset);')
+ .replace(/^const corePaths = .*$/m,'const corePaths = ["index.html"];')
+ .replace(/^const legacyVoicePaths1151=.*$/m,'const legacyVoicePaths1151=new Set();');
+const subset=Object.fromEntries([image,a,b,c].map(k=>[k,vm.runInContext('assetHashes['+JSON.stringify(k)+']',ctx)]));
+vm.runInNewContext(minimal,{...ctx,subset});
+function invoke(name,request){
+ let task;events[name]({request,waitUntil:p=>task=p,respondWith:p=>task=p});assert(task);return task;
+}
+(async()=>{
+ online=false;await assert.rejects(invoke('install'));assert(!activated);assert(!removed.includes(old));
+ online=true;await invoke('install');assert(activated);assert.equal(downloads,2);
+ assert.equal(data.size,2);assert.deepEqual(data.get(scope+a),wav);
+ await invoke('activate');assert(removed.includes(old));assert(!removed.includes(old+'other/'));
+ const req=new Request(scope+image);data.set(req.url,Buffer.from('broken'));
+ online=false;assert.equal((await invoke('fetch',req)).status,503);assert(!data.has(req.url));
+ const partial=await invoke('fetch',new Request(scope+a,{headers:{Range:'bytes=0-3'}}));
+ assert.equal(partial.status,206);assert.equal(await partial.text(),'RIFF');
+ online=true;data.set(req.url,Buffer.from('broken'));
+ assert.equal((await invoke('fetch',req)).status,200);assert.deepEqual(data.get(req.url),bytes);
+ online=false;assert.equal((await invoke('fetch',req)).status,200);
+ online=true;quota=true;data.clear();activated=false;await invoke('install');
+ assert(activated);assert.equal(data.size,1);
+ console.log('PASS update, voice reuse, quota, offline repair and scope isolation');
+})().catch(e=>{console.error(e);process.exitCode=1});

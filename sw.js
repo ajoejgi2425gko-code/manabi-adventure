@@ -1,5 +1,5 @@
 const scope = self.registration.scope;
-const C = 'manabi-network-first-dev1306:' + scope;
+const C = 'manabi-network-first-dev1307:' + scope;
 const index = new URL('index.html', scope).href;
 // Image bytes are versioned; reuse only SHA-256-verified images from the newest prior release of this game.
 function priorReleaseCache(keys) {
@@ -22,10 +22,30 @@ async function matchesAsset(response, expected) {
     return Array.from(new Uint8Array(digest), b=>('0'+b.toString(16)).slice(-2)).join('')===expected;
   } catch (_) { return false; }
 }
+async function carryVoice1307(prior,target){
+  const requests=(await prior.keys()).filter(req=>{
+    if(!req.url.startsWith(scope))return false;
+    const path=req.url.slice(scope.length);
+    return path.endsWith('.wav')&&!legacyVoicePaths1151.has(path)&&Object.hasOwn(assetHashes,path);
+  });
+  for(let i=0;i<requests.length;i+=4){
+    const results=await Promise.allSettled(requests.slice(i,i+4).map(async req=>{
+      const path=req.url.slice(scope.length);
+      const audio=await prior.match(req);
+      if(audio?.status===200&&await matchesAsset(audio,assetHashes[path])){
+        await target.put(requestFor(path),audio);
+      }
+    }));
+    if(results.some(r=>r.status==='rejected'&&r.reason?.name==='QuotaExceededError'))break;
+  }
+}
 async function installRelease() {
   const c = await caches.open(C);
-  const previous = priorReleaseCache(await caches.keys());
-  const prior = previous ? await caches.open(previous) : null;
+  let prior;
+  try {
+    const previous = priorReleaseCache(await caches.keys());
+    if(previous)prior=await caches.open(previous);
+  } catch (_) { /* A damaged prior cache must not block a fresh install. */ }
   try {
     // Always fetch the new executable code and document. Limit concurrent transfers.
     for (let i=0;i<corePaths.length;i+=12) await c.addAll(corePaths.slice(i,i+12).map(requestFor));
@@ -33,7 +53,7 @@ async function installRelease() {
     for (let i=0;i<paths.length;i+=6) {
       const outcomes=await Promise.all(paths.slice(i,i+6).map(async path=>{
         const req=requestFor(path);
-        let response=prior ? await prior.match(req) : undefined;
+        let response=prior ? await prior.match(req).catch(()=>undefined) : undefined;
         if (!await matchesAsset(response,assetHashes[path])) {
           response=await fetch(req);
           if (!await matchesAsset(response,assetHashes[path])) throw Error('Asset integrity: '+path);
@@ -48,6 +68,9 @@ async function installRelease() {
     try { await caches.delete(C); } catch (_) {}
     throw error;
   }
+  // Keep previously heard dialogue without fetching the entire voice library.
+  // Optional recordings must never prevent a complete core release from installing.
+  if(prior)await carryVoice1307(prior,c).catch(()=>{});
   await self.skipWaiting();
 }
 self.addEventListener('install',e=>e.waitUntil(installRelease()));
@@ -91,7 +114,10 @@ self.addEventListener('fetch', e => {
         catch(_){return new Response('音声を取得できません。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}
       }
       const image=cache ? await cache.match(r).catch(()=>undefined) : undefined;
-      if(image)return image;
+      if(image){
+        if(await matchesAsset(image,assetHashes[relative]))return image;
+        try{await cache.delete(r)}catch(_){}
+      }
       try {
         const response=await fetch(r,{cache:'reload'});
         if(!await matchesAsset(response,assetHashes[relative]))throw Error('Asset integrity: '+relative);
