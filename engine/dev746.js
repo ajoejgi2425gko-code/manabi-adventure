@@ -9,7 +9,9 @@
    if(profile!==s||!body.isConnected||!['games','books'].includes(view))return;
    const entry=event.target.closest('button');
    if(!entry||entry.disabled||!body.contains(entry))return;
-   origin={key:view,top:body.scrollTop,label:entry.textContent.trim()};
+   const label=entry.textContent.trim();
+   const peers=[...body.querySelectorAll('[data-view746="'+view+'"] button')].filter(b=>b.textContent.trim()===label);
+   origin={key:view,top:body.scrollTop,label,index:peers.indexOf(entry),count:peers.length};
   },true);
   studyReturn630=()=>{
    if(profile!==s)return gradeMenu45(s.grade);
@@ -22,7 +24,7 @@
    if(panel&&!panel.hidden){
     list.scrollTop=from.top;
     const matches=[...panel.querySelectorAll('button')].filter(b=>b.textContent.trim()===from.label);
-    if(matches.length===1)matches[0].focus({preventScroll:true});
+    if(matches.length===from.count&&from.index>=0)matches[from.index].focus({preventScroll:true});
    }
    return result;
   };

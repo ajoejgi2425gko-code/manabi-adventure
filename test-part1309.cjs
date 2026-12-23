@@ -152,6 +152,8 @@ a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
 a.match(missions.c1e4.ending,/ノート/);
 a.match(missions.c2e4.ending,/着替えてない/);
 a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
+a.match(missions.c6e5.ending,/クリスタル女王.*エクリプス/);
+a.match(missions.c7e1.intro,/あの夜.*六つの 石.*地図/);
 a.match(missions.c7e2.intro,/黒い バラ.*泉.*ランタン/);
 a.match(missions.c7e3.ending,/エクリプス.*夜の 門.*虹.*光/);
 a.match(missions.c7e4.ending,/窓.*ミティ.*ハンカチ/);
