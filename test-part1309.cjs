@@ -152,3 +152,4 @@ a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
 a.match(missions.c1e4.ending,/ノート/);
 a.match(missions.c2e4.ending,/着替えてない/);
 a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
+a.match(missions.c7e4.ending,/窓.*ミティ.*ハンカチ/);

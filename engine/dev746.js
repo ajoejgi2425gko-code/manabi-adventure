@@ -1,11 +1,13 @@
 /* Separate academy activities into four compact views without changing lesson handlers. */
 (()=>{
+ const practice=hmPractice295;
+ hmPractice295=function(...args){view='quick';owner=s;return practice.apply(this,args)};
  const base=gradeMenu45;let view='quick',owner=null;
  const button=(text,fn)=>Object.assign(document.createElement('button'),{type:'button',textContent:text,onclick:fn});
  gradeMenu45=function(...args){base(...args);const c=app.querySelector('.academyControls718');if(!c)return;if(owner!==s){owner=s;view='quick'}
  const nodes=[...c.children];const fixed=document.createElement('div');fixed.className='academyFixed746';const tabs=document.createElement('nav');tabs.className='academyTabs746';tabs.setAttribute('aria-label','れんしゅうの えらびかた');const body=document.createElement('div');body.className='academyBody746';const panels={};for(const key of ['quick','units','games','books']){const p=document.createElement('section');p.dataset.view746=key;panels[key]=p;body.append(p)}
  for(const n of nodes){if(n.matches('.grades711,.gradeTabs100')||n.tagName==='H3'&&/^[12]\./.test(n.textContent)){fixed.append(n);continue}if(n.matches('.count620,.difficulty691,.free691,.levelNote711')){panels.quick.append(n);continue}if(n.matches('.subjectGames142,.studyActivities630')){panels.games.append(n);continue}if(n.matches('.book711')){panels.books.append(n);continue}panels.units.append(n)}
- const quick=panels.quick;const go=button('たんげんを えらぶ',()=>select('units'));quick.append(go);const games=button('あそびながら まなぶ',()=>select('games'));if(panels.games.children.length)quick.append(games);
+ const quick=panels.quick;window.hmStudyGoal1320?.(quick);const go=button('たんげんを えらぶ',()=>select('units'));quick.append(go);const games=button('あそびながら まなぶ',()=>select('games'));if(panels.games.children.length)quick.append(games);
  const labels={quick:'れんしゅう',units:'たんげん',games:'あそび',books:'きょうかしょ'};function select(key){view=key;for(const [k,p] of Object.entries(panels))p.hidden=k!==key;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.key===key));body.scrollTop=0}
  for(const [k,label] of Object.entries(labels)){const b=button(label,()=>select(k));b.dataset.key=k;b.disabled=!panels[k].children.length;tabs.append(b)}
  if(!panels[view]?.children.length)view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);

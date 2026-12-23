@@ -50,6 +50,48 @@
   }
   return r
  };
+ // Save a shopping goal and its recipient together, before leaving the shop.
+ function goal1320(treasure,dress,furniture,recipient){
+  const changes={hmGoal297:treasure,hmDressGoal315:dress,hmGoal349:furniture};
+  if(recipient)changes.friendGoal557=recipient;
+  return shopCommit808(changes,recipient?[]:['friendGoal557']);
+ }
+ hmSetGoal297=function(id){
+  if(!Object.hasOwn(HMEconomy.prices,id)||hmState().kingdom.owned.includes(id))return;
+  if(goal1320(id,false,null))hmShop();
+ };
+ setDressGoal315=function(){
+  if(dressOwned314()||goal1320(null,true,null))hmDressShop314();
+ };
+ clearDressGoal315=function(){
+  if(shopCommit808({hmDressGoal315:false}))hmDressShop314();
+ };
+ goal349=function(id){
+  if(!Object.hasOwn(HMCatalog349.items,id)||HMCatalog349.read(s.hmCatalog349).owned.includes(id))return;
+  if(friendShop556&&!friendAllowed552(friendShop556))return;
+  if(goal1320(null,false,id,friendShop556?{friend:friendShop556,id}:null))hmPractice295();
+ };
+ window.hmStudyGoal1320=function(panel){
+  const owner=s,item=goal352Item(),id=hmGoal297(),friend=s.friendGoal557;
+  let label,price,go;
+  if(item){
+   label=item.name;price=item.price;
+   go=()=>{
+    if(s.hmGoal349!==item.id)return;
+    if(friend?.id===item.id)return friendGoalReturn557();
+    friendShop556=null;roomStyle349(item.id);
+   };
+  }else if(dressGoal315()){
+   label=names240[4];price=HMDress314.price;go=()=>hmDressShop314();
+  }else if(id){
+   label=HMKingdomData.shop[id].name;price=HMEconomy.prices[id];go=treasures;
+  }else return;
+  const left=price-hmWallet295().jewels;
+  const back=button(label+'　'+(left>0?'あと '+left+' ジュエル':'もう かえるよ！')+'　お店へ ›',()=>{
+   if(owner===s&&back.isConnected)go();
+  },'artButton776');
+  panel.prepend(back);
+ };
  function treasures(){
   enter('treasure');hmPage('宝物・かざり','');const p=current();p.replaceChildren();mark('treasure','宝物・かざり',leaveCategory);
   const body=node('div','catalogBody783'),cast=node('div','catalogCast783'),list=node('div','catalogList783');cast.append(image('assets/npc737-clerk-guide.webp','きらら'),node('p','shopTalk783','きらら：すてきな 宝物を えらんでね！'),shopVoice('すてきな 宝物を えらんでね！'));
@@ -86,7 +128,16 @@
   const owner=s,dialog=node('div','confirm783'),card=node('div','confirmCard783');
   dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','こうにゅうの かくにん');
   const prior=document.activeElement;const close=()=>{dialog.remove();if(prior?.isConnected)prior.focus()};const cancel=button('やめる',close,'sub783');
-  const ok=button('うん、かう！',()=>{if(owner!==s||!dialog.isConnected)return;close();if(hmWallet295().jewels>=cost)act()},'main783');
+  const balance=hmWallet295().jewels;
+  const ok=button('うん、かう！',()=>{
+   if(owner!==s||!dialog.isConnected||current()!==p||ok.disabled)return;
+   if(balance!==hmWallet295().jewels){
+    ok.disabled=true;
+    const warning=node('p','','ジュエルの 数が 変わったよ。お店で もう一度 たしかめてね。');
+    warning.setAttribute('role','alert');card.prepend(warning);cancel.focus();return;
+   }
+   ok.disabled=true;close();if(balance>=cost)act();
+  },'main783');
   card.append(node('h3','','これを かう？'),node('strong','',name),node('p','',cost+' ジュエル'),node('p','','のこり '+(hmWallet295().jewels-cost)+' ジュエル'),shopVoice('これを かう？'),ok,cancel);dialog.append(card);p.append(dialog);dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();const buttons=[...card.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()}});cancel.focus();autoVoice783('これを かう？','きらら',p);return true
  }
  const oldMagicConfirm=hmDressConfirm314,oldTreasureConfirm=hmConfirm297;
