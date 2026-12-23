@@ -3,13 +3,15 @@ const scope='https://game.invalid/dev/',events={},old='manabi-network-first-dev1
 const image='assets/cg-aqua-smile1306.png',bytes=fs.readFileSync(image);
 let activated=false,online=true,downloads=0,quota=false;
 const data=new Map(),removed=[];
+const currentPage=fs.readFileSync('index.html','utf8');
+let page=currentPage;
 const target={
  async addAll(reqs){assert.deepEqual(Array.from(reqs,r=>r.url),[scope+'index.html'])},
  async put(req,r){
   if(quota&&req.url.endsWith('.wav'))throw Object.assign(Error(),{name:'QuotaExceededError'});
   data.set(req.url,Buffer.from(await r.arrayBuffer()));
  },
- async match(req){if(data.has(req.url))return new Response(data.get(req.url))},
+ async match(req){if(req.url===scope+'index.html')return new Response(page);if(data.has(req.url))return new Response(data.get(req.url))},
  async delete(req){data.delete(req.url)}
 };
 const prior=new Map();
@@ -20,7 +22,7 @@ const previous={
 const ctx=vm.createContext({Request,Response,URL,crypto:require('node:crypto').webcrypto,
  self:{registration:{scope},addEventListener:(k,v)=>events[k]=v,skipWaiting(){activated=true},clients:{async claim(){}}},
  caches:{async keys(){return [old,old+'other/']},async open(k){return k===old?previous:target},async delete(k){removed.push(k)}},
- async fetch(req){downloads++;assert.equal(req.url,scope+image);if(!online)throw Error('offline');return new Response(bytes)}});
+ async fetch(req){if(req.url===scope+'index.html')return new Response(page);downloads++;assert.equal(req.url,scope+image);if(!online)throw Error('offline');return new Response(bytes)}});
 const sw=fs.readFileSync('sw.js','utf8');
 const [a,b,c]=vm.runInContext(sw+'\nObject.keys(assetHashes).filter(p=>p.endsWith(".wav")&&!legacyVoicePaths1151.has(p)).slice(0,3)',ctx);
 const wav=fs.readFileSync(a);
@@ -39,6 +41,14 @@ function invoke(name,request){
  let task;events[name]({request,waitUntil:p=>task=p,respondWith:p=>task=p});assert(task);return task;
 }
 (async()=>{
+ for(const bad of [currentPage.replace(/(dev|v)\d+(?=<\/title>)/,'v999'),'<title>Not found</title>']){
+  page=bad;await assert.rejects(invoke('install'),/document mismatch/);
+  assert(!activated);assert(!removed.includes(old));assert.equal(downloads,0);
+ }
+ const navigation=new Request(scope+'index.html');
+ assert.equal((await invoke('fetch',navigation)).status,503);
+ page=currentPage;
+ assert.equal(await (await invoke('fetch',navigation)).text(),currentPage);
  online=false;await assert.rejects(invoke('install'));assert(!activated);assert(!removed.includes(old));
  online=true;await invoke('install');assert(activated);assert.equal(downloads,2);
  assert.equal(data.size,2);assert.deepEqual(data.get(scope+a),wav);

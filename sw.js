@@ -1,5 +1,5 @@
 const scope = self.registration.scope;
-const C = 'manabi-network-first-dev1315:' + scope;
+const C = 'manabi-network-first-dev1316:' + scope;
 const index = new URL('index.html', scope).href;
 // Image bytes are versioned; reuse only SHA-256-verified images from the newest prior release of this game.
 function priorReleaseCache(keys) {
@@ -39,6 +39,13 @@ async function carryVoice1307(prior,target){
     if(results.some(r=>r.status==='rejected'&&r.reason?.name==='QuotaExceededError'))break;
   }
 }
+// Reject a stale document or a hosting error page returned with HTTP 200.
+async function sameReleasePage(response){
+  if(!response||response.status!==200||response.redirected)return false;
+  const version=C.slice('manabi-network-first-'.length,C.indexOf(':'));
+  const title=(await response.clone().text()).match(/<title>([^<]+)<\/title>/i);
+  return !!title && title[1].trim().endsWith(' '+version);
+}
 async function installRelease() {
   const c = await caches.open(C);
   let prior;
@@ -49,6 +56,7 @@ async function installRelease() {
   try {
     // Always fetch the new executable code and document. Limit concurrent transfers.
     for (let i=0;i<corePaths.length;i+=12) await c.addAll(corePaths.slice(i,i+12).map(requestFor));
+    if(!await sameReleasePage(await c.match(requestFor('index.html'))))throw Error('Release document mismatch');
     const paths=Object.keys(assetHashes).filter(path=>!path.endsWith('.wav')||legacyVoicePaths1151.has(path));
     for (let i=0;i<paths.length;i+=6) {
       const outcomes=await Promise.all(paths.slice(i,i+6).map(async path=>{
@@ -134,6 +142,9 @@ self.addEventListener('fetch', e => {
     if(key){const stable=await cached();if(stable)return stable;}
     try {
       const response = await fetch(r, {cache:'no-cache'});
+      if(key===index&&!await sameReleasePage(response)){
+        return (await cached()) || new Response('更新の途中です。少し待ってから開いてください。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+      }
       if (key && cache && response.ok && response.type === 'basic' && !response.redirected) {
         try { await cache.put(key,response.clone()); } catch (_) {}
       }

@@ -82,6 +82,22 @@ function solve(k,p){
   if(p.includes('合わせる'))return '正方形';
   if(/いくつ|何本/.test(p))return p.startsWith('三角形')?'3':p.startsWith('丸')?'0':'4';
   break;
+ case 'shape':case 'shape79':{
+  const corners={'○':0,'△':3,'□':4},names={'○':'まる','△':'さんかく','□':'しかく'};
+  const icons=p.match(/[○△□]/g)||[];
+  const symbol=icons[0],n=corners[symbol]??(p.startsWith('三角形')?3:4);
+  if(p.includes('ひとつだけ'))return icons.find(x=>icons.indexOf(x)===icons.lastIndexOf(x));
+  if(p.includes('どんな'))return names[symbol];
+  if(p.includes('えらぼう'))return Object.keys(names).find(x=>p.startsWith(names[x]));
+  if(p.includes('ある かたち')||p.includes('ない かたち'))return Object.keys(corners).find(x=>corners[x]===(a??0));
+  if(p.includes('合わせて'))return icons.reduce((s,x)=>s+corners[x],0)+'つ';
+  if(p.includes('多い'))return icons.find(x=>corners[x]===Math.max(...icons.map(y=>corners[y])));
+  if(p.includes('少ない'))return Math.min(a,b)+'本の 図形';
+  if(p.includes('かこまれた'))return ({3:'三角形',4:'四角形'})[a];
+  if(p.includes('何本'))return n+'本';
+  if(p.includes('いくつ'))return n+'つ';
+  break;
+ }
  case 'book14':return a*b+c;
  case 'book16':return 5*(a%12);
  case 'book17':return a+b-c;
@@ -147,7 +163,7 @@ for(const [k,rows] of Object.entries(all)){
 }
 console.log({solved,negative,errors:errors.slice(0,12)});
 assert.equal(errors.length,0);
-assert.equal(solved,1080);assert.equal(reviewed,500);console.log('PASS 500 reviewed answers');
+assert.equal(solved,1100);assert.equal(reviewed,480);console.log('PASS 480 reviewed answers');
 
 // Run the assessment screen against an in-memory element tree, without a browser.
 class El{

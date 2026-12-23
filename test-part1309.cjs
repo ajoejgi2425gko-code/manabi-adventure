@@ -137,3 +137,9 @@ const port=missions.c5e3;
 a.equal(port.steps.length,5);a.equal(port.steps[4],port.finish);
 a(!JSON.stringify(port).includes('ヴィオラ'));a.match(port.ending,/灯台/);
 a.match(part.stories['p1-echo'].lines.at(-1)[1],/防波堤/);
+
+a.match(missions.c5e5.ending,/騎士が ふり返った/);
+const gate=missions.c6e1;
+a.equal(gate.steps.length,5);a.equal(gate.steps[4],gate.finish);
+a.match(gate.steps[1],/リボン.*左/);a.match(gate.steps[2],/セレナイト.*右/);
+a.match(gate.ending,/同時に 門を くぐった/);
