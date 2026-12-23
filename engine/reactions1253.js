@@ -949,17 +949,27 @@
  const words={joy:'あえて うれしいな！',wave:'やっほー！',wink:'ふふっ、ないしょだよ。',cheer:'いっしょに がんばろう！',smile:'きてくれて ありがとう！',shy:'えへへ、ちょっと てれちゃう。',surprise:'わっ！ びっくりした！',think:'なにを して あそぼうかな？',worried:'あれれ？ わすれもの したかな？',bow:'いつも ありがとう。',gift:'きみに みせたいものが あるの！',read:'いっしょに よもう！'};
  function club(){
   const box=app.querySelector('.friends734 .portrait734'),im=box?.querySelector('img'),f=app.querySelector('[data-friend734][aria-pressed="true"]')?.dataset.friend734;
-  if(!im||!f)return;
+  if(!im||!f){box?._clearTalk1319?.();return}
   const open=f==='mity'||HMLife.available(hmState(),f);
+  if(open&&box._bound1253===im&&box.dataset.talk1253===f&&box._talkOwner1319===s)return;
+  box._clearTalk1319?.();
   if(!open){for(const a of ['role','tabindex','aria-label','data-talk1253'])box.removeAttribute(a);box.onclick=box.onkeydown=null;return}
-  if(box._bound1253===im)return;
+  box._talkOwner1319=s;
   box._bound1253=im;box.dataset.talk1253=f;box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-label',teaName357(f)+'に はなしかける');
   const owner=s,base=im.getAttribute('src'),set=poses[base],bubble=document.createElement('div');
   bind62(im,base);bubble.className='say1253';bubble.hidden=true;bubble.setAttribute('role','status');box.append(bubble);
-  let count=0,timer,ticket=0;
+  let count=0,timer,ticket=0,disposed=false;
+  box._clearTalk1319=()=>{
+   disposed=true;ticket++;clearTimeout(timer);
+   if(im.getAttribute('src')===set?.[lastPose]?.path)im.src=base;
+   bubble.remove();box.onclick=box.onkeydown=null;
+   delete box._bound1253;delete box._talkOwner1319;delete box._clearTalk1319;
+  };
+  let lastPose;
   box.onclick=()=>{
-   if(!live(owner,im))return;
+   if(disposed||!live(owner,im))return;
    const n=count++,key=pick(set,n),token=++ticket;
+   lastPose=key;
    clearTimeout(timer);im.src=base;
    bubble.textContent=words[key]||['いっしょに あそぼう！','あえて うれしいな！','いつも ありがとう！'][n%3];bubble.hidden=false;
    if(key&&safe(im,base))preload(set[key].path,()=>{if(live(owner,im)&&ticket===token&&safe(im,base))im.src=set[key].path},()=>{});
@@ -967,7 +977,7 @@
    HMAudio.play('homeRibbon');
    timer=setTimeout(()=>{if(ticket===token&&live(owner,im)){ticket++;im.src=base;bubble.hidden=true}},2400)
   };
-  box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();box.click()}};
+  box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!e.isComposing&&!disposed)box.click()}};
  }
  function room(){
   const p=app.querySelector('.roomShell756'),id=p?.dataset.roomEditor755||p?.dataset.roomVisit756;if(!id)return;

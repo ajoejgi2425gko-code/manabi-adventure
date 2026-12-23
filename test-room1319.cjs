@@ -1,0 +1,65 @@
+const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
+const read=f=>fs.readFileSync('engine/'+f+'.js','utf8');
+const code=read('dev1012'),editor=read('dev755');
+const art=require('./engine/dev901.js'),size=()=>[60,50],wall=()=>false;
+const c=vm.createContext({HMRoom901:art,HMRoom753:require('./engine/dev753.js'),
+ roomSize526:size,roomDepth565:v=>v.layer1012??40,roomWall534:wall,
+ HMRoom816:{isWindow:()=>false},HMRoomWindow772:{isCurtain:()=>false}});
+vm.runInContext(code.slice(0,code.indexOf('(()=>{'))+
+ code.slice(code.indexOf('function roomFigureKey1012'),code.indexOf('/* Voice samples')),c);
+const id='furn662-2',copy=id+'-copy1012-3';
+for(const ratio of [9/16,1,16/9,21/9]){
+ for(const scale of [0.5,1,1.5,2,3]){
+  const [w,h,l,,r]=art.alpha(id),u=Math.min(60/w,50/h)*scale/ratio;
+  for(const x of [0,35,100]){
+   const visual=c.roomDisplayX1012({id:copy,scale,x},ratio);
+   const left=visual-(w/2-l)*u,right=visual+(r-w/2)*u;
+   if(right-left<=100)a(left>=-1e-8&&right<=100+1e-8);
+   else a(Math.abs(left+right-100)<1e-8);
+  }
+ }
+}
+const old={id:copy,scale:1,y:55},foot=v=>v.y+art.visibleFoot932(v.id,size,v.scale);
+const resized=art.anchorResize935(old,{...old,scale:1.25},size,wall,v=>v);
+a(Math.abs(foot(old)-foot(resized))<1e-8);
+const list=[{id,layer1012:109},{id:copy},{id:'rug565'}];
+const front=c.roomLayer1012(list,copy,true);
+a.equal(front[0].layer1012,108);a.equal(front[1].layer1012,109);
+a.equal(c.roomLayer1012(front,copy,false)[1].layer1012,6);a.equal(front[2],list[2]);
+const listeners={},rect={width:200,height:100,left:0,top:0},css={};
+const stage={getBoundingClientRect:()=>rect,setPointerCapture(){},addEventListener:(k,f)=>listeners[k]=f};
+const node={dataset:{roomResident755:'aqua'},closest:()=>node,style:{setProperty:(k,v)=>css[k]=v},
+ getBoundingClientRect:()=>({width:40,height:60,left:0,bottom:60})};
+let state={figures:{aqua:{x:0,foot:45,layer:'back'}}},writes=0,redraws=0;
+const adapter={owner:{},key:'aqua',read:()=>state,normalize:v=>v,write(v){state=v;writes++;return true}};
+const send=(type,x,y,pointerId=1)=>listeners[type]({target:node,button:0,pointerId,clientX:x,clientY:y,preventDefault(){},stopImmediatePropagation(){}});
+c.roomBindFigures1012(stage,adapter,()=>true,()=>redraws++);
+send('pointerdown',20,60);send('pointerup',20,80,2);a.equal(writes,0);
+send('pointerup',20,80);a.equal(state.figures.aqua.x,0);a.equal(state.figures.aqua.foot,80);
+a.equal(state.figures.aqua.layer,'back');a(c.HMRoom753.undo(adapter));
+send('pointerdown',20,60);send('pointerup',80,60);a.equal(state.figures.aqua.foot,45);
+a.equal(state.figures.aqua.x,40);
+send('pointerdown',20,60);send('pointermove',75,80);rect.width=0;send('pointerup',75,80);
+a.equal(writes,3);a.equal(redraws,3);
+rect.width=25;rect.height=35;c.roomPositionFigure1012(stage,node,state.figures.aqua);
+a.equal(css.left,'50%');a.equal(css.bottom,'0%');
+a(editor.includes('if(!p.figureMove1012)bindRoom752('));
+a(editor.includes('if(p.figureMove1012||e.detail!==0'));
+console.log('PASS room aspect ratios, scale anchor, layers, single-axis drag, cancel and undo');
+
+const reactions=read('reactions1253');
+let open=true,hits=0,late;
+const portrait={src:'base',getAttribute(){return this.src}};
+const box={dataset:{},querySelector:()=>portrait,setAttribute(){},removeAttribute(){},append(){},click(){this.onclick()}};
+const bind=vm.runInNewContext(reactions.slice(reactions.indexOf(' function club(){'),reactions.indexOf(' function room(){'))+';club',{
+ s:{},app:{querySelector:q=>q.includes('portrait')?box:{dataset:{friend734:'aqua'}}},
+ document:{createElement:()=>({setAttribute(){},remove(){}})},HMLife:{available:()=>open},hmState(){},
+ teaName357:()=>'',poses:{base:{joy:{path:'happy'}}},bind62(){},pick:()=> 'joy',safe:()=>true,
+ preload:(path,fn)=>{late=fn},live:()=>true,words:{joy:'hello'},HMAudio:{play(){hits++}},clearTimeout(){},setTimeout(){}
+});
+bind();const stale=box.onclick;
+for(const repeat of [false,true,true])box.onkeydown({key:'Enter',repeat,preventDefault(){}});
+a.equal(hits,1);open=false;bind();late();stale();a.equal(hits,1);a.equal(portrait.src,'base');
+open=true;bind();box.click();late();a.equal(hits,2);a.equal(portrait.src,'happy');
+open=false;bind();a.equal(portrait.src,'base');
+console.log('PASS friend unlock, stale image callback, held key and pose cleanup');
