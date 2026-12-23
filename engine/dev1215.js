@@ -3,6 +3,8 @@
  const make=(tag,cls='',text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
  const button=(text,fn,cls='')=>Object.assign(make('button',cls,text),{type:'button',onclick:fn});
  const episodes=HMCore.episodes;
+ const part=typeof HMPart1309==='undefined'?null:HMPart1309;
+ const extra=(id,n)=>part?.pending(id,n);
  const index=id=>episodes.findIndex(e=>e.id===id);
  const nextEpisode=id=>episodes[index(id)+1];
  const pendingBefore=(n,id)=>HMAdventureData.find(d=>HMAdventure.available(n,d.id)&&!n.adventure.cleared.includes(d.id)&&(id==null||index(d.unlock)<index(id)));
@@ -22,6 +24,7 @@
  const start=hmStart;
  hmStart=function(id,...args){const n=hmState();if(index(id)<0||!HMCore.unlocked(n,id))return;
   const d=pendingBefore(n,id);if(d&&!n.completed.includes(id))return enterAdventure(d.id);
+  const bonus=extra(id,n);if(bonus)return part.open(bonus.id);
   return start.call(this,id,...args);
  };
  const routeAfter=(id,n=hmState(),fromStory=false)=>{
@@ -31,11 +34,12 @@
   }
   const ep=nextEpisode(id),pending=pendingBefore(n,ep?.id);
   if(pending)return {title:pending.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pending.id)};
+  const bonus=extra(ep?.id,n);if(bonus)return {title:bonus.title,label:"つぎの おはなしへ",run:()=>hmStart(ep.id)};
   if(ep&&HMCore.unlocked(n,ep.id))return {title:ep.title,label:'つぎの おはなしへ',run:()=>{if(!window.hmResumeStoryCheckpoint1216?.(ep.id))hmStart(ep.id)}};
   return {title:'ものがたり',label:'おはなしの もくじへ',run:()=>hmChapters()};
  };
  const journey=hmJourney330;
- hmJourney330=function(n=hmState()){const ep=episodes.find(e=>!n.completed.includes(e.id)&&HMCore.unlocked(n,e.id)),d=pendingBefore(n,ep?.id);if(d)return {title:d.title,desc:HMStory382[d.id]?.[1]||'ものがたりの つづきだよ。',route:`hmStoryAdventure1215('${d.id}')`,label:'まほうで たすける'};return journey(n)};
+ hmJourney330=function(n=hmState()){const ep=episodes.find(e=>!n.completed.includes(e.id)&&HMCore.unlocked(n,e.id)),d=pendingBefore(n,ep?.id);if(d)return {title:d.title,desc:HMStory382[d.id]?.[1]||'ものがたりの つづきだよ。',route:`hmStoryAdventure1215('${d.id}')`,label:'まほうで たすける'};const bonus=extra(ep?.id,n);if(bonus)return {title:bonus.title,desc:'リボンたちの おはなし',route:"hmStart('"+ep.id+"')",label:'おはなしを よむ'};return journey(n)};
  window.hmStoryAdventure1215=enterAdventure;
  const chapters=hmChapters;
  hmChapters=function(...args){const ret=chapters.apply(this,args),n=hmState(),p=app.querySelector('.heartStory766');if(!p)return ret;
@@ -49,6 +53,7 @@
   }
   // The existing resume button must not bypass an unresolved adventure via a stale story checkpoint.
   labelResume(p.querySelector('.resumeStory972'));
+  part?.decorate(p,n);
   return ret;
  };
  // The old directory is no longer constructed, even as a transient screen.

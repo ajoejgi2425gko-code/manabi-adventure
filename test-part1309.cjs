@@ -1,0 +1,57 @@
+const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
+const read=p=>fs.readFileSync(p,'utf8');
+let fail=false,stored,scene,next,draws=0;
+class Node {
+ constructor(){this.children=[];this.style={};this.isConnected=true}
+ append(...xs){this.children.push(...xs)}
+ set innerHTML(html){
+  if(this.nodes)for(const n of Object.values(this.nodes))for(const child of n.children)if(typeof child==='object')child.isConnected=false;
+  this.nodes={};draws++;
+ }
+ querySelector(k){return this.nodes[k]??=new Node()}
+}
+const n={completed:['c1e1','c1e2']};
+const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,hmPage(){scene=new Node()},
+ hmStart:id=>next=id,hmChapters(){next='menu'},stopStoryVoice611(){},hmSpeakLines1015(){},hmMityExpression271:()=> 'mity',
+ HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
+ save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
+const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
+const voices=JSON.parse(read('docs/dev1309/voice.json'));
+const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
+a.deepEqual(Array.from(part.rows,r=>r.id),ids);
+for(const story of Object.values(part.stories)){
+ a.equal(story.lines.length,8);a(fs.existsSync('assets/'+story.bg+'.webp'));
+ for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
+}
+a.equal(part.progress(n),'2 / 38');
+a.equal(part.pending('c1e3',n).id,'p1-library');
+c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
+const buttons=()=>scene.querySelector('footer').children;
+const click=()=>buttons().at(-1).onclick();
+part.open('p1-library');
+for(fail of [true,'throw']){click();a(!Object.hasOwn(c.s,'part1309'))}
+fail=false;
+for(let i=0;i<5;i++)click();
+a.equal(c.s.part1309.positions['p1-library'],5);
+buttons()[1].onclick();a.equal(scene.querySelector('[role=status]').textContent,'右と反対の手を上げてみよう。');
+c.s=JSON.parse(stored);part.open('p1-library');
+a.equal(buttons().length,4);
+buttons()[2].onclick();click();click();
+fail=true;click();a.equal(c.s.part1309.read.length,0);
+fail=false;click();a.equal(next,'c1e3');a(!part.pending('c1e3',n));
+n.completed.push('c1e3','c1e4');
+a(!part.available('p1-tart',n));
+part.saveStep('p1-lesson',9,true);a.equal(part.pending('c1e5',n).id,'p1-tart');
+part.saveStep('p1-lesson',9,true);a.equal(c.s.part1309.read.length,2);
+n.completed.push('c1e5');a(!part.pending('c1e5',n));a(part.available('p1-tart',n));
+c.s={};a.equal(part.progress(n),'5 / 38');a(!part.pending('c1e3',n));
+a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 8');
+part.open('p1-tart');const stale=buttons().at(-1);c.s={};stale.onclick();a(!c.s.part1309);
+const src=read('engine/dev1215.js');
+const nav=src.slice(src.indexOf('const episodes='),src.indexOf('// dev1216:'))+src.slice(src.indexOf('const routeAfter='),src.indexOf('const journey='));
+const episodes=part.rows.filter(r=>!r.extra);
+const route=vm.runInNewContext(nav+';routeAfter',{HMPart1309:part,HMCore:{episodes,unlocked:()=>true},HMAdventureData:[]});
+a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'図書室では、お静かに！');
+a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
+a.equal(route('c1e4',n,true).title,'ふたりの約束');
+console.log('PASS plan, voices, retry, restore, profile, old saves and order');
