@@ -17,6 +17,8 @@ assert.equal(cast('c1e3',11,['ribbon','aqua'])[1],'aquaCasual');
 for(const id of ['c2e1','c2e2','c2e3','c2e4'])assert.equal(cast(id,2,'flareWorried')[0],'flareCasualWorried');
 assert.equal(cast('c2e4',6,'flareDetermined')[0],'flareDetermined');
 assert.match(ep('c2e4').lines[6][1],/フレア・プリズムチェンジ/);
+assert.match(ep('c2e1').lines[1][1],/月の盾/);
+assert.match(ep('c3e1').lines[5][1],/剣を抜かず/);
 assert.match(ep('c2e1').lines[7][1],/わたし、フレア/);
 const album=read('dev759');
 const canView=vm.runInNewContext(album.slice(album.indexOf('const bonusAfter='),album.indexOf('const valid='))+';availableArt');

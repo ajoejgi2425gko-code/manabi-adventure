@@ -321,6 +321,120 @@ const HMPart1309=(()=>{
     "ふふっ、自分から隠して……ひっく！　やだ、笑いすぎて、ひっく！"
    ]
   ]
+ },
+ "p1-dress": {
+  "bg": "bg-ball",
+  "lines": [
+   [
+    "フレア",
+    "間に合った！　さあ、ドレスに着替えて。背中のリボン、結んであげる！"
+   ],
+   [
+    "リボン",
+    "ありがとう。……ねえ、フレア。息って、どこですればいいの？"
+   ],
+   [
+    "フレア",
+    "うそっ、ごめん！　ほどくから、ちょっと待って。……あれ？　結び目が増えた。"
+   ],
+   [
+    "アクア",
+    "二人とも動かないで。裾に何か引っかかってる。……小さな靴？"
+   ],
+   [
+    "リボン",
+    "広場で抱っこした子のだ！　あの子、片方だけ靴下だったの。どっちの足だっけ？"
+   ],
+   [
+    "フレア",
+    "あの子なら階段の下よ。みんなが踊るのを、ずっと見てる。"
+   ],
+   [
+    "リボン",
+    "いた！　ねえ、落とし物をお届けに来ました。お姫さま、踊っていただけますか？"
+   ],
+   [
+    "アクア",
+    "ふふっ。ドレスの背中、ほどけたままよ。……フレア、追いかけましょ。"
+   ]
+  ],
+  "ask": 5
+ },
+ "p1-steps": {
+  "bg": "bg-ball",
+  "lines": [
+   [
+    "フレア",
+    "ちょっとリボン！　またわたしの足を踏んだ！　左足がふたつあるの？"
+   ],
+   [
+    "リボン",
+    "だって先生、さっきから右って言いながら左に行くんだもん！"
+   ],
+   [
+    "フレア",
+    "わたしの右は、向かい合ってるあなたの……あ。ごめん、わたしのせいだ。"
+   ],
+   [
+    "アクア",
+    "見て。靴を返したあの子、二人の手を取ってる。お手本を見せてくれるみたい。"
+   ],
+   [
+    "リボン",
+    "一歩目で前に出て、二歩目で横に。三歩目で足をそろえるのね。もう一回！"
+   ],
+   [
+    "フレア",
+    "できた！　そっか、足ばっかり見てたから、相手が動くのも見えなかったんだね。"
+   ],
+   [
+    "アクア",
+    "ところでリボン、さっきから誰を見てるの？　柱のそばの、仮面の人？"
+   ],
+   [
+    "リボン",
+    "は、柱よ！　すっごく立派な柱だなあって……。ちょっと、二人とも押さないで！"
+   ]
+  ],
+  "ask": 5
+ },
+ "p1-dance": {
+  "bg": "bg-ball",
+  "lines": [
+   [
+    "リボン",
+    "あのっ！　次の曲、わたしと踊ってくれませんか？"
+   ],
+   [
+    "月光の騎士",
+    "光栄です。……でも、こっちの手は少し、動かなくてね。"
+   ],
+   [
+    "リボン",
+    "その手、広場で盾を支えてたほうだ。……どうして、平気な顔してたの？"
+   ],
+   [
+    "月光の騎士",
+    "きみが振り返ったら、きっと戻ってくる。あの子を抱いたまま。だから笑った。"
+   ],
+   [
+    "リボン",
+    "……次は、痛いときも合図して。わたしだって、あなたを守りたい。今日はわたしがリードするね。"
+   ],
+   [
+    "月光の騎士",
+    "じゃあ、お願いしようかな。……あっ。ごめん、足を踏んだ。"
+   ],
+   [
+    "リボン",
+    "ふふっ。よかった。わたし、今夜ずっと、あなたの前で失敗するのが怖かったの。"
+   ],
+   [
+    "月光の騎士",
+    "ぼくもだよ。……今のは、二人だけの秘密にしてくれる？"
+   ]
+  ],
+  "ask": 0
  }
 };
  const rows=order.map(([id,title],i)=>({id,title,number:i+1,extra:id.startsWith('p1-')}));
@@ -355,6 +469,9 @@ const HMPart1309=(()=>{
   return false;
  }
  const quizzes={
+  'p1-dress':['右足には靴、もう片方には靴下だけ。探していたのは？',['右の靴','左の靴','両方の靴'],1,'靴をはいていないのは右の反対だよ。'],
+  'p1-steps':['前、横、そろえる。この順で二回踊ると、全部で何歩？',['5歩','3歩','6歩'],2,'一回で三歩。もう一回ぶんを足そう。'],
+  'p1-dance':['騎士を誘う前に、最後の席札を配ろう。8席のうち5席に置いたら、あと何枚？',['3枚','2枚','4枚'],0,'まだ置いていない席を数えよう。'],
   'p1-library':['入口から見て、海の地図は右。泉の地図はその反対。どちらの棚？',['右','左','正面'],1,'右と反対の手を上げてみよう。'],
   'p1-lesson':['ノートには「3 ＋ □ ＝ 7」。消えた数は？',['3','5','4'],2,'3から7まで、あといくつ？'],
   'p1-tart':['タルトは4切れ。3切れ食べたら、残りは？',['1切れ','2切れ','3切れ'],0,'4本の指を立てて、3本おってみよう。']
@@ -385,9 +502,19 @@ const HMPart1309=(()=>{
   function draw(){
    if(!live())return;
    stopStoryVoice611();
-   const quiz=i===5,[who,text]=story.lines[i>5?i-1:Math.min(i,4)];
+   const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
+   const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    const cast=who==='ミティ'?hmMityExpression271(text):'aquaCasual';
-   const src=who==='リボン'?'assets/ch-ribbon-casual.webp':HMArt254[cast][0];
+   let src=who==='リボン'?'assets/ch-ribbon-casual.webp':HMArt254[cast][0];
+   if(story.bg==='bg-ball'){
+    if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
+    if(who==='フレア')src='assets/ch-flare-casual'+(/ごめん/.test(text)?'-worried':'-joy')+'.webp';
+    if(who==='月光の騎士')src='assets/'+(at===3?'ch-selenite-mask':'selenite951-smile')+'.webp';
+    if(id==='p1-dance'&&typeof HMMusic!=='undefined'){
+     const theme=quiz?'acoustic32':at<2?'ethnic19':HMMusic.trial1304?.()?'piano21':'piano39';
+     HMMusic.start(theme,{id,line:i});
+    }
+   }
    panel.innerHTML='<header></header><img alt="'+who+'" src="'+src+'"><article><strong></strong><p></p><div role="status"></div><footer></footer></article>';
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
@@ -412,7 +539,7 @@ const HMPart1309=(()=>{
    panel.querySelector('p').textContent=quiz?question:text;
    if(i>0)button('‹ もどる',()=>move(i-1));
    if(quiz){
-    answers.forEach((a,j)=>button(a,()=>{if(j===correct)move(6);else status.textContent=hint}));
+    answers.forEach((a,j)=>button(a,()=>{if(j===correct)move(ask+1);else status.textContent=hint}));
    }else{
     const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
     button('よみあげ',speak);

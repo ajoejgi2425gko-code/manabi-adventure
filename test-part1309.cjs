@@ -16,14 +16,14 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
-const voices=JSON.parse(read('docs/dev1309/voice.json'));
+const voices={...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
  a.equal(story.lines.length,8);a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
-a.equal(part.progress(n),'2 / 38');
+a.equal(part.progress(n),'2 / 41');
 a.equal(part.pending('c1e3',n).id,'p1-library');
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
@@ -44,7 +44,7 @@ a(!part.available('p1-tart',n));
 part.saveStep('p1-lesson',9,true);a.equal(part.pending('c1e5',n).id,'p1-tart');
 part.saveStep('p1-lesson',9,true);a.equal(c.s.part1309.read.length,2);
 n.completed.push('c1e5');a(!part.pending('c1e5',n));a(part.available('p1-tart',n));
-c.s={};a.equal(part.progress(n),'5 / 38');a(!part.pending('c1e3',n));
+c.s={};a.equal(part.progress(n),'5 / 41');a(!part.pending('c1e3',n));
 a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 8');
 part.open('p1-tart');const stale=buttons().at(-1);c.s={};stale.onclick();a(!c.s.part1309);
 const src=read('engine/dev1215.js');
@@ -55,3 +55,17 @@ a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'図書室では、
 a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
 a.equal(route('c1e4',n,true).title,'ふたりの約束');
 console.log('PASS plan, voices, retry, restore, profile, old saves and order');
+
+n.completed.push('c2e1','c2e2','c2e3','c2e4');
+const music=[]; c.HMMusic={start:k=>music.push(k),trial1304:()=>true};
+for(const [id,answer] of [['p1-dress',1],['p1-steps',2],['p1-dance',0]]){
+ a.equal(part.pending('c2e5',n).id,id);
+ part.open(id);
+ const ask=part.stories[id].ask;
+ for(let i=0;i<ask;i++)click();
+ buttons()[ask?answer+1:answer].onclick();
+ for(let i=ask+1;i<=8;i++)click();
+ a(c.s.part1309.read.includes(id));
+}
+a.equal(next,'c2e5');a(!part.pending('c2e5',n));a(music.includes('ethnic19')&&music.includes('piano21'));
+console.log('PASS ballroom sequence, quizzes, music and return');
