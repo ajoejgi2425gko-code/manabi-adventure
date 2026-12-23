@@ -213,8 +213,25 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
 
   const msg=E('p','','');msg.setAttribute('role','status');let saved=false;
   const leave=B('学習マップへ もどる',()=>{if(live()&&saved)map(g,t)});leave.className='assessmentReturn1205';leave.disabled=true;
-  const persist=()=>{if(!live()||saved)return;const old=s.assessment998;s.assessment998=[...records(),row];let ok=false;try{ok=save()!==false}catch(e){}if(!ok){if(old===undefined)delete s.assessment998;else s.assessment998=old;msg.textContent='保存できなかったよ。もういちど 保存してね。';return}saved=true;retry.disabled=true;retry.hidden=true;msg.textContent='保存したよ。';if(reason==='limit')studyLimitScreen709();else if(reason==='abort')map(g,t);else {leave.disabled=false;if(challenge){const proceed=B('④ 確認テストへ',()=>{if(!live()||!saved)return;map(g,t);open(g,t,k)});proceed.className='assessmentProceed1205';panel.append(proceed);}}};
-  const retry=B('もういちど 保存',persist);retry.className='assessmentRetry1205';panel.append(msg,retry,leave);persist();
+  // A persistent write error must not trap the learner or reset today's timer.
+  let temporary=false,confirming=false;
+  const fallback=B('保存せずに もどる',()=>{
+   if(!live()||saved||temporary||fallback.hidden)return;
+   if(!confirming){
+    confirming=true;
+    msg.textContent='今の結果は まだ保存されていないよ。画面を閉じると 消えることがあるよ。';
+    fallback.textContent='このまま もどる';
+    return;
+   }
+   temporary=true;
+   s.assessment998=[...records(),row];
+   if(reason==='limit'||studyLimitReached709())studyLimitScreen709();else map(g,t);
+  });
+  fallback.hidden=true;fallback.className='assessmentTemporary1315';
+  const persist=()=>{if(!live()||saved||temporary)return;
+   confirming=false;fallback.hidden=true;fallback.textContent='保存せずに もどる';
+   const old=s.assessment998;s.assessment998=[...records(),row];let ok=false;try{ok=save()!==false}catch(e){}if(!ok){if(old===undefined)delete s.assessment998;else s.assessment998=old;fallback.hidden=false;msg.textContent='保存できなかったよ。もういちど 保存してね。';return}saved=true;retry.disabled=true;retry.hidden=true;msg.textContent='保存したよ。';if(reason==='limit')studyLimitScreen709();else if(reason==='abort')map(g,t);else {leave.disabled=false;if(challenge){const proceed=B('④ 確認テストへ',()=>{if(!live()||!saved)return;map(g,t);open(g,t,k)});proceed.className='assessmentProceed1205';panel.append(proceed);}}};
+  const retry=B('もういちど 保存',persist);retry.className='assessmentRetry1205';panel.append(msg,retry,leave,fallback);persist();
  }
  timer=setInterval(()=>{if(!live()){clearInterval(timer);return}stopIfLimit()},250);
  draw();return true

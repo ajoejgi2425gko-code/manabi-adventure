@@ -129,3 +129,11 @@ for(const [id,base,answer] of [['p1-echo','c5e4',2],['p1-watch','c5e5',0]]){
 }
 a.equal(part.progress(n,ch(5)),'6 / 7');
 console.log('PASS port narration, quiz, failed save recovery and replay');
+
+// The mission precedes the lighthouse investigation. Keep the singer unnamed.
+const missionFile=read('engine/dev1241.js');
+const missions=vm.runInNewContext(missionFile.slice(missionFile.indexOf('const specs='),missionFile.indexOf('const gardenBefore'))+';specs');
+const port=missions.c5e3;
+a.equal(port.steps.length,5);a.equal(port.steps[4],port.finish);
+a(!JSON.stringify(port).includes('ヴィオラ'));a.match(port.ending,/灯台/);
+a.match(part.stories['p1-echo'].lines.at(-1)[1],/防波堤/);

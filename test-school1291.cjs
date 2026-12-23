@@ -60,6 +60,28 @@ function solve(k,p){
  case 'book8':return a+(c===6?'じはん':'じ');
  case 'book9':return a+b+c;
  case 'book10':return Math.abs(a-b);
+ case 'angle45':
+  if(p.includes('合わせる'))return (a+b)+'度';
+  if(p.includes('引く'))return (a-b)+'度';
+  if(p.includes('より'))return; // verify the whole set of choices below
+  if(p.startsWith('直角'))return (90*(a??1))+'度';
+  if(/^(半周|一周)/.test(p))return (p.startsWith('半周')?180:360)+'度';
+  break;
+ case 'right93':
+  if(p.includes('何cm'))return b+'cm';
+  if(p.includes('いくつ'))return '4つ';
+  if(p.includes('最も具体的'))return '正方形';
+  if(p.includes('本の')||p.includes('いちばん近い'))return '本の かど';
+  if(p.includes('4つの 角'))return 'すべて直角';
+  if(p.includes('4つの へん'))return 'すべて同じ';
+  if(/向かい合う|くらべて/.test(p))return '同じ';
+  break;
+ case 'book18':
+  if(p.includes('対角線'))return '三角形';
+  if(p.includes('つなぐ'))return '長方形';
+  if(p.includes('合わせる'))return '正方形';
+  if(/いくつ|何本/.test(p))return p.startsWith('三角形')?'3':p.startsWith('丸')?'0':'4';
+  break;
  case 'book14':return a*b+c;
  case 'book16':return 5*(a%12);
  case 'book17':return a+b-c;
@@ -106,6 +128,14 @@ for(const [k,rows] of Object.entries(all)){
   assert.equal(opts.filter(x=>x===c).length,1,p);
   assert.equal(new Set(opts.map(x=>k!=='ratio45'&&Number.isFinite(value(x))?value(x):String(x).trim())).size,opts.length,p);
   if(opts.some(x=>value(x)<0))negative.push(p);
+  if(k==='angle45'&&p.includes('より')){
+   const matches=opts.filter(x=>{
+    assert.match(x,/^[0-9]+度$/);
+    const n=parseInt(x,10);
+    return p.includes('大きく')?n>90&&n<180:n<90;
+   });
+   assert.deepEqual(Array.from(matches),[c],p);solved++;continue;
+  }
   const answer=solve(k,p);
   if(answer===undefined){
    if(!['protractor993','drawAngle994'].includes(k)){assert.equal(c,reference[k]?.[p],p);reviewed++}
@@ -117,7 +147,7 @@ for(const [k,rows] of Object.entries(all)){
 }
 console.log({solved,negative,errors:errors.slice(0,12)});
 assert.equal(errors.length,0);
-assert.equal(solved,1050);assert.equal(reviewed,530);console.log('PASS 530 reviewed answers');
+assert.equal(solved,1080);assert.equal(reviewed,500);console.log('PASS 500 reviewed answers');
 
 // Run the assessment screen against an in-memory element tree, without a browser.
 class El{
@@ -175,3 +205,36 @@ function sessionTest(k,challenge){
 for(const k of ['protractor993','drawAngle994'])for(const challenge of [true,false])sessionTest(k,challenge);
 console.log('PASS 20 SVG answers, label spacing, failed saves, retry, reload and certification');
 assert.equal(negative.length,0);
+function temporaryTest(score,reason){
+ const app=new El('app'),find=x=>app.querySelector('.'+x);
+ let maps=0,limits=0,expired=false,writes=0;
+ const ctx={app,window:{},s:{},elapsed:()=>0,gradeMenu45(){maps++},next(){},session:null,
+ document:{createElement:t=>new El(t),createElementNS:(_,t)=>new El(t)},
+ HMCourse995:{keys:()=>['compare'],metrics:()=>({state:'ready'})},units:{compare:['','数']},
+ studyLimitReached709:()=>expired,studyLimitScreen709(){limits++},setInterval(){},clearInterval(){},day:()=>1,
+ save(){writes++;throw Error('quota')}};
+ vm.runInNewContext(source,ctx);
+ const api=ctx.window.HMAssessment998;
+ assert(api.open('1','math','compare'));
+ if(reason==='complete'){
+  for(let i=0;i<5;i++){
+   const p=find('assessmentQuestion1022').textContent;
+   const right=String(solve('compare',p));
+   find('lessonChoices996').children.find(b=>(b.textContent===right)===(i<score)).onclick();
+  }
+ }else{
+  expired=reason==='limit';find('assessmentAbort1205').onclick();
+ }
+ const temp=find('assessmentTemporary1315'),retry=find('assessmentRetry1205');
+ assert.equal(temp.hidden,false);temp.onclick();assert.equal(maps+limits,0);
+ retry.onclick();temp.onclick();assert.equal(maps+limits,0);assert.equal(ctx.s.assessment998,undefined);
+ const owner=ctx.s;ctx.s={};temp.onclick();assert.equal(ctx.s.assessment998,undefined);ctx.s=owner;
+ temp.onclick();temp.onclick();retry.onclick();
+ assert.equal(writes,2);assert.equal(ctx.s.assessment998.length,1);
+ assert.equal(api.certified('compare'),score>=4);
+ assert.equal(ctx.elapsed(),ctx.s.assessment998[0].seconds);assert(ctx.elapsed()>0);
+ assert.equal(maps+limits,1);assert.equal(limits,Number(expired));
+}
+for(const score of [3,4])temporaryTest(score,'complete');
+for(const reason of ['abort','limit'])temporaryTest(0,reason);
+console.log('PASS persistent write failure, confirmation, profile, time limit and 3/5 vs 4/5');
