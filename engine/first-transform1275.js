@@ -50,7 +50,15 @@ function scene(replay,resume,state,run){
  let i=state?.beat??0,choice=state?.choice??null,cgShown=false;
  const cg=new Image();let cgFailed=false,waitTimer=null;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
  const back=()=>{if(owner!==s)return;if(resume)return resume(false);if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof home==='function')home()};
+ let musicBeat=-1;
  function render(){if(owner!==s||!app.contains(panel))return;
+  if(typeof HMMusic!=='undefined'&&HMMusic.trial1304?.()&&musicBeat!==i){
+   musicBeat=i;
+   HMMusic.start(i>=spellIndex-1?'prism':'story');
+   HMMusic.stopEffect1304();
+   if(i===2)HMMusic.effect1304('01');
+   if(i===spellIndex)HMMusic.effect1304('25');
+  }
   if(run){
    if(run!==hmRun)return;
    dialog.querySelector?.('.storySaveRetry976')?.remove();
@@ -87,7 +95,7 @@ function scene(replay,resume,state,run){
   }
   controls.replaceChildren();controls.setAttribute('aria-label','場面 '+(i+1)+' / '+beats.length);
   if(i===7&&choice===null){controls.append(button('みんなを守りたい',()=>{choice='protect';render()}),button('ミティと一緒なら',()=>{choice='together';render()}));}
-  else controls.append(button(i===beats.length-1?(replay?'アルバムへ':'つぎへ'):'つぎへ',()=>{if(owner!==s)return;if(i===beats.length-1){if(resume)return resume(true);if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof hmIntro302==='function')hmIntro302();else back();return;}i++;if(i===spellIndex&&!replay&&typeof HMAudio!=='undefined'&&typeof HMAudio.play==='function')HMAudio.play('transform');render()}));
+  else controls.append(button(i===beats.length-1?(replay?'アルバムへ':'つぎへ'):'つぎへ',()=>{if(owner!==s)return;if(i===beats.length-1){if(resume)return resume(true);if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof hmIntro302==='function')hmIntro302();else back();return;}i++;if(i===spellIndex&&!replay&&!(typeof HMMusic!=='undefined'&&HMMusic.trial1304?.())&&typeof HMAudio!=='undefined'&&typeof HMAudio.play==='function')HMAudio.play('transform');render()}));
   if(waiting){
    const next=controls.children[0];next.disabled=true;next.textContent='まほうの じゅんび中…';
   }

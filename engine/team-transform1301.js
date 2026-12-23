@@ -54,6 +54,7 @@
   dialog.append(heading,stage,line,button);
   document.body.append(dialog);
   active=dialog;
+  let restoreMusic;
   let changed=false,loaded=false,requested=false,timer,timeout;
   const stop=()=>{if(typeof stopStoryVoice611==='function')stopStoryVoice611()};
   function close(proceed){
@@ -62,6 +63,7 @@
    active=null;clearTimeout(timer);clearTimeout(timeout);
    if(dialog.open)dialog.close();
    dialog.remove();
+   restoreMusic?.(ok&&proceed);
    if(ok)stop();
    if(ok&&proceed)next();
   }
@@ -73,7 +75,8 @@
    stage.replaceChildren(...after);
    dialog.classList.add('lit1301');
    button.textContent='つぎへ ›';
-   if(typeof HMAudio!=='undefined')HMAudio.play?.('transform');
+   if(restoreMusic)HMMusic.effect1304('25');
+   else if(typeof HMAudio!=='undefined')HMAudio.play?.('transform');
   }
   dialog.addEventListener('cancel',e=>{e.preventDefault();close(true)});
   button.onclick=()=>{
@@ -82,6 +85,7 @@
    requested=true;button.textContent='まほうの じゅんび中…';
   };
   try{dialog.showModal()}catch{close(true);return}
+  if(typeof HMMusic!=='undefined')restoreMusic=HMMusic.team1304?.(count);
   stop();
   if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false&&typeof hmSpeakLines1015==='function'){
    hmSpeakLines1015([['リボン',line.textContent]]);

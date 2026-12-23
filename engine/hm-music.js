@@ -22,7 +22,17 @@ const HMMusic={
 };
 const hmMusicPage=hmPage;hmPage=function(title,body){hmMusicPage(title,body);const cue=HMMusic.forPage(title);
  const pos=HMMusic.replayPosition1259||(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.id===hmRun.id&&e.title===title&&hmRun.line<e.lines.length)?hmRun:null);
- HMMusic.start(cue,pos)};
+ HMMusic.start(cue,pos);
+ if(HMMusic.trial1304()){
+  const tag=pos&&pos.id+':'+pos.line;
+  if(tag!==HMMusic.lastEffect1304){
+   HMMusic.stopEffect1304();
+   if(cue==='orchestra10'&&['c1e2:2','c2e1:0','c3e2:6','c6e3:3'].includes(tag))HMMusic.effect1304('31');
+   if(cue==='prism')HMMusic.effect1304('25');
+  }
+  HMMusic.lastEffect1304=tag;
+ }
+};
 const hmMusicHome=home;home=function(){HMMusic.stop();return hmMusicHome.apply(this,arguments)};
 const hmMusicSettings=hmAudioSettings;hmAudioSettings=function(){hmMusicSettings();app.querySelector('.hmNav')?.insertAdjacentHTML('beforebegin',`<p>背景の 音楽：${HMMusic.enabled()?'オン':'オフ'}</p><button aria-pressed="${HMMusic.enabled()}" onclick="HMMusic.toggle();hmAudioSettings()">音楽を ${HMMusic.enabled()?'オフ':'オン'}にする</button>`)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)HMMusic.stop()});window.addEventListener('pagehide',()=>HMMusic.stop());
@@ -32,9 +42,41 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
 // dev1258: native looping media, with the existing speech and user gain bus.
 (()=>{
  const M=HMMusic, legacyStart=M.start.bind(M), legacyStop=M.stop.bind(M);
- const levels={acoustic32:-10.1,cyber31:-10.4,ethnic19:-8.8,fantasy15:-8.7,piano19:-10.7,piano39:-16.6};
+ const files={prism:'inst_32_tokimeki_labyrinth',team:'inst_41_honeybaby_magicalgirl'};
+ let trial=false,effect=null;
+ try{trial=localStorage.getItem('hm-score1304')==='trial'}catch{}
+ M.trial1304=()=>trial;
+ M.toggle1304=()=>{
+  trial=!trial;
+  try{localStorage.setItem('hm-score1304',trial?'trial':'classic')}catch{}
+  M.stop();
+ };
+ M.stopEffect1304=()=>{effect?.pause();effect=null};
+ M.effect1304=id=>{
+  if(!trial||document.hidden||typeof HMAudio==='undefined'||!HMAudio.enabled?.()||typeof Audio==='undefined')return;
+  M.stopEffect1304();
+  try{
+   const sound=effect=new Audio('assets/bgm/maou_se_magical'+id+'.mp3');
+   sound.volume=.16;
+   Promise.resolve(sound.play()).catch(()=>{});
+  }catch{}
+ };
+ M.team1304=count=>{
+  if(!trial)return;
+  const previous=M.theme,key=count===1?'prism':'team';
+  M.start(key);
+  M.effect1304('10');
+  return proceed=>{
+   M.stopEffect1304();
+   if(M.theme===key){
+    if(proceed&&previous)M.start(previous);
+    else M.stop();
+   }
+  };
+ };
+ const levels={prism:-9,team:-8,orchestra10:-13,orchestra11:-10,orchestra12:-10,piano21:-15,piano12:-14,acoustic32:-10.1,cyber31:-10.4,ethnic19:-8.8,fantasy15:-8.7,piano19:-10.7,piano39:-16.6};
  // Seconds below -60 dBFS at the edges. Retain a safety margin on each side.
- const edges={acoustic32:[.53,4.16],cyber31:[.52,2.06],ethnic19:[.52,3.29],fantasy15:[.52,2.05],piano19:[.52,.65],piano39:[.47,8.73]};
+ const edges={prism:[13.1,6],team:[12.1,2],orchestra10:[.6,5],orchestra11:[.55,4],orchestra12:[.1,2],piano21:[.5,4],piano12:[.5,3],acoustic32:[.53,4.16],cyber31:[.52,2.06],ethnic19:[.52,3.29],fantasy15:[.52,2.05],piano19:[.52,.65],piano39:[.47,8.73]};
  const aliases={room:'acoustic32',kingdom:'acoustic32',adventure:'cyber31',story:'acoustic32'};
  const routes={
   c1e2:[[3,'ethnic19'],[11,'cyber31']],
@@ -46,6 +88,14 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   c7e3:[[0,'fantasy15'],[2,'ethnic19'],[5,'fantasy15']]
  };
  M.storyCue1258=(id,i)=>{
+  if(trial){
+   const line=typeof HMCore==='undefined'?null:HMCore.episodes.find(e=>e.id===id)?.lines?.[i];
+   if(line?.[1]?.includes('プリズムチェンジ'))return 'prism';
+   if((id==='c1e2'&&i===2)||(id==='c2e1'&&i===0)||(id==='c3e2'&&i>=6)||(id==='c6e3'&&i>=3))return 'orchestra10';
+   if(id==='c7e3'&&i<2)return 'orchestra11';
+   if((id==='c5e5'&&i>=11)||(id==='c6e1'&&i>=2&&i<7))return 'piano21';
+   if(id==='c4e4'&&i<6||id==='c7e1'&&i<4)return 'piano12';
+  }
   let cue=/^c7e[12]/.test(id)?'fantasy15':/^c[3456]e|e4$/.test(id)?'cyber31':'acoustic32';
   for(const [line,key] of routes[id]||[])if(i>=line)cue=key;
   return cue;
@@ -54,7 +104,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
  M.forPage=function(title){
   if(this.replay1258)return this.replay1258;
   if(title==='光を とどけよう'||title==='みんなの 光')return 'fantasy15';
-  if(typeof hmAdventureRun!=='undefined'&&hmAdventureRun?.run&&HMAdventure.find(hmAdventureRun.run.id)?.title===title)return 'cyber31';
+  if(typeof hmAdventureRun!=='undefined'&&hmAdventureRun?.run&&HMAdventure.find(hmAdventureRun.run.id)?.title===title)return trial&&hmAdventureRun.run.phase==='cast'?'orchestra12':'cyber31';
   if(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.id===hmRun.id&&e.title===title))return this.storyCue1258(hmRun.id,hmRun.line);
   return page(title);
  };
@@ -75,7 +125,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   t.audio.removeAttribute('src');t.audio.load();
  }
  M.stop=function(){
-  dispose(current);dispose(outgoing);current=outgoing=null;legacyStop();
+  M.stopEffect1304();dispose(current);dispose(outgoing);current=outgoing=null;legacyStop();
  };
  function update(t){
   if(!t)return;
@@ -144,7 +194,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
     if(item===current&&audio.currentTime<.1)try{audio.currentTime=edges[key][0]-.10}catch{}
    },{once:true});
    audio.loop=true;audio.onerror=failed;
-   audio.src='assets/bgm/maou_bgm_'+key+'.mp3';
+   audio.src='assets/bgm/maou_'+(files[key]||'bgm_'+key)+'.mp3';
    if(this.timer===null)this.timer=setInterval(tick,50);
    Promise.resolve(audio.play()).then(()=>{if(item===current)item.ready=true},failed);
   }catch(error){failed(error)}

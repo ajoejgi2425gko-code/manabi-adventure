@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),a=require('assert/strict'),root=process.
 const read=f=>fs.readFileSync(root+'/'+f,'utf8');
 let active=[],tick,speaking=false,on=true;
 class Media{
- constructor(){this.duration=100;this.currentTime=0;active.push(this)}
+ constructor(src){this.src=src;this.duration=100;this.currentTime=0;active.push(this)}
  play(){return Promise.resolve()} pause(){active=active.filter(x=>x!==this)}
  addEventListener(k,f){this.meta=f} load(){} removeAttribute(){}
 }
@@ -24,6 +24,32 @@ async function test(){
  m.start('room');c.document.hidden=true;tick();a.equal(active.length,0);
  a.equal(m.forPage('光を とどけよう'),'fantasy15');
  for(const [id,i,key] of [['c1e2',3,'ethnic19'],['c2e1',1,'ethnic19'],['c3e1',2,'ethnic19'],['c4e1',4,'ethnic19'],['c5e5',9,'ethnic19'],['c6e1',0,'ethnic19'],['c4e1',7,'piano39'],['c5e5',8,'piano19'],['c7e3',2,'ethnic19'],['c7e3',5,'fantasy15']])a.equal(m.storyCue1258(id,i),key);
+ c.document.hidden=false;
+ let effects=true;
+ c.HMAudio={enabled:()=>effects};
+ c.HMCore={episodes:[{id:'c1e4',lines:[['アクア','アクア・プリズムチェンジ！']]}]};
+ a.equal(m.trial1304(),false);m.toggle1304();
+ for(const [id,line,key] of [['c1e2',2,'orchestra10'],['c2e1',0,'orchestra10'],['c4e4',2,'piano12'],['c5e5',11,'piano21'],['c7e3',0,'orchestra11'],['c1e4',0,'prism']]){
+  a.equal(m.storyCue1258(id,line),key);
+  m.start(key);await new Promise(setImmediate);
+  const t=active.at(-1);t.meta();a(fs.existsSync(root+'/'+t.src));
+  if(key==='prism')a.equal(t.currentTime,13);
+  m.stop();
+ }
+ for(const [id,i] of [['c1e2',3],['c2e1',1],['c3e1',2],['c4e1',4],['c5e5',9],['c6e1',0],['c7e3',2]])a.equal(m.storyCue1258(id,i),'ethnic19');
+ c.HMAdventure={find:()=>({title:'泉'})};c.hmAdventureRun={run:{phase:'cast',id:'pond'}};
+ a.equal(m.forPage('泉'),'orchestra12');
+ m.start('cyber31');
+ const end=m.team1304(6);a.equal(m.theme,'team');
+ const song=active.find(t=>t.loop);song.meta();a.equal(song.currentTime,12);
+ a(fs.existsSync(root+'/'+song.src));end(true);a.equal(m.theme,'cyber31');m.stop();
+ on=false;
+ for(const id of ['01','10','25','31']){
+  m.effect1304(id);a.equal(active.length,1);a(active[0].src.endsWith('magical'+id+'.mp3'));
+  a(fs.existsSync(root+'/'+active[0].src));
+ }
+ m.stop();effects=false;m.effect1304('10');a.equal(active.length,0);
+ on=true;m.toggle1304();a.equal(m.forPage('泉'),'cyber31');
  const scope='https://test.invalid/game/',sw=vm.createContext({self:{registration:{scope},addEventListener(){}},URL,crypto:require('crypto').webcrypto,Request,Response});
  const serve=vm.runInContext(read('sw.js')+'\nvoiceResponse1151',sw);
  for(const f of fs.readdirSync(root+'/assets/bgm')){
@@ -34,6 +60,6 @@ async function test(){
   }
   a.equal((await get('bytes=99999999-')).status,416)
  }
- console.log('PASS six tracks, switches, mute, hidden, levels, ducking, loop seeks, 24 cache range requests')
+ console.log('PASS classic and trial tracks, switches, mute, hidden, levels, ducking, loop seeks, MP3 cache range requests')
 }
 test().catch(e=>{console.error(e);process.exitCode=1})
