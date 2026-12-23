@@ -2,6 +2,31 @@
 (()=>{
  const practice=hmPractice295;
  hmPractice295=function(...args){view='quick';owner=s;return practice.apply(this,args)};
+ function rememberActivity(body){
+  const profile=s,back=studyReturn630;
+  let origin=null;
+  body.addEventListener('click',event=>{
+   if(profile!==s||!body.isConnected||!['games','books'].includes(view))return;
+   const entry=event.target.closest('button');
+   if(!entry||entry.disabled||!body.contains(entry))return;
+   origin={key:view,top:body.scrollTop,label:entry.textContent.trim()};
+  },true);
+  studyReturn630=()=>{
+   if(profile!==s)return gradeMenu45(s.grade);
+   const from=origin;origin=null;
+   if(from)view=from.key;
+   const result=back();
+   if(!from||profile!==s)return result;
+   const list=app.querySelector('.academyBody746');
+   const panel=list?.querySelector('[data-view746="'+from.key+'"]');
+   if(panel&&!panel.hidden){
+    list.scrollTop=from.top;
+    const matches=[...panel.querySelectorAll('button')].filter(b=>b.textContent.trim()===from.label);
+    if(matches.length===1)matches[0].focus({preventScroll:true});
+   }
+   return result;
+  };
+ }
  const base=gradeMenu45;let view='quick',owner=null;
  const button=(text,fn)=>Object.assign(document.createElement('button'),{type:'button',textContent:text,onclick:fn});
  gradeMenu45=function(...args){base(...args);const c=app.querySelector('.academyControls718');if(!c)return;if(owner!==s){owner=s;view='quick'}
@@ -12,7 +37,7 @@
  if(key==='books'){const bookPanel=panels.books.querySelector('.book711');if(bookPanel)bookPanel.open=true}
  for(const [k,p] of Object.entries(panels))p.hidden=k!==key;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.key===key));body.scrollTop=0}
  for(const [k,label] of Object.entries(labels)){const b=button(label,()=>select(k));b.dataset.key=k;b.disabled=!panels[k].children.length;tabs.append(b)}
- if(!panels[view]?.children.length)view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);
+ if(!panels[view]?.children.length)view='quick';c.replaceChildren(fixed,tabs,body);c.classList.add('academy746');select(view);rememberActivity(body);
  };
  const book=bookMenu78;bookMenu78=function(...a){view='books';owner=s;book(...a)};
  const renderBook=bookRender78;bookRender78=function(...a){view='books';owner=s;renderBook(...a)};
