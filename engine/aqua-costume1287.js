@@ -5,6 +5,10 @@ if(typeof hmScene!=='function'||typeof HMCore==='undefined'){
  window.HMAquaCostume1287=Object.freeze({integrated:false,reason:'story scene unavailable'});return;
 }
 const original=hmScene;
+const entrances=Object.freeze({
+ 'c1e2:2':'en-water-shadow','c1e4:0':'en-water-shadow',
+ 'c2e1:0':'en-lantern-shadow678','c3e2:6':'en-tree-shadow679'
+});
 const activation='水の光よ、みんなを守って！';
 // Shared by the story and album. Keep attacks tied to the actual dialogue.
 function costume(ep,index,cast){
@@ -41,10 +45,8 @@ hmScene=function(key,cast,position){
  const ep=position?.episode??(p?.owner===s?HMCore.episodes.find(e=>e.id===p.id):null);
  const index=position?.index??p?.line;
  const scene=original.call(this,key,costume(ep,index,cast));
- const text=ep?.lines?.[index]?.[1]||'';
- const enemy=/池の底から黒いつる|泉の影がまた広がってる/.test(text)?'en-water-shadow':
-  text.includes('広場の子どもたちを追ってる')?'en-lantern-shadow678':
-  text.includes('花時計のそばに影がいる')?'en-tree-shadow679':null;
+ // Dialogue edits must not suppress the enemy in live scenes or replays.
+ const enemy=entrances[ep?.id+':'+index];
  if(position&&enemy&&typeof scene==='string'){
   return scene.replace('</div>','<img alt="おそいかかる かげ" src="assets/'+enemy+'.webp" style="position:absolute!important;right:3%!important;left:auto!important;top:12%!important;width:31%!important;height:48%!important;object-fit:contain!important;transform:none!important"></div>');
  }

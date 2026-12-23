@@ -108,14 +108,21 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,31);
+ assert.equal(used1302.size,30);
+ const revised1314=JSON.parse(fs.readFileSync('docs/dev1314/voice.json','utf8'));
+ const active=new Set(eps.flatMap(e=>e.lines.map(l=>JSON.stringify(l.slice(0,2)))));
+ assert.equal(Object.keys(revised1314).length,18);
+ for(const key of Object.keys(revised1314))assert(active.has(key),key);
+ assert.match(ep('c1e4').lines[0][1],/水門/);
+ assert.match(ep('c1e5').lines[0][1],/噴水/);
+ assert.match(ep('c5e5').lines[12][1],/次の朝/);
  for(const [id,index,phrase] of [
    ['c1e1',14,'ハンカチ'],['c7e5',1,'ハンカチ'],
    ['c4e4',2,'椅子'],['c4e5',2,'窓ぎわ'],['c7e2',5,'窓ぎわ'],
    ['c6e3',5,'港でステラ'],['c6e3',6,'森のつる'],
    ['c6e1',4,'返事を待つ'],['c7e1',3,'合図']
  ])assert.ok(ep(id).lines[index][1].includes(phrase),id);
- console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and 31 revisions');
+ console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and 18 dev1314 revisions');
 
 // Late unlocks must not leak magical costumes into an earlier adventure.
 const replayFriends=['aqua','flare','flora','luna','stella'];
@@ -136,5 +143,7 @@ for(const [id,index,file] of [['c1e2',2,'water-shadow'],['c1e4',0,'water-shadow'
  const render=i=>shadows.hmScene(ep(id).scene,'',{episode:ep(id),index:i});
  assert.equal(render(index).split(src).length,2);
  assert.ok(!render(index+1).includes(src));
+ const copy={...ep(id),lines:ep(id).lines.map(([speaker])=>[speaker,'改稿後'])};
+ assert.ok(shadows.hmScene(copy.scene,'',{episode:copy,index}).includes(src));
 }
 console.log('PASS 50 replay costume checks and four enemy entrances');

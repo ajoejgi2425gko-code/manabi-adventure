@@ -28,7 +28,11 @@ for(const [i,e] of JSON.parse(JSON.stringify(eps)).entries()){
   assert.deepEqual(rest,meta,e.id);
   if(JSON.stringify(lines)!==JSON.stringify(old))changed.push(e.id);
 }
-assert.deepEqual(changed,['c1e2','c1e3','c1e4','c2e1','c2e2','c2e4','c3e1','c3e2','c3e4','c4e1','c4e2','c4e3','c5e1','c5e2','c5e5','c6e1']);
+assert.deepEqual(changed,['c1e2','c1e3','c1e4','c1e5','c2e1','c2e2','c2e4','c2e5','c3e1','c3e2','c3e4','c4e1','c4e2','c4e3','c5e1','c5e2','c5e5','c6e1']);
+for(const id of ['c1e5','c2e5']){
+ const speakers=episodes=>Array.from(episodes.find(e=>e.id===id).lines,l=>l[0]);
+ assert.deepEqual(speakers(eps),speakers(before),id);
+}
 const lines=id=>eps.find(e=>e.id===id).lines;
 assert.match(lines('c2e4')[0][1],/火の精が笑って/);
 assert.match(lines('c3e4')[0][1],/動き出して/);
@@ -39,7 +43,7 @@ for(const [,id,speaker,phrase,asset] of cues){
   assert.equal(lines(id).filter(([s,t])=>s===speaker&&t.includes(phrase)).length,1,id);
   assert.ok(fs.existsSync(asset),asset);
 }
-console.log('PASS 35 episodes, sixteen dialogue changes, metadata and three CG cues');
+console.log('PASS 35 episodes, eighteen episodes with dialogue changes, metadata and three CG cues');
 const sw=read('sw.js');
 const paths=JSON.parse(sw.split('const corePaths = ')[1].split(';')[0]);
 for(const file of paths) assert.ok(fs.existsSync(file),file);
