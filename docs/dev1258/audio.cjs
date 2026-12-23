@@ -27,9 +27,9 @@ async function test(){
  c.document.hidden=false;
  let effects=true;
  c.HMAudio={enabled:()=>effects};
- c.HMCore={episodes:[{id:'c1e4',lines:[['アクア','アクア・プリズムチェンジ！']]}]};
+ c.HMCore={episodes:[{id:'c1e4',lines:[['アクア','泉の影がまた広がってる……！'],null,null,null,['アクア','アクア・プリズムチェンジ！']]}]};
  a.equal(m.trial1304(),false);m.toggle1304();
- for(const [id,line,key] of [['c1e2',2,'orchestra10'],['c2e1',0,'orchestra10'],['c4e4',2,'piano12'],['c5e5',11,'piano21'],['c7e3',0,'orchestra11'],['c1e4',0,'prism']]){
+ for(const [id,line,key] of [['c1e2',2,'orchestra10'],['c2e1',0,'orchestra10'],['c4e4',2,'piano12'],['c5e5',11,'piano21'],['c7e3',0,'orchestra11'],['c1e4',0,'orchestra10'],['c1e4',4,'prism'],['c1e4',5,'cyber31']]){
   a.equal(m.storyCue1258(id,line),key);
   m.start(key);await new Promise(setImmediate);
   const t=active.at(-1);t.meta();a(fs.existsSync(root+'/'+t.src));

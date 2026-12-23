@@ -9,12 +9,22 @@
   stella:{base:'assets/ch-stella.webp',pose:'assets/sprite890/stella-cast.webp'}
  });
  const limit=600, duration=1350, cached=new Map();
+ // A replay can select friends unlocked much later. Only the current chapter
+ // determines who can transform, even on the victory screen.
+ const order=['aqua','flare','flora','luna','stella'];
+ function beforeAwakening(id,friend){
+  const index=order.indexOf(friend);
+  const count=typeof HMTeam1301!=='undefined'?HMTeam1301.size?.[id]:undefined;
+  const members=count??({pond:1,lantern:2,tree:3,dream:5,star:6})[id];
+  return index>=0&&index+1>=members;
+ }
+ function reaction(run){
+  return run&&!beforeAwakening(run.id,run.friend)?specs[run.friend]:null;
+ }
  const oldKey=hmAdventureFriendKey;
  hmAdventureFriendKey=function(friend,phase){
   const id=hmAdventureRun?.run?.id;
-  if(id==='pond'&&friend==='aqua')return 'aquaCasual';
-  if(id==='lantern'&&friend==='flare')return 'flareCasual';
-  if(id==='tree'&&friend==='flora')return 'floraCasual';
+  if(beforeAwakening(id,friend))return friend+'Casual';
   if(phase==='cast'&&friend==='flare')return 'flareNormal';
   if(phase==='cast'&&friend==='flora')return 'floraNormal';
   return oldKey.apply(this,arguments);
@@ -59,13 +69,13 @@
  hmAdventureRender=function(...args){
   stop();
   const ret=render.apply(this,args),a=hmAdventureRun;
-  const spec=specs[a?.run?.friend];
+  const spec=reaction(a?.run);
   if(spec&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
   return ret;
  };
  const old=answer338;
  answer338=function(...args){
-  const a=hmAdventureRun,owner=s,hp=a?.simple338?.hp,spec=specs[a?.run?.friend];
+  const a=hmAdventureRun,owner=s,hp=a?.simple338?.hp,spec=reaction(a?.run);
   const panel=app.querySelector('.combat708 .battle338');
   const eligible=!!(spec&&panel&&!panel.hidden&&a?.owner===owner&&a.run.phase==='cast');
   stop();

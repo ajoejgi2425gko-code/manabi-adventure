@@ -114,3 +114,25 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
    ['c6e1',4,'返事を待つ'],['c7e1',3,'合図']
  ])assert.ok(ep(id).lines[index][1].includes(phrase),id);
  console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and 31 revisions');
+
+// Late unlocks must not leak magical costumes into an earlier adventure.
+const replayFriends=['aqua','flare','flora','luna','stella'];
+for(const [id,awake] of Object.entries({pond:0,lantern:1,tree:2,dream:4,star:5})){
+ battle.hmAdventureRun.run.id=id;
+ for(const phase of ['cast','done'])for(const [index,friend] of replayFriends.entries()){
+  const key=battle.hmAdventureFriendKey(friend,phase);
+  assert.equal(key===friend+'Casual',index>=awake,id+' '+phase+' '+friend);
+  if(index>=awake)assert.ok(fs.existsSync('assets/ch-'+friend+'-casual.webp'));
+ }
+}
+const shadows={s:{},HMCore:{episodes:eps},hmScene:()=>'<div class="hmScene"></div>'};
+shadows.window=shadows;
+vm.runInNewContext(read('aqua-costume1287'),shadows);
+for(const [id,index,file] of [['c1e2',2,'water-shadow'],['c1e4',0,'water-shadow'],['c2e1',0,'lantern-shadow678'],['c3e2',6,'tree-shadow679']]){
+ const src='assets/en-'+file+'.webp';
+ assert.ok(fs.existsSync(src));
+ const render=i=>shadows.hmScene(ep(id).scene,'',{episode:ep(id),index:i});
+ assert.equal(render(index).split(src).length,2);
+ assert.ok(!render(index+1).includes(src));
+}
+console.log('PASS 50 replay costume checks and four enemy entrances');

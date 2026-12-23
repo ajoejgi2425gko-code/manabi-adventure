@@ -27,7 +27,7 @@ const hmMusicPage=hmPage;hmPage=function(title,body){hmMusicPage(title,body);con
   const tag=pos&&pos.id+':'+pos.line;
   if(tag!==HMMusic.lastEffect1304){
    HMMusic.stopEffect1304();
-   if(cue==='orchestra10'&&['c1e2:2','c2e1:0','c3e2:6','c6e3:3'].includes(tag))HMMusic.effect1304('31');
+   if(cue==='orchestra10'&&['c1e2:2','c1e4:0','c2e1:0','c3e2:6','c6e3:3'].includes(tag))HMMusic.effect1304('31');
    if(cue==='prism')HMMusic.effect1304('25');
   }
   HMMusic.lastEffect1304=tag;
@@ -94,7 +94,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   if(trial){
    const line=typeof HMCore==='undefined'?null:HMCore.episodes.find(e=>e.id===id)?.lines?.[i];
    if(line?.[1]?.includes('プリズムチェンジ'))return 'prism';
-   if((id==='c1e2'&&i===2)||(id==='c2e1'&&i===0)||(id==='c3e2'&&i>=6)||(id==='c6e3'&&i>=3))return 'orchestra10';
+   if((id==='c1e2'&&i===2)||(id==='c1e4'&&i<4)||(id==='c2e1'&&i===0)||(id==='c3e2'&&i>=6)||(id==='c6e3'&&i>=3))return 'orchestra10';
    if(id==='c7e3'&&i<2)return 'orchestra11';
    if((id==='c5e5'&&i>=11)||(id==='c6e1'&&i>=2&&i<7))return 'piano21';
    if(id==='c4e4'&&i<6||id==='c7e1'&&i<4)return 'piano12';

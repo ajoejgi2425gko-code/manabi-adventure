@@ -103,7 +103,7 @@
   if(!event||event[0]!==index)return next();
   show(event[1],event[2],valid,next);
  }
- window.HMTeam1301=Object.freeze({story});
+ window.HMTeam1301=Object.freeze({story,size:Object.freeze(size)});
  const advance=hmNext;
  hmNext=function(d){
   const run=hmRun;

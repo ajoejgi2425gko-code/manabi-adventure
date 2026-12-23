@@ -42,7 +42,9 @@ hmScene=function(key,cast,position){
  const index=position?.index??p?.line;
  const scene=original.call(this,key,costume(ep,index,cast));
  const text=ep?.lines?.[index]?.[1]||'';
- const enemy=text.includes('池の底から黒いつる')?'en-water-shadow':text.includes('広場の子どもたちを追ってる')?'en-lantern-shadow678':null;
+ const enemy=/池の底から黒いつる|泉の影がまた広がってる/.test(text)?'en-water-shadow':
+  text.includes('広場の子どもたちを追ってる')?'en-lantern-shadow678':
+  text.includes('花時計のそばに影がいる')?'en-tree-shadow679':null;
  if(position&&enemy&&typeof scene==='string'){
   return scene.replace('</div>','<img alt="おそいかかる かげ" src="assets/'+enemy+'.webp" style="position:absolute!important;right:3%!important;left:auto!important;top:12%!important;width:31%!important;height:48%!important;object-fit:contain!important;transform:none!important"></div>');
  }
