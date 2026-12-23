@@ -8,12 +8,13 @@ const ctx={s:owner,button:(label,fn)=>fn,window:{scrollTo(){}},gradeMenu45:(...a
 const src=read(777);
 vm.runInNewContext('(()=>{'+src.slice(src.indexOf('const advance=next')),ctx);
 function finish(z){ctx.session=z;ctx.next();return host.b}
+finish({studyGrade691:'prep',studyTab691:'lang'})();
 finish({studyGrade691:4,studyTab691:'science'})();
 finish({course995:{owner,g:3,t:'lang'},studyGrade691:5})();
 const back=finish({course995:{owner:{},g:6,t:'lang'},studyGrade691:9});
 back();
 ctx.s={};back();ctx.s=owner;ctx.session={};back();ctx.session=null;host.isConnected=false;back();
-a.deepEqual(calls,[['4','science'],'quick',['3','lang'],'quick',['2','math'],'quick']);
+a.deepEqual(calls,[['prep','lang'],'quick',['4','science'],'quick',['3','lang'],'quick',['2','math'],'quick']);
 console.log('PASS school return, course, fallback, stale result and profile');
 const course=read(995);
 let opened=false,starts=0;

@@ -15,7 +15,23 @@ function bookSection(g,tab){
  else if(mapped104(b)){for(const [i,[n,ks]] of tokyo2_104.entries()){const fn={7:'gemStart106',13:'longStart107',14:'storyStart108',16:'boxStart105'}[i];add((i+1)+'. '+n,ks,fn?bookGames104(g,tab).filter(x=>x[2]===fn):[])}const a=document.createElement('a');a.href='https://ten.tokyo-shoseki.co.jp/text/shou/sansu/data/sansu_keikaku_ryakuan_2_20240131.pdf';a.target='_blank';a.rel='noopener noreferrer';a.textContent='出典：東京書籍 年間指導計画（2024年2月版）';rows.append(a)}
  else{const grid=document.createElement('div');grid.className='grid';for(const [n,k] of bookRows78(g,tab,b.publisher,b.year))if(units[k])button(grid,n,()=>start(k));rows.append(grid)}
  }
- function change(){b.publisher=pub.value;b.year=Number(year.value);s.bookPrefs103={...bookPrefs103(),g,subject:tab,year:b.year,pubs:{...bookPrefs103().pubs,[tab]:b.publisher}};save();render()}
+ const owner=s,notice=document.createElement('p');
+ notice.setAttribute('role','status');notice.hidden=true;rows.before(notice);
+ function change(){
+  if(owner!==s||!d.isConnected)return;
+  const had=Object.hasOwn(s,'bookPrefs103'),old=s.bookPrefs103,prefs=bookPrefs103();
+  const next={...prefs,g,subject:tab,year:Number(year.value),pubs:{...prefs.pubs,[tab]:pub.value}};
+  s.bookPrefs103=next;
+  let ok=false;
+  try{ok=save()!==false}catch{}
+  if(!ok){
+   if(had)owner.bookPrefs103=old;else delete owner.bookPrefs103;
+   pub.value=b.publisher;year.value=b.year;
+   notice.textContent='保存できなかったよ。もう一度 えらんでね。';notice.hidden=false;
+   return;
+  }
+  notice.hidden=true;b.publisher=next.pubs[tab];b.year=next.year;render();
+ }
  pub.onchange=year.onchange=change;render();return d;
 }
 const actKey=b=>{const a=b.getAttribute('onclick')||'';return a.match(/schoolLaunch60\('[^']+','([^']+)'\)/)?.[1]||a.match(/^([a-zA-Z0-9_]+)\(\)$/)?.[1]||a};
