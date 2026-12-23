@@ -1,0 +1,98 @@
+{
+  "[\"フレア\",\"その枝、根元まで割れてる。風が来る前に切るよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/4a439439e3d6551bf6b2d947a55097500ce923fd69b3e2990dbd0ef97ddd4f33.wav",
+    "sha256": "b97ede003d838b0fdef59ae237c4072697e90332715c8ccb9596ca385e393e72",
+    "reading": "その枝、根元まで割れてる。風が来る前に切るよ！"
+  },
+  "[\"リボン\",\"待って！　巣があるの、見えないの？\"]": {
+    "old": null,
+    "file": "assets/voice1107/e46092ecb7610afe7b8c9f7d536953e624558c341b5896ad822d0a49c1d7779e.wav",
+    "sha256": "a123a248c40befb930456a3433d0918ef0106ff5f763bef1ee0d3d13b8ed0660",
+    "reading": "待って！巣があるの、見えないの？"
+  },
+  "[\"フレア\",\"見えてるよ！　だから、落ちる前に巣を移すんでしょ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/dab25de708989cf60116e8ca0e26fdd6baed7efc86364d6b17d257309ae1579f.wav",
+    "sha256": "4cd8bf0932640f88835368e99f0d09a7fbb5ff99a5807767f8860931bd83775e",
+    "reading": "見えてるよ！だから、落ちる前に巣を移すんでしょ！"
+  },
+  "[\"リボン\",\"お母さんが帰ってきて、巣がなかったらどうするの！\"]": {
+    "old": null,
+    "file": "assets/voice1107/ef8c97c838d9cf00fc4f13b808f2f9f6503dc158b82624af8fd5e5ba65d23522.wav",
+    "sha256": "c194fdbe5e8348e2ba504bc96821f444f98c81117c0d91c0dbde40c7533409b8",
+    "reading": "お母さんが帰ってきて、巣がなかったらどうするの！"
+  },
+  "[\"フレア\",\"じゃあ、下でずっと受け止めてるつもり？\"]": {
+    "old": null,
+    "file": "assets/voice1107/314efbc6531fa008ef3685d3c37163ac5217af4781ebaebb97b91ab0958b37cd.wav",
+    "sha256": "48ab94b009373bde5d5710c404b7d0ffb1e52891a3fb01e79bc978b4adbab135",
+    "reading": "じゃあ、下でずっと受け止めてるつもり？"
+  },
+  "[\"リボン\",\"……フレアなんか、大きらい！\"]": {
+    "old": null,
+    "file": "assets/voice1107/a3ea5d6ea1e83ae543fd04fd1c03bc177cdf299d44f1c45af0bbec6cd5b2db48.wav",
+    "sha256": "dec66e8981d6e9f956ca1bf62a9bca73e6557f0ac538f1af4777e51ac44f4b9d",
+    "reading": "……フレアなんか、大きらい！"
+  },
+  "[\"リボン\",\"……なんで、あんなこと言っちゃったんだろ。巣箱、すぐ隣の枝につけたら、見つけてくれるかな。\"]": {
+    "old": null,
+    "file": "assets/voice1107/74d389f3cc1cca08081a67e29a1d987c70c076dccec5d24b7e675eb978f54647.wav",
+    "sha256": "3f8dce0c1758ae7159641027adb11bc655ff26b2f39d1a214414606aac7820b6",
+    "reading": "……なんで、あんなこと言っちゃったんだろ。巣箱、すぐ隣の枝につけたら、見つけてくれるかな。"
+  },
+  "[\"フレア\",\"アクア、枝はロープで支えたよ。板、余ってない？　隣の枝に巣箱を作りたいんだ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/23f36aea9e96dc4f6d85c087aaf06ee998fe13f4c08b701f9f224b20efb24e2d.wav",
+    "sha256": "faf24c0940f52c10af1a2a67ab84f1e94f74187c64698bc5b8bc12115fdb6788",
+    "reading": "アクア、枝はロープで支えたよ。板、余ってない？隣の枝に巣箱を作りたいんだ。"
+  },
+  "[\"アクア\",\"板ならあるわ。あと、これ。さっきリボンにも同じ便箋を渡したの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a1ea6d8fd49938f3ff667bf691f1a15ccb34c2b315adbffeecb80aaeb7766134.wav",
+    "sha256": "f102f0bb4e02eed3801a302a315307b18122284fa793bef4374f71f866dcdbb7",
+    "reading": "板ならあるわ。あと、これ。さっきリボンにも同じびんせんを渡したの。"
+  },
+  "[\"フレア\",\"手紙かあ。わたし、字まで怒ってるって言われるんだよね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/5d6ba47e857d728baea94c9153f5cd21f17e4f677f4c889f583a0cb6b1bd94ba.wav",
+    "sha256": "1837e8414f62311c38062279b9868072f120e5dd14ae195ca0a7472759f44ab2",
+    "reading": "手紙かあ。わたし、字まで怒ってるって言われるんだよね。"
+  },
+  "[\"アクア\",\"二人とも、巣箱ができたのね。さあ、一緒に巣を移しましょう。手紙はそのあとよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/22bfcd006570a4ffb6ac9300c7d533b91755914d2af182637af0efa213e9a6bb.wav",
+    "sha256": "28ba75bc2af7e807b6f04930beb3f3ddc770f93a739af7d77a7d9ca047e1368c",
+    "reading": "二人とも、巣箱ができたのね。さあ、一緒に巣を移しましょう。手紙はそのあとよ。"
+  },
+  "[\"リボン\",\"よし、ひなたちも無事！　……あれ、フレアも同じ便箋？　せーので読もう？\"]": {
+    "old": null,
+    "file": "assets/voice1107/29cd922ab01b1aa802efa27562219923723333f81613db68c14fb7fca4930ea0.wav",
+    "sha256": "43d44605023fdf9f8c885977c5c80c8cffe17553e4942ab91ae85a516fa422c2",
+    "reading": "よし、ひなたちも無事！……あれ、フレアも同じびんせん？せーので読もう？"
+  },
+  "[\"フレア\",\"せーの！　そっちこそ……\"]": {
+    "old": null,
+    "file": "assets/voice1107/94fd95da24f2d8759c5debb75915bc6805ae9032ef701941245f5d75d6ee730b.wav",
+    "sha256": "8c6611398a55b2853b9dd9e31e62b0d42a91c80275bd4fbf635138b6087f54ab",
+    "reading": "せーの！そっちこそ……"
+  },
+  "[\"リボン\",\"そっちこそ……ぷっ！　もう、同じ手紙なら一通でよかったね！\"]": {
+    "old": null,
+    "file": "assets/voice1107/e56f98331cc1da071cde5bc0f4217c5821910dd4d810cfe88b835cf59dafb22f.wav",
+    "sha256": "0dd66a920288636dfa8a669f72ea72dadffd43b9bdbc69e4ecd44ffa4b2cbcb4",
+    "reading": "そっちこそ……ぷっ！もう、同じ手紙なら一通でよかったね！"
+  },
+  "[\"リボン\",\"……大きらいって言って、ごめん。ほんとは、一緒に巣を守りたかった。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b7d7ac1687267c79196cb77e3dda33eb18ec525a3c17126a57616899aef1772f.wav",
+    "sha256": "5a0fc740b42c6086222faf09c1494a0e5021db32af94a1ac555add57283c1118",
+    "reading": "……大きらいって言って、ごめん。ほんとは、一緒に巣を守りたかった。"
+  },
+  "[\"フレア\",\"わたしも、意地悪な言い方してごめん。……あっ、親鳥が戻ってきた！　ほら、隣の巣箱に！\"]": {
+    "old": null,
+    "file": "assets/voice1107/1b7e271b9ddc438b95bc2dc1fa44129d90c2a79daa012f7010ebfeb960a89d0a.wav",
+    "sha256": "83dea7a3b401732abaef8bf4a4d317321db64b5c1999a070ead4597806257f25",
+    "reading": "わたしも、意地悪な言い方してごめん。……あっ、おやどりが戻ってきた！ほら、隣の巣箱に！"
+  }
+}

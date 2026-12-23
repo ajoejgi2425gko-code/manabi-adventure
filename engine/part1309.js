@@ -435,6 +435,82 @@ const HMPart1309=(()=>{
    ]
   ],
   "ask": 0
+ },
+ "p1-quarrel": {
+  "bg": "bg-forest",
+  "lines": [
+   [
+    "フレア",
+    "その枝、根元まで割れてる。風が来る前に切るよ！"
+   ],
+   [
+    "リボン",
+    "待って！　巣があるの、見えないの？"
+   ],
+   [
+    "フレア",
+    "見えてるよ！　だから、落ちる前に巣を移すんでしょ！"
+   ],
+   [
+    "リボン",
+    "お母さんが帰ってきて、巣がなかったらどうするの！"
+   ],
+   [
+    "フレア",
+    "じゃあ、下でずっと受け止めてるつもり？"
+   ],
+   [
+    "リボン",
+    "……フレアなんか、大きらい！"
+   ],
+   [
+    "リボン",
+    "……なんで、あんなこと言っちゃったんだろ。巣箱、すぐ隣の枝につけたら、見つけてくれるかな。"
+   ],
+   [
+    "フレア",
+    "アクア、枝はロープで支えたよ。板、余ってない？　隣の枝に巣箱を作りたいんだ。"
+   ]
+  ],
+  "ask": 7
+ },
+ "p1-nest": {
+  "bg": "bg-forest",
+  "lines": [
+   [
+    "アクア",
+    "板ならあるわ。あと、これ。さっきリボンにも同じ便箋を渡したの。"
+   ],
+   [
+    "フレア",
+    "手紙かあ。わたし、字まで怒ってるって言われるんだよね。"
+   ],
+   [
+    "アクア",
+    "二人とも、巣箱ができたのね。さあ、一緒に巣を移しましょう。手紙はそのあとよ。"
+   ],
+   [
+    "リボン",
+    "よし、ひなたちも無事！　……あれ、フレアも同じ便箋？　せーので読もう？"
+   ],
+   [
+    "フレア",
+    "せーの！　そっちこそ……"
+   ],
+   [
+    "リボン",
+    "そっちこそ……ぷっ！　もう、同じ手紙なら一通でよかったね！"
+   ],
+   [
+    "リボン",
+    "……大きらいって言って、ごめん。ほんとは、一緒に巣を守りたかった。"
+   ],
+   [
+    "フレア",
+    "わたしも、意地悪な言い方してごめん。……あっ、親鳥が戻ってきた！　ほら、隣の巣箱に！"
+   ]
+  ],
+  "ask": 2
  }
 };
  const rows=order.map(([id,title],i)=>({id,title,number:i+1,extra:id.startsWith('p1-')}));
@@ -450,10 +526,11 @@ const HMPart1309=(()=>{
   return {prev:rows.slice(0,i).filter(r=>!r.extra).at(-1),next:rows.slice(i+1).find(r=>!r.extra)};
  };
  const read=()=>Array.isArray(s.part1309?.read)?s.part1309.read:[];
+ const alreadyReached=(next,n)=>base.some(r=>r.number>=next.number&&(n.completed.includes(r.id)||s.hmStoryResume971?.id===r.id));
  function pending(id,n){
   const next=base.find(r=>r.id===id);
   if(!next||!n.completed.includes(around(id).prev?.id))return;
-  if(base.some(r=>r.number>=next.number&&(n.completed.includes(r.id)||s.hmStoryResume971?.id===r.id)))return;
+  if(alreadyReached(next,n))return;
   return group(around(id).prev.id).find(r=>!read().includes(r.id));
  }
  function saveStep(id,line,done){
@@ -469,6 +546,8 @@ const HMPart1309=(()=>{
   return false;
  }
  const quizzes={
+  'p1-quarrel':['巣箱の屋根には 20cm 以上の板がいるよ。使えるのはどれ？',['18cm','21cm','19cm'],1,'20cm と同じか、もっと長い板を探そう。'],
+  'p1-nest':['巣箱をひとつ作るのに板が 6枚。ふたつ作るには全部で何枚？',['8枚','10枚','12枚'],2,'ひとつ分の 6枚 に、もうひとつ分を足そう。'],
   'p1-dress':['右足には靴、もう片方には靴下だけ。探していたのは？',['右の靴','左の靴','両方の靴'],1,'靴をはいていないのは右の反対だよ。'],
   'p1-steps':['前、横、そろえる。この順で二回踊ると、全部で何歩？',['5歩','3歩','6歩'],2,'一回で三歩。もう一回ぶんを足そう。'],
   'p1-dance':['騎士を誘う前に、最後の席札を配ろう。8席のうち5席に置いたら、あと何枚？',['3枚','2枚','4枚'],0,'まだ置いていない席を数えよう。'],
@@ -506,6 +585,8 @@ const HMPart1309=(()=>{
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    const cast=who==='ミティ'?hmMityExpression271(text):'aquaCasual';
    let src=who==='リボン'?'assets/ch-ribbon-casual.webp':HMArt254[cast][0];
+   if(story.bg==='bg-forest'&&who==='フレア')
+    src='assets/ch-flare-casual'+(at===7&&id==='p1-nest'?'-joy':'-worried')+'.webp';
    if(story.bg==='bg-ball'){
     if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
     if(who==='フレア')src='assets/ch-flare-casual'+(/ごめん/.test(text)?'-worried':'-joy')+'.webp';
@@ -529,7 +610,7 @@ const HMPart1309=(()=>{
     if(!replay&&!saveStep(id,j,done)){status.textContent='保存できませんでした。もう一度ためしてね。';return}
     if(done){
      stopStoryVoice611();
-     if(replay||n.completed.includes(next.id)||s.hmStoryResume971?.id===next.id)return hmChapters();
+     if(replay||alreadyReached(next,n))return hmChapters();
      return hmStart(next.id);
     }
     i=j;draw();
@@ -546,7 +627,7 @@ const HMPart1309=(()=>{
     let label='つぎへ ›';
     if(i===8){
      const later=group(around(id).prev.id).find(r=>r.number>row.number&&!read().includes(r.id));
-     label=replay||n.completed.includes(next.id)||s.hmStoryResume971?.id===next.id?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
+     label=replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
     }
     button(label,()=>move(i+1));
     if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak();
@@ -563,7 +644,7 @@ const HMPart1309=(()=>{
    for(const row of group(id)){
     const btn=document.createElement('button'),done=read().includes(row.id);
     btn.type='button';btn.disabled=!available(row.id,n);btn.className=b.className;
-    btn.textContent=(done?'♡ ':s.part1309?.positions?.[row.id]!=null?'つづき　':n.completed.includes(around(row.id).next.id)?'あとから読める　':'')+row.title;
+    btn.textContent=(done?'♡ ':s.part1309?.positions?.[row.id]!=null?'つづき　':alreadyReached(around(row.id).next,n)?'あとから読める　':'')+row.title;
     const owner=s;btn.onclick=()=>{if(owner===s&&btn.isConnected)open(row.id)};
     anchor.after(btn);anchor=btn;
    }
