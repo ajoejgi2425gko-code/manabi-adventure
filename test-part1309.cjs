@@ -148,3 +148,7 @@ a.match(missions.c3e4.ending,/枝に、深い ひび/);
 a.match(missions.c4e4.ending,/まだ 星の 空/);
 a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
 a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
+
+a.match(missions.c1e4.ending,/ノート/);
+a.match(missions.c2e4.ending,/着替えてない/);
+a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
