@@ -279,10 +279,10 @@ c.HMArt254.aquaCasual=['assets/ch-ribbon-casual.webp'];
 c.s={storyAutoVoice611:false};
 c.hmAdventureStart('pond');const old35=buttons().at(-1);
 c.s={storyAutoVoice611:false};old35.onclick();a.deepEqual(runs35,[]);
-for(const id of ['pond','lantern']){
+for(const id of ['pond','lantern','tree']){
  const story=part.shadows[id];
  a(fs.existsSync('assets/'+story.bg+'.webp'));
- a.match(story.ending,/影|光/);
+ a.match(story.ending,/影|光|とげ/);
  c.hmAdventureStart(id);
  a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
  click();buttons()[0].onclick();a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
@@ -293,5 +293,13 @@ for(const id of ['pond','lantern']){
  }
  a.equal(runs35.at(-1),id);
 }
-c.hmAdventureStart('tree');a.deepEqual(runs35,['pond','lantern','tree']);
+c.hmAdventureStart('tree');click();
+const abandoned35=buttons().at(-1);
+scene.querySelector('header').children.at(-1).onclick();
+a.equal(next,'menu');abandoned35.onclick();
+c.hmAdventureStart('tree');a.equal(scene.querySelector('p').textContent,part.shadows.tree.lines[0][1]);
+scene.querySelector('header').children.at(-1).onclick();
+c.hmAdventureStart('dream');a.deepEqual(runs35,['pond','lantern','tree','dream']);
+a.match(missions.c2e2.intro,/火の精に 教わった.*種火/);
+a.match(part.shadows.tree.ending,/握り返した/);
 console.log('PASS spirit scenes, back, duplicate clicks and unrelated adventures');

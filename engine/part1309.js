@@ -1076,6 +1076,22 @@ const HMPart1309=(()=>{
   }
  }
  const shadows={
+  tree:{
+   title:'ほどけない腕',bg:'bg-forest',enemy:'en-tree-shadow679',
+   lines:[
+    ['フローラ','ここよ。水の通り道が、花時計の真下で途切れてる。……待って。このつる、震えてるわ。'],
+    ['森の精霊','離せないよ。風が吹いたら、あの巣、落ちちゃう……。'],
+    ['謎の女','そうよ。もっときつく抱いてあげなさい。森じゅうの枝が、二度と揺れないように。'],
+    ['リボン','つるが根っこにまで巻きついた！　……あっ、針が動こうとするたびに、黒いバラが光ってる！'],
+    ['謎の女','一秒ぶんずつ、森の光がわたしのものになる。朝が来るまで、何秒あるかしら？'],
+    ['フローラ','わたしが昨日、あの巣をお願いしたの。あなた、ひと晩じゅう、こうしてたのね。'],
+    ['森の精霊','もう腕が痛いよ。ゆるめたいのに、黒いとげが……あっ、そっちに行っちゃだめ！'],
+    ['フレア','危ないっ！　……ふう、ぎりぎり。巣は新しい枝が支えてるよ。ほら、ひなたちの声、聞こえる？'],
+    ['アクア','根元まで水を通せば、花時計の歌が戻るかもしれない。リボン、あの黒いとげをお願い！'],
+    ['フローラ','今度はわたしがあなたの手を握る番よ。痛かったら、ぎゅっと握り返してね。']
+   ],
+   ending:'黒いとげが砕けた。フローラの手を、葉っぱのような小さな手が、ぎゅっと握り返した。'
+  },
   pond:{
    title:'泉の底の声',bg:'bg-pond-before',enemy:'en-water-shadow',
    lines:[
@@ -1117,17 +1133,19 @@ const HMPart1309=(()=>{
    current=i;
    stopStoryVoice611();
    const [who,text]=story.lines[i];
-   const art=who==='アクア'?HMArt254.aquaCasual[0]:who==='フレア'?'assets/ch-flare-casual-worried.webp':
+   const art=who==='フローラ'?'assets/ch-flora-casual-think684.webp':
+    who==='アクア'?HMArt254.aquaCasual[0]:who==='フレア'?'assets/ch-flare-casual-worried.webp':
     who==='リボン'?'assets/ribbon-casual-worried.webp':'assets/'+story.enemy+'.webp';
    panel.innerHTML='<header></header><img alt="" src="'+art+'"><article><strong></strong><p></p><footer></footer></article>';
    panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
    panel.querySelector('strong').textContent=who;
    panel.querySelector('p').textContent=text;
-   function button(label,action){
+   function button(label,action,parent=panel.querySelector('footer')){
     const b=document.createElement('button');b.type='button';b.textContent=label;
     b.onclick=()=>{if(!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
-    panel.querySelector('footer').append(b);
+    parent.append(b);
    }
+   button('もくじへ（場面の最初から）',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('header'));
    const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
    if(i)button('‹ もどる',()=>draw(i-1));
    button('よみあげ',speak);
