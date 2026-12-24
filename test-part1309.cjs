@@ -64,6 +64,10 @@ for(const [id,answer] of [['p1-dress',1],['p1-steps',2],['p1-dance',0]]){
  part.open(id);
  const ask=part.stories[id].ask;
  for(let i=0;i<ask;i++)click();
+ if(id==='p1-dance'){
+  a.match(scene.querySelector('p').textContent,/柱.*8歩.*5歩/);
+  buttons()[1].onclick();a.match(scene.querySelector('[role=status]').textContent,/5歩/);
+ }
  buttons()[ask?answer+1:answer].onclick();
  for(let i=ask+1;i<=8;i++)click();
  a(c.s.part1309.read.includes(id));
@@ -144,6 +148,11 @@ a.equal(gate.steps.length,5);a.equal(gate.steps[4],gate.finish);
 a.match(gate.steps[1],/リボン.*左/);a.match(gate.steps[2],/セレナイト.*右/);
 a.match(gate.ending,/同時に 門を くぐった/);
 
+a.match(missions.c2e5.intro,/靴.*騎士/);
+a.match(missions.c2e5.ending,/今夜.*朝.*巣/);
+a.match(missions.c3e1.intro,/止まっている.*歌.*楽譜/);
+a.match(missions.c3e2.ending,/根元.*水/);
+a.match(missions.c3e4.ending,/別の ひな/);
 a.match(missions.c3e4.ending,/枝に、深い ひび/);
 a.match(missions.c4e4.ending,/まだ 星の 空/);
 a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
