@@ -46,7 +46,10 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   if(window.hmStoryResumeGate1216?.(c.id))return true;
   hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};
   if(c.id==='c1e2'){
-   if(c.transformed1294===true)hmRun.transformed1294=true;
+   if(c.transformed1294===true&&c.line>=2){
+    hmRun.transformed1294=true;
+    hmRun.lastChoice1333=c.lastChoice1333==='together'?'together':'protect';
+   }
    else if(c.line===1&&c.transform1295&&window.hmResumeTransform1295?.(hmRun,c.transform1295))return true;
   }
   hmRender();return true}
@@ -67,7 +70,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  function persistPosition(p,e,dialogue,transform){
   const next={id:p.id,line:p.line,anchor1257:anchor1257(e,p.line),choice:dialogue?null:p.choice??null,branchDone780:!dialogue&&p.branchDone780===true};
   if(transform)next.transform1295=transform;
-  if(p.id==='c1e2'&&p.transformed1294)next.transformed1294=true;
+  if(p.id==='c1e2'&&p.transformed1294){next.transformed1294=true;next.lastChoice1333=p.lastChoice1333}
   const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&old.anchor1257===next.anchor1257&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780&&
     old.transformed1294===next.transformed1294&&old.transform1295?.beat===transform?.beat&&old.transform1295?.choice===transform?.choice)return;
   // dev976: an unsaved story position must be visible and retryable without repeating dialogue or rewards.

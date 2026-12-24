@@ -1,19 +1,19 @@
 /* dev1275: explicit CG load failure fallback and chapter story audit. */
 (()=>{'use strict';
 const beats=[
- ['リボン','このままじゃ、お花も、みんなの笑顔も消えちゃう……。'],
- ['ミティ','リボン！ これを受け取って！'],
- ['ミティ','これはピンクの魔法石。大切な人を思う心に応えてくれるんだ。'],
- ['リボン','わたしに……？ でも、魔法なんて使えないよ。'],
- ['ミティ','大丈夫。魔法は強い人だけのものじゃないよ。'],
- ['リボン','もし失敗したら……？'],
- ['ミティ','ひとりじゃないよ。わたしもいる。リボンはどうしたい？'],
+ ['リボン','水路の中を、光が逆さに流れてる。あっ、黒いバラのつるが、こっちに伸びてくる！'],
+ ['ミティ','ピンクの光を追ってるんだ！　リボン、この石を受け取って！'],
+ ['ミティ','ぼくが持ってきたピンクの魔法石だよ。ほら、今は色もない。光はきみの中にあるから。'],
+ ['リボン','わたしの手に近づけると、少しずつ色が戻ってく……。でも、こんな小さな光で、どうやって？'],
+ ['ミティ','石を握って。きみがぼくに手を伸ばしたとき、光はさっきよりずっと強くなったんだ。'],
+ ['リボン','でも、もしわたしが失敗したら、残った光まで取られちゃう。'],
+ ['ミティ','だったら、ぼくがきみを守る。……ねえ、リボン。きみは、どうしたい？'],
  ['リボン','怖いけど……みんなを守りたい！'],
  ['ミティ','魔法石を胸に当てて、「ハート・プリズムチェンジ！」って言うの！'],
  ['リボン','ピンクの魔法石よ、心に光を！'],
  ['リボン','ハート・プリズムチェンジ！'],
  ['リボン','これが……わたしの魔法……！'],
- ['ミティ','やったね、リボン！'],
+ ['ミティ','石に色が戻った！　リボン、杖を握って！'],
  ['リボン','みんなの心を結ぶ、愛と勇気の魔法！ 魔法少女リボン！'],
  ['リボン','今度はわたしが、みんなを守る番だよ！']
 ];
@@ -22,7 +22,15 @@ if(typeof hmNext==='function'){
  const advance=hmNext;
  hmNext=function(d){
   const run=hmRun;
-  if(d!==1||run?.owner!==s||run.id!=='c1e2'||run.line!==1||run.transformed1294)return advance.call(this,d);
+  if(run?.owner!==s||run.id!=='c1e2')return advance.call(this,d);
+  if(d===-1&&run.line===2){
+   run.line=1;
+   delete run.transformed1294;
+   start(run,{beat:beats.length-1,choice:run.lastChoice1333==='together'?'together':'protect'});
+   return;
+  }
+  if(d!==1||run.line!==1)return advance.call(this,d);
+  delete run.transformed1294;
   start(run);
  };
  window.hmResumeTransform1295=(run,state)=>{
@@ -42,8 +50,8 @@ if(typeof hmNext==='function'){
 }
 function scene(replay,resume,state,run){
  const owner=s;hmPage('','');const panel=app.querySelector('.hmPanel');if(!panel)return;
- panel.className='hmPanel intro740 transform742 transform1271';panel.style.backgroundImage="url('assets/royal-garden.webp')";
- panel.style.setProperty?.('background','url("assets/royal-garden.webp") center / cover no-repeat','important');panel.replaceChildren();
+ panel.className='hmPanel intro740 transform742 transform1271';panel.style.backgroundImage="url('assets/bg-garden-before1241.webp')";
+ panel.style.setProperty?.('background','url("assets/bg-garden-before1241.webp") center / cover no-repeat','important');panel.replaceChildren();
  const portrait=document.createElement('img');portrait.src='assets/ch-ribbon-casual.webp';portrait.alt='リボン（変身前）';
  const dialog=document.createElement('div');dialog.className='introDialog740';dialog.setAttribute('role','group');dialog.setAttribute('aria-label','リボンの初変身');const who=document.createElement('strong');const line=document.createElement('p');line.setAttribute('aria-live','polite');const controls=document.createElement('div');controls.className='transformControls1271';
  const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',()=>{if(owner===s&&app.contains(panel)&&el.parentNode===controls&&(!run||hmRun===run))fn()});return el};
@@ -62,6 +70,7 @@ function scene(replay,resume,state,run){
   if(run){
    if(run!==hmRun)return;
    dialog.querySelector?.('.storySaveRetry976')?.remove();
+   run.lastChoice1333=choice;
    run.transform1295={beat:i,choice};
    window.hmSaveTransform1295?.(run,run.transform1295);
   }

@@ -131,7 +131,11 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  click();retry.onclick();reload();assert.equal(line(),'ピンクの魔法石よ、心に光を！');
  click();reload();assert.equal(line(),'ハート・プリズムチェンジ！');
  for(let i=0;i<5;i++)click();
- reload();assert.equal(ctx.hmRun.line,2);ctx.hmNext(-1);reload();ctx.hmNext(1);assert.equal(ctx.hmRun.line,2);
+ reload();assert.equal(ctx.hmRun.line,2);ctx.hmNext(-1);
+ assert.equal(ctx.s.hmStoryResume971.transform1295.beat,14);
+ reload();assert.equal(line(),'今度はわたしが、みんなを守る番だよ！');
+ click(-1);assert.equal(ctx.s.hmStoryResume971.transform1295.beat,13);
+ click();click();assert.equal(ctx.hmRun.line,2);
  ctx.s.hmStoryResume971={id:ep.id,line:1,transform1295:{beat:88,choice:null}};
  reload();assert.equal(ctx.hmRun.line,1);assert.equal(ctx.s.hmStoryResume971.transform1295,undefined);
  ctx.hmNext(1);click(-1);assert.equal(ctx.s.hmStoryResume971.transform1295,undefined);

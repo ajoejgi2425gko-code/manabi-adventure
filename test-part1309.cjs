@@ -18,7 +18,7 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...added,...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
@@ -181,9 +181,9 @@ a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
 a.match(missions.c1e1.ending,/ハンカチ.*ふたり/);
 a.match(missions.c1e2.intro,/池は からっぽ.*つぼみ/);
 a.match(missions.c1e2.ending,/噴水.*図書室/);
-a.match(missions.c1e3.intro,/先に 出た アクア/);
-a.match(missions.c1e3.steps.at(-1),/泉で 待つ アクア/);
-a.match(missions.c1e3.ending,/待ってて、アクア/);
+a.match(missions.c1e3.intro,/アクア.*地図.*ふたり/);
+a.match(missions.c1e3.steps.at(-1),/泉の 裏/);
+a.match(missions.c1e3.ending,/二人で、水門/);
 a.match(missions.c1e5.ending,/ランタン.*消えて/);
 a.match(missions.c1e4.ending,/ノート/);
 {

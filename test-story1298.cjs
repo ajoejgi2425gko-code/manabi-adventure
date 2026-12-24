@@ -108,11 +108,17 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,30);
+ assert.equal(used1302.size,29);
+ const revised1333=JSON.parse(fs.readFileSync('docs/dev1333/voice.json','utf8'));
+ const active1333=eps.slice(0,5).flatMap(e=>e.lines.filter(l=>revised1333[JSON.stringify(l)]));
+ assert.equal(active1333.length,39);
+ assert.match(ep('c1e1').lines[14][1],/わたしはリボン.*ハンカチ/);
  const revised1314=JSON.parse(fs.readFileSync('docs/dev1314/voice.json','utf8'));
  const active=new Set(eps.flatMap(e=>e.lines.map(l=>JSON.stringify(l.slice(0,2)))));
  assert.equal(Object.keys(revised1314).length,18);
- for(const key of Object.keys(revised1314))assert(active.has(key),key);
+ const retired1314=Object.keys(revised1314).filter(key=>!active.has(key));
+ assert.equal(retired1314.length,2);
+ for(const [id,i] of [['c1e4',11],['c1e5',0]])assert(revised1333[JSON.stringify(ep(id).lines[i])]);
  assert.match(ep('c1e4').lines[0][1],/水門/);
  assert.match(ep('c1e5').lines[0][1],/噴水/);
  assert.match(ep('c5e5').lines[12][1],/次の朝/);
@@ -122,7 +128,7 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
    ['c6e3',5,'港でステラ'],['c6e3',6,'森のつる'],
    ['c6e1',4,'返事を待つ'],['c7e1',3,'合図']
  ])assert.ok(ep(id).lines[index][1].includes(phrase),id);
- console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and 18 dev1314 revisions');
+ console.log('PASS',eps.flatMap(e=>e.lines).length,'story lines with recorded audio and chapter one revisions');
 
 // Late unlocks must not leak magical costumes into an earlier adventure.
 const replayFriends=['aqua','flare','flora','luna','stella'];
@@ -137,7 +143,7 @@ for(const [id,awake] of Object.entries({pond:0,lantern:1,tree:2,dream:4,star:5})
 const shadows={s:{},HMCore:{episodes:eps},hmScene:()=>'<div class="hmScene"></div>'};
 shadows.window=shadows;
 vm.runInNewContext(read('aqua-costume1287'),shadows);
-for(const [id,index,file] of [['c1e2',2,'water-shadow'],['c1e4',0,'water-shadow'],['c2e1',0,'lantern-shadow678'],['c3e2',6,'tree-shadow679']]){
+for(const [id,index,file] of [['c1e2',2,'tree-shadow679'],['c1e4',0,'water-shadow'],['c2e1',0,'lantern-shadow678'],['c3e2',6,'tree-shadow679']]){
  const src='assets/en-'+file+'.webp';
  assert.ok(fs.existsSync(src));
  const render=i=>shadows.hmScene(ep(id).scene,'',{episode:ep(id),index:i});

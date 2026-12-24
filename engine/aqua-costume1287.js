@@ -6,7 +6,7 @@ if(typeof hmScene!=='function'||typeof HMCore==='undefined'){
 }
 const original=hmScene;
 const entrances=Object.freeze({
- 'c1e2:2':'en-water-shadow','c1e4:0':'en-water-shadow',
+ 'c1e2:2':'en-tree-shadow679','c1e4:0':'en-water-shadow',
  'c2e1:0':'en-lantern-shadow678','c3e2:6':'en-tree-shadow679'
 });
 const activation='水の光よ、みんなを守って！';
