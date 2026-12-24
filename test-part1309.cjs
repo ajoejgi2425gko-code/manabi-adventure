@@ -81,8 +81,10 @@ for(const [id,answer] of [['p1-quarrel',1],['p1-nest',2]]){
  part.open(id);
  const ask=part.stories[id].ask;
  for(let i=0;i<ask;i++)click();
+ const prompt=scene.querySelector('p').textContent;
+ if(id==='p1-nest')a.match(prompt,/ふたり.*一つずつ.*6枚/);
  buttons()[1].onclick();a(scene.querySelector('[role=status]').textContent);
- part.open(id);buttons()[answer+1].onclick();
+ part.open(id);a.equal(scene.querySelector('p').textContent,prompt);buttons()[answer+1].onclick();
  for(let i=ask+1;i<=8;i++)click();
  a(c.s.part1309.read.includes(id));
 }
@@ -105,8 +107,10 @@ for(const [id,base,answer] of [['p1-sleep','c4e1',1],['p1-chair','c4e5',2],['p1-
  a.equal(part.pending(base,n).id,id);part.open(id);
  const ask=part.stories[id].ask;
  for(let i=0;i<ask;i++)click();
+ const prompt=scene.querySelector('p').textContent;
+ if(id==='p1-chair')a.match(prompt,/5人.*ネージュ.*一つ.*ひざ/);
  buttons()[1+(answer+1)%3].onclick();a(scene.querySelector('[role=status]').textContent);
- part.open(id);buttons()[answer+1].onclick();
+ part.open(id);a.equal(scene.querySelector('p').textContent,prompt);buttons()[answer+1].onclick();
  for(let i=ask+1;i<=8;i++)click();
  a.equal(next,base);a(c.s.part1309.read.includes(id));
  if(id==='p1-sleep')n.completed.push('c4e1','c4e2','c4e3','c4e4');
@@ -154,6 +158,13 @@ a.match(missions.c3e1.intro,/止まっている.*歌.*楽譜/);
 a.match(missions.c3e2.ending,/根元.*水/);
 a.match(missions.c3e4.ending,/別の ひな/);
 a.match(missions.c3e4.ending,/枝に、深い ひび/);
+a.match(missions.c3e5.intro,/ミティ.*花びら.*青い 道/);
+a.match(missions.c3e5.ending,/リボンと フレア.*月の 門.*小屋/);
+a.match(missions.c4e1.intro,/外では 朝.*夜.*月の かけら/);
+a.match(missions.c4e1.ending,/道.*同じ 方/);
+a.match(missions.c4e2.ending,/風.*花.*鈴の 音とは ちがう/);
+a.match(missions.c4e3.intro,/鈴.*泣き声/);
+a.match(missions.c4e4.intro,/ネージュ.*約束/);
 a.match(missions.c4e4.ending,/まだ 星の 空/);
 a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
 a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
