@@ -149,6 +149,13 @@ a.match(missions.c4e4.ending,/まだ 星の 空/);
 a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
 a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
 
+a.match(missions.c1e1.ending,/ハンカチ.*ふたり/);
+a.match(missions.c1e2.intro,/池は からっぽ.*つぼみ/);
+a.match(missions.c1e2.ending,/噴水.*図書室/);
+a.match(missions.c1e3.intro,/先に 出た アクア/);
+a.match(missions.c1e3.steps.at(-1),/泉で 待つ アクア/);
+a.match(missions.c1e3.ending,/待ってて、アクア/);
+a.match(missions.c1e5.ending,/ランタン.*消えて/);
 a.match(missions.c1e4.ending,/ノート/);
 a.match(missions.c2e4.ending,/着替えてない/);
 a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
