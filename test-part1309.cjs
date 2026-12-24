@@ -125,7 +125,9 @@ for(const [id,base,answer] of [['p1-echo','c5e4',2],['p1-watch','c5e5',0]]){
  if(id==='p1-watch')a(!scene.html.includes('<img'));
  for(let i=0;i<5;i++)click();
  buttons()[1+(answer+1)%3].onclick();a(scene.querySelector('[role=status]').textContent);
- part.open(id);buttons()[answer+1].onclick();
+ const question=scene.querySelector('p').textContent;
+ a.match(question,id==='p1-echo'?/ステラ.*2秒.*3秒/:/船長の子.*そで/);
+ part.open(id);a.equal(scene.querySelector('p').textContent,question);buttons()[answer+1].onclick();
  if(id==='p1-watch')a(scene.html.includes('ch-selenite-mask'));
  click();click();fail=true;click();a.equal(c.s.part1309.positions[id],8);
  fail=false;part.open(id);click();a.equal(next,base);
@@ -141,6 +143,12 @@ console.log('PASS port narration, quiz, failed save recovery and replay');
 // The mission precedes the lighthouse investigation. Keep the singer unnamed.
 const missionFile=read('engine/dev1241.js');
 const missions=vm.runInNewContext(missionFile.slice(missionFile.indexOf('const specs='),missionFile.indexOf('const gardenBefore'))+';specs');
+a.match(missions.c4e5.ending,/船の 場所.*途中.*ノア/);
+a.match(missions.c5e1.intro,/お父さん.*岩.*海図/);
+a.match(missions.c5e1.ending,/両端.*お城/);
+a.match(missions.c5e2.ending,/岩.*まだ 見えない/);
+a.match(missions.c5e4.ending,/最後の 船.*帆/);
+a.match(missions.c5e5.intro,/二度目.*騎士/);
 const port=missions.c5e3;
 a.equal(port.steps.length,5);a.equal(port.steps[4],port.finish);
 a(!JSON.stringify(port).includes('ヴィオラ'));a.match(port.ending,/灯台/);
