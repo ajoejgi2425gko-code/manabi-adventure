@@ -157,6 +157,27 @@ a.match(missions.c1e3.steps.at(-1),/泉で 待つ アクア/);
 a.match(missions.c1e3.ending,/待ってて、アクア/);
 a.match(missions.c1e5.ending,/ランタン.*消えて/);
 a.match(missions.c1e4.ending,/ノート/);
+{
+ const episodes=Array.from({length:10},(_,i)=>({id:'c'+(i<5?1:2)+'e'+(i%5+1),lines:[]}));
+ const ctx=vm.createContext({HMCore:{episodes},window:{}});
+ const html=read('index.html');
+ let prev=-1;
+ for(const file of ['story403','flare-awakening1277','story-continuity1288']){
+  const path='engine/'+file+'.js';
+  const pos=html.indexOf(path);a.ok(pos>prev,path);prev=pos;
+  vm.runInContext(read(path),ctx,{filename:path});
+ }
+ const [square,garden,song,windowScene]=episodes.slice(5).map(e=>e.lines.map(x=>x[1]).join(''));
+ a.match(square,/全員入れた.*わたし、フレア/);
+ a.match(missions.c2e1.ending,/ランタン.*階段.*庭/);
+ a.doesNotMatch(garden,/わたしはフレア/);
+ a.match(garden,/指先.*お庭.*力を貸して/);
+ a.match(missions.c2e2.intro,/庭.*指先/);
+ a.match(song,/外に 出られた.*最後の音だけ返ってこない/);
+ a.match(missions.c2e3.ending,/楽譜.*空けた.*返事/);
+ a.match(windowScene,/どの窓.*フレア・プリズムチェンジ/);
+ a.match(missions.c2e4.intro,/火の 精.*窓.*舞踏会/);
+}
 a.match(missions.c2e4.ending,/着替えてない/);
 a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
 a.match(missions.c6e2.ending,/窓.*港.*消えて/);
