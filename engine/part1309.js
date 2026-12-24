@@ -364,6 +364,7 @@ const HMPart1309=(()=>{
   ]
  },
  "p1-library": {
+  "opening": "王国の図書室。ミティが扉を押すと、机で眠っていた司書の耳がぴくりと動いた。",
   "bg": "magic-library",
   "lines": [
    [
@@ -401,6 +402,7 @@ const HMPart1309=(()=>{
   ]
  },
  "p1-lesson": {
+  "opening": "翌日の放課後、魔法学校で。リボンが広げた地図には、行き止まりの赤い線が三本。",
   "bg": "classroom778",
   "lines": [
    [
@@ -438,6 +440,7 @@ const HMPart1309=(()=>{
   ]
  },
  "p1-tart": {
+  "opening": "翌朝、王国で借りた部屋にアクアがやってきた。授業のお礼に、三人でタルトを食べる約束だった。",
   "bg": "ribbon-room",
   "lines": [
    [
@@ -953,8 +956,8 @@ const HMPart1309=(()=>{
   'p1-steps':['前、横、そろえる。この順で二回踊ると、全部で何歩？',['5歩','3歩','6歩'],2,'一回で三歩。もう一回ぶんを足そう。'],
   'p1-dance':['柱のそばの騎士まで、8歩。「いち、に……」5歩進んだ。あと何歩で声をかける？',['3歩','2歩','4歩'],0,'8歩のうち、もう5歩進んだよ。'],
   'p1-library':['入口から見て、海の地図は右。泉の地図はその反対。どちらの棚？',['右','左','正面'],1,'右と反対の手を上げてみよう。'],
-  'p1-lesson':['ノートには「3 ＋ □ ＝ 7」。消えた数は？',['3','5','4'],2,'3から7まで、あといくつ？'],
-  'p1-tart':['タルトは4切れ。3切れ食べたら、残りは？',['1切れ','2切れ','3切れ'],0,'4本の指を立てて、3本おってみよう。']
+  'p1-lesson':['ノートのすみに「左の水路は3杯、右は□杯、合わせて7杯」。3 ＋ □ ＝ 7。右は何杯？',['3','5','4'],2,'3から7まで、あといくつ？'],
+  'p1-tart':['箱には「4切れ入り」。食べ終えたタルトの包み紙が3枚。1切れに紙は1枚。残りは何切れ？',['1切れ','2切れ','3切れ'],0,'4本の指を立てて、3本おってみよう。']
  };
  function progress(n,chapter){
   const list=rows.filter(r=>!r.extra||stories[r.id]).filter(r=>!chapter||chapter.some(e=>e.id===(r.extra?around(r.id).next.id:r.id)));
@@ -1015,7 +1018,9 @@ const HMPart1309=(()=>{
     }
    }
    const portrait=src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
-   panel.innerHTML='<header></header>'+portrait+'<article><strong></strong><p></p><div role="status"></div><footer></footer></article>';
+   const opening=i===0&&story.opening;
+   panel.innerHTML='<header></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
+   if(opening)panel.querySelector('aside').textContent=opening;
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
     const b=document.createElement('button');b.type='button';b.textContent=label;

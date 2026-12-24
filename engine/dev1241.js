@@ -33,8 +33,8 @@ const HMStory1241=(()=>{
  c2e3:{"title": "花びらの 歌", "intro": "ふたつの 花びらが 奏でる 音を、光の 楽譜に 残そう。", "math": "音の粒", "icon": "♪", "steps": ["青い 音が 響いた。", "赤い 音が 重なった。", "楽譜の 印が 読めた。", "最後の 音だけ 返ってこない。", "花びらの 歌を 写せた！"], "finish": "花びらの 歌を 写せた！", "ending": "リボンは 楽譜の 最後を 一つ 空けた。いつか、返事を くれる 誰かの 音を ここに 書けるように。"},
  c2e2:{"title": "火の 精の 逃げ道", "intro": "庭の 茂みに 赤い 火が 見えた。フレアが 指先の 火を 動かすと、中の 火も ついてくる。出口まで 案内しよう。", "math": "光の粒", "icon": "✦", "steps": ["ランタンの ガラスが 光った。", "曲がり角に 印が ついた。", "出口の 文字が 読めた。", "小さな 火が 動いた。", "出口まで 光が つながった！"], "finish": "出口まで 光が つながった！", "ending": "出口まで あと 一歩。黒い 影が ぱちんと 扉を 閉めた。中から、小さな こぶしで ガラスを たたく 音が した。"},
  c2e1:{"title": "声の する 場所", "intro": "子どもたちは みんな お城に 入った。なのに、まだ 泣き声が する。フレアと 声の する 方へ 進もう。", "math": "火の粉", "icon": "✧", "steps": ["石だたみが 見えた。", "階段の 先で 声が した。", "広場の 印が 読めた。", "庭へ 続く 階段で、ガラスが 鳴った。", "声は ランタンの 中からだ！"], "finish": "声は ランタンの 中からだ！", "ending": "風が 吹いた。取っ手の 外れた ランタンが 階段を ころころと 転がり、庭の 暗がりに 消えた。"},
- c1e5:{"title": "赤い 手紙の ひみつ", "intro": "手紙の 黒い バラに 光を 当てて、消えかけた 案内を 読もう。", "math": "光の粒", "icon": "✉", "steps": ["封の バラが 光った。", "金色の 線が 浮かんだ。", "お城の 名前が 読めた。", "広場の 絵が 見えた。", "舞踏会への 道が わかった！"], "finish": "舞踏会への 道が わかった！", "ending": "招待状の 絵には、広場いっぱいの ランタン。窓から 同じ 広場を 見ると、明かりが 一つ、また 一つと 消えていった。"},
- c1e4:{"title": "水の 光を 庭へ", "intro": "アクアと 水の 流れを たどって、庭の 噴水まで 光を 送ろう。", "math": "水のしずく", "icon": "◆", "steps": ["岸が 光った。", "小川を 光が 走った。", "水門の 印が 読めた。", "庭の 水路に 届いた。", "噴水に 水が 戻った！"], "finish": "噴水に 水が 戻った！", "ending": "噴水が 戻った！　リボンの ノートには、行き止まりの 線が いっぱい。「明日の 放課後、魔法学校で 水路の 読み方を 教えてくれる？」「うん。じゃあ、わたしが 先生ね！」", "next": "assets/royal-garden.webp"},
+ c1e5:{"title": "赤い 手紙の ひみつ", "intro": "手紙の 黒い バラに 光を 当てて、消えかけた 案内を 読もう。", "math": "光の粒", "icon": "✉", "steps": ["封の バラが 光った。", "金色の 線が 浮かんだ。", "お城の 名前が 読めた。", "広場の 絵が 見えた。", "舞踏会への 道が わかった！"], "finish": "舞踏会への 道が わかった！", "ending": "ふたりは 招待状の 地図を 頼りに、お城の 広場へ 走った。ランタンが 一つ 消えて、封の 黒い バラの 花びらが 一枚、金色に 染まった。もう 一つ 消えると、二枚目も。"},
+ c1e4:{"title": "水の 光を 庭へ", "intro": "最後の 分かれ道だ。右は 石の 壁で 行き止まり。左の 水路に 光を 送って、噴水まで 水を 通そう。", "math": "水のしずく", "icon": "◆", "steps": ["左の 水路が 光った。", "曲がり角を 水が 回った。", "石の 下から 庭の 印が 見えた。", "庭の 水路に 届いた。", "噴水に 水が 戻った！"], "finish": "噴水に 水が 戻った！", "ending": "噴水が 戻った！　リボンの ノートには、行き止まりの 線が いっぱい。「明日の 放課後、魔法学校で 水路の 読み方を 教えてくれる？」「うん。じゃあ、わたしが 先生ね！」", "next": "assets/royal-garden.webp"},
  c1e1:{title:'王国への 星の道',intro:'消えかけた 道を 渡るには、あと 五つの 足場が いる。リボンの 手の 光で、星を 一つずつ つなごう。',math:'星の光',icon:'✧',steps:['最初の 光が ともった。','星の道が つながった。','門の文字が 読めた。','門に 光が 届いた。','王国への 門が 開いた！'],finish:'王国への 門が 開いた！',ending:'ミティが ハンカチの 端を ぎゅっと 握った。リボンも 反対の 端を つかんだ。ふたりで 一歩、門の 向こうへ。',next:'assets/bg-castle-night.webp'},
  c1e2:{title:'庭に 花の光を 届けよう',intro:'池は からっぽ。なのに、黒い バラの そばだけ 花が 咲いている。花びらの 光を となりの つぼみに 分けてみよう。',math:'花の光',icon:'✿',steps:['小さな 花に 光が 届いた。','葉が 少し 元気に なった。','花の魔法の 文字が 読めた。','つぼみが 光った。','小さな 花が 咲いた！'],finish:'花の魔法が 目を覚ました！',ending:'花は 咲いた。でも、噴水からは 一滴も 出ない。水は どこで 止まったのかな。図書室で 泉の 地図を 探そう。'},
  c1e3:{title:'泉への 道を 読み解こう',intro:'アクアが 地図に 細い 水路を 描き足した。ふたりで 泉の 裏へ 続く 道を たどろう。',math:'水のしずく',icon:'◆',steps:['地図の 印を 見つけた。','水の道が 一つ わかった。','水路の 名前が 読めた。','泉へ 続く 道が 見えた。','泉の 裏へ 続く 道が わかった！'],finish:'泉への 道を 見つけた！',ending:'涙の あとが 残る 場所で、アクアが 足を 止めた。リボンが 手を 差し出す。今度は 二人で、水門へ。',next:'assets/bg-pond-before.webp'}
@@ -47,12 +47,13 @@ const HMStory1241=(()=>{
   const noun=spec.math;
   return {...q,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
  }
+ function gardenAt(line,end,watered){return line>=end&&!!watered}
  function pondBackground(lines,line){
   const spell=globalThis.HMAquaCostume1287?.spell;
   const cue=spell?lines.findIndex(([speaker,text])=>speaker==='アクア'&&text.includes(spell)):-1;
   return cue>=0&&line<cue?specs.c1e3.next:'assets/bg-pond-after.webp';
  }
- return Object.freeze({specs,gardenBefore,gardenPartial,contextualQuestion,pondBackground});
+ return Object.freeze({specs,gardenBefore,gardenPartial,gardenAt,contextualQuestion,pondBackground});
 })();
 (()=>{
  const {specs,gardenBefore,gardenPartial,contextualQuestion}=HMStory1241,make=(tag,cls='',txt)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt||''});
@@ -83,7 +84,7 @@ const HMStory1241=(()=>{
   for(let i=0;i<5;i++){const gem=make('span',i<progress?'lit1241':'',spec.icon);if(i===progress-1)gem.classList.add('latest1241');gem.setAttribute('aria-hidden','true');group.append(gem)}return group;}
  function decorate(panel,r,ep){const spec=specs[r.id];if(!panel||!spec)return;
   panel.dataset.story1241=r.id;const stage=panel.querySelector('.story285Frame > .hmScene,.story285Frame > .hmCG259');
-  if(r.id==='c1e2')stageGarden(panel,!!hmState().garden);
+  if(r.id==='c1e2')stageGarden(panel,HMStory1241.gardenAt(r.line,ep.lines.length,hmState().garden));
   if(r.id==='c1e4'&&stage?.matches('.hmScene:not(.cgScene749)')){
    stage.style.setProperty('background-image','url("'+HMStory1241.pondBackground(ep.lines,r.line)+'")','important');
   }
