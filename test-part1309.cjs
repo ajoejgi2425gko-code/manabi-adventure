@@ -301,5 +301,7 @@ c.hmAdventureStart('tree');a.equal(scene.querySelector('p').textContent,part.sha
 scene.querySelector('header').children.at(-1).onclick();
 c.hmAdventureStart('dream');a.deepEqual(runs35,['pond','lantern','tree','dream']);
 a.match(missions.c2e2.intro,/火の精に 教わった.*種火/);
+const forestDialogue=part.shadows.tree.lines.map(([,line])=>line).join('');
+a.match(forestDialogue,/花時計.*太陽の光を届ける.*枯れ果てる.*針を縛る.*黒いバラに集まる/);
 a.match(part.shadows.tree.ending,/握り返した/);
 console.log('PASS spirit scenes, back, duplicate clicks and unrelated adventures');
