@@ -1,0 +1,226 @@
+{
+  "[\"リボン\",\"セレナイト！　……なんでみんな振り向くのよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/601ce1767cb9a72823554a3b1604a18a118b330a5ba30485b9ed2f686dc3c393.wav",
+    "sha256": "601ce1767cb9a72823554a3b1604a18a118b330a5ba30485b9ed2f686dc3c393",
+    "reading": "セレナイト！……なんでみんな振り向くのよ！",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"だって、リボンがその名前を呼ぶときだけ、声がちがうんだもん。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d563133d1c685705dc88b8fbe3baf7ee28de968189aefcb50cde5c5a4dbb88ea.wav",
+    "sha256": "d563133d1c685705dc88b8fbe3baf7ee28de968189aefcb50cde5c5a4dbb88ea",
+    "reading": "だって、リボンがその名前を呼ぶときだけ、声がちがうんだもん。",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"この廊下、声が響くの！　ほら、セレナイト！　……二回も返ってきた。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b8309a1547a836314c267b02c5215ef6ff461e212b11bca896a3354787970a6a.wav",
+    "sha256": "b8309a1547a836314c267b02c5215ef6ff461e212b11bca896a3354787970a6a",
+    "reading": "この廊下、声が響くの！ほら、セレナイト！……にかいも返ってきた。",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"……最後の一回くらいは、ぼくも振り向いていいのかな？\"]": {
+    "old": null,
+    "file": "assets/voice1107/f25d97139676f49728a5b5b76e5a683ac2bf70b5176b954ed99fb07e182dd173.wav",
+    "sha256": "f25d97139676f49728a5b5b76e5a683ac2bf70b5176b954ed99fb07e182dd173",
+    "reading": "……最後のいっかいくらいは、ぼくも振り向いていいのかな？",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"もう！　……さっき、門の前でね。あなたを呼び止めたくて、名前も知らないって気づいたの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/61905d877d1f2d01964f3607a60950320b19bcdcf5625d96bfc36b0c761dc4af.wav",
+    "sha256": "61905d877d1f2d01964f3607a60950320b19bcdcf5625d96bfc36b0c761dc4af",
+    "reading": "もう！……さっき、門の前でね。あなたを呼び止めたくて、名前も知らないって気づいたの。",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"……もう一度、呼んでくれる？\"]": {
+    "old": null,
+    "file": "assets/voice1107/658c5694ce9aad26ad8d438721601cc9c396c730da184cf5087f0d0db19d5b9c.wav",
+    "sha256": "658c5694ce9aad26ad8d438721601cc9c396c730da184cf5087f0d0db19d5b9c",
+    "reading": "……もう一度、呼んでくれる？",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"セレナイト。\"]": {
+    "old": null,
+    "file": "assets/voice1107/366e2c9f1e5f0ebc1e404c719e51e4d45cd7ecfba9910f39a36e85c51379ebb5.wav",
+    "sha256": "366e2c9f1e5f0ebc1e404c719e51e4d45cd7ecfba9910f39a36e85c51379ebb5",
+    "reading": "セレナイト。",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"……うん。今度は振り向かないで、先に行ってるね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/4f0b72ec619f0510bcfb941de2d0a04095490d7a7afa83c97e53672f22dce1f5.wav",
+    "sha256": "4f0b72ec619f0510bcfb941de2d0a04095490d7a7afa83c97e53672f22dce1f5",
+    "reading": "……うん。今度は振り向かないで、先に行ってるね。",
+    "speakerId": 43
+  },
+  "[\"エクリプス\",\"その引き出し、開けてくれる？　灯りが戻ったら、読めると思って。\"]": {
+    "old": null,
+    "file": "assets/voice1107/95b360b49c91ad94d373d54672884288c095ae1f19b18b63c6efd270fdb7293c.wav",
+    "sha256": "95b360b49c91ad94d373d54672884288c095ae1f19b18b63c6efd270fdb7293c",
+    "reading": "その引き出し、開けてくれる？灯りが戻ったら、読めると思って。",
+    "speakerId": 14
+  },
+  "[\"ネージュ\",\"招待状……どれも封がしてない。あ、これ、わたしの名前。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d531fc8cb490a877fdc667e044913f351cde2e73b36e88bc09bbeeb606b0252a.wav",
+    "sha256": "d531fc8cb490a877fdc667e044913f351cde2e73b36e88bc09bbeeb606b0252a",
+    "reading": "招待状……どれも封がしてない。あ、これ、わたしの名前。",
+    "speakerId": 47
+  },
+  "[\"エクリプス\",\"窓ぎわの席を空けて、お祭りの朝に渡すつもりだったの。\"]": {
+    "old": null,
+    "file": "assets/voice1107/083e276dad9fe173ddbf306c007e27aea74a34a1ecfcc8223f9471059f7829a6.wav",
+    "sha256": "083e276dad9fe173ddbf306c007e27aea74a34a1ecfcc8223f9471059f7829a6",
+    "reading": "窓ぎわの席を空けて、お祭りの朝に渡すつもりだったの。",
+    "speakerId": 14
+  },
+  "[\"ネージュ\",\"あの朝、わたし、扉の前で靴を磨いてた。呼ばれたら、すぐ入れるように。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b5159bf2fceb37d428aa2350d570b5785a0ae2424dc704ee01c3e83f277bc24e.wav",
+    "sha256": "b5159bf2fceb37d428aa2350d570b5785a0ae2424dc704ee01c3e83f277bc24e",
+    "reading": "あの朝、わたし、扉の前で靴を磨いてた。呼ばれたら、すぐ入れるように。",
+    "speakerId": 47
+  },
+  "[\"エクリプス\",\"扉を開けて、会いに行けばよかった。ごめんなさい。\"]": {
+    "old": null,
+    "file": "assets/voice1107/7b7d2710104ef8bf4699508195c14cfa7c484c6fd16620469fb53d0587e4db14.wav",
+    "sha256": "7b7d2710104ef8bf4699508195c14cfa7c484c6fd16620469fb53d0587e4db14",
+    "reading": "扉を開けて、会いに行けばよかった。ごめんなさい。",
+    "speakerId": 14
+  },
+  "[\"ネージュ\",\"……いま、いいよって言ったら、あの朝のわたしが、また一人になっちゃう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/209e6cd48378f6556fcead0133344972e7e65d06603a0b9d5ab51e0fe44d2ac4.wav",
+    "sha256": "209e6cd48378f6556fcead0133344972e7e65d06603a0b9d5ab51e0fe44d2ac4",
+    "reading": "……いま、いいよって言ったら、あの朝のわたしが、またひとりになっちゃう。",
+    "speakerId": 47
+  },
+  "[\"エクリプス\",\"ええ。返事は急がないわ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/1c9b5accf2bd714081aa8ee373d43aaff3ab7d4d97063e20eb48b20f1e949445.wav",
+    "sha256": "1c9b5accf2bd714081aa8ee373d43aaff3ab7d4d97063e20eb48b20f1e949445",
+    "reading": "ええ。返事は急がないわ。",
+    "speakerId": 14
+  },
+  "[\"ネージュ\",\"ここ、日付が空いてる。……次は、わたしも一緒に決めていい？\"]": {
+    "old": null,
+    "file": "assets/voice1107/e9137662392dab64159f45141586d605799581a5cb30ef51e36f7bada030039e.wav",
+    "sha256": "e9137662392dab64159f45141586d605799581a5cb30ef51e36f7bada030039e",
+    "reading": "ここ、日付が空いてる。……次は、わたしもいっしょに決めていい？",
+    "speakerId": 47
+  },
+  "[\"ミティ\",\"六人であんなに大きな声で歌ったのに、門がびくともしないよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/687cedf618cec4afe252b06f4efd6fd044b1d1ea118200cfc0d7d4004cc49b37.wav",
+    "sha256": "687cedf618cec4afe252b06f4efd6fd044b1d1ea118200cfc0d7d4004cc49b37",
+    "reading": "ろくにんであんなに大きな声で歌ったのに、門がびくともしないよ。",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"もう一回、せーの……待って。今、何か聞こえた。\"]": {
+    "old": null,
+    "file": "assets/voice1107/25941c234d4468cefda91f5844ac35688efc0b81d39fb247e26c87459e1f3728.wav",
+    "sha256": "25941c234d4468cefda91f5844ac35688efc0b81d39fb247e26c87459e1f3728",
+    "reading": "もういっかい、せーの……待って。今、何か聞こえた。",
+    "speakerId": 8
+  },
+  "[\"アクア\",\"波の音？　……ううん。わたしたちが歌うのをやめると、聞こえる。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3124344f5c393189408ffee8310b0f97080ff41032843d8002b61d49e823befb.wav",
+    "sha256": "3124344f5c393189408ffee8310b0f97080ff41032843d8002b61d49e823befb",
+    "reading": "波の音？……ううん。わたしたちが歌うのをやめると、聞こえる。",
+    "speakerId": 10
+  },
+  "[\"リボン\",\"楽譜の最後に、空けておいたところがあるでしょ。そこだけ、みんな、歌わないでみて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/10b2a2585477efff23de0cc9a2848c0a6909d402cbcb33b911fe0387f8e180f4.wav",
+    "sha256": "10b2a2585477efff23de0cc9a2848c0a6909d402cbcb33b911fe0387f8e180f4",
+    "reading": "楽譜の最後に、空けておいたところがあるでしょ。そこだけ、みんな、歌わないでみて。",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"……聞こえた！　ずいぶん遅れて、向こうから。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f7c6d0b8de96c99de0c03ac441932461c6d8608407d9eddbdbfba6cdd26eb783.wav",
+    "sha256": "f7c6d0b8de96c99de0c03ac441932461c6d8608407d9eddbdbfba6cdd26eb783",
+    "reading": "……聞こえた！ずいぶん遅れて、向こうから。",
+    "speakerId": 43
+  },
+  "[\"ネージュ\",\"あの歌い出し、知ってる。小さい頃、窓にひじをついて、返事が来るのを待ってた。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9465a3a1ea0fca8fb043c3dc19352bf90383bda473e6f56c8dc90066e730df7c.wav",
+    "sha256": "9465a3a1ea0fca8fb043c3dc19352bf90383bda473e6f56c8dc90066e730df7c",
+    "reading": "あの歌い出し、知ってる。小さい頃、窓にひじをついて、返事が来るのを待ってた。",
+    "speakerId": 47
+  },
+  "[\"リボン\",\"わたし、返事がないって決めつけて、何度も上から歌ってたんだ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9828eee4645daf79f6ff23a221825135438d730457f955d92411d17ac372e907.wav",
+    "sha256": "9828eee4645daf79f6ff23a221825135438d730457f955d92411d17ac372e907",
+    "reading": "わたし、返事がないって決めつけて、何度もうえから歌ってたんだ。",
+    "speakerId": 8
+  },
+  "[\"アクア\",\"リボン、地図を見て。向こうの声が届くたびに、真ん中の影が揺れてるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d48adf447789a3c67ff8995c92be1eca91af79f1814b2b3d155861ff1fd8c862.wav",
+    "sha256": "d48adf447789a3c67ff8995c92be1eca91af79f1814b2b3d155861ff1fd8c862",
+    "reading": "リボン、地図を見て。向こうの声が届くたびに、真ん中の影が揺れてるよ。",
+    "speakerId": 10
+  },
+  "[\"ミティ\",\"ハンカチ、よし。楽譜、よし。リボン、さっきから同じかばんを三回も開けてるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/eabd5f021753258fe93d4f6272d4e6c95b23028bb8763f98dae482b660862198.wav",
+    "sha256": "eabd5f021753258fe93d4f6272d4e6c95b23028bb8763f98dae482b660862198",
+    "reading": "ハンカチ、よし。楽譜、よし。リボン、さっきから同じかばんをさんかいも開けてるよ。",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"忘れ物がある気がするの。……ううん。言い忘れたこと。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a5a22b23e45526840721417e429a24492bd67638ff40f1cffa7fdd7973f41046.wav",
+    "sha256": "a5a22b23e45526840721417e429a24492bd67638ff40f1cffa7fdd7973f41046",
+    "reading": "忘れ物がある気がするの。……ううん。言い忘れたこと。",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"よかった。ぼくも一つ、忘れてた。\"]": {
+    "old": null,
+    "file": "assets/voice1107/ae7335213f514feb83bc63676d7cf6170cdeb183bf879abf0a23d214f4dfb46c.wav",
+    "sha256": "ae7335213f514feb83bc63676d7cf6170cdeb183bf879abf0a23d214f4dfb46c",
+    "reading": "よかった。ぼくもひとつ、忘れてた。",
+    "speakerId": 11
+  },
+  "[\"セレナイト\",\"次のお祭りの、一曲目を予約してもいいですか？\"]": {
+    "old": null,
+    "file": "assets/voice1107/5832a9daf8e681aaaa03fa199a4554a688af9d81066139d67688a6fc1a74921a.wav",
+    "sha256": "5832a9daf8e681aaaa03fa199a4554a688af9d81066139d67688a6fc1a74921a",
+    "reading": "次のお祭りの、いっきょくめを予約してもいいですか？",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"……今度は、わたしの足を踏まない自信、ある？\"]": {
+    "old": null,
+    "file": "assets/voice1107/b417a7bed471a34d49d4fe5641c20550f053474b7a17898dae852ad4c0d76916.wav",
+    "sha256": "b417a7bed471a34d49d4fe5641c20550f053474b7a17898dae852ad4c0d76916",
+    "reading": "……今度は、わたしの足を踏まない自信、ある？",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"ないよ。だから、次のお祭りまでに、何度も練習につきあってほしい。\"]": {
+    "old": null,
+    "file": "assets/voice1107/06c35543e4642b49d80cc97f69b9bea15c208f807c45a6ab56bc7f86d580b161.wav",
+    "sha256": "06c35543e4642b49d80cc97f69b9bea15c208f807c45a6ab56bc7f86d580b161",
+    "reading": "ないよ。だから、次のお祭りまでに、何度も練習につきあってほしい。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"それ、何回会うつもりなのよ。……ねえ、向こうの窓が見える？　あそこまで行ったら、返事するね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/9ed2cad668b6ff8181340c5abf75d2f83a460a0b5ef47a61e102fedbcc4f59f7.wav",
+    "sha256": "9ed2cad668b6ff8181340c5abf75d2f83a460a0b5ef47a61e102fedbcc4f59f7",
+    "reading": "それ、何回会うつもりなのよ。……ねえ、向こうの窓が見える？あそこまで行ったら、返事するね。",
+    "speakerId": 8
+  },
+  "[\"ナレーション\",\"虹の橋を渡りきったリボンが、窓の前で二度、手を振った。橋の向こうで、月の光が二度またたいた。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f40688e0ef755d16462e1c09985b5734cd2c084e466443557ac167049bdb7ef4.wav",
+    "sha256": "f40688e0ef755d16462e1c09985b5734cd2c084e466443557ac167049bdb7ef4",
+    "reading": "虹の橋を渡りきったリボンが、窓の前でにど、手を振った。橋の向こうで、月の光がにどまたたいた。",
+    "speakerId": 31
+  }
+}

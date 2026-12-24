@@ -17,14 +17,15 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
-const voices={...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const added=JSON.parse(read('docs/dev1331/voice.json'));
+const voices={...added,...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
  a.equal(story.lines.length,8);a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
-a.equal(part.progress(n),'2 / 48');
+a.equal(part.progress(n),'2 / 52');
 a.equal(part.pending('c1e3',n).id,'p1-library');
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
@@ -45,7 +46,7 @@ a(!part.available('p1-tart',n));
 part.saveStep('p1-lesson',9,true);a.equal(part.pending('c1e5',n).id,'p1-tart');
 part.saveStep('p1-lesson',9,true);a.equal(c.s.part1309.read.length,2);
 n.completed.push('c1e5');a(!part.pending('c1e5',n));a(part.available('p1-tart',n));
-c.s={};a.equal(part.progress(n),'5 / 48');a(!part.pending('c1e3',n));
+c.s={};a.equal(part.progress(n),'5 / 52');a(!part.pending('c1e3',n));
 a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 8');
 part.open('p1-tart');const stale=buttons().at(-1);c.s={};stale.onclick();a(!c.s.part1309);
 const src=read('engine/dev1215.js');
@@ -217,3 +218,41 @@ a.match(missions.c7e2.intro,/黒い バラ.*泉.*ランタン/);
 a.match(missions.c7e3.ending,/エクリプス.*夜の 門.*虹.*光/);
 a.match(missions.c7e4.ending,/窓.*ミティ.*ハンカチ/);
 a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
+
+// Final four stories: run real scene handlers, including old saves beyond each insertion.
+{
+ const map=vm.runInNewContext(read('engine/voice1107.js'),{window:{}});
+ const keys=new Set();
+ const extras=['p1-name','p1-letter','p1-reply','p1-next'];
+ a.equal(Object.keys(part.stories).length,17);
+ for(const [id,prev,target,correct] of [
+  ['p1-name','c6e1','c6e2',1],['p1-letter','c6e4','c6e5',0],
+  ['p1-reply','c7e1','c7e2',2],['p1-next','c7e4','c7e5',1]
+ ]){
+  n.completed=part.rows.filter(r=>!r.extra&&r.number<=part.rows.find(t=>t.id===prev).number).map(r=>r.id);
+  c.s={storyAutoVoice611:true};next=null;
+  c.hmSpeakLines1015=([line])=>{
+   const key=JSON.stringify(line),v=added[key];a(v,key);a.equal(map[key],v.file);
+   const wav=fs.readFileSync(v.file);a.equal(wav.toString('ascii',0,4),'RIFF');
+   a.equal(require('node:crypto').createHash('sha256').update(wav).digest('hex'),v.sha256);keys.add(key);
+  };
+  a.equal(part.pending(target,n).id,id);
+  part.open(id);
+  const ask=part.stories[id].ask;
+  for(let i=0;i<ask;i++)click();
+  buttons()[1+(correct+1)%3].onclick();a(scene.querySelector('[role=status]').textContent);
+  c.s=JSON.parse(stored);part.open(id);buttons()[1+correct].onclick();
+  for(let i=ask+1;i<8;i++)click();
+  fail=true;click();a.equal(c.s.part1309.positions[id],8);a.equal(next,null);
+  fail=false;click();a.equal(next,target);a(!part.pending(target,n));
+  n.completed.push(target);c.s={};a(!part.pending(target,n));a(part.available(id,n));
+  part.open(id);for(let i=0;i<ask;i++)click();buttons()[1+correct].onclick();
+  for(let i=ask+1;i<=8;i++)click();a.equal(next,'menu');
+ }
+ a.equal(keys.size,32);
+ const old=Object.keys(part.stories).filter(id=>!extras.includes(id));
+ c.s={part1309:{read:old}};a.equal(part.progress(n),'48 / 52');
+ a(extras.every(id=>part.available(id,n)));
+ c.s.part1309.read.push(...extras);a.equal(part.progress(n),'52 / 52');
+ console.log('PASS final four, voice mapping, save retry, optional catch-up and 52/52');
+}
