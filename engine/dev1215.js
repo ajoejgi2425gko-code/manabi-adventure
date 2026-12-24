@@ -95,7 +95,10 @@
  hmAdventureFinish=function(...args){const old=hmAdventureRun,owner=s,d=HMAdventure.find(old?.run?.id);const ret=finishAdventure.apply(this,args);
   if(ret===false||old?.owner!==owner||!d||s!==owner||hmAdventureRun||!hmState().adventure.cleared.includes(d.id))return ret;
   const p=app.querySelector('.adventureFinish777');if(!p)return ret;p.classList.add('storyAdventure1215');p.style.setProperty('--adventure-bg1215',`url('${new URL(HMAssets.scene(['pond','dream','star'].includes(d.id)?d.id+'After':d.scene),document.baseURI).href}')`);
-  const nav=p.querySelector('.resultNav777'),ownerPanel=p,route=routeAfter(d.unlock);if(nav){nav.replaceChildren(button(route.label+' ›',()=>{if(s===owner&&ownerPanel.isConnected)route.run()},'artButton776'),make('p','nextEpisode1215',route.title),button('おはなしの もくじへ',()=>hmChapters()))}
+  const ending=typeof HMPart1309!=='undefined'&&HMPart1309.shadows?.[d.id]?.ending;
+  const nav=p.querySelector('.resultNav777'),ownerPanel=p,route=routeAfter(d.unlock);
+  if(ending&&nav)nav.before(make('p','spiritEnding',ending));
+  if(nav){nav.replaceChildren(button(route.label+' ›',()=>{if(s===owner&&ownerPanel.isConnected)route.run()},'artButton776'),make('p','nextEpisode1215',route.title),button('おはなしの もくじへ',()=>hmChapters()))}
   for(const b of p.querySelectorAll('button[onclick="hmAdventureHub()"]'))b.remove();
   const banner=p.querySelector('.finished979 p');if(banner)banner.textContent=banner.textContent.replace('おもいでを のこしたよ。','おはなしを すすめられるよ。');
   // Do not discard the actual reward or clear flags. The old duplicate journey card is presentation only.

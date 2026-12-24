@@ -1075,5 +1075,67 @@ const HMPart1309=(()=>{
    }
   }
  }
- return {rows,stories,group,pending,saveStep,open,decorate,available,progress};
+ const shadows={
+  pond:{
+   title:'泉の底の声',bg:'bg-pond-before',enemy:'en-water-shadow',
+   lines:[
+    ['謎の女','さあ、水の精霊よ。あなたが守ってきた泉を、あなた自身の手で枯らしてしまいなさい。'],
+    ['水の精霊','……いや……みんなの、泉を……'],
+    ['謎の女','ふふっ。守りたいという気持ちが強いほど、深い影が生まれるのよ。'],
+    ['水の精霊','逃げて、アクア！　水が……わたしの言うことを聞かない！'],
+    ['アクア','危ない！　……今の波、わたしたちのすぐ手前で二つに分かれた。'],
+    ['謎の女','まだ逆らうの？　いいわ。あなたが波を起こすたびに、泉の光はこの黒いバラに集まる。'],
+    ['アクア','あの子、毎朝わたしが水門を開けると、手に水をかけてくるの。今も、わたしをかばって……。'],
+    ['リボン','アクア、あの子の声が届くところまで案内して。わたしがほどくのは、あの子を縛ってる影だよ！']
+   ],
+   ending:'黒いバラから光がこぼれ、泉の底が透けて見えた。アクアの手に、ぴしゃりと水が跳ねた。いつもの朝と同じように。'
+  },
+  lantern:{
+   title:'消せない灯り',bg:'bg-ball',enemy:'en-lantern-shadow678',
+   lines:[
+    ['火の精','あの子、まだ階段にいるよ。暗くなったら、帰れないよ……。'],
+    ['謎の女','それなら、もっと明るくしてあげなさい。ほら、隣のランタンの火も使って。'],
+    ['火の精','あれ？　ひとつ灯すと、ふたつ消える……。やめて、もう吸い取らないで！'],
+    ['フレア','炎がガラスを突き破る！　こっちへ跳んで！　……よし、つかまえた。もう大丈夫だよ。'],
+    ['リボン','招待状のバラが、また金色に……！　泉と同じだ。あの人、火の精に広場の光を集めさせてる！'],
+    ['謎の女','今度はどちらを守るの？　その子？　それとも、燃えだしたお城の扉？'],
+    ['アクア','扉はわたしに任せて。フレア、その子を安全なところへ！'],
+    ['リボン','火の精さん、もうひとりで照らさなくていいよ。今度はわたしたちが、そっちへ行くから！']
+   ],
+   ending:'影がほどけると、金色の花びらから広場へ火が帰っていった。最後のひとつは、フレアの手の中でまだ震えていた。'
+  }
+ };
+ function encounter(id,begin){
+  const story=shadows[id],owner=s;
+  if(!story)return begin();
+  stopStoryVoice611();
+  hmPage(story.title,'<section class="part1309"></section>');
+  const panel=app.querySelector('.part1309');
+  panel.style.backgroundImage='linear-gradient(#170b36aa,#170b3655),url("assets/'+story.bg+'.webp")';
+  let current=0,finished=false;
+  function draw(i){
+   current=i;
+   stopStoryVoice611();
+   const [who,text]=story.lines[i];
+   const art=who==='アクア'?HMArt254.aquaCasual[0]:who==='フレア'?'assets/ch-flare-casual-worried.webp':
+    who==='リボン'?'assets/ribbon-casual-worried.webp':'assets/'+story.enemy+'.webp';
+   panel.innerHTML='<header></header><img alt="" src="'+art+'"><article><strong></strong><p></p><footer></footer></article>';
+   panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
+   panel.querySelector('strong').textContent=who;
+   panel.querySelector('p').textContent=text;
+   function button(label,action){
+    const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.onclick=()=>{if(!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
+    panel.querySelector('footer').append(b);
+   }
+   const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
+   if(i)button('‹ もどる',()=>draw(i-1));
+   button('よみあげ',speak);
+   if(i+1<story.lines.length)button('つぎへ ›',()=>draw(i+1));
+   else button('精霊を 助けにいく ›',()=>{finished=true;stopStoryVoice611();begin()});
+   if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak();
+  }
+  draw(0);
+ }
+ return {rows,stories,shadows,encounter,group,pending,saveStep,open,decorate,available,progress};
 })();

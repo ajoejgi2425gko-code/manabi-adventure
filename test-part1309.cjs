@@ -268,3 +268,30 @@ a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
  c.s.part1309.read.push(...extras);a.equal(part.progress(n),'52 / 52');
  console.log('PASS final four, voice mapping, save retry, optional catch-up and 52/52');
 }
+
+// Fresh starts show the incident. A resumed battle uses resume684, not this entry.
+const ui35=read('engine/hm-adventure-ui.js');
+vm.runInContext(ui35.slice(ui35.indexOf('function hmAdventureStart('),ui35.indexOf('function hmAdventureRender(')),c);
+let runs35=[];
+c.HMAdventure={available:()=>true,start:(_,id)=>({id,phase:'transform'})};
+c.hmAdventureRender=()=>runs35.push(c.hmAdventureRun.run.id);
+c.HMArt254.aquaCasual=['assets/ch-ribbon-casual.webp'];
+c.s={storyAutoVoice611:false};
+c.hmAdventureStart('pond');const old35=buttons().at(-1);
+c.s={storyAutoVoice611:false};old35.onclick();a.deepEqual(runs35,[]);
+for(const id of ['pond','lantern']){
+ const story=part.shadows[id];
+ a(fs.existsSync('assets/'+story.bg+'.webp'));
+ a.match(story.ending,/影|光/);
+ c.hmAdventureStart(id);
+ a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
+ click();buttons()[0].onclick();a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
+ for(const [who,line] of story.lines){
+  a.equal(scene.querySelector('strong').textContent,who);
+  a.equal(scene.querySelector('p').textContent,line);
+  const forward=buttons().at(-1);forward.onclick();forward.onclick();
+ }
+ a.equal(runs35.at(-1),id);
+}
+c.hmAdventureStart('tree');a.deepEqual(runs35,['pond','lantern','tree']);
+console.log('PASS spirit scenes, back, duplicate clicks and unrelated adventures');
