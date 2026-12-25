@@ -190,6 +190,14 @@ a.match(missions.c4e4.ending,/まだ 星の 空/);
 a.equal(missions.c4e4.steps[4],missions.c4e4.finish);
 a.match(part.stories['p1-chair'].lines[0][1],/もうすぐ朝/);
 
+a.match(missions.c1e1.intro,/クリスタリア王国.*見習い妖精/);
+a.match(missions.c1e1.steps.join(''),/七つ.*ひび.*六つ/);
+a.match(missions.c6e1.ending,/エクリプス.*母.*リボンから 手/);
+a.match(missions.c7e1.intro,/妹.*封じ.*姉/);
+a.match(missions.c7e1.ending,/百年前.*七つ目.*砕け/);
+a.match(missions.c7e2.ending,/封じた 災い/);
+a.match(missions.c7e3.ending,/影が ほどけた/);
+a.match(missions.c7e4.intro,/砕けた.*もう一度 結晶/);
 a.match(missions.c1e1.ending,/ハンカチ.*ふたり/);
 a.match(missions.c1e2.intro,/池は からっぽ.*つぼみ/);
 a.match(missions.c1e2.ending,/噴水.*図書室/);
