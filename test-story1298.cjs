@@ -109,6 +109,8 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
    }
  }
  assert.equal(used1302.size,29);
+ const incident=ep('c6e1').lines.slice(9,12).map(l=>l[1]).join('');
+ assert.match(incident,/百年前.*昼の城の記録.*事故.*地図の線.*あとから消した/);
  const latest=JSON.parse(fs.readFileSync('docs/dev1339/voice.json','utf8'));
  for(const [id,i] of [['c1e1',4],['c1e1',5],['c4e1',4]])assert(latest[JSON.stringify(ep(id).lines[i])]);
  assert.match(ep('c1e1').lines[5][1],/七つ.*砕け.*六つ/);

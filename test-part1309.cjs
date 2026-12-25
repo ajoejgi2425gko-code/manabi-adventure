@@ -309,6 +309,18 @@ c.hmAdventureStart('tree');a.equal(scene.querySelector('p').textContent,part.sha
 scene.querySelector('header').children.at(-1).onclick();
 c.hmAdventureStart('dream');a.deepEqual(runs35,['pond','lantern','tree','dream']);
 a.match(missions.c2e2.intro,/火の精に 教わった.*種火/);
+const clips39=JSON.parse(read('docs/dev1339/voice.json'));
+const clips40=JSON.parse(read('docs/dev1340/voice.json'));
+const lines40=Object.values(part.shadows).flatMap(story=>story.lines);
+a.equal(lines40.length,31);
+const cast40={'謎の女':23,'火の精':7,'水の精霊':15,'森の精霊':28};
+for(const line of lines40){
+ const key=JSON.stringify(line);
+ const clip=clips40[key]||clips39[key];
+ a(clip&&fs.existsSync(clip.file),key);
+ if(line[0] in cast40)a.equal(clip.speakerId,cast40[line[0]]);
+}
+a.equal(lines40.filter(l=>clips40[JSON.stringify(l)]).length,15);
 const forestDialogue=part.shadows.tree.lines.map(([,line])=>line).join('');
 a.match(forestDialogue,/花時計.*太陽の光を届ける.*枯れ果てる.*針を縛る.*黒いバラに集まる/);
 a.match(part.shadows.tree.ending,/握り返した/);
