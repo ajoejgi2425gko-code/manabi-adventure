@@ -109,15 +109,19 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
    }
  }
  assert.equal(used1302.size,29);
+ const latest=JSON.parse(fs.readFileSync('docs/dev1339/voice.json','utf8'));
+ for(const [id,i] of [['c1e1',4],['c1e1',5],['c4e1',4]])assert(latest[JSON.stringify(ep(id).lines[i])]);
+ assert.match(ep('c1e1').lines[5][1],/七つ.*砕け.*六つ/);
+ assert.match(ep('c4e1').lines[4][1],/騎士になったときには.*閉じてた/);
  const revised1333=JSON.parse(fs.readFileSync('docs/dev1333/voice.json','utf8'));
  const active1333=eps.slice(0,5).flatMap(e=>e.lines.filter(l=>revised1333[JSON.stringify(l)]));
- assert.equal(active1333.length,39);
+ assert.equal(active1333.length,37);
  assert.match(ep('c1e1').lines[14][1],/わたしはリボン.*ハンカチ/);
  const revised1314=JSON.parse(fs.readFileSync('docs/dev1314/voice.json','utf8'));
  const active=new Set(eps.flatMap(e=>e.lines.map(l=>JSON.stringify(l.slice(0,2)))));
  assert.equal(Object.keys(revised1314).length,18);
  const retired1314=Object.keys(revised1314).filter(key=>!active.has(key));
- assert.equal(retired1314.length,2);
+ assert.equal(retired1314.length,3);
  for(const [id,i] of [['c1e4',11],['c1e5',0]])assert(revised1333[JSON.stringify(ep(id).lines[i])]);
  assert.match(ep('c1e4').lines[0][1],/水門/);
  assert.match(ep('c1e5').lines[0][1],/噴水/);

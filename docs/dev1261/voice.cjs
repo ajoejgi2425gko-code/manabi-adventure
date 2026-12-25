@@ -53,7 +53,7 @@ async function check(){
   delta[k]=v.file;
  }
  const updates=JSON.parse(read('docs/dev1294/voice.json'));
- for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
+ for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333,1339])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
   if(updates[key])a.equal(updates[key].file,v.old);
   updates[key]={...v,old:updates[key]?.old??v.old};
  }
@@ -70,7 +70,7 @@ async function check(){
    a.equal(JSON.stringify(actual),JSON.stringify([who,revised[id+':'+line]??text]));
   }
   else if(id==='c1e1'){
-   const revised={"ありがとう。ぼくは ミティ。七色の 王国から 来たんだ。": "ありがとう。ぼくはミティ。ねえ、今、ピンクの光がこの窓に飛びこまなかった？", "王国を 守る 七つの 魔法石が、黒い バラが 現れた 夜から 光を 失っているんだ。": "ぼくの国には、暮らしを支える七つの魔法石があるんだ。今夜、黒いバラの影が、石の光を吸い始めた。", "黒い バラ？ だれかが 魔法石を ねらっているの？": "さっきの星みたいな光、もしかして、魔法石から逃げてきたの？", "わからない。でも 最後の 光が 消えたら、王国と こちらの 世界を つなぐ 道も 閉じてしまう。": "うん。全部奪われる前に、女王さまが光を少しずつ逃がしたんだ。ぼくはピンクの光を追って、ここまで来た。", "それじゃあ、ミティは おうちに 帰れなくなるの？": "あっ、窓の外の光の道、端から消えてる！　ミティ、帰れなくなっちゃうよ！", "うん。それでも だれかに 助けを 求めたかったんだ。": "まだ渡れる。でも、最後の光が消えたら道が閉じる。……きみは来ちゃだめだ。帰れなくなる。", "わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。": "待って。そんなに震えてるのに、ひとりで帰すなんてできないよ。ほら、手を……あれ？", "リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。": "きみの手の中だ！　消えかけてたピンクの光が、ぼくをかばったとき、きみの中で灯ったんだ。", "わたしにも 魔法が 使えるの？": "じゃあ、わたしがこの光を届ける。王国の石に光が戻れば、帰り道も取り戻せるんでしょう？", "魔法は 大切な ものを 守りたい 心から 生まれるんだ。いっしょに 王国へ 行こう！": "うん。でも、間に合うかどうか……。ねえ、まだきみの名前も聞いてない。", "待って、ミティ。ハンカチ、持ってて。返すのは、ふたりでここに帰ってからね。": "わたしはリボン。ミティ、そのハンカチ、持ってて。返すのは、ふたりでここに帰ってからね。"};
+   const revised={"ありがとう。ぼくは ミティ。七色の 王国から 来たんだ。": "ありがとう！　ぼくはミティ。クリスタリア王国で、女王さまに仕えてる見習いの妖精だよ。", "王国を 守る 七つの 魔法石が、黒い バラが 現れた 夜から 光を 失っているんだ。": "ぼくの国を守る七つの魔法石のうち、一つはもう砕けてる。今夜、黒いバラの影が、残る六つの光まで吸い始めたんだ！", "黒い バラ？ だれかが 魔法石を ねらっているの？": "さっきの星みたいな光、もしかして、魔法石から逃げてきたの？", "わからない。でも 最後の 光が 消えたら、王国と こちらの 世界を つなぐ 道も 閉じてしまう。": "うん。全部奪われる前に、女王さまが光を少しずつ逃がしたんだ。ぼくはピンクの光を追って、ここまで来た。", "それじゃあ、ミティは おうちに 帰れなくなるの？": "あっ、窓の外の光の道、端から消えてる！　ミティ、帰れなくなっちゃうよ！", "うん。それでも だれかに 助けを 求めたかったんだ。": "まだ渡れる。でも、最後の光が消えたら道が閉じる。……きみは来ちゃだめだ。帰れなくなる。", "わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。": "待って。そんなに震えてるのに、ひとりで帰すなんてできないよ。ほら、手を……あれ？", "リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。": "きみの手の中だ！　消えかけてたピンクの光が、ぼくをかばったとき、きみの中で灯ったんだ。", "わたしにも 魔法が 使えるの？": "じゃあ、わたしがこの光を届ける。王国の石に光が戻れば、帰り道も取り戻せるんでしょう？", "魔法は 大切な ものを 守りたい 心から 生まれるんだ。いっしょに 王国へ 行こう！": "うん。でも、間に合うかどうか……。ねえ、まだきみの名前も聞いてない。", "待って、ミティ。ハンカチ、持ってて。返すのは、ふたりでここに帰ってからね。": "わたしはリボン。ミティ、そのハンカチ、持ってて。返すのは、ふたりでここに帰ってからね。"};
    a(eps[0].lines.some(l=>l[0]===who&&l[1]===(revised[text]??text)));
   }
   else a(read('engine/dev742.js').includes("text.textContent='"+text+"'"));
@@ -88,7 +88,7 @@ async function check(){
   a.equal(spoken,null);a.equal(recorded,school[JSON.stringify(['レイディ先生',text])]);clip.onerror();recorded=null;a.equal(spoken?.replaceAll(' ',''),r.replaceAll(' ',''));a.equal(recorded,null)
  }
  const cues=JSON.parse(read('docs/dev1261/代替読み.json'));
- a.equal(Object.keys(c.window.HMVoice1107).length,3419);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3438);
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
@@ -100,7 +100,7 @@ async function check(){
    if(t.includes('/'))a(!spoken.includes('/'));
   }
  }
- console.log('PASS 3419 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3438 selections, 11 school clips and 89 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')
