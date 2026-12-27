@@ -109,6 +109,18 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
    }
  }
  assert.equal(used1302.size,26);
+ const mother43=JSON.parse(fs.readFileSync('docs/dev1343/voice.json','utf8'));
+ const family=eps.filter(e=>/^c6e[234]$/.test(e.id)).flatMap(e=>e.lines);
+ assert.equal(family.filter(l=>mother43[JSON.stringify(l)]).length,9);
+ assert.match(family.map(l=>l[1]).join(''),/母さん.*息子の帰り道.*窓を閉めても.*そばにいて/);
+ const portraitSource=read('hm-ui').match(/function hmKnightPortrait949[^]*?\n}/)[0];
+ const portrait43=vm.runInNewContext(portraitSource+';hmKnightPortrait949');
+ assert.equal(portrait43('c6e1',0,'セレナイト'),'selenite');
+ for(const i of [0,5]){
+   const line=ep('c6e2').lines[i];
+   assert.equal(line[0],'セレナイト');
+   assert.equal(portrait43('c6e2',i,...line),'seleniteUnmasked949');
+ }
  const port42=JSON.parse(fs.readFileSync('docs/dev1342/voice.json','utf8'));
  const portLines=eps.filter(e=>e.id.startsWith('c5')).flatMap(e=>e.lines);
  assert.equal(portLines.filter(l=>port42[JSON.stringify(l)]).length,8);

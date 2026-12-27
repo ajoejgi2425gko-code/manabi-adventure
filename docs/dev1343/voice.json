@@ -1,0 +1,65 @@
+{
+  "[\"セレナイト\",\"母さん、ただいま。……お願いだ。今夜はもう、窓に灯りをともさないで。\"]": {
+    "old": null,
+    "file": "assets/voice1107/2eeb2bb0bfbd186221a578ba06b744d04ffc79d2f2ee6dad4babea58d941cb0f.wav",
+    "sha256": "2eeb2bb0bfbd186221a578ba06b744d04ffc79d2f2ee6dad4babea58d941cb0f",
+    "reading": "母さん、ただいま。……お願いだ。こんやはもう、窓にあかりをともさないで。",
+    "speakerId": 11
+  },
+  "[\"エクリプス\",\"セレナイト！　帰ってこないから、あなたが海で迷っているんじゃないかって……。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3fe5a2bd2bc8b8e02ec889ae7000e5dae47b1dfd37bfbc07df9126f876386712.wav",
+    "sha256": "3fe5a2bd2bc8b8e02ec889ae7000e5dae47b1dfd37bfbc07df9126f876386712",
+    "reading": "セレナイト！帰ってこないから、あなたが海で迷っているんじゃないかって……。",
+    "speakerId": 14
+  },
+  "[\"エクリプス\",\"あら、その子の手にあるのは、わたしの黒いバラの花びらね。どこで見つけたの？\"]": {
+    "old": null,
+    "file": "assets/voice1107/85cabc4bfb34264ba3a73a24784ee8cfb303722b3f49aeda7dad76f5cab23485.wav",
+    "sha256": "85cabc4bfb34264ba3a73a24784ee8cfb303722b3f49aeda7dad76f5cab23485",
+    "reading": "あら、その子の手にあるのは、わたしの黒いバラの花びらね。どこで見つけたの？",
+    "speakerId": 14
+  },
+  "[\"セレナイト\",\"覚えてるよ。ぼくが小さいころ、夜道で迷わないように、窓にひとつだけ灯りをつけてくれたね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/d4baaf92ad54065622c71fc50b47261b5e4b8c4dbc7a8a14bc508ec7cea6609d.wav",
+    "sha256": "d4baaf92ad54065622c71fc50b47261b5e4b8c4dbc7a8a14bc508ec7cea6609d",
+    "reading": "覚えてるよ。ぼくが小さいころ、よみちで迷わないように、窓にひとつだけあかりをつけてくれたね。",
+    "speakerId": 11
+  },
+  "[\"エクリプス\",\"息子の帰り道を照らそうとして、誰かの帰り道を奪ったの？　……お願い。その港を、わたしにも見せて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/4d234ab86c94791f9ba2d4a4abcd8a95f4700c16f6b453706b91ad7b3d4d5590.wav",
+    "sha256": "4d234ab86c94791f9ba2d4a4abcd8a95f4700c16f6b453706b91ad7b3d4d5590",
+    "reading": "息子のかえりみちを照らそうとして、誰かのかえりみちを奪ったの？……お願い。そのみなとを、わたしにも見せて。",
+    "speakerId": 14
+  },
+  "[\"エクリプス\",\"二人とも、帰りたかったのね。……これ以上、光を集めてはいけません。わたしがバラを止めます。\"]": {
+    "old": null,
+    "file": "assets/voice1107/02ec5ec5ac5f47b7b1f5e2b07d082e4c3495edf1763add085c4bfa488b4c12fa.wav",
+    "sha256": "02ec5ec5ac5f47b7b1f5e2b07d082e4c3495edf1763add085c4bfa488b4c12fa",
+    "reading": "二人とも、帰りたかったのね。……これ以上、光を集めてはいけません。わたしがバラを止めます。",
+    "speakerId": 14
+  },
+  "[\"エクリプス\",\"痛っ……。根が指に食い込んでくる。わたしが窓を閉めても、まだ港から光を吸っているわ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/cab39d8a6b1b8daad4783151f5cbb7e94d64f63ddba057293f3742b211d70178.wav",
+    "sha256": "cab39d8a6b1b8daad4783151f5cbb7e94d64f63ddba057293f3742b211d70178",
+    "reading": "痛っ……。ねが指に食い込んでくる。わたしが窓を閉めても、まだみなとから光を吸っているわ！",
+    "speakerId": 14
+  },
+  "[\"エクリプス\",\"ええ。根はわたしが押さえるわ。セレナイト、港に光が戻るまで、そばにいてくれる？\"]": {
+    "old": null,
+    "file": "assets/voice1107/c56e3d9a0092088e22ebe96d42619e8b060b93e0610b36e9009d8fdfe989fd58.wav",
+    "sha256": "c56e3d9a0092088e22ebe96d42619e8b060b93e0610b36e9009d8fdfe989fd58",
+    "reading": "ええ。ねはわたしが押さえるわ。セレナイト、みなとに光が戻るまで、そばにいてくれる？",
+    "speakerId": 14
+  },
+  "[\"エクリプス\",\"六つ目の石も戻ったわ。……セレナイト、あの船から、わたしたちの窓は見えるかしら。\"]": {
+    "old": null,
+    "file": "assets/voice1107/1f1b4f4de095302589aef0ec4496d84f374760c65c47c3918a01000cc4a1506b.wav",
+    "sha256": "1f1b4f4de095302589aef0ec4496d84f374760c65c47c3918a01000cc4a1506b",
+    "reading": "むっつめの石も戻ったわ。……セレナイト、あの船から、わたしたちの窓は見えるかしら。",
+    "speakerId": 14
+  }
+}

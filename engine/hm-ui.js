@@ -10,7 +10,7 @@ function hmKnightPortrait949(episodeId,lineIndex,speaker,text){
   if(episodeId==="c4e1"&&/昔は 二つの お城/.test(text||""))return "seleniteSmile951";
   if(episodeId==="c6e1"&&lineIndex===0)return "seleniteSmile951";
  }
- return speaker==='セレナイト'&&((episodeId==='c6e1'&&lineIndex>=1)||/^c7e[1-5]$/.test(episodeId))?'seleniteUnmasked949':'selenite';
+ return speaker==='セレナイト'&&((episodeId==='c6e1'&&lineIndex>=1)||/^c6e[2-5]$/.test(episodeId)||/^c7e[1-5]$/.test(episodeId))?'seleniteUnmasked949':'selenite';
 }
 function hmKnightListening581(text){return HMRibbonExpression.key('magic',/あぶない|気をつけ|月の盾|引きつける|黒いつる/.test(text)?'surprise':/つないで|力なら/.test(text)?'resolve':/名前|ひみつ|昔/.test(text)?'think':'smile')}
 function hmStellaStoryKey(text){return ["わたしも いくよ。星の 地図で 道を さがせるから。", "わたしも 行くよ。今度は みんなで 道を 見つけよう。", "星は みんなの 道しるべだよ。一緒に 戻そう。"].includes(text)?'stellaDetermined':text==="待って。間違った 場所を 照らしたら 船が 迷うよ。"?'stellaWorried':text==="地図に 新しい 道が 浮かんできたよ！"?'stellaSurprised':'stella'}
