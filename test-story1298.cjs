@@ -108,7 +108,11 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,28);
+ assert.equal(used1302.size,26);
+ const port42=JSON.parse(fs.readFileSync('docs/dev1342/voice.json','utf8'));
+ const portLines=eps.filter(e=>e.id.startsWith('c5')).flatMap(e=>e.lines);
+ assert.equal(portLines.filter(l=>port42[JSON.stringify(l)]).length,8);
+ assert.match(portLines.map(l=>l[1]).join(''),/岩場に同じ灯り.*息をつくたび.*ノクターンのヴィオラ.*幻の灯台.*最後の船.*港に戻す.*窓がひとつ.*途中でぷつり/);
  const ice=ep('c4e4').lines;
  const voices41=JSON.parse(fs.readFileSync('docs/dev1341/voice.json','utf8'));
  assert.equal(ice.filter(l=>voices41[JSON.stringify(l)]).length,6);
