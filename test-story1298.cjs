@@ -108,7 +108,15 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,26);
+ assert.equal(used1302.size,23); // three sister lines replaced in dev1344
+ const sisters44=JSON.parse(fs.readFileSync('docs/dev1344/voice.json','utf8'));
+ const gate44=eps.filter(e=>['c6e5','c7e1','c7e2'].includes(e.id)).flatMap(e=>e.lines);
+ assert.equal(Object.keys(sisters44).length,8);
+ for(const [key,v] of Object.entries(sisters44)){
+   assert.ok(gate44.some(l=>JSON.stringify(l.slice(0,2))===key),key);
+   assert.equal(c.HMVoice1107[key],v.file);
+ }
+ assert.match(gate44.map(l=>l[1]).join(''),/招待状.*地図.*封じ.*三回.*たたき返せば.*三回.*黒い根も.*両方の門/);
  const mother43=JSON.parse(fs.readFileSync('docs/dev1343/voice.json','utf8'));
  const family=eps.filter(e=>/^c6e[234]$/.test(e.id)).flatMap(e=>e.lines);
  assert.equal(family.filter(l=>mother43[JSON.stringify(l)]).length,9);

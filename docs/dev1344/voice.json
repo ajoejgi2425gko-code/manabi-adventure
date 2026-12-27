@@ -1,0 +1,58 @@
+{
+  "[\"エクリプス\",\"姉さま。招待状の日付を決める前に、ひとつだけ聞かせて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/fb6f89ad52675dac2aaee19713e07c62977cb363a4d849bc672c6c622c6a2402.wav",
+    "sha256": "fb6f89ad52675dac2aaee19713e07c62977cb363a4d849bc672c6c622c6a2402",
+    "reading": "ねえさま。招待状の日付を決める前に、ひとつだけ聞かせて。",
+    "speakerId": 14
+  },
+  "[\"リボン\",\"ミティ、地図を広げて。……二つのお城の間、ここだけ紙が薄くなってる。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b43dd58312c8bae6fa79fae24c806edd944dfef15c9c8cdd63408ea9da8fd33d.wav",
+    "sha256": "b43dd58312c8bae6fa79fae24c806edd944dfef15c9c8cdd63408ea9da8fd33d",
+    "reading": "ミティ、地図を広げて。……二つのお城の間、ここだけ紙が薄くなってる。",
+    "speakerId": 8
+  },
+  "[\"クリスタル女王\",\"そこを消したのは私です。百年前、妹が夜の城に災いを封じた晩に、私が道を閉じました。\"]": {
+    "old": null,
+    "file": "assets/voice1107/49f66a4758648f6887c74d2f9d7fb9a5aeb28c9eefc3d534de656601fb0c0a87.wav",
+    "sha256": "49f66a4758648f6887c74d2f9d7fb9a5aeb28c9eefc3d534de656601fb0c0a87",
+    "reading": "そこを消したのは私です。ひゃくねんまえ、妹がよるのしろにわざわいを封じた晩に、私が道を閉じました。",
+    "speakerId": 27
+  },
+  "[\"エクリプス\",\"朝になったら迎えに来るって、約束したでしょう？　わたし、毎朝、門を三回たたいたのよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/61c32097401228311c96d9166cc71fca50bdf8c335b35e60b1f3a71fef8d61b4.wav",
+    "sha256": "61c32097401228311c96d9166cc71fca50bdf8c335b35e60b1f3a71fef8d61b4",
+    "reading": "朝になったら迎えに来るって、約束したでしょう？わたし、毎朝、門を三回たたいたのよ。",
+    "speakerId": 14
+  },
+  "[\"クリスタル女王\",\"聞こえていました。門を開けて、災いまで出てきたらと思うと……。せめて、たたき返せばよかった。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a922a8f7f3507e1b39c73bf679e22802cf9c7c45d54b5852242e1f3a3c348590.wav",
+    "sha256": "a922a8f7f3507e1b39c73bf679e22802cf9c7c45d54b5852242e1f3a3c348590",
+    "reading": "聞こえていました。門を開けて、わざわいまで出てきたらと思うと……。せめて、たたき返せばよかった。",
+    "speakerId": 27
+  },
+  "[\"クリスタル女王\",\"エクリプス。今も、朝になると門へ行くの？　……明日は私が、こちらから三回たたくわ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/448d5ad324b6ea4f86de4b8be21ac5ac1a3ce033244b1c0f8ace5738a0be67a6.wav",
+    "sha256": "448d5ad324b6ea4f86de4b8be21ac5ac1a3ce033244b1c0f8ace5738a0be67a6",
+    "reading": "エクリプス。今も、朝になると門へ行くの？……明日は私が、こちらから三回たたくわ。",
+    "speakerId": 27
+  },
+  "[\"フローラ\",\"地図のひびに、黒いバラの根が一本、挟まってる。そっと花びらを重ねてみるね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/c03da90eb0059e474ef29cdfe5189d47a2c77e09ed9ec580f2b85ebecf3b1fa1.wav",
+    "sha256": "c03da90eb0059e474ef29cdfe5189d47a2c77e09ed9ec580f2b85ebecf3b1fa1",
+    "reading": "地図のひびに、黒いバラのねが一本、挟まってる。そっと花びらを重ねてみるね。",
+    "speakerId": 20
+  },
+  "[\"ステラ\",\"地図に新しい道が浮かんだ！　待って、黒い根も道に沿って、両方の門まで伸びてる！\"]": {
+    "old": null,
+    "file": "assets/voice1107/6ad74cee47b4eea9d8512ee1335ca54be2ff8bde119fa6377be3b96ae28d1d10.wav",
+    "sha256": "6ad74cee47b4eea9d8512ee1335ca54be2ff8bde119fa6377be3b96ae28d1d10",
+    "reading": "地図に新しい道が浮かんだ！待って、黒いねも道に沿って、両方の門まで伸びてる！",
+    "speakerId": 3
+  }
+}
