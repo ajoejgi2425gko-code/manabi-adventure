@@ -294,14 +294,25 @@ for(const id of ['pond','lantern','tree']){
  c.hmAdventureStart(id);
  a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
  click();buttons()[0].onclick();a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
+ let revealed=false;
  for(const [who,line] of story.lines){
-  a.equal(scene.querySelector('strong').textContent,who);
+  a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
+  if(line.includes('ノクターンのロゼリア'))revealed=true;
   a.equal(scene.querySelector('p').textContent,line);
   const forward=buttons().at(-1);forward.onclick();forward.onclick();
  }
  a.equal(runs35.at(-1),id);
 }
-c.hmAdventureStart('tree');click();
+c.hmAdventureStart('tree');
+const reveal=part.shadows.tree.lines.findIndex(l=>l[1].includes('ノクターンのロゼリア'));
+const namedLine=part.shadows.tree.lines.findIndex((l,i)=>i>reveal&&l[0]==='謎の女');
+a(namedLine>reveal);
+for(let i=0;i<namedLine;i++)click();
+a.equal(scene.querySelector('strong').textContent,'ロゼリア');
+for(let i=namedLine;i>reveal;i--)buttons()[0].onclick();
+a.equal(scene.querySelector('strong').textContent,'謎の女');
+a.match(missions.c4e3.ending,/窓ぎわ.*黒い バラ.*ノクターンの ネージュ/);
+click();
 const abandoned35=buttons().at(-1);
 scene.querySelector('header').children.at(-1).onclick();
 a.equal(next,'menu');abandoned35.onclick();
@@ -312,11 +323,14 @@ a.match(missions.c2e2.intro,/火の精に 教わった.*種火/);
 const clips39=JSON.parse(read('docs/dev1339/voice.json'));
 const clips40=JSON.parse(read('docs/dev1340/voice.json'));
 const lines40=Object.values(part.shadows).flatMap(story=>story.lines);
-a.equal(lines40.length,31);
+a.equal(lines40.length,33);
+const clips41=JSON.parse(read('docs/dev1341/voice.json'));
+a.equal(lines40.filter(l=>clips41[JSON.stringify(l)]).length,2);
+a(part.shadows.tree.lines.some(l=>l[1].includes('ノクターンのロゼリア')));
 const cast40={'謎の女':23,'火の精':7,'水の精霊':15,'森の精霊':28};
 for(const line of lines40){
  const key=JSON.stringify(line);
- const clip=clips40[key]||clips39[key];
+ const clip=clips41[key]||clips40[key]||clips39[key];
  a(clip&&fs.existsSync(clip.file),key);
  if(line[0] in cast40)a.equal(clip.speakerId,cast40[line[0]]);
 }

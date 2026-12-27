@@ -108,7 +108,11 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,29);
+ assert.equal(used1302.size,28);
+ const ice=ep('c4e4').lines;
+ const voices41=JSON.parse(fs.readFileSync('docs/dev1341/voice.json','utf8'));
+ assert.equal(ice.filter(l=>voices41[JSON.stringify(l)]).length,6);
+ assert.match(ice.map(l=>l[1]).join(''),/椅子.*夢ごと凍らせた.*声も届かなかった.*ごめんなさい.*門を開ける/);
  const incident=ep('c6e1').lines.slice(9,12).map(l=>l[1]).join('');
  assert.match(incident,/百年前.*昼の城の記録.*事故.*地図の線.*あとから消した/);
  const latest=JSON.parse(fs.readFileSync('docs/dev1339/voice.json','utf8'));

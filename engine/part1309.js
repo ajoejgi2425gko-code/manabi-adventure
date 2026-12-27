@@ -1082,6 +1082,8 @@ const HMPart1309=(()=>{
     ['フローラ','ここよ。水の通り道が、花時計の真下で途切れてる。……待って。このつる、震えてるわ。'],
     ['森の精霊','離せないよ。風が吹いたら、あの巣、落ちちゃう……。'],
     ['謎の女','そうよ。もっときつく抱いてあげなさい。森じゅうの枝が、二度と揺れないように。'],
+    ['リボン','その声……泉でも、広場でも聞いた。あなた、精霊たちに何をさせてるの？'],
+    ['謎の女','わたしはノクターンのロゼリア。夜の城に光を運ぶのが、わたしの役目よ。'],
     ['リボン','つるが根っこにまで巻きついた！　あっ、文字盤の光が……黒いバラに吸いこまれてる！'],
     ['フローラ','花時計はね、針がひとまわりする間に、森じゅうの花や木に太陽の光を届けるの。だから、針が止まったままじゃ……。'],
     ['謎の女','そう。やがて、この森は枯れ果てるわ。'],
@@ -1143,7 +1145,9 @@ const HMPart1309=(()=>{
     who==='リボン'?'assets/ribbon-casual-worried.webp':'assets/'+story.enemy+'.webp';
    panel.innerHTML='<header></header><img alt="" src="'+art+'"><article><strong></strong><p></p><footer></footer></article>';
    panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
-   panel.querySelector('strong').textContent=who;
+   // Keep the recording key stable when the masked speaker gives her name.
+   const named=who==='謎の女'&&story.lines.slice(0,i).some(([speaker,line])=>speaker===who&&line.includes('ノクターンのロゼリア'));
+   panel.querySelector('strong').textContent=named?'ロゼリア':who;
    panel.querySelector('p').textContent=text;
    function button(label,action,parent=panel.querySelector('footer')){
     const b=document.createElement('button');b.type='button';b.textContent=label;
