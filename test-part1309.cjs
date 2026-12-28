@@ -18,11 +18,11 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
- a.equal(story.lines.length,8);a(fs.existsSync('assets/'+story.bg+'.webp'));
+ a.equal(story.lines.length,story===part.stories["p1-dress"]?13:8);a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
 a.equal(part.progress(n),'2 / 52');
@@ -244,7 +244,7 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
    const quiz=buttons().slice(ask?1:0),before=draws;
    for(const answer of quiz){answer.onclick();if(draws!==before)break}
    a.notEqual(draws,before);
-   for(let j=ask+1;j<=8;j++)click();
+   for(let j=ask+1;j<=part.stories[row.id].lines.length;j++)click();
    visited++;
   }
   a.equal(next,part.rows[group.at(-1).number].id);
@@ -267,7 +267,12 @@ for(const [id,answer] of [['p1-dress',1],['p1-steps',2],['p1-dance',0]]){
   buttons()[1].onclick();a.match(scene.querySelector('[role=status]').textContent,/5歩/);
  }
  buttons()[ask?answer+1:answer].onclick();
- for(let i=ask+1;i<=8;i++)click();
+ for(let i=ask+1;i<=part.stories[id].lines.length;i++){
+  const speaker=part.stories[id].lines[i-1][0];
+  if(speaker==='女の子')a.match(scene.html,/ch-ball-guest/);
+  if(speaker==='クリスタル女王')a.match(scene.html,/ch-queen/);
+  click();
+ }
  a(c.s.part1309.read.includes(id));
 }
 a.equal(next,'c2e5');a(!part.pending('c2e5',n));a(music.includes('ethnic19')&&music.includes('piano21'));

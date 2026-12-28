@@ -511,7 +511,12 @@ const HMPart1309=(()=>{
    [
     "アクア",
     "ふふっ。ドレスの背中、ほどけたままよ。……フレア、追いかけましょ。"
-   ]
+   ],
+   ["女の子", "うん！　あのね、広場で抱っこしてくれて、ありがとう。お姉ちゃん、靴まで見つけてくれたんだね！"],
+   ["クリスタル女王", "リボン、アクア。ようやく会えましたね。泉の水が町に戻った朝、子どもたちが水路を追いかけて走っていたのよ。二人とも、本当にありがとう。"],
+   ["フレア", "女王さま！　ごめんなさい、わたし、舞踏会の灯りを全部消しちゃうところで……。"],
+   ["クリスタル女王", "フレア。あなたが階段であの子の手を取ったところ、見ていましたよ。今夜、あの子がここで踊れるのは、あなたのおかげです。"],
+   ["女の子", "ねえ、フレアお姉ちゃんも一緒に踊ろう！　わたし、三人で踊るステップ、知ってるよ！"]
   ],
   "ask": 5
  },
@@ -531,8 +536,8 @@ const HMPart1309=(()=>{
     "わたしの右は、向かい合ってるあなたの……あ。ごめん、わたしのせいだ。"
    ],
    [
-    "アクア",
-    "見て。靴を返したあの子、二人の手を取ってる。お手本を見せてくれるみたい。"
+    "女の子",
+    "二人とも、わたしの手を取って。まず前に一歩、それから横に一歩。最後に両足をそろえるの！"
    ],
    [
     "リボン",
@@ -562,19 +567,19 @@ const HMPart1309=(()=>{
    ],
    [
     "月光の騎士",
-    "光栄です。……でも、こっちの手は少し、動かなくてね。"
+    "喜んで。……ごめん、右手はまだ痛むんだ。広場で盾を支えたときに、手首をひねってね。"
    ],
    [
     "リボン",
-    "その手、広場で盾を支えてたほうだ。……どうして、平気な顔してたの？"
+    "えっ、あのときから？　でも、わたしが振り返ったら、笑って手を振ってくれたよね？"
    ],
    [
     "月光の騎士",
-    "きみが振り返ったら、きっと戻ってくる。あの子を抱いたまま。だから笑った。"
+    "きみ、あの子を連れて逃げる途中で、ぼくを心配して立ち止まっただろう？　大丈夫だから先に行って、って伝えたかったんだ。"
    ],
    [
     "リボン",
-    "……次は、痛いときも合図して。わたしだって、あなたを守りたい。今日はわたしがリードするね。"
+    "……今度はちゃんと痛いって言ってね。じゃあ、左手を貸して。今日はわたしがリードするね。"
    ],
    [
     "月光の騎士",
@@ -999,7 +1004,7 @@ const HMPart1309=(()=>{
   const replay=read().includes(id);
   const following=sequence?rows[rows.indexOf(row)+1]:null;
   const cursor=s.part1309?.positions?.[id];
-  let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=8?cursor:0;
+  let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=story.lines.length?cursor:0;
   hmRun=null;
   stopStoryVoice611();
   hmPage(row.title,'<section class="part1309"></section>');
@@ -1034,7 +1039,9 @@ const HMPart1309=(()=>{
    if(story.bg==='bg-forest'&&who==='フレア')
     src='assets/ch-flare-casual'+(at===7&&id==='p1-nest'?'-joy':'-worried')+'.webp';
    if(story.bg==='bg-ball'){
-    if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
+    if(who==='女の子')src='assets/ch-ball-guest.png';
+    if(who==='クリスタル女王')src='assets/ch-queen.webp';
+    if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を|あのときから/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
     if(who==='フレア')src='assets/ch-flare-casual'+(/ごめん/.test(text)?'-worried':'-joy')+'.webp';
     if(who==='月光の騎士')src='assets/'+(at===3?'ch-selenite-mask':'selenite951-smile')+'.webp';
     if(id==='p1-dance'&&typeof HMMusic!=='undefined'){
@@ -1136,7 +1143,7 @@ const HMPart1309=(()=>{
     const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
     button('よみあげ',speak);
     let label='つぎへ ›';
-    if(i===8){
+    if(i===story.lines.length){
      const later=group(around(id).prev.id).find(r=>r.number>row.number&&!read().includes(r.id));
      label=following?'つぎへ　'+following.title+' ›':
       replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';

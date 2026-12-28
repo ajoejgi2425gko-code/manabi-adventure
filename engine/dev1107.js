@@ -8,7 +8,7 @@
  const volume=()=>{const v=Number(s.voiceVolume1107??80);return Number.isFinite(v)?Math.max(0,Math.min(1,v/100)):.8};
  window.HMRecordedSpeaking1109=()=>!!audio&&audio.volume>0&&!audio.paused&&!audio.ended;
  const speechText1153=text=>String(text??'').replace(/^（仮面を\s*そっと\s*外す）\s*/,'').replace(/放って/g,'ほうって').replace(/宝物/g,'たからもの').replace(/([ぁ-ゖァ-ヺ一-龯々ー])\s+(?=[ぁ-ゖァ-ヺ一-龯々ー])/g,'$1');
- const utterance=hmUtterance1015;hmUtterance1015=function(text,who){const clean=speechText1153(storySpeech612(text));let u=utterance.call(this,clean,who);if(!u&&clean&&typeof SpeechSynthesisUtterance==='function'){u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP'}if(u){u.volume=volume();if(who==='リボン'){u.rate=1.02;u.pitch=1.12}}return u};
+ const utterance=hmUtterance1015;hmUtterance1015=function(text,who){const clean=speechText1153(storySpeech612(text));let u=utterance.call(this,clean,who);if(!u&&clean&&typeof SpeechSynthesisUtterance==='function'){u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP'}if(u){u.volume=volume();if(who==='リボン'){u.rate=1.02;u.pitch=1.12}else if(who==='フレア'){u.rate=1.18;u.pitch=1.13}}return u};
  const stop=stopStoryVoice611;stopStoryVoice611=function(){voiceEpoch++;queuePanel=null;queueOwner=null;if(audio){const a=audio;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}}return stop.apply(this,arguments)};
  function play(who,text){return hmSpeakLines1015([[who,text]])}
  speak=function(text,who){return play(who,text)};
@@ -220,7 +220,7 @@
 };
  function prepareVoice1259(){if(volume()>0&&typeof HMMusic!=='undefined')HMMusic.beforeVoice1259?.()}
  function fallback(who,text){if(!valid())return;let u;try{u=hmUtterance1015(correction1215(who,text)||transformRead1244[key(who,text)]||readings1259[key(who,text)]||readings1261[key(who,text)]||String(text).replace(/月光の騎士/g,'げっこうのきし'),who)}catch{}if(!u||!window.speechSynthesis){next();return}let done=false;const finish=()=>{if(done)return;done=true;if(valid())next()};u.onend=finish;u.onerror=e=>{if(!valid())return;try{if(onerror)onerror(e)}catch{}finally{finish()}};try{prepareVoice1259();speechSynthesis.speak(u)}catch{finish()}}
- function next(){if(!valid())return;if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;return}const [who,text]=lines[i],file=files[i++];if(!file){fallback(who,text);return}let a;try{a=new Audio(file)}catch{fallback(who,text);return}audio=a;a.__hmPanel1108=panel;a.volume=volume();a.onended=()=>{if(audio===a&&valid()){audio=null;next()}};const fail=()=>{if(audio!==a||!valid())return;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}fallback(who,text)};a.onerror=fail;try{prepareVoice1259();a.play().catch(fail)}catch{fail()}}
+ function next(){if(!valid())return;if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;return}const [who,text]=lines[i],file=files[i++];if(!file){fallback(who,text);return}let a;try{a=new Audio(file)}catch{fallback(who,text);return}audio=a;a.__hmPanel1108=panel;a.volume=volume();if(who==='フレア'){a.preservesPitch=true;a.playbackRate=1.16}a.onended=()=>{if(audio===a&&valid()){audio=null;next()}};const fail=()=>{if(audio!==a||!valid())return;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}fallback(who,text)};a.onerror=fail;try{prepareVoice1259();a.play().catch(fail)}catch{fail()}}
  next();return true};
 
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryVoice611()});

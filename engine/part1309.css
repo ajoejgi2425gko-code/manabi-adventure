@@ -25,3 +25,5 @@
 @media(max-width:560px){#app .part1309>header{grid-template-columns:1fr}}
 #app .part1309>img[alt="ミティ"]{height:min(40%,28dvh);width:min(42vw,320px);align-self:center;justify-self:center}
 #app .story285 .hmScene img:is(.mity620,[alt*="ミティ"],[src*="mity"]),#app .replayArt759 .hmScene img[src*="mity"]{max-height:28dvh!important;max-width:min(42vw,320px)!important;object-fit:contain!important}
+
+#app .part1309>img[alt="女の子"]{height:68%;align-self:end}
