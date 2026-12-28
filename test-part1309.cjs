@@ -416,7 +416,7 @@ a.match(missions.c1e4.ending,/ノート/);
  a.doesNotMatch(garden,/わたしはフレア/);
  a.match(garden,/指先.*お庭.*力を貸して/);
  a.match(missions.c2e2.intro,/庭.*指先/);
- a.match(song,/外に 出られた.*最後の音だけ返ってこない/);
+ a.match(song,/外に 出られた.*最後だけ、赤が歌っても青が黙っちゃう/);
  a.match(missions.c2e3.ending,/楽譜.*空けた.*返事/);
  a.match(windowScene,/どの窓.*フレア・プリズムチェンジ/);
  a.match(missions.c2e4.intro,/火の 精.*窓.*舞踏会/);
@@ -537,7 +537,7 @@ a(part.shadows.tree.lines.some(l=>l[1].includes('ノクターンのロゼリア'
 const cast40={'謎の女':23,'火の精':7,'水の精霊':15,'森の精霊':28};
 for(const line of lines40){
  const key=JSON.stringify(line);
- const clip=clips41[key]||clips40[key]||clips39[key];
+ const clip=JSON.parse(read('docs/dev1362/voice.json'))[key]||clips41[key]||clips40[key]||clips39[key];
  a(clip&&fs.existsSync(clip.file),key);
  if(line[0] in cast40)a.equal(clip.speakerId,cast40[line[0]]);
 }

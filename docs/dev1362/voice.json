@@ -1,0 +1,142 @@
+{
+  "[\"月光の騎士\",\"……もう大丈夫だ。煙の中できみの声が途切れたときは、盾を解くべきか迷ったよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/7c99c602ffd2bbd7a90489945bc59f02767e2b989af876bb5c304a01af63a3aa.wav",
+    "sha256": "7c99c602ffd2bbd7a90489945bc59f02767e2b989af876bb5c304a01af63a3aa",
+    "reading": "……もう大丈夫だ。煙の中できみの声が途切れたときは、盾を解くべきか迷ったよ。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"わたしも、あなたが無事か知りたかった。声が届かなくても、魔法石の光なら見える？\"]": {
+    "old": null,
+    "file": "assets/voice1107/0a8308201712c5763b4b8f51e4e4cd8c94415774618d1e1a16c57dac7c107a09.wav",
+    "sha256": "0a8308201712c5763b4b8f51e4e4cd8c94415774618d1e1a16c57dac7c107a09",
+    "reading": "わたしも、あなたが無事か知りたかった。声が届かなくても、魔法石の光なら見える？",
+    "speakerId": 8
+  },
+  "[\"月光の騎士\",\"ああ。離れたら、月の光を二回送る。きみも無事なら、光で応えてくれ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/ab7ef27ebc1655dbae4700c87ed43c994e48f4fcef70f682d7d881889e79ea55.wav",
+    "sha256": "ab7ef27ebc1655dbae4700c87ed43c994e48f4fcef70f682d7d881889e79ea55",
+    "reading": "ああ。離れたら、つきのひかりを二回送る。きみも無事なら、光で応えてくれ。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"約束だよ。……待って、広場にまだ人がいる！　赤いリボンの子、そこは危ないよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/faf58c456d4ad068c0e174a0234b181e8c8639970f6ddd80c9f3ebbff55a2aca.wav",
+    "sha256": "faf58c456d4ad068c0e174a0234b181e8c8639970f6ddd80c9f3ebbff55a2aca",
+    "reading": "約束だよ。……待って、広場にまだ人がいる！赤いリボンの子、そこは危ないよ！",
+    "speakerId": 8
+  },
+  "[\"アクア\",\"泉でも、水の精に黒いバラが取りついてたの。ランタンの中を調べてみない？\"]": {
+    "old": null,
+    "file": "assets/voice1107/6e760d288ffdb02d07b3ff30c068d91c193e186d6adc7d0d378605c45a9f5140.wav",
+    "sha256": "6e760d288ffdb02d07b3ff30c068d91c193e186d6adc7d0d378605c45a9f5140",
+    "reading": "泉でも、みずのせいに黒いバラが取りついてたの。ランタンの中を調べてみない？",
+    "speakerId": 10
+  },
+  "[\"フレア\",\"助けてって言ってたんだね。火をつけ直すことばかり考えてた。ごめんね。\"]": {
+    "old": null,
+    "file": "assets/voice1107/99e017589088055a8c2e636a86dae12c1cc149d902f4de1224f768a2027d5971.wav",
+    "sha256": "99e017589088055a8c2e636a86dae12c1cc149d902f4de1224f768a2027d5971",
+    "reading": "助けてって言ってたんだね。火をつけ直すことばかり考えてた。ごめんね。",
+    "speakerId": 61
+  },
+  "[\"アクア\",\"ランタンの底に黒い花びらがある。見て、泉で拾ったのは青く光るのに、こっちは赤い。\"]": {
+    "old": null,
+    "file": "assets/voice1107/b7e57e9f9083f395bf936237778c729017bd4b2348986acb8bccce9796943988.wav",
+    "sha256": "b7e57e9f9083f395bf936237778c729017bd4b2348986acb8bccce9796943988",
+    "reading": "ランタンの底に黒い花びらがある。見て、泉で拾ったのは青く光るのに、こっちは赤い。",
+    "speakerId": 10
+  },
+  "[\"フレア\",\"ちょっと待って。今、わたしの手の中で、この赤い花びらが歌ったよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/aef9a9c279feb59cb63a7c3fd928d0c68034493d1942782d752f7c5a2d71604c.wav",
+    "sha256": "aef9a9c279feb59cb63a7c3fd928d0c68034493d1942782d752f7c5a2d71604c",
+    "reading": "ちょっと待って。今、わたしの手の中で、この赤い花びらが歌ったよ。",
+    "speakerId": 61
+  },
+  "[\"ミティ\",\"青い花びらもだ！　赤が歌うと、青が同じメロディーを返してる！\"]": {
+    "old": null,
+    "file": "assets/voice1107/6dec163780e2590f3f524f5a9ad3f00a39c99a419dcbcbb57a1e1a8c594a029e.wav",
+    "sha256": "6dec163780e2590f3f524f5a9ad3f00a39c99a419dcbcbb57a1e1a8c594a029e",
+    "reading": "青い花びらもだ！赤が歌うと、青が同じメロディーを返してる！",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"あれ？　最後だけ、赤が歌っても青が黙っちゃう。もう一度、最初から聴いてみようよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/2126c71564c81cf5942b88dee29403e29aabee559e80694e064ed5043db77bbd.wav",
+    "sha256": "2126c71564c81cf5942b88dee29403e29aabee559e80694e064ed5043db77bbd",
+    "reading": "あれ？最後だけ、赤が歌っても青が黙っちゃう。もう一度、最初から聴いてみようよ。",
+    "speakerId": 8
+  },
+  "[\"フレア\",\"この歌、どこかで聞いた気がする。舞踏会の楽団なら、曲の名前がわかるかも。\"]": {
+    "old": null,
+    "file": "assets/voice1107/5aaea5616e013d8efa83c49c1ebfe18bf1de5363226cefaf1cc0d7209a3fd5ed.wav",
+    "sha256": "5aaea5616e013d8efa83c49c1ebfe18bf1de5363226cefaf1cc0d7209a3fd5ed",
+    "reading": "この歌、どこかで聞いた気がする。舞踏会の楽団なら、曲の名前がわかるかも。",
+    "speakerId": 61
+  },
+  "[\"アクア\",\"じゃあ、楽団の人に聴いてもらおう。忘れないうちに楽譜にも書いておこうよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/232b9a07c1eb51832dad2dfbd440a570439a50bf0de619f4b58455aca96dd17a.wav",
+    "sha256": "232b9a07c1eb51832dad2dfbd440a570439a50bf0de619f4b58455aca96dd17a",
+    "reading": "じゃあ、楽団の人に聴いてもらおう。忘れないうちに楽譜にも書いておこうよ。",
+    "speakerId": 10
+  },
+  "[\"リボン\",\"待って、まだ一回しか光ってない。二回光ったら、一緒に門をくぐる約束だよね？\"]": {
+    "old": null,
+    "file": "assets/voice1107/2c6a69ebf023317e2d15fd513e38adb6050cdfe73dc756d20ee6b285f7c92a44.wav",
+    "sha256": "2c6a69ebf023317e2d15fd513e38adb6050cdfe73dc756d20ee6b285f7c92a44",
+    "reading": "待って、まだ一回しか光ってない。二回光ったら、一緒に門をくぐる約束だよね？",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"月の光よ、みんなに届け！　今だ、力を合わせて！\"]": {
+    "old": null,
+    "file": "assets/voice1107/c227aca50ffd3323ee2545ca7ab12989f48da541ac9efca6ca18ff1e35dd43e9.wav",
+    "sha256": "c227aca50ffd3323ee2545ca7ab12989f48da541ac9efca6ca18ff1e35dd43e9",
+    "reading": "つきのひかりよ、みんなに届け！今だ、力を合わせて！",
+    "speakerId": 11
+  },
+  "[\"フレア\",\"階段の子、そこから離れて！　ランタンが割れそうだよ！　わたしの手をつかんで！\"]": {
+    "old": null,
+    "file": "assets/voice1107/48b9a1590e9c608cebd1e5a5f2c41167898e12970ee61a8f5ecee7ddad97dfb6.wav",
+    "sha256": "48b9a1590e9c608cebd1e5a5f2c41167898e12970ee61a8f5ecee7ddad97dfb6",
+    "reading": "階段の子、そこから離れて！ランタンが割れそうだよ！わたしの手をつかんで！",
+    "speakerId": 61
+  },
+  "[\"リボン\",\"ランタンが消えるたびに、あの人の黒いバラが光ってる！　火の精を操って、広場の光を奪ってるんだ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/5e6367c7a2c26d34f12a44268b0b6f1806354846b03d9742b356c8330c67e0fc.wav",
+    "sha256": "5e6367c7a2c26d34f12a44268b0b6f1806354846b03d9742b356c8330c67e0fc",
+    "reading": "ランタンが消えるたびに、あの人の黒いバラが光ってる！ひのせいを操って、広場の光を奪ってるんだ！",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"泉に水が戻ったって、ぼくが女王さまに報告したんだ。ほら、もう返事が来たよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/58d7cabf290ef6571237f884eb1a742a1bd16a643105eecc136f680ad11e492b.wav",
+    "sha256": "58d7cabf290ef6571237f884eb1a742a1bd16a643105eecc136f680ad11e492b",
+    "reading": "泉に水が戻ったって、ぼくがじょおうさまに報告したんだ。ほら、もう返事が来たよ！",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"えっ、舞踏会の招待状？　わたし、この国に来たばかりなのに？\"]": {
+    "old": null,
+    "file": "assets/voice1107/e502a61aaa7a819fbe8e1eaf891bca2b8ae3409df859f7d800e40b2caf5dbd7e.wav",
+    "sha256": "e502a61aaa7a819fbe8e1eaf891bca2b8ae3409df859f7d800e40b2caf5dbd7e",
+    "reading": "えっ、舞踏会の招待状？わたし、この国に来たばかりなのに？",
+    "speakerId": 8
+  },
+  "[\"アクア\",\"ここに書いてあるよ。泉を救ってくれたリボンとアクアに、直接お礼を言いたいって。……あれ？　封に黒いバラが。\"]": {
+    "old": null,
+    "file": "assets/voice1107/4734c857f1a5bf512e06b66b8f8c51d20f486274c617ec1d514bbcffddec493e.wav",
+    "sha256": "4734c857f1a5bf512e06b66b8f8c51d20f486274c617ec1d514bbcffddec493e",
+    "reading": "ここに書いてあるよ。泉を救ってくれたリボンとアクアに、直接お礼を言いたいって。……あれ？ふうに黒いバラが。",
+    "speakerId": 10
+  },
+  "[\"ミティ\",\"待って、追伸があるよ。お城の広場で、ランタンの火が次々に消えてるんだって。\"]": {
+    "old": null,
+    "file": "assets/voice1107/6fde4156bbf2319a71345a93e2934036e1b4e0a05f3ebd6918bb52cb0e65987c.wav",
+    "sha256": "6fde4156bbf2319a71345a93e2934036e1b4e0a05f3ebd6918bb52cb0e65987c",
+    "reading": "待って、追伸があるよ。お城の広場で、ランタンの火が次々に消えてるんだって。",
+    "speakerId": 43
+  }
+}

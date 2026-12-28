@@ -112,7 +112,7 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,23); // three sister lines replaced in dev1344
+ assert.equal(used1302.size,22); // three sister lines in dev1344 and one signal in dev1362
  const sisters44=JSON.parse(fs.readFileSync('docs/dev1344/voice.json','utf8'));
  const gate44=eps.filter(e=>['c6e5','c7e1','c7e2'].includes(e.id)).flatMap(e=>e.lines);
  assert.equal(Object.keys(sisters44).length,8);
@@ -211,3 +211,9 @@ for(const [id,index,file] of [['c1e2',2,'tree-shadow679'],['c1e4',0,'water-shado
  assert.ok(shadows.hmScene(copy.scene,'',{episode:copy,index}).includes(src));
 }
 console.log('PASS 50 replay costume checks and four enemy entrances');
+
+assert.match(ep('c1e5').lines.map(l=>l[1]).join(''),/女王さまに報告.*招待状.*泉を救って.*お礼.*追伸/);
+const clips1362=JSON.parse(fs.readFileSync('docs/dev1362/voice.json','utf8'));
+assert.equal(eps.flatMap(e=>e.lines).filter(l=>clips1362[JSON.stringify(l)]).length,18);
+assert(!eps.some(e=>e.lines.some(l=>/ぴかっ/i.test(l[1]))));
+assert.match(ep('c2e3').lines.map(l=>l[1]).join(''),/泉で拾った.*赤が歌うと.*青が黙っちゃう/);

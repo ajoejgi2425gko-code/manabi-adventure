@@ -53,7 +53,7 @@ async function check(){
   delta[k]=v.file;
  }
  const updates=JSON.parse(read('docs/dev1294/voice.json'));
- for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333,1339,1340,1341,1342,1343,1344,1360,1361])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
+ for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333,1339,1340,1341,1342,1343,1344,1360,1361,1362])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
   if(updates[key])a.equal(updates[key].file,v.old);
   updates[key]={...v,old:updates[key]?.old??v.old};
  }
@@ -66,7 +66,7 @@ async function check(){
   const [who,text,reading,mood,id,line]=row.split(',');spoken=null;recorded=null;
   if(line!==''){
    const actual=eps.find(e=>e.id===id).lines[+line];
-   const revised={'c5e5:11':'さっき、門に差し込んだ光が途中でぷつりと切れた。きみが渡ってる途中で、道が消えたら……ぼくは、きみを失うのが怖い。','c6e1:4':'会いたかった。……今度は、きみの返事を待つよ。手をふってもいい？'};
+   const revised={"c2e1:4":"わたしも、あなたが無事か知りたかった。声が届かなくても、魔法石の光なら見える？","c2e1:5":"ああ。離れたら、月の光を二回送る。きみも無事なら、光で応えてくれ。","c7e3:6":"月の光よ、みんなに届け！　今だ、力を合わせて！",'c5e5:11':'さっき、門に差し込んだ光が途中でぷつりと切れた。きみが渡ってる途中で、道が消えたら……ぼくは、きみを失うのが怖い。','c6e1:4':'会いたかった。……今度は、きみの返事を待つよ。手をふってもいい？'};
    a.equal(JSON.stringify(actual),JSON.stringify([who,revised[id+':'+line]??text]));
   }
   else if(id==='c1e1'){
@@ -88,7 +88,7 @@ async function check(){
   a.equal(spoken,null);a.equal(recorded,school[JSON.stringify(['レイディ先生',text])]);clip.onerror();recorded=null;a.equal(spoken?.replaceAll(' ',''),r.replaceAll(' ',''));a.equal(recorded,null)
  }
  const cues=JSON.parse(read('docs/dev1261/代替読み.json'));
- a.equal(Object.keys(c.window.HMVoice1107).length,3494);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3514);
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
@@ -100,7 +100,7 @@ async function check(){
    if(t.includes('/'))a(!spoken.includes('/'));
   }
  }
- console.log('PASS 3494 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3514 selections, 11 school clips and 89 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')
