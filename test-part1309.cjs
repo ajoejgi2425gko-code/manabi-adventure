@@ -164,7 +164,7 @@ for(const [id,base,answer] of [['p1-echo','c5e4',2],['p1-watch','c5e5',0]]){
  for(let i=0;i<5;i++)click();
  buttons()[1+(answer+1)%3].onclick();a(scene.querySelector('[role=status]').textContent);
  const question=scene.querySelector('p').textContent;
- a.match(question,id==='p1-echo'?/ステラ.*2秒.*3秒/:/船長の子.*そで/);
+ a.match(question,id==='p1-echo'?/ステラ.*一度.*2秒.*こだま.*3秒/:/船長の子.*そで/);
  part.open(id);a.equal(scene.querySelector('p').textContent,question);buttons()[answer+1].onclick();
  if(id==='p1-watch')a(scene.html.includes('ch-selenite-mask'));
  click();click();fail=true;click();a.equal(c.s.part1309.positions[id],8);
@@ -326,6 +326,7 @@ for(const id of ['pond','lantern','tree']){
  let revealed=false;
  for(const [who,line] of story.lines){
   a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
+  a.equal(scene.html.includes('assets/ch-roselia.png'),who==='謎の女');
   if(line.includes('ノクターンのロゼリア'))revealed=true;
   a.equal(scene.querySelector('p').textContent,line);
   const forward=buttons().at(-1);forward.onclick();forward.onclick();
