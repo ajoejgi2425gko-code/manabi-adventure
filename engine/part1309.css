@@ -16,4 +16,5 @@
  #app .part1309 [data-rose=reveal]{animation:roseReveal1349 .85s ease-out}
  @keyframes roseReveal1349{from{filter:brightness(.43) drop-shadow(0 0 9px #ecd2ff)}}
 }
+#app .part1309>img.singer1350{height:74%;align-self:end;filter:brightness(.42) drop-shadow(0 0 10px #b5dcff)}
 #app .part1309 header button{margin-right:1em}

@@ -167,7 +167,12 @@ for(const [id,base,answer] of [['p1-echo','c5e4',2],['p1-watch','c5e5',0]]){
  a.match(question,id==='p1-echo'?/ステラ.*一度.*2秒.*こだま.*3秒/:/船長の子.*そで/);
  part.open(id);a.equal(scene.querySelector('p').textContent,question);buttons()[answer+1].onclick();
  if(id==='p1-watch')a(scene.html.includes('ch-selenite-mask'));
- click();click();fail=true;click();a.equal(c.s.part1309.positions[id],8);
+ click();click();
+ if(id==='p1-echo'){
+  a.match(scene.html,/防波堤の歌い手.*ch-viola/);
+  buttons()[0].onclick();a(!scene.html.includes('ch-viola'));click();
+ }
+ fail=true;click();a.equal(c.s.part1309.positions[id],8);
  fail=false;part.open(id);click();a.equal(next,base);
  const before=JSON.stringify(c.s);part.open(id);
  for(let i=0;i<5;i++)click();

@@ -189,6 +189,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  const storyArt=read('engine/dev753.js');
  const start=storyArt.indexOf('const storyArt753=');
  run(storyArt.slice(start,storyArt.indexOf('if(typeof app',start)));
+ run(read('engine/hm-ui.js').match(/function hmStoryName1350[^]*?\n}/)[0]);
  const src=read('engine/dev759.js');
  run(src.slice(src.indexOf('function replay(e,i)'),src.indexOf('function branchReplay')));
  for(const [id,file] of [['c1e4','cg-aqua-smile1306'],['c2e4','cg-flare-magic'],['c3e4','cg-flora-magic']]){
