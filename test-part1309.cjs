@@ -18,23 +18,28 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const story of Object.values(part.stories)){
  a.equal(story.lines.length,story===part.stories["p1-dress"]?13:8);a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
-a.equal(part.progress(n),'2 / 52');
+a.equal(part.progress(n),'2 / 55');
+a.equal(part.pending('c1e3',n).id,'p1-school');
+c.s.part1309={read:[],positions:{'p1-library':0}};
 a.equal(part.pending('c1e3',n).id,'p1-library');
+c.s.part1309.positions['p1-library']=4;
+a.equal(part.resumeExtra(n).line,4);
+c.s.part1309.positions['p1-library']=0;
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
 const click=()=>buttons().at(-1).onclick();
 {
  const before=c.s,completed=n.completed;
  n.completed=part.rows.filter(row=>!row.extra).map(row=>row.id);
- a.equal(ids.length,52);
- a.equal(Object.keys(part.stories).length,17);
+ a.equal(ids.length,55);
+ a.equal(Object.keys(part.stories).length,20);
  for(const [id,story] of Object.entries(part.stories)){
   const ask=story.ask??5;
   c.s={part1309:{read:[],positions:{[id]:ask}}};
@@ -56,7 +61,7 @@ const click=()=>buttons().at(-1).onclick();
  n.completed=completed;c.s=before;
 }
 part.open('p1-library');
-for(fail of [true,'throw']){click();a(!Object.hasOwn(c.s,'part1309'))}
+for(fail of [true,'throw']){click();a.equal(c.s.part1309.positions['p1-library'],0)}
 fail=false;
 for(let i=0;i<5;i++)click();
 a.equal(c.s.part1309.positions['p1-library'],5);
@@ -122,9 +127,9 @@ buttons()[3].onclick();a.equal(c.s.part1309.positions['p1-lesson'],6);
 part.saveStep('p1-lesson',9,true);a.equal(part.pending('c1e5',n).id,'p1-tart');
 part.saveStep('p1-lesson',9,true);a.equal(c.s.part1309.read.length,2);
 n.completed.push('c1e5');a(!part.pending('c1e5',n));a(part.available('p1-tart',n));
-c.s={};a.equal(part.progress(n),'5 / 52');a(!part.pending('c1e3',n));
-a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 8');
-part.open('p1-tart');a.match(scene.querySelector('aside').textContent,/王国.*授業のお礼/);
+c.s={};a.equal(part.progress(n),'5 / 55');a(!part.pending('c1e3',n));
+a.equal(part.progress(n,n.completed.map(id=>({id}))),'5 / 11');
+part.open('p1-tart');a.match(scene.querySelector('aside').textContent,/魔法学校の寄宿舎.*授業のお礼/);
 for(let i=0;i<5;i++)click();
 a.match(scene.querySelector('p').textContent,/4切れ.*包み紙が3枚/);
 buttons()[1].onclick();a.equal(c.s.part1309.positions['p1-tart'],6);
@@ -161,18 +166,33 @@ const episodes=part.rows.filter(r=>!r.extra);
   delete c.s.hmStoryResume971;prior.push(row.id);a.equal(part.resumeExtra(state),null);
   tested++;
  }
- a.equal(tested,17);c.s=previous;
+ a.equal(tested,20);c.s=previous;
 }
 const route=vm.runInNewContext(nav+';routeAfter',{HMPart1309:part,HMCore:{episodes,unlocked:()=>true},HMAdventureData:[]});
-a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'図書室では、お静かに！');
+a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'魔法学校の転校生');
 a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
+// Fresh save: no menu detour between the bakery, the gate and the garden.
+{
+ const prior=c.s, completed=n.completed, last=next;
+ const oldWindow=c.window;c.window={};c.s={};n.completed=['c1e1'];next=null;
+ route('c1e1',n,true).run();
+ for(const [id,answer] of [['p1-bread',0],['p1-gate',1]]){
+  a.equal(scene.querySelector('p').textContent,part.stories[id].lines[0][1]);
+  for(let i=0;i<5;i++)click();
+  buttons()[1+answer].onclick();
+  for(let i=6;i<=8;i++)click();
+  a(c.s.part1309.read.includes(id));
+ }
+ a.equal(next,'c1e2');
+ c.s=prior;n.completed=completed;next=last;c.window=oldWindow;
+}
 // A completed first chapter with two unread extras (6/8), then a full reread.
 {
  const previous=c.s,oldWindow=c.window;
  c.window={};
  c.s={part1309:{read:['p1-library'],positions:{}}};
  const chapter=episodes.slice(0,5);
- a.equal(part.progress(n,chapter),'6 / 8');
+ a.equal(part.progress(n,chapter),'6 / 11');
  const finishExtra=(id,answer,title)=>{
   const ask=part.stories[id].ask??5;
   for(let i=0;i<ask;i++)click();
@@ -184,7 +204,8 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
  for(let pass=0;pass<2;pass++){
   next=null;
   const library=route('c1e2',n,true);
-  a.equal(library.title,'図書室では、お静かに！');library.run();
+  a.equal(library.title,'魔法学校の転校生');library.run();
+  finishExtra('p1-school',2,'図書室では、お静かに！');
   finishExtra('p1-library',1,episodes[2].title);a.equal(next,'c1e3');
   next=null;
   const lesson=route('c1e4',n,true);
@@ -192,7 +213,7 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
   finishExtra('p1-lesson',2,'消えたいちごタルト事件');
   a.equal(next,null);
   finishExtra('p1-tart',0,episodes[4].title);a.equal(next,'c1e5');
-  a.equal(part.progress(n,chapter),'8 / 8');a.equal(c.s.part1309.read.length,3);
+  a.equal(part.progress(n,chapter),'9 / 11');a.equal(c.s.part1309.read.length,4);
  }
  // A player returning to a 6/8 chapter can stop at the quiz or the next opening line.
  c.s={part1309:{read:['p1-library'],positions:{'p1-lesson':5}}};
@@ -214,7 +235,7 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
  a.equal(part.resumeExtra(n).id,'p1-tart');a.equal(part.resumeExtra(n).line,0);
  restore();a.match(scene.querySelector('aside').textContent,/授業のお礼/);
  finishExtra('p1-tart',0,episodes[4].title);
- a.equal(part.resumeExtra(n),null);a.equal(part.progress(n,chapter),'8 / 8');
+ a.equal(part.resumeExtra(n),null);a.equal(part.progress(n,chapter),'8 / 11');
  c.s={part1309:{read:['p1-library'],positions:{'p1-lesson':8,'p1-tart':5}}};
  part.open('p1-lesson',true);click();
  a.equal(part.resumeExtra(n).line,5);a.match(scene.querySelector('p').textContent,/4切れ/);
@@ -249,7 +270,7 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
   }
   a.equal(next,part.rows[group.at(-1).number].id);
  }
- a.equal(visited,17);a.equal(JSON.stringify(c.s),snapshot);
+ a.equal(visited,20);a.equal(JSON.stringify(c.s),snapshot);
  n.completed=completed;
  c.s=previous;c.window=oldWindow;
 }
@@ -269,7 +290,7 @@ for(const [id,answer] of [['p1-dress',1],['p1-steps',2],['p1-dance',0]]){
  buttons()[ask?answer+1:answer].onclick();
  for(let i=ask+1;i<=part.stories[id].lines.length;i++){
   const speaker=part.stories[id].lines[i-1][0];
-  if(speaker==='女の子')a.match(scene.html,/ch-ball-guest/);
+  if(speaker==='ミント')a.match(scene.html,/ch-ball-guest/);
   if(speaker==='クリスタル女王')a.match(scene.html,/ch-queen/);
   click();
  }
@@ -447,7 +468,7 @@ a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
  const map=vm.runInNewContext(read('engine/voice1107.js'),{window:{}});
  const keys=new Set();
  const extras=['p1-name','p1-letter','p1-reply','p1-next'];
- a.equal(Object.keys(part.stories).length,17);
+ a.equal(Object.keys(part.stories).length,20);
  for(const [id,prev,target,correct] of [
   ['p1-name','c6e1','c6e2',1],['p1-letter','c6e4','c6e5',0],
   ['p1-reply','c7e1','c7e2',2],['p1-next','c7e4','c7e5',1]
@@ -474,10 +495,10 @@ a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
  }
  a.equal(keys.size,32);
  const old=Object.keys(part.stories).filter(id=>!extras.includes(id));
- c.s={part1309:{read:old}};a.equal(part.progress(n),'48 / 52');
+ c.s={part1309:{read:old}};a.equal(part.progress(n),'51 / 55');
  a(extras.every(id=>part.available(id,n)));
- c.s.part1309.read.push(...extras);a.equal(part.progress(n),'52 / 52');
- console.log('PASS final four, voice mapping, save retry, optional catch-up and 52/52');
+ c.s.part1309.read.push(...extras);a.equal(part.progress(n),'55 / 55');
+ console.log('PASS final four, voice mapping, save retry, optional catch-up and 55/55');
 }
 
 // Fresh starts show the incident. A resumed battle uses resume684, not this entry.
@@ -501,6 +522,7 @@ for(const id of ['pond','lantern','tree']){
  for(const [who,line] of story.lines){
   a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
   a.equal(scene.html.includes('assets/ch-roselia.png'),who==='謎の女');
+  a.equal(scene.html.includes('ch-mint-scared.png'),who==='ミント');
   const stage=scene.html.match(/data-rose="([^"]+)"/)?.[1];
   a.equal(stage,who!=='謎の女'?undefined:revealed?'known':line.includes('ノクターンのロゼリア')?'reveal':id);
   if(stage==='reveal')a.match(scene.querySelector('aside').textContent,/木漏れ日/);
@@ -535,14 +557,14 @@ a.match(missions.c2e2.intro,/火の精に 教わった.*種火/);
 const clips39=JSON.parse(read('docs/dev1339/voice.json'));
 const clips40=JSON.parse(read('docs/dev1340/voice.json'));
 const lines40=Object.values(part.shadows).flatMap(story=>story.lines);
-a.equal(lines40.length,33);
+a.equal(lines40.length,34);
 const clips41=JSON.parse(read('docs/dev1341/voice.json'));
 a.equal(lines40.filter(l=>clips41[JSON.stringify(l)]).length,2);
 a(part.shadows.tree.lines.some(l=>l[1].includes('ノクターンのロゼリア')));
 const cast40={'謎の女':23,'火の精':7,'水の精霊':15,'森の精霊':28};
 for(const line of lines40){
  const key=JSON.stringify(line);
- const clip=JSON.parse(read('docs/dev1362/voice.json'))[key]||clips41[key]||clips40[key]||clips39[key];
+ const clip=voices[key]||JSON.parse(read('docs/dev1362/voice.json'))[key]||clips41[key]||clips40[key]||clips39[key];
  a(clip&&fs.existsSync(clip.file),key);
  if(line[0] in cast40)a.equal(clip.speakerId,cast40[line[0]]);
 }

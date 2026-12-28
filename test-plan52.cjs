@@ -2,9 +2,9 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=p=>fs.readFileSync(p,'utf8');
 const raw=read('docs/story-part1.md').split(/^## 第\d章/gm).slice(1);
 const chapters=raw.map(s=>s.split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|').slice(1,-1).map(k=>k.trim())));
-assert.deepEqual(chapters.map(c=>c.length),[8,8,7,8,7,7,7]);
+assert.deepEqual(chapters.map(c=>c.length),[11,8,7,8,7,7,7]);
 const rows=chapters.flat(),ids=rows.map(r=>r[2]);
-assert.equal(new Set(ids).size,52);
+assert.equal(new Set(ids).size,55);
 rows.forEach(([n,title,id,scene,study],i)=>{
  assert.equal(+n,i+1);assert.ok(scene&&study);
  assert.equal(title.startsWith('★ '),id.startsWith('p1-'));
@@ -21,4 +21,4 @@ for(const d of run(read('data/adventures.js')+'\nHMAdventureData')){
  assert.ok(rows[i][4].includes(d.title));
  assert.equal(ids[i+1],old[old.findIndex(r=>r[2]===d.unlock)+1][2]);
 }
-console.log('PASS 52 episodes, 35 unchanged IDs and titles, 17 new, five adventure boundaries');
+console.log('PASS 55 episodes, 35 unchanged IDs and titles, 20 new, five adventure boundaries');
