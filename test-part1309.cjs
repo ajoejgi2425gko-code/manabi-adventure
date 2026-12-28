@@ -238,7 +238,9 @@ a.match(missions.c6e5.ending,/クリスタル女王.*エクリプス/);
 a.match(missions.c7e1.intro,/あの夜.*六つの 石.*地図/);
 a.match(missions.c7e2.intro,/黒い バラ.*泉.*ランタン/);
 a.match(missions.c7e3.ending,/エクリプス.*夜の 門.*虹.*光/);
-a.match(missions.c7e4.ending,/窓.*ミティ.*ハンカチ/);
+a.match(missions.c7e4.ending,/窓.*ミティ.*ハンカチ.*楽譜.*セレナイト/);
+a.match(missions.c7e4.steps.slice(0,4).join(''),/門を 開けられない.*たたいたら.*返事を する.*約束/);
+a.match(missions.c7e5.steps.slice(0,4).join(''),/ハンカチ.*一つ目の 星.*二つ目の 星.*窓に 留めた/);
 a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
 
 // Final four stories: run real scene handlers, including old saves beyond each insertion.
