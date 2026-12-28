@@ -171,6 +171,26 @@ const episodes=part.rows.filter(r=>!r.extra);
 const route=vm.runInNewContext(nav+';routeAfter',{HMPart1309:part,HMCore:{episodes,unlocked:()=>true},HMAdventureData:[]});
 a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'魔法学校の転校生');
 a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
+// Pre-expansion library saves can also read the new school episode.
+{
+ const prior=c.s, completed=n.completed;
+ n.completed=['c1e1','c1e2'];
+ c.s={part1309:{read:[],positions:{'p1-library':4}}};
+ a.equal(part.resumeExtra(n).id,'p1-library');
+ a(part.available('p1-school',n));
+ route('c1e2',n,true).run();
+ a.equal(scene.querySelector('p').textContent,part.stories['p1-school'].lines[0][1]);
+ click();a.equal(part.resumeExtra(n).id,'p1-school');
+ a(part.available('p1-library',n));
+ for(let i=1;i<5;i++)click();
+ buttons()[3].onclick();
+ for(let i=6;i<=8;i++)click();
+ a.equal(scene.querySelector('p').textContent,part.stories['p1-library'].lines[4][1]);
+ a.equal(part.resumeExtra(n).line,4);
+ c.s={part1309:{read:[],positions:{'p1-library':99}}};
+ a.equal(part.pending('c1e3',n).id,'p1-school');
+ c.s=prior;n.completed=completed;
+}
 // Fresh save: no menu detour between the bakery, the gate and the garden.
 {
  const prior=c.s, completed=n.completed, last=next;

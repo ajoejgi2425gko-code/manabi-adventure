@@ -1056,13 +1056,17 @@ const HMPart1309=(()=>{
  };
  const read=()=>Array.isArray(s.part1309?.read)?s.part1309.read:[];
  const alreadyReached=(next,n)=>base.some(r=>r.number>=next.number&&(n.completed.includes(r.id)||s.hmStoryResume971?.id===r.id));
+ function savedLine(id){
+  const line=s.part1309?.positions?.[id];
+  return Object.hasOwn(stories,id)&&Number.isInteger(line)&&line>=0&&line<=stories[id].lines.length;
+ }
  function pending(id,n){
   const next=base.find(r=>r.id===id);
   if(!next||!n.completed.includes(around(id).prev?.id))return;
   if(alreadyReached(next,n))return;
   const unread=group(around(id).prev.id).filter(r=>!read().includes(r.id));
   // A pre-expansion save can already be halfway through the library.
-  if(id==='c1e3'&&(read().includes('p1-library')||Number.isInteger(s.part1309?.positions?.['p1-library'])))
+  if(id==='c1e3'&&!savedLine('p1-school')&&(read().includes('p1-library')||savedLine('p1-library')))
    return unread.find(r=>r.id==='p1-library');
   return unread[0];
  }
@@ -1158,6 +1162,8 @@ const HMPart1309=(()=>{
   const {prev,next}=around(id);
   if(!prev||!next||!n.completed.includes(prev.id))return false;
   const first=pending(next.id,n);
+  // A library save predating the school episode must not lock either story.
+  if(id==='p1-school'||(id==='p1-library'&&savedLine(id)))return true;
   return read().includes(id)||!first||first.id===id;
  }
  function open(id,sequence=false){
