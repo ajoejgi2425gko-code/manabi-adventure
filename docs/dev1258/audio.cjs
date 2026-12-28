@@ -28,7 +28,7 @@ async function test(){
  let effects=true;
  c.HMAudio={enabled:()=>effects};
  c.HMCore={episodes:[{id:'c1e4',lines:[['アクア','泉の影がまた広がってる……！'],null,null,null,['アクア','アクア・プリズムチェンジ！']]}]};
- a.equal(m.trial1304(),false);m.toggle1304();
+ a.equal(m.trial1304(),true);m.toggle1304();a.equal(m.trial1304(),false);m.toggle1304();
  for(const [id,line,key] of [['c1e2',2,'orchestra10'],['c2e1',0,'orchestra10'],['c4e4',2,'piano12'],['c5e5',11,'piano21'],['c7e3',0,'orchestra11'],['c1e4',0,'orchestra10'],['c1e4',4,'prism'],['c1e4',5,'cyber31']]){
   a.equal(m.storyCue1258(id,line),key);
   m.start(key);await new Promise(setImmediate);
@@ -54,7 +54,7 @@ async function test(){
   a(fs.existsSync(root+'/'+active[0].src));
  }
  m.stop();effects=false;m.effect1304('10');a.equal(active.length,0);
- on=true;m.toggle1304();a.equal(m.forPage('泉'),'cyber31');
+ on=true;m.toggle1304();a.equal(m.forPage('泉'),'orchestra12');
  const scope='https://test.invalid/game/',sw=vm.createContext({self:{registration:{scope},addEventListener(){}},URL,crypto:require('crypto').webcrypto,Request,Response});
  const serve=vm.runInContext(read('sw.js')+'\nvoiceResponse1151',sw);
  for(const f of fs.readdirSync(root+'/assets/bgm')){

@@ -73,6 +73,21 @@
   if(spec&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
   return ret;
  };
+ // The win has already been saved. This scene never casts again or awards jewels.
+ function finish1367(){
+  const panel=app.querySelector('.victory708');
+  if(!panel||panel.querySelector('.finish1367'))return;
+  const scene=document.createElement('dialog');
+  scene.className='finish1367';
+  scene.setAttribute('aria-label','レインボー・ハート！');
+  scene.innerHTML='<img class="caster" src="assets/ribbon-magic-resolve.webp" alt="リボン"><div class="ray"></div><img class="burst" src="assets/fx788-purification.webp" alt=""><strong>レインボー・ハート！</strong><button type="button">つぎへ ›</button>';
+  panel.append(scene);
+  const close=()=>{clearTimeout(timer);scene.remove()};
+  const timer=setTimeout(close,3400);
+  scene.querySelector('button').onclick=close;
+  scene.oncancel=close;
+  if(scene.showModal)scene.showModal();else scene.open=true;
+ }
  const old=answer338;
  answer338=function(...args){
   const a=hmAdventureRun,owner=s,hp=a?.simple338?.hp,spec=reaction(a?.run);
@@ -81,9 +96,10 @@
   stop();
   const ret=old.apply(this,args);
   if(ret!==false&&s===owner&&a?.owner===owner&&a===hmAdventureRun&&a.simple338?.hp<hp&&!document.hidden&&s.storyAutoVoice611!==false){
-   const line=a.simple338.hp===0?'やったね！ かげが きえたよ！':'せいかい！';
+   const line=a.simple338.hp===0?'レインボー・ハート！':'せいかい！';
    speak(line,'リボン');
   }
+  if(ret!==false&&owner===s&&a?.owner===owner&&a===hmAdventureRun&&hp>0&&a.simple338.hp===0&&a.run.phase==='done'&&!document.hidden)finish1367();
   if(!eligible||ret===false||s!==owner||a!==hmAdventureRun||!(a.simple338?.hp<hp)||document.hidden)return ret;
   const stage=app.querySelector('.combat708 .battle338art')||app.querySelector('.victory708 .lastArt708');
   const im=[...(stage?.querySelectorAll('.hmScene img')||[])].find(e=>e.getAttribute('src')===spec.base);

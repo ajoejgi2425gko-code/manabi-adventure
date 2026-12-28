@@ -43,8 +43,8 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
 (()=>{
  const M=HMMusic, legacyStart=M.start.bind(M), legacyStop=M.stop.bind(M);
  const files={prism:'inst_32_tokimeki_labyrinth',team:'inst_41_honeybaby_magicalgirl'};
- let trial=false,effect=null,teamSession=null;
- try{trial=localStorage.getItem('hm-score1304')==='trial'}catch{}
+ let trial=true,effect=null,teamSession=null;
+ try{trial=localStorage.getItem('hm-score1304')!=='classic'}catch{}
  M.trial1304=()=>trial;
  M.toggle1304=()=>{
   trial=!trial;
@@ -80,7 +80,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
  const levels={prism:-9,team:-8,orchestra10:-13,orchestra11:-10,orchestra12:-10,piano21:-15,piano12:-14,acoustic32:-10.1,cyber31:-10.4,ethnic19:-8.8,fantasy15:-8.7,piano19:-10.7,piano39:-16.6};
  // Seconds below -60 dBFS at the edges. Retain a safety margin on each side.
  const edges={prism:[13.1,6],team:[12.1,2],orchestra10:[.6,5],orchestra11:[.55,4],orchestra12:[.1,2],piano21:[.5,4],piano12:[.5,3],acoustic32:[.53,4.16],cyber31:[.52,2.06],ethnic19:[.52,3.29],fantasy15:[.52,2.05],piano19:[.52,.65],piano39:[.47,8.73]};
- const aliases={room:'acoustic32',kingdom:'acoustic32',adventure:'cyber31',story:'acoustic32'};
+ const aliases={room:'acoustic32',kingdom:'acoustic32',adventure:'orchestra12',story:'acoustic32'};
  const routes={
   c1e2:[[3,'ethnic19'],[11,'cyber31']],
   c2e1:[[1,'ethnic19'],[7,'acoustic32']],
@@ -107,7 +107,7 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
  M.forPage=function(title){
   if(this.replay1258)return this.replay1258;
   if(title==='光を とどけよう'||title==='みんなの 光')return 'fantasy15';
-  if(typeof hmAdventureRun!=='undefined'&&hmAdventureRun?.run&&HMAdventure.find(hmAdventureRun.run.id)?.title===title)return trial&&hmAdventureRun.run.phase==='cast'?'orchestra12':'cyber31';
+  if(typeof hmAdventureRun!=='undefined'&&hmAdventureRun?.run&&HMAdventure.find(hmAdventureRun.run.id)?.title===title)return hmAdventureRun.run.phase==='cast'?'orchestra12':'cyber31';
   if(typeof hmRun!=='undefined'&&hmRun&&HMCore.episodes.some(e=>e.id===hmRun.id&&e.title===title))return this.storyCue1258(hmRun.id,hmRun.line);
   return page(title);
  };

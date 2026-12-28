@@ -61,3 +61,19 @@ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveT
  #app .storyEnd1215[data-story1241] .mission298 :is(p,h3){font-size:16px!important;line-height:1.35!important}
  #app .storyEnd1215[data-story1241] .mission298 .missionPath1241 span{width:26px;height:26px}
 }
+
+/* Victory cut-in, isolated from the two-column adventure layout. */
+#app dialog.finish1367[open]{
+ position:fixed;inset:0;margin:auto;padding:0;border:0;overflow:hidden;
+ width:100vw;height:100dvh;max-width:none;max-height:none;
+ background:radial-gradient(ellipse at 75% 45%,#fff3a4,#f680c8 28%,#7031a1 62%,#271454);
+}
+.finish1367 .caster,.finish1367 .burst{position:absolute;object-fit:contain;pointer-events:none}
+.finish1367 .caster{left:0;top:3%;width:55%;height:94%}
+.finish1367 .burst{left:47%;top:6%;width:56%;height:80%;animation:purify1367 1.4s .85s both}
+.finish1367 .ray{position:absolute;top:43%;left:32%;width:47%;height:5%;border-radius:100%;background:white;box-shadow:0 0 24px 8px #fff8a6,0 0 50px 20px #ff74c8;transform-origin:left;animation:ray1367 .65s .4s both}
+.finish1367 strong{position:absolute;bottom:15%;left:0;width:100%;text-align:center;font-size:clamp(24px,6vw,76px);color:white;text-shadow:0 2px 5px #80204e,0 0 12px #c82276;letter-spacing:.04em}
+#app .finish1367 button{position:absolute;right:4%;bottom:3%;width:auto;min-height:44px;padding:6px 18px}
+@keyframes ray1367{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes purify1367{from{opacity:0;transform:scale(.15) rotate(-35deg)}to{opacity:1;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.finish1367 .burst,.finish1367 .ray{animation:none}}
