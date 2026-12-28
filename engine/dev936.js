@@ -84,8 +84,32 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   }
  }
 
- const title=hmTitle293;hmTitle293=function(){title();const c=checkpoint971(),p=app.querySelector('.titleActions293');if(!c||!p||profileBlocked971)return;const b=document.createElement('button');b.type='button';b.className='resumeStory971';b.textContent='ものがたりの つづき';b.onclick=resume971;p.querySelector('button')?.after(b)};
- const chapters=hmChapters;hmChapters=function(...args){const result=chapters.apply(this,args),c=checkpoint971(),p=app.querySelector('.hmPanel');if(c&&p){const b=document.createElement('button');b.type='button';b.className='resumeStory971 resumeStory972';b.textContent='ものがたりの つづき';b.onclick=resume971;(p.querySelector('.storySide734')||p).prepend(b)}return result};
+ window.hmAttachExtraResume1355=()=>{
+  const panel=app.querySelector('.title293 .titleActions293');
+  if(panel&&!panel.querySelector('.resumeStory971'))resumeButton971(panel,false);
+ };
+ function resumeButton971(panel,chapters){
+  if(!panel||profileBlocked971)return;
+  const owner=s,main=checkpoint971();
+  const extra=main||typeof HMPart1309==='undefined'?null:HMPart1309.resumeExtra(hmState());
+  if(!main&&!extra)return;
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='resumeStory971'+(chapters?' resumeStory972':'');
+  b.textContent='ものがたりの つづき';
+  b.onclick=()=>{
+   if(s!==owner||profileBlocked971||!b.isConnected)return false;
+   if(main)return resume971();
+   const current=HMPart1309.resumeExtra(hmState());
+   if(current?.id!==extra.id||checkpoint971())return false;
+   // hmStart applies the adventure gate and opens the pending extra at its saved line.
+   return hmStart(current.next);
+  };
+  if(chapters)(panel.querySelector('.storySide734')||panel).prepend(b);
+  else panel.querySelector('button')?.after(b);
+ }
+ const title=hmTitle293;hmTitle293=function(){title();resumeButton971(app.querySelector('.titleActions293'),false)};
+ const chapters=hmChapters;hmChapters=function(...args){const result=chapters.apply(this,args);resumeButton971(app.querySelector('.hmPanel'),true);return result};
  if(app.querySelector('.title293'))hmTitle293();
 })();
 

@@ -928,6 +928,17 @@ const HMPart1309=(()=>{
   if(alreadyReached(next,n))return;
   return group(around(id).prev.id).find(r=>!read().includes(r.id));
  }
+ // Only resume the next required story. Optional catch-up belongs in the contents.
+ function resumeExtra(n){
+  if(!s.part1309?.positions)return null;
+  const next=base.find(r=>!n.completed.includes(r.id));
+  if(!next)return null;
+  const row=pending(next.id,n);
+  if(!row)return null;
+  const line=s.part1309.positions[row.id];
+  return Number.isInteger(line)&&line>=0&&line<=stories[row.id].lines.length
+   ?{id:row.id,next:next.id,line}:null;
+ }
  function saveStep(id,line,done){
   const previous=s.part1309;
   const marks=read();
@@ -1189,5 +1200,5 @@ const HMPart1309=(()=>{
   }
   draw(0);
  }
- return {rows,stories,shadows,encounter,group,pending,saveStep,open,decorate,available,progress};
+ return {rows,stories,shadows,encounter,group,pending,resumeExtra,saveStep,open,decorate,available,progress};
 })();

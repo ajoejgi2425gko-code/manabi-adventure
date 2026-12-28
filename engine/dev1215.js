@@ -20,6 +20,8 @@
  window.hmStoryResumeGate1216=id=>{const d=pendingResume(id);if(!d)return false;enterAdventure(d.id);return true};
  const labelResume=b=>{if(b&&pendingResume(s.hmStoryResume971?.id))b.textContent='まほうの おはなしの つづき'};
  const title=hmTitle293;hmTitle293=function(...args){const ret=title.apply(this,args);labelResume(app.querySelector('.title293 .resumeStory971'));return ret};
+ // The first title may already exist when part1309 finishes loading.
+ window.hmAttachExtraResume1355?.();
  labelResume(app.querySelector('.title293 .resumeStory971'));
  const start=hmStart;
  hmStart=function(id,...args){const n=hmState();if(index(id)<0||!HMCore.unlocked(n,id))return;

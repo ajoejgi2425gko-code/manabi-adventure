@@ -89,6 +89,37 @@ const stale=buttons().at(-1);c.s={};stale.onclick();a(!c.s.part1309);
 const src=read('engine/dev1215.js');
 const nav=src.slice(src.indexOf('const episodes='),src.indexOf('// dev1216:'))+src.slice(src.indexOf('const routeAfter='),src.indexOf('const journey='));
 const episodes=part.rows.filter(r=>!r.extra);
+{
+ const previous=c.s;
+ const source=read('engine/dev936.js');
+ const resume=source.slice(source.indexOf(' function resumeButton971('),source.indexOf(' const title=hmTitle293;',source.indexOf(' function resumeButton971(')));
+ let tested=0;
+ for(const row of part.rows.filter(r=>r.extra)){
+  const state={completed:episodes.filter(r=>r.number<row.number).map(r=>r.id)};
+  const positions={[row.id]:part.stories[row.id].ask??5};
+  const prior=part.rows.filter(r=>r.extra&&r.number<row.number).map(r=>r.id);
+  c.s={part1309:{positions,read:prior}};
+  let action,target;
+  const ctx={HMPart1309:part,s:c.s,hmState:()=>state,checkpoint971:()=>null,profileBlocked971:false,
+   document:c.document,hmStart:id=>target=id};
+  const mount=vm.runInNewContext(resume+';resumeButton971',ctx);
+  const attach=b=>action=b;
+  for(const list of [false,true]){
+   target=action=null;
+   mount({querySelector:k=>k==='button'?{after:attach}:null,prepend:attach},list);
+   action.onclick();
+   a.equal(part.pending(target,state).id,row.id);
+   target=null;ctx.s={};action.onclick();a.equal(target,null);ctx.s=c.s;
+  }
+  positions[row.id]=0;a.equal(part.resumeExtra(state).line,0);
+  positions[row.id]=99;a.equal(part.resumeExtra(state),null);
+  positions[row.id]=1;c.s.hmStoryResume971={id:part.resumeExtra(state).next};
+  a.equal(part.resumeExtra(state),null);
+  delete c.s.hmStoryResume971;prior.push(row.id);a.equal(part.resumeExtra(state),null);
+  tested++;
+ }
+ a.equal(tested,17);c.s=previous;
+}
 const route=vm.runInNewContext(nav+';routeAfter',{HMPart1309:part,HMCore:{episodes,unlocked:()=>true},HMAdventureData:[]});
 a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'図書室では、お静かに！');
 a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
