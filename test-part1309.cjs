@@ -169,7 +169,7 @@ for(const [id,base,answer] of [['p1-echo','c5e4',2],['p1-watch','c5e5',0]]){
  if(id==='p1-watch')a(scene.html.includes('ch-selenite-mask'));
  click();click();
  if(id==='p1-echo'){
-  a.match(scene.html,/防波堤の歌い手.*ch-viola/);
+  a.match(scene.html,/防波堤の歌い手.*ch-viola-nocturne/);
   buttons()[0].onclick();a(!scene.html.includes('ch-viola'));click();
  }
  fail=true;click();a.equal(c.s.part1309.positions[id],8);

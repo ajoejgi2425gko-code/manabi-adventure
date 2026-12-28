@@ -121,6 +121,10 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
  const family=eps.filter(e=>/^c6e[234]$/.test(e.id)).flatMap(e=>e.lines);
  assert.equal(family.filter(l=>mother43[JSON.stringify(l)]).length,9);
  assert.match(family.map(l=>l[1]).join(''),/母さん.*息子の帰り道.*窓を閉めても.*そばにいて/);
+ for(const [id,key,original] of [['c4e4','neigeIce','neige'],['c5e4','violaSong','viola']]){
+  for(const src of [read('hm-ui'),read('dev759')])assert.ok(src.includes("e.id==='"+id+"'?'"+key+"':'"+original+"'"));
+  for(const suffix of ['-nocturne.png','.webp'])assert.ok(fs.existsSync('assets/ch-'+original+suffix));
+ }
  const nameSource=read('hm-ui').match(/function hmStoryName1350[^]*?\n}/)[0];
  const label=vm.runInNewContext(nameSource+';hmStoryName1350');
  const portStory=eps.find(e=>e.id==='c5e4');

@@ -1018,7 +1018,7 @@ const HMPart1309=(()=>{
     }
    }
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
-   const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola.webp">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
+   const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
    const opening=i===0&&story.opening;
    panel.innerHTML='<header></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
    if(opening)panel.querySelector('aside').textContent=opening;
