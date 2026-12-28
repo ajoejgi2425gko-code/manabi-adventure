@@ -30,6 +30,31 @@ a.equal(part.pending('c1e3',n).id,'p1-library');
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
 const click=()=>buttons().at(-1).onclick();
+{
+ const before=c.s,completed=n.completed;
+ n.completed=part.rows.filter(row=>!row.extra).map(row=>row.id);
+ a.equal(ids.length,52);
+ a.equal(Object.keys(part.stories).length,17);
+ for(const [id,story] of Object.entries(part.stories)){
+  const ask=story.ask??5;
+  c.s={part1309:{read:[],positions:{[id]:ask}}};
+  const snapshot=JSON.stringify(c.s);
+  part.open(id);
+  if(!ask){a.equal(buttons().length,3);a.equal(scene.querySelector("article").children.length,0);continue}
+  const review=scene.querySelector('article').children[0];
+  review.open=true;
+  a.deepEqual(review.children.slice(1).map(p=>p.textContent),
+    Array.from(story.lines.slice(0,ask),line=>line.join('　')),id);
+  a.equal(JSON.stringify(c.s),snapshot);
+  a.equal(buttons().length,4);
+  buttons()[0].onclick();
+  a.equal(scene.querySelector('article').children.length,0);
+  a.equal(scene.querySelector('p').textContent,story.lines[ask-1][1]);
+  click();
+  a.equal(c.s.part1309.positions[id],ask);
+ }
+ n.completed=completed;c.s=before;
+}
 part.open('p1-library');
 for(fail of [true,'throw']){click();a(!Object.hasOwn(c.s,'part1309'))}
 fail=false;

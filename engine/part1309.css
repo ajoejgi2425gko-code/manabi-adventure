@@ -5,4 +5,6 @@
 #app .part1309 p{margin:.4em 0;line-height:1.6}
 #app .part1309 footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
 #app .part1309 button{width:auto;min-height:44px;margin:0;padding:.35rem .9rem;border-radius:1rem;color:white;background:#943f79;border:1px solid #e3ab58}
+#app .part1309 details{margin-top:.5rem;border-top:1px solid #e7ab57}
+#app .part1309 summary{cursor:pointer;line-height:1.5;padding:.65rem 0;color:#783060;font-weight:bold}
 #app .part1309 header button{margin-right:1em}

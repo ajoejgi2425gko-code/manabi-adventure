@@ -1044,6 +1044,18 @@ const HMPart1309=(()=>{
    panel.querySelector('p').textContent=quiz?question:text;
    if(i>0)button('‹ もどる',()=>move(i-1));
    if(quiz){
+    if(ask>0){
+     const review=document.createElement('details');
+     const summary=document.createElement('summary');
+     summary.textContent='ここまでの おはなしを 見返す';
+     review.append(summary);
+     for(const [speaker,line] of story.lines.slice(0,ask)){
+      const entry=document.createElement('p');
+      entry.textContent=speaker+'　'+line;
+      review.append(entry);
+     }
+     panel.querySelector('article').append(review);
+    }
     answers.forEach((a,j)=>button(a,()=>{if(j===correct)move(ask+1);else status.textContent=hint}));
    }else{
     const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
