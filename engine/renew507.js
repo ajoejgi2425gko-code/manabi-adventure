@@ -250,7 +250,7 @@ let storyVoiceToken611=0;
 function stopStoryVoice611(){storyVoiceToken611++;try{window.speechSynthesis?.cancel()}catch{}app.querySelector('.story285')?.classList.remove('talking611');const status=app.querySelector('.voiceStatus611');if(status)status.textContent=''}
 // dev830: device Japanese TTS; distinct delivery, not dedicated recordings.
 function storyDelivery830(speaker,style){
- const table={'リボン':[.94,1.20],'ミティ':[.98,1.30],'アクア':[.86,1.13],'フレア':[1.00,1.16],'フローラ':[.90,1.17],'ルーナ':[.84,1.10],'ステラ':[.96,1.15],'エクリプス':[.82,1.02],'ネージュ':[.86,1.07],'レイディ先生':[.88,1.06],'クリスタル女王':[.83,1.04],'ヴィオラ':[.85,1.08],'月光の騎士':[.87,1.00],'セレナイト':[.87,1.00],'ノア':[.94,1.09]};
+ const table={'リボン':[.94,1.20],'ミティ':[.98,1.30],'アクア':[.86,1.13],'フレア':[1.00,1.16],'フローラ':[.90,1.17],'ルーナ':[.84,1.10],'ステラ':[.96,1.15],'エクリプス':[.82,1.02],'ネージュ':[.86,1.07],'レイディ先生':[.88,1.06],'クリスタル女王':[.99,1.04],'ヴィオラ':[.85,1.08],'月光の騎士':[.87,1.00],'セレナイト':[.87,1.00],'ノア':[.94,1.09]};
  const key=typeof hmSpeakerKey636==='function'?hmSpeakerKey636(speaker):speaker;
  const [rate,pitch]=Object.hasOwn(table,key)?table[key]:[.92,1.10];
  style=style||'cute';if(style==='natural')return {rate:1,pitch:1};const offset=style==='calm'?-.07:style==='bright'?.08:style==='cute'?-.035:0;
