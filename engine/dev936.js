@@ -102,6 +102,8 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
    if(main)return resume971();
    const current=HMPart1309.resumeExtra(hmState());
    if(current?.id!==extra.id||checkpoint971())return false;
+   // hmStart would reopen the already completed base episode for a catch-up.
+   if(current.catchUp)return HMPart1309.open(current.id,true);
    // hmStart applies the adventure gate and opens the pending extra at its saved line.
    return hmStart(current.next);
   };

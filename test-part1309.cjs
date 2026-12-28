@@ -192,6 +192,35 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
   finishExtra('p1-tart',0,episodes[4].title);a.equal(next,'c1e5');
   a.equal(part.progress(n,chapter),'8 / 8');a.equal(c.s.part1309.read.length,3);
  }
+ // A player returning to a 6/8 chapter can stop at the quiz or the next opening line.
+ c.s={part1309:{read:['p1-library'],positions:{'p1-lesson':5}}};
+ const resumeSrc=read('engine/dev936.js');
+ const mountResume=resumeSrc.slice(resumeSrc.indexOf(' function resumeButton971('),resumeSrc.indexOf(' const title=hmTitle293;',resumeSrc.indexOf(' function resumeButton971(')));
+ let resumeAction;
+ const restore=()=>{
+  c.s=JSON.parse(JSON.stringify(c.s));
+  vm.runInNewContext(mountResume+';resumeButton971',{s:c.s,HMPart1309:part,document:c.document,
+   hmState:()=>n,checkpoint971:()=>null,profileBlocked971:false})(
+   {querySelector:()=>({after:b=>resumeAction=b})},false);
+  resumeAction.onclick();
+ };
+ restore();a.match(scene.querySelector('p').textContent,/水路.*7杯/);
+ buttons()[3].onclick();click();click();
+ fail=true;click();a.equal(c.s.part1309.positions['p1-lesson'],8);
+ a(!Object.hasOwn(c.s.part1309.positions,'p1-tart'));
+ fail=false;retryButton().onclick();
+ a.equal(part.resumeExtra(n).id,'p1-tart');a.equal(part.resumeExtra(n).line,0);
+ restore();a.match(scene.querySelector('aside').textContent,/授業のお礼/);
+ finishExtra('p1-tart',0,episodes[4].title);
+ a.equal(part.resumeExtra(n),null);a.equal(part.progress(n,chapter),'8 / 8');
+ c.s={part1309:{read:['p1-library'],positions:{'p1-lesson':8,'p1-tart':5}}};
+ part.open('p1-lesson',true);click();
+ a.equal(part.resumeExtra(n).line,5);a.match(scene.querySelector('p').textContent,/4切れ/);
+ c.s={part1309:{read:['p1-library','p1-lesson'],positions:{}}};
+ part.open('p1-lesson',true);
+ finishExtra('p1-lesson',2,'消えたいちごタルト事件');
+ a.equal(part.resumeExtra(n).id,'p1-tart');a.equal(part.resumeExtra(n).line,0);
+ a.equal(c.s.part1309.read.length,2);
  // Reread every group, including the three consecutive ballroom stories.
  const completed=n.completed;
  n.completed=episodes.map(e=>e.id);

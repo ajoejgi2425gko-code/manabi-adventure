@@ -928,23 +928,35 @@ const HMPart1309=(()=>{
   if(alreadyReached(next,n))return;
   return group(around(id).prev.id).find(r=>!read().includes(r.id));
  }
- // Only resume the next required story. Optional catch-up belongs in the contents.
+ // Prefer the current journey. A saved catch-up in a completed chapter can also resume.
  function resumeExtra(n){
-  if(!s.part1309?.positions)return null;
+  const positions=s.part1309?.positions;
+  if(!positions)return null;
+  const valid=id=>Object.hasOwn(stories,id)&&Number.isInteger(positions[id])&&
+   positions[id]>=0&&positions[id]<=stories[id].lines.length;
   const next=base.find(r=>!n.completed.includes(r.id));
-  if(!next)return null;
-  const row=pending(next.id,n);
-  if(!row)return null;
-  const line=s.part1309.positions[row.id];
-  return Number.isInteger(line)&&line>=0&&line<=stories[row.id].lines.length
-   ?{id:row.id,next:next.id,line}:null;
+  const row=next&&pending(next.id,n);
+  if(row&&valid(row.id))return {id:row.id,next:next.id,line:positions[row.id]};
+  for(const id of Object.keys(positions).reverse()){
+   if(!valid(id)||read().includes(id)||!available(id,n))continue;
+   const after=around(id).next;
+   if(n.completed.includes(after.id))return {id,next:after.id,line:positions[id],catchUp:true};
+  }
+  return null;
  }
- function saveStep(id,line,done){
+ function saveStep(id,line,done,following){
   const previous=s.part1309;
   const marks=read();
   const state={read:marks,positions:{...previous?.positions}};
+  // Keep the most recently visited position last without changing the save schema.
+  delete state.positions[id];
   if(done){
-   state.read=[...new Set([...marks,id])];delete state.positions[id];
+   state.read=[...new Set([...marks,id])];
+   if(following?.extra&&!state.read.includes(following.id)){
+    const cursor=state.positions[following.id];
+    delete state.positions[following.id];
+    state.positions[following.id]=Number.isInteger(cursor)&&cursor>=0&&cursor<=stories[following.id].lines.length?cursor:0;
+   }
   }else state.positions[id]=line;
   s.part1309=state;
   try{if(save()!==false)return true}catch{}
@@ -1064,7 +1076,8 @@ const HMPart1309=(()=>{
    function move(j){
     const done=j===story.lines.length+1;
     if(retry&&!retry.disabled&&j!==retryTarget){retry.focus?.();return}
-    if(!replay&&!saveStep(id,j,done)){
+    const startsUnread=done&&following?.extra&&!read().includes(following.id);
+    if((!replay||startsUnread)&&!saveStep(id,j,done,following)){
      retryTarget=j;
      const answerAccepted=quiz&&j===ask+1;
      for(const option of options)option.disabled=true;
