@@ -1298,8 +1298,11 @@ const HMPart1309=(()=>{
     else if(id==='p1-nest'||(id==='p1-lesson'&&at===7))src='assets/ch-mira-joy.png';
     else src='assets/ch-mira.png';
    }
-   if(who==='レイディ先生')src=id==='p1-lesson'||(id==='p1-school'&&at>=2)
-    ?'assets/npc737-teacher-guide.webp':'assets/npc737-teacher.webp';
+   if(who==='レイディ先生'){
+    if(id==='p1-school'&&at===0)src='assets/ch-teacher-worried.png';
+    else if(id==='p1-nest'&&at>=15)src='assets/ch-teacher-smile.png';
+    else src=id==='p1-nest'?'assets/npc737-teacher.webp':'assets/npc737-teacher-guide.webp';
+   }
    if(who==='リボン')src=id==='p1-gate'?'assets/ribbon-casual-worried.webp':'assets/ch-ribbon-casual.webp';
    if(who==='ミティ')src=HMArt254[hmMityExpression271(text)][0];
    if(who==='アクア')src=HMArt254.aquaCasual[0];
@@ -1333,7 +1336,9 @@ const HMPart1309=(()=>{
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
    const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
    const opening=i===0?story.opening:!quiz&&story.notes?.[at];
-   panel.innerHTML='<header><nav></nav><h2></h2></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
+   const letter=opening&&((id==='p1-dress'&&(at===12||at===13))||(id==='p1-watch'&&at===6));
+   const memory=letter?'<span class="mother1373"><img src="assets/ch-mother-letter.png" alt="リボンが思い浮かべたお母さん"></span>':'';
+   panel.innerHTML='<header><nav></nav><h2></h2></header>'+portrait+'<article>'+memory+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
    if(opening)panel.querySelector('aside').textContent=opening;
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){

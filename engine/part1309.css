@@ -27,3 +27,12 @@
 #app .story285 .hmScene img:is(.mity620,[alt*="ミティ"],[src*="mity"]),#app .replayArt759 .hmScene img[src*="mity"]{max-height:28dvh!important;max-width:min(42vw,320px)!important;object-fit:contain!important}
 
 #app .part1309>img:is([alt="ミント"],[src$="ch-mint-scared.png"]){height:68%;align-self:end}
+
+#app .part1309 article>span.mother1373{
+ float:left;width:clamp(64px,16vw,116px);height:auto;aspect-ratio:4/5;
+ overflow:hidden;position:relative;margin:0 .75em .35em 0;
+ border-radius:50%;border:2px solid #d89c54;box-sizing:border-box;
+ background:radial-gradient(ellipse,#fff8e4,#f6c8cf);box-shadow:0 0 0 2px #ffefd2;
+}
+#app .part1309 .mother1373>img{position:absolute;top:0;left:-45%;width:190%;height:auto;max-width:none}
+#app .part1309 .mother1373~strong{display:block;clear:both}

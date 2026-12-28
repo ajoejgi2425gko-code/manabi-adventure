@@ -520,6 +520,19 @@ a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
  a.match(part.stories['p1-school'].lines[2][1],/担任/);
  c.s=prev;n.completed=completed;
 }
+{
+ const prev=c.s,completed=n.completed;
+ n.completed=part.rows.filter(r=>!r.extra).map(r=>r.id);
+ for(const [id,line,file] of [
+  ['p1-school',0,'teacher-worried'],['p1-nest',16,'teacher-smile'],['p1-nest',18,'teacher-smile'],
+  ['p1-dress',13,'mother-letter'],['p1-dress',14,'mother-letter'],['p1-watch',7,'mother-letter']
+ ]){
+  c.s={storyAutoVoice611:false,part1309:{read:[],positions:{[id]:line}}};
+  part.open(id);a(scene.html.includes('ch-'+file+'.png'),id+' '+line);
+ }
+ click();a(!scene.html.includes('mother-letter'));
+ c.s=prev;n.completed=completed;
+}
 // Final four stories: run real scene handlers, including old saves beyond each insertion.
 {
  const map=vm.runInNewContext(read('engine/voice1107.js'),{window:{}});
