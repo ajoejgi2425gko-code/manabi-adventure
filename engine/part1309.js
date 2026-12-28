@@ -1662,7 +1662,7 @@ const HMPart1309=(()=>{
    current=i;
    stopStoryVoice611();
    const [who,text]=story.lines[i];
-   const art=who==='ミント'?'assets/ch-mint-scared.png':who==='謎の女'?'assets/ch-roselia.png':
+   const art=who==='ミント'?'assets/ch-mint-scared.png':who==='謎の女'?(/抱いてあげなさい|枯らしてしまいなさい|明るくしてあげなさい/.test(text)?'assets/ch-roselia-cast.png':'assets/ch-roselia.png'):
     who==='フローラ'?'assets/ch-flora-casual-think684.webp':
     who==='アクア'?HMArt254.aquaCasual[0]:who==='フレア'?'assets/ch-flare-casual-worried.webp':
     who==='リボン'?'assets/ribbon-casual-worried.webp':'assets/'+story.enemy+'.webp';

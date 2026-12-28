@@ -615,7 +615,13 @@ for(const id of ['pond','lantern','tree']){
  let revealed=false;
  for(const [who,line] of story.lines){
   a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
-  a.equal(scene.html.includes('assets/ch-roselia.png'),who==='謎の女');
+  const casting=who==='謎の女'&&/もっときつく|あなた自身の手で|隣のランタン/.test(line);
+  if(casting){
+   click();a(!scene.html.includes('ch-roselia-cast.png'));
+   buttons()[0].onclick();a.equal(scene.querySelector('p').textContent,line);
+  }
+  a.equal(scene.html.includes('assets/ch-roselia-cast.png'),casting);
+  a.equal(scene.html.includes('assets/ch-roselia.png'),who==='謎の女'&&!casting);
   a.equal(scene.html.includes('ch-mint-scared.png'),who==='ミント');
   const stage=scene.html.match(/data-rose="([^"]+)"/)?.[1];
   a.equal(stage,who!=='謎の女'?undefined:revealed?'known':line.includes('ノクターンのロゼリア')?'reveal':id);
