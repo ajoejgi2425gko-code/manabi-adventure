@@ -495,6 +495,20 @@ a.match(missions.c7e4.steps.slice(0,4).join(''),/門を 開けられない.*た�
 a.match(missions.c7e5.steps.slice(0,4).join(''),/ハンカチ.*一つ目の 星.*二つ目の 星.*窓に 留めた/);
 a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
 
+{
+ const prev=c.s,completed=n.completed;
+ n.completed=part.rows.filter(r=>!r.extra).map(r=>r.id);
+ for(const [id,line,file] of [
+  ['p1-bread',2,'mint-bakery'],['p1-bread',4,'mint-bakery'],['p1-bread',7,'mint-worried'],
+  ['p1-lesson',3,'mira'],['p1-lesson',5,'mira-tease'],['p1-lesson',7,'mira-joy'],
+  ['p1-nest',12,'mira-joy'],['p1-name',9,'mira-tease']
+ ]){
+  c.s={storyAutoVoice611:false,part1309:{lesson1370:true,read:[],positions:{[id]:line}}};
+  part.open(id);
+  a(scene.html.includes('ch-'+file+'.png'),id+' '+line);
+ }
+ c.s=prev;n.completed=completed;
+}
 // Final four stories: run real scene handlers, including old saves beyond each insertion.
 {
  const map=vm.runInNewContext(read('engine/voice1107.js'),{window:{}});

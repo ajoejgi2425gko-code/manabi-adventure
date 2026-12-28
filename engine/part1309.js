@@ -1283,8 +1283,15 @@ const HMPart1309=(()=>{
    if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage='url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    let src='';
-   if(who==='ミント')src='assets/ch-ball-guest.png';
-   if(who==='ミラ')src='assets/ch-mira.png';
+   if(who==='ミント'){
+    src=story.bg==='bg-ball'?'assets/ch-ball-guest.png':
+     at===6?'assets/ch-mint-worried.png':'assets/ch-mint-bakery.png';
+   }
+   if(who==='ミラ'){
+    if(id==='p1-name'||(id==='p1-lesson'&&at===5))src='assets/ch-mira-tease.png';
+    else if(id==='p1-nest'||(id==='p1-lesson'&&at===7))src='assets/ch-mira-joy.png';
+    else src='assets/ch-mira.png';
+   }
    if(who==='レイディ先生')src='assets/npc737-teacher-guide.webp';
    if(who==='リボン')src=id==='p1-gate'?'assets/ribbon-casual-worried.webp':'assets/ch-ribbon-casual.webp';
    if(who==='ミティ')src=HMArt254[hmMityExpression271(text)][0];
