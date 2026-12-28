@@ -262,6 +262,8 @@ a.match(missions.c1e4.ending,/ノート/);
 a.match(missions.c2e4.ending,/着替えてない/);
 a.match(part.stories['p1-dress'].lines[0][1],/着替えて/);
 a.match(missions.c6e2.ending,/窓.*港.*消えて/);
+a.match(missions.c6e3.steps.join(''),/ロゼリア.*ネージュ.*ヴィオラ.*根を 支え.*とげを 抜いた/);
+a.match(missions.c6e4.steps.join(''),/港の 塔.*階段.*消した 灯り.*一段ずつ/);
 a.match(missions.c6e3.ending,/アクア.*根.*花びら/);
 a.match(missions.c6e4.ending,/港.*船.*女王.*返事/);
 a.match(missions.c6e5.ending,/クリスタル女王.*エクリプス/);

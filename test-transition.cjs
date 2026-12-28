@@ -189,6 +189,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  const storyArt=read('engine/dev753.js');
  const start=storyArt.indexOf('const storyArt753=');
  run(storyArt.slice(start,storyArt.indexOf('if(typeof app',start)));
+ run(read('engine/hm-ui.js').match(/function hmViolaArt1352[^]*?\n}/)[0]);
  run(read('engine/hm-ui.js').match(/function hmStoryName1350[^]*?\n}/)[0]);
  const src=read('engine/dev759.js');
  run(src.slice(src.indexOf('function replay(e,i)'),src.indexOf('function branchReplay')));

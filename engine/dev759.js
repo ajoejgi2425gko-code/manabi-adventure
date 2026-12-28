@@ -57,7 +57,7 @@
   return next();
  }
  const line=e.lines[i],f=storyCG775(e,i);
- const name=line[0],text=line[1],cast=name==='アクア'?(e.id==='c1e4'?'aquaMagic':'aqua'):name==='フレア'?hmFlareStoryKey(text):name==='フローラ'?hmFloraStoryKey(text):name==='ルーナ'?hmLunaStoryKey(text):name==='ステラ'?hmStellaStoryKey(text):name==='ミティ'?hmMityExpression271(text):hmSpeakerKey636(name)==='リボン'?hmRibbonStoryKey(text,e.id,i):hmKnightSpeaker580(name)?[hmKnightListening581(text),hmKnightPortrait949(e.id,i,name,text)]:name==='ノア'?'noah':name==='クリスタル女王'?'queen':name==='ネージュ'?(e.id==='c4e4'?'neigeIce':'neige'):name==='ヴィオラ'?(e.id==='c5e4'?'violaSong':'viola'):name==='エクリプス'?'eclipse':'';const stage=node('div','replayArt759');stage.innerHTML=hmScene(e.scene,cast,{episode:e,index:i});
+ const name=line[0],text=line[1],cast=name==='アクア'?(e.id==='c1e4'?'aquaMagic':'aqua'):name==='フレア'?hmFlareStoryKey(text):name==='フローラ'?hmFloraStoryKey(text):name==='ルーナ'?hmLunaStoryKey(text):name==='ステラ'?hmStellaStoryKey(text):name==='ミティ'?hmMityExpression271(text):hmSpeakerKey636(name)==='リボン'?hmRibbonStoryKey(text,e.id,i):hmKnightSpeaker580(name)?[hmKnightListening581(text),hmKnightPortrait949(e.id,i,name,text)]:name==='ノア'?'noah':name==='クリスタル女王'?'queen':name==='ネージュ'?(e.id==='c4e4'?'neigeIce':'neige'):name==='ヴィオラ'?hmViolaArt1352(e.id,text):name==='エクリプス'?'eclipse':'';const stage=node('div','replayArt759');stage.innerHTML=hmScene(e.scene,cast,{episode:e,index:i});
  const scene=stage.querySelector('.hmScene');
  if(e.id==='c1e4'&&typeof HMStory1241!=='undefined')scene?.style.setProperty('background-image','url("'+HMStory1241.pondBackground(e.lines,i)+'")','important');
  window.HMAwakeningArt1286?.attach?.(scene,e,i);

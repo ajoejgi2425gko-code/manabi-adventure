@@ -122,9 +122,14 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
  assert.equal(family.filter(l=>mother43[JSON.stringify(l)]).length,9);
  assert.match(family.map(l=>l[1]).join(''),/母さん.*息子の帰り道.*窓を閉めても.*そばにいて/);
  for(const [id,key,original] of [['c4e4','neigeIce','neige'],['c5e4','violaSong','viola']]){
-  for(const src of [read('hm-ui'),read('dev759')])assert.ok(src.includes("e.id==='"+id+"'?'"+key+"':'"+original+"'"));
+  for(const src of [read('hm-ui'),read('dev759')])assert.ok(id==='c5e4'?src.includes('hmViolaArt1352(e.id,'):src.includes("e.id==='"+id+"'?'"+key+"':'"+original+"'"));
   for(const suffix of ['-nocturne.png','.webp'])assert.ok(fs.existsSync('assets/ch-'+original+suffix));
  }
+ const songArt=vm.runInNewContext(read('hm-ui').match(/function hmViolaArt1352[^]*?\n}/)[0]+';hmViolaArt1352');
+ const singingLine=eps.find(e=>e.id==='c6e4').lines.find(l=>l[0]==='ヴィオラ');
+ assert.equal(songArt('c6e4',singingLine[1]),'violaSong');
+ assert.equal(songArt('c6e3','わたしは みんなと 歌いたい。'),'viola');
+ assert.equal(songArt('c5e4','……消したわ。'),'violaSong');
  const nameSource=read('hm-ui').match(/function hmStoryName1350[^]*?\n}/)[0];
  const label=vm.runInNewContext(nameSource+';hmStoryName1350');
  const portStory=eps.find(e=>e.id==='c5e4');
