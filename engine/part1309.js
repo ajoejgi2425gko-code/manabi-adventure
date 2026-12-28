@@ -925,6 +925,38 @@ const HMPart1309=(()=>{
       "わたしも、意地悪な言い方してごめん。……あっ、親鳥が戻ってきた！　ほら、隣の巣箱に！"
     ],
     [
+      "ミント",
+      "お姉ちゃん、こっち！　……あれ？　もう目、開いてる？"
+    ],
+    [
+      "リボン",
+      "開いてるよぉ。目覚まし三つとも、鳴る前に起きたんだから。……楽しみで、ほとんど寝てないけど。"
+    ],
+    [
+      "ミント",
+      "ほら、水車のてっぺん！　お日さまが顔を出すよ！"
+    ],
+    [
+      "リボン",
+      "わあ……川がほんとに金色だ。……あっ、ここ、知ってる。"
+    ],
+    [
+      "ミント",
+      "えっ？　前にもここで朝日を見たの？"
+    ],
+    [
+      "リボン",
+      "ううん。小さい頃、お母さんが何度も描いてくれた絵。水車の隣に、帽子をかぶったみたいな岩があって……ほら、あそこ！"
+    ],
+    [
+      "ミント",
+      "あの岩、パン屋さんの窓からも見えるよ。お姉ちゃんも、絵を描いてみる？　わたし、色鉛筆持ってる！"
+    ],
+    [
+      "リボン",
+      "うん！　ミントもそこに立って。お母さんに、今度はわたしが見せたいんだ。ここに友だちができたよって。"
+    ],
+    [
       "フレア",
       "隣のクラスに転入したフレアです！　お城の灯りを守るために、火の精ともっと仲良くなりたくて。……どう？"
     ],
@@ -944,16 +976,33 @@ const HMPart1309=(()=>{
       "フレア",
       "ほんと？　じゃ、行ってくる！　……リボン、隣まで聞こえるくらい大きな声でやるからね！"
     ],
-    ["レイディ先生","リボンさん、ミラさん。朝の出席を取りますよ。二人とも、どうして壁に耳を当ててるの？"],
-    ["リボン","あの、隣で友だちが自己紹介してて。すごく緊張してたから、ちゃんと言えたかなって……。"],
-    ["レイディ先生","あら。今、フレアですって、廊下の端まで聞こえたわよ。"],
-    ["リボン","よかったあ！　……先生、もしかして、わたしの自己紹介も隣まで聞こえてました？"],
-    ["レイディ先生","ええ。あの日から、廊下の角に食堂への矢印が増えたでしょう？　隣のクラスの子が描いてくれたのよ。"]
+    [
+      "レイディ先生",
+      "リボンさん、ミラさん。朝の出席を取りますよ。二人とも、どうして壁に耳を当ててるの？"
+    ],
+    [
+      "リボン",
+      "あの、隣で友だちが自己紹介してて。すごく緊張してたから、ちゃんと言えたかなって……。"
+    ],
+    [
+      "レイディ先生",
+      "あら。今、フレアですって、廊下の端まで聞こえたわよ。"
+    ],
+    [
+      "リボン",
+      "よかったあ！　……先生、もしかして、わたしの自己紹介も隣まで聞こえてました？"
+    ],
+    [
+      "レイディ先生",
+      "ええ。あの日から、廊下の角に食堂への矢印が増えたでしょう？　隣のクラスの子が描いてくれたのよ。"
+    ]
   ],
   "ask": 2,
   "notes": {
-    "8": "翌朝の魔法学校。始業の鐘が鳴る前に、フレアがリボンの席に駆け込んできた。",
-    "13": "始業の鐘が鳴った。担任のレイディ先生が出席簿を開くと、窓際の席が二つ空いていた。"
+    "8": "仲直りした翌朝。舞踏会で約束した朝日を見に、リボンは登校前にミントの家のパン屋を訪ねた。二人で川岸に並んで座った。",
+    "11": "水車の羽からこぼれるしずくが、朝の光を浴びて金色に輝いた。",
+    "16": "描き上げた絵を母の手紙と一緒にしまい、リボンは魔法学校へ向かった。席に着くなり、隣の教室からフレアが駆け込んできた。",
+    "21": "始業の鐘が鳴った。担任のレイディ先生が出席簿を開くと、窓際の席が二つ空いていた。"
   }
 },
  "p1-sleep": {
@@ -1247,7 +1296,7 @@ const HMPart1309=(()=>{
  function saveStep(id,line,done,following){
   const previous=s.part1309;
   const marks=read();
-  const state={read:marks,positions:{...previous?.positions},lesson1370:previous?.lesson1370||id==='p1-lesson'||following?.id==='p1-lesson'&&!previous?.positions?.['p1-lesson']};
+  const state={read:marks,nest1375:previous?.nest1375||id==='p1-nest',positions:{...previous?.positions},lesson1370:previous?.lesson1370||id==='p1-lesson'||following?.id==='p1-lesson'&&!previous?.positions?.['p1-lesson']};
   // Keep the most recently visited position last without changing the save schema.
   delete state.positions[id];
   if(done){
@@ -1331,6 +1380,7 @@ const HMPart1309=(()=>{
   const replay=read().includes(id);
   const following=sequence?rows[rows.indexOf(row)+1]:null;
   let cursor=s.part1309?.positions?.[id];
+  if(id==='p1-nest'&&!s.part1309?.nest1375&&Number.isInteger(cursor)&&cursor>=9&&cursor<=18)cursor+=8;
   if(id==='p1-lesson'&&!s.part1309?.lesson1370&&Number.isInteger(cursor)&&cursor>0&&cursor<=8)cursor+=8;
   let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=story.lines.length?cursor:0;
   hmRun=null;
@@ -1344,8 +1394,9 @@ const HMPart1309=(()=>{
    if(!live())return;
    stopStoryVoice611();
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
-   const inClass=(id==='p1-name'||id==='p1-nest')&&at>=8;
-   if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage='url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
+   const mill=id==='p1-nest'&&at>=8&&at<16;
+   const inClass=id==='p1-name'&&at>=8||id==='p1-nest'&&at>=16;
+   if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage=mill?'url("assets/bg-watermill.png")':'url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    let src='';
    if(who==='ミント'){
@@ -1359,7 +1410,7 @@ const HMPart1309=(()=>{
    }
    if(who==='レイディ先生'){
     if(id==='p1-school'&&at===0)src='assets/ch-teacher-worried.png';
-    else if(id==='p1-nest'&&at>=15)src='assets/ch-teacher-smile.png';
+    else if(id==='p1-nest'&&at>=23)src='assets/ch-teacher-smile.png';
     else src=id==='p1-nest'?'assets/npc737-teacher.webp':'assets/npc737-teacher-guide.webp';
    }
    if(who==='リボン')src=id==='p1-gate'?'assets/ribbon-casual-worried.webp':'assets/ch-ribbon-casual.webp';
@@ -1372,6 +1423,7 @@ const HMPart1309=(()=>{
    const knight=who==='ナレーション'&&id==='p1-watch'&&at>=5;
    if(who==='お母さんの手紙')src='assets/ch-mother-letter.png';
    if(knight)src='assets/ch-selenite-mask.webp';
+   if(mill&&who==='リボン')src='assets/ribbon-casual-'+({9:'sleepy',11:'surprise',13:'smile',15:'joy'}[at]||'smile')+'.webp';
    if(id==='p1-next'&&who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':at===4?'wink':'shy')+'.webp';
    if(id==='p1-name'&&who==='リボン')src='assets/ribbon-casual-'+(at===0?'surprise':at===4?'worried':'shy')+'.webp';
    if(story.faces){
@@ -1382,7 +1434,7 @@ const HMPart1309=(()=>{
     if(who==='月光の騎士')src='assets/'+(at===5?'selenite951-smile':'ch-selenite-mask')+'.webp';
    }
    if(story.bg==='bg-forest'&&who==='フレア')
-    src='assets/ch-flare-casual'+((at===7||inClass&&at!==10)&&id==='p1-nest'?'-joy':'-worried')+'.webp';
+    src='assets/ch-flare-casual'+((at===7||inClass&&at!==18)&&id==='p1-nest'?'-joy':'-worried')+'.webp';
    if(story.bg==='bg-ball'){
     if(who==='クリスタル女王')src='assets/ch-queen.webp';
     if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を|あのときから|インクが|あの町で|手紙が送れたら/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';

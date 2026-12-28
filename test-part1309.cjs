@@ -18,11 +18,11 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const [storyId,story] of Object.entries(part.stories)){
- a.equal(story.lines.length,({'p1-dress':24,'p1-lesson':16,'p1-nest':18,'p1-name':13}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
+ a.equal(story.lines.length,({'p1-dress':24,'p1-lesson':16,'p1-nest':26,'p1-name':13}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
 a.equal(part.progress(n),'2 / 55');
@@ -335,7 +335,22 @@ for(const [id,answer] of [['p1-quarrel',1],['p1-nest',2]]){
  if(id==='p1-nest')a.match(prompt,/ふたり.*一つずつ.*6枚/);
  buttons()[1].onclick();a(scene.querySelector('[role=status]').textContent);
  part.open(id);a.equal(scene.querySelector('p').textContent,prompt);buttons()[answer+1].onclick();
- for(let i=ask+1;i<=part.stories[id].lines.length;i++)click();
+ for(let i=ask+1;i<=part.stories[id].lines.length;i++){
+  if(id==='p1-nest'){
+   if(i===9)a.match(scene.html,/ch-mint-bakery/);
+   if(i===10){
+    part.open(id);
+    a.match(scene.style.backgroundImage,/bg-watermill/);
+    a.match(scene.html,/casual-sleepy/);
+    a.match(scene.querySelector('p').textContent,/目覚まし三つ/);
+   }
+   if(i===17)a.match(scene.style.backgroundImage,/classroom778/);
+   if(i===14)a.match(scene.querySelector('p').textContent,/お母さんが何度も描いて/);
+   if(i===16)a.match(scene.querySelector('p').textContent,/友だちができた/);
+   if(i===17)a.match(scene.querySelector('p').textContent,/転入したフレア/);
+  }
+  click();
+ }
  a(c.s.part1309.read.includes(id));
 }
 a.equal(next,'c3e5');
