@@ -469,8 +469,8 @@ a.match(missions.c1e4.ending,/ノート/);
  a.doesNotMatch(garden,/わたしはフレア/);
  a.match(garden,/指先.*お庭.*力を貸して/);
  a.match(missions.c2e2.intro,/庭.*指先/);
- a.match(song,/外に 出られた.*最後だけ、赤が歌っても青が黙っちゃう/);
- a.match(missions.c2e3.ending,/楽譜.*空けた.*返事/);
+ a.match(song,/外に 出られた.*二枚が触れると.*歌の途中.*三枚目/);
+ a.match(missions.c2e3.ending,/楽譜.*空けた.*三枚目.*歌の 続き/);
  a.match(windowScene,/どの窓.*フレア・プリズムチェンジ/);
  a.match(missions.c2e4.intro,/火の 精.*窓.*舞踏会/);
 }

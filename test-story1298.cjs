@@ -17,6 +17,7 @@ assert.equal(cast('c1e3',11,['ribbon','aqua'])[1],'aquaCasual');
 for(const id of ['c2e1','c2e2','c2e3','c2e4'])assert.equal(cast(id,2,'flareWorried')[0],'flareCasualWorried');
 assert.equal(cast('c2e4',6,'flareDetermined')[0],'flareDetermined');
 assert.match(ep('c2e4').lines[6][1],/フレア・プリズムチェンジ/);
+assert.doesNotMatch(ep('c2e1').lines[0][1],/招待状|黒いバラ/);
 assert.match(ep('c2e1').lines[1][1],/月の盾/);
 assert.match(ep('c3e1').lines[5][1],/剣を抜かず/);
 assert.match(ep('c2e1').lines[7][1],/わたし、フレア/);
@@ -214,6 +215,11 @@ console.log('PASS 50 replay costume checks and four enemy entrances');
 
 assert.match(ep('c1e5').lines.map(l=>l[1]).join(''),/女王さまに報告.*招待状.*泉を救って.*お礼.*追伸/);
 const clips1362=JSON.parse(fs.readFileSync('docs/dev1362/voice.json','utf8'));
-assert.equal(eps.flatMap(e=>e.lines).filter(l=>clips1362[JSON.stringify(l)]).length,18);
+assert.equal(eps.flatMap(e=>e.lines).filter(l=>clips1362[JSON.stringify(l)]).length,13); // five song lines replaced in dev1368
+const clips1368=JSON.parse(fs.readFileSync('docs/dev1368/voice.json','utf8'));
+for(const line of [ep('c2e1').lines[0],...ep('c2e3').lines.slice(-5)]){
+ const clip=clips1368[JSON.stringify(line)];
+ assert(clip&&fs.existsSync(clip.file),JSON.stringify(line));
+}
 assert(!eps.some(e=>e.lines.some(l=>/ぴかっ/i.test(l[1]))));
-assert.match(ep('c2e3').lines.map(l=>l[1]).join(''),/泉で拾った.*赤が歌うと.*青が黙っちゃう/);
+assert.match(ep('c2e3').lines.map(l=>l[1]).join(''),/泉で拾った.*二枚が触れると.*歌の途中.*三枚目.*楽譜/);
