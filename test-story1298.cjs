@@ -215,11 +215,15 @@ console.log('PASS 50 replay costume checks and four enemy entrances');
 
 assert.match(ep('c1e5').lines.map(l=>l[1]).join(''),/女王さまに報告.*招待状.*泉を救って.*お礼.*追伸/);
 const clips1362=JSON.parse(fs.readFileSync('docs/dev1362/voice.json','utf8'));
-assert.equal(eps.flatMap(e=>e.lines).filter(l=>clips1362[JSON.stringify(l)]).length,13); // five song lines replaced in dev1368
+assert.equal(eps.flatMap(e=>e.lines).filter(l=>clips1362[JSON.stringify(l)]).length,12); // five lines replaced in dev1368, one in dev1369
 const clips1368=JSON.parse(fs.readFileSync('docs/dev1368/voice.json','utf8'));
-for(const line of [ep('c2e1').lines[0],...ep('c2e3').lines.slice(-5)]){
+for(const line of [ep('c2e1').lines[0],]){
  const clip=clips1368[JSON.stringify(line)];
  assert(clip&&fs.existsSync(clip.file),JSON.stringify(line));
 }
 assert(!eps.some(e=>e.lines.some(l=>/ぴかっ/i.test(l[1]))));
-assert.match(ep('c2e3').lines.map(l=>l[1]).join(''),/泉で拾った.*二枚が触れると.*歌の途中.*三枚目.*楽譜/);
+assert.match(ep('c2e3').lines.map(l=>l[1]).join(''),/泉で拾った.*同じ人.*女王さま/);
+
+const clips1369=JSON.parse(fs.readFileSync('docs/dev1369/voice.json','utf8'));
+for(const l of [...ep('c2e3').lines.slice(-6),ep('c2e4').lines.at(-1),ep('c3e1').lines.at(-1),...ep('c3e3').lines.slice(4,6)])assert(fs.existsSync(clips1369[JSON.stringify(l)].file));
+assert.doesNotMatch(JSON.stringify(ep('c2e3').lines),/三枚目|歌|楽譜/);

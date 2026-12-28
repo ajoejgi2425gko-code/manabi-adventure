@@ -1,0 +1,86 @@
+{
+  "[\"アクア\",\"待って。ランタンの底に黒いバラの花びらがある。泉で拾ったのとそっくりだわ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/fe0b9c20ddda0b6ae74eaf45cd1b82a43314763d34874f9fea10f758905a76c5.wav",
+    "sha256": "fe0b9c20ddda0b6ae74eaf45cd1b82a43314763d34874f9fea10f758905a76c5",
+    "reading": "待って。ランタンの底に黒いバラの花びらがある。泉で拾ったのとそっくりだわ。",
+    "speakerId": 10
+  },
+  "[\"フレア\",\"泉でも？　あの女が火の精を操ってたとき、手に黒いバラを持ってたよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/533f715fd3114072f3096e511c7bdde5ce9507a8fdef23099c61e40f9f6c5ff5.wav",
+    "sha256": "533f715fd3114072f3096e511c7bdde5ce9507a8fdef23099c61e40f9f6c5ff5",
+    "reading": "泉でも？あの女がひのせいを操ってたとき、手に黒いバラを持ってたよ！",
+    "speakerId": 61
+  },
+  "[\"ミティ\",\"水の精を襲った影が消えたあとにも、花びらが残ってたんだ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/8255f04e133527aa26bd1e88cc31396332ea7b00d5b72bb8a8dc7adf43ea1acb.wav",
+    "sha256": "8255f04e133527aa26bd1e88cc31396332ea7b00d5b72bb8a8dc7adf43ea1acb",
+    "reading": "みずのせいを襲った影が消えたあとにも、花びらが残ってたんだ。",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"じゃあ、水の精と火の精を操ったのは同じ人かも。あの人、いったい何者なの？\"]": {
+    "old": null,
+    "file": "assets/voice1107/80908979f3870125feadf357870ba87b98582ff7ac5114385c3034e651c7cafb.wav",
+    "sha256": "80908979f3870125feadf357870ba87b98582ff7ac5114385c3034e651c7cafb",
+    "reading": "じゃあ、みずのせいとひのせいを操ったのは同じ人かも。あの人、いったい何者なの？",
+    "speakerId": 8
+  },
+  "[\"フレア\",\"今夜の舞踏会に女王さまがいらっしゃるよ！　そのバラに見覚えがないか、聞いてみよう！\"]": {
+    "old": null,
+    "file": "assets/voice1107/b2859f3fc03609e4bd6483c373df54243425284179dc1cb2308943a0f256eef1.wav",
+    "sha256": "b2859f3fc03609e4bd6483c373df54243425284179dc1cb2308943a0f256eef1",
+    "reading": "今夜の舞踏会に女王さまがいらっしゃるよ！そのバラに見覚えがないか、聞いてみよう！",
+    "speakerId": 61
+  },
+  "[\"アクア\",\"うん。泉の花びらも持ってきてるから、二枚とも女王さまに見てもらおう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3966faa70f54cfa31b66abae0bbfc86d95a6c318f85eb54075c6509e1e08f6a7.wav",
+    "sha256": "3966faa70f54cfa31b66abae0bbfc86d95a6c318f85eb54075c6509e1e08f6a7",
+    "reading": "うん。泉の花びらも持ってきてるから、にまいとも女王さまに見てもらおう。",
+    "speakerId": 10
+  },
+  "[\"ミティ\",\"舞踏会が始まるよ！　女王さまに会いに行こう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/eb0d4a9cde12a01c228ad67d34b193ad87ebfd538379dbfab90aa5d50bfd3095.wav",
+    "sha256": "eb0d4a9cde12a01c228ad67d34b193ad87ebfd538379dbfab90aa5d50bfd3095",
+    "reading": "舞踏会が始まるよ！女王さまに会いに行こう。",
+    "speakerId": 43
+  },
+  "[\"アクア\",\"女王さま、泉とランタンに残っていた花びらです。こんな黒いバラを持っている人をご存じですか？\"]": {
+    "old": null,
+    "file": "assets/voice1107/a9b184b038d716811c1c0bbf925c0f17ae79ab672e7c547c28c727ebc215b5fc.wav",
+    "sha256": "a9b184b038d716811c1c0bbf925c0f17ae79ab672e7c547c28c727ebc215b5fc",
+    "reading": "女王さま、泉とランタンに残っていた花びらです。こんな黒いバラを持っている人をご存じですか？",
+    "speakerId": 10
+  },
+  "[\"クリスタル女王\",\"このバラは夜の城の庭にしか咲きません。誰が持ち出したのか、私が調べましょう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/2ddad60ea5a862c58f31c0fefb1f53a0525c76a15429b87f0ccf96c284170a07.wav",
+    "sha256": "2ddad60ea5a862c58f31c0fefb1f53a0525c76a15429b87f0ccf96c284170a07",
+    "reading": "このバラはよるのしろの庭にしか咲きません。誰が持ち出したのか、私が調べましょう。",
+    "speakerId": 27
+  },
+  "[\"ミティ\",\"しっ、耳をすませて。あのつるの奥から、誰かが歌ってるのが聞こえるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/f1c77c81bcda198621a370d39c7bfd9b377216e96b7c6f6db28312ea5624f015.wav",
+    "sha256": "f1c77c81bcda198621a370d39c7bfd9b377216e96b7c6f6db28312ea5624f015",
+    "reading": "しっ、耳をすませて。あのつるの奥から、誰かが歌ってるのが聞こえるよ。",
+    "speakerId": 43
+  },
+  "[\"リボン\",\"女王さまが言ってた、夜の城のバラだ！　……つるがほどけたのに、まだ歌が聞こえる。\"]": {
+    "old": null,
+    "file": "assets/voice1107/8a2c693a18d23a1a1d202a74fdc0d8d2d3db3142713d6ce2acbbdf19633b0e4c.wav",
+    "sha256": "8a2c693a18d23a1a1d202a74fdc0d8d2d3db3142713d6ce2acbbdf19633b0e4c",
+    "reading": "女王さまが言ってた、よるのしろのバラだ！……つるがほどけたのに、まだ歌が聞こえる。",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"アクア、さっきの楽譜に書き足して！　今、花びらから「帰る道を」って聞こえたよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/b232c2bef82ffb93a59fa2c0bbf546b566dcc74da06cee12753e0d95ec87fb28.wav",
+    "sha256": "b232c2bef82ffb93a59fa2c0bbf546b566dcc74da06cee12753e0d95ec87fb28",
+    "reading": "アクア、さっきの楽譜に書き足して！今、花びらから「帰る道を」って聞こえたよ！",
+    "speakerId": 43
+  }
+}
