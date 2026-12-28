@@ -164,7 +164,63 @@ const episodes=part.rows.filter(r=>!r.extra);
 const route=vm.runInNewContext(nav+';routeAfter',{HMPart1309:part,HMCore:{episodes,unlocked:()=>true},HMAdventureData:[]});
 a.equal(route('c1e2',{completed:['c1e1','c1e2']},true).title,'図書室では、お静かに！');
 a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア先生の大失敗');
-a.equal(route('c1e4',n,true).title,'ふたりの約束');
+// A completed first chapter with two unread extras (6/8), then a full reread.
+{
+ const previous=c.s,oldWindow=c.window;
+ c.window={};
+ c.s={part1309:{read:['p1-library'],positions:{}}};
+ const chapter=episodes.slice(0,5);
+ a.equal(part.progress(n,chapter),'6 / 8');
+ const finishExtra=(id,answer,title)=>{
+  const ask=part.stories[id].ask??5;
+  for(let i=0;i<ask;i++)click();
+  buttons()[1+answer].onclick();
+  for(let i=ask+1;i<8;i++)click();
+  a(buttons().at(-1).textContent.includes(title),title);
+  click();
+ };
+ for(let pass=0;pass<2;pass++){
+  next=null;
+  const library=route('c1e2',n,true);
+  a.equal(library.title,'図書室では、お静かに！');library.run();
+  finishExtra('p1-library',1,episodes[2].title);a.equal(next,'c1e3');
+  next=null;
+  const lesson=route('c1e4',n,true);
+  a.equal(lesson.title,'アクア先生の大失敗');lesson.run();
+  finishExtra('p1-lesson',2,'消えたいちごタルト事件');
+  a.equal(next,null);
+  finishExtra('p1-tart',0,episodes[4].title);a.equal(next,'c1e5');
+  a.equal(part.progress(n,chapter),'8 / 8');a.equal(c.s.part1309.read.length,3);
+ }
+ // Reread every group, including the three consecutive ballroom stories.
+ const completed=n.completed;
+ n.completed=episodes.map(e=>e.id);
+ const extras=part.rows.filter(r=>r.extra);
+ c.s={part1309:{read:extras.map(r=>r.id),positions:{}}};
+ const snapshot=JSON.stringify(c.s);
+ let visited=0;
+ for(const base of episodes){
+  const group=part.group(base.id);
+  if(!group.length)continue;
+  next=null;
+  const path=route(base.id,n,true);
+  a.equal(path.title,group[0].title);path.run();
+  for(const row of group){
+   a.equal(scene.querySelector('header').children.at(-1),'第'+row.number+'話　'+row.title);
+   const ask=part.stories[row.id].ask??5;
+   for(let j=0;j<ask;j++)click();
+   const quiz=buttons().slice(ask?1:0),before=draws;
+   for(const answer of quiz){answer.onclick();if(draws!==before)break}
+   a.notEqual(draws,before);
+   for(let j=ask+1;j<=8;j++)click();
+   visited++;
+  }
+  a.equal(next,part.rows[group.at(-1).number].id);
+ }
+ a.equal(visited,17);a.equal(JSON.stringify(c.s),snapshot);
+ n.completed=completed;
+ c.s=previous;c.window=oldWindow;
+}
 console.log('PASS plan, voices, retry, restore, profile, old saves and order');
 
 n.completed.push('c2e1','c2e2','c2e3','c2e4');

@@ -980,11 +980,12 @@ const HMPart1309=(()=>{
   const first=pending(next.id,n);
   return read().includes(id)||!first||first.id===id;
  }
- function open(id){
+ function open(id,sequence=false){
   const story=stories[id],owner=s,n=hmState();
   if(!story||!available(id,n))return;
   const {next}=around(id),row=rows.find(r=>r.id===id);
   const replay=read().includes(id);
+  const following=sequence?rows[rows.indexOf(row)+1]:null;
   const cursor=s.part1309?.positions?.[id];
   let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=8?cursor:0;
   hmRun=null;
@@ -1080,6 +1081,11 @@ const HMPart1309=(()=>{
     if(done){
      stopStoryVoice611();
      closed=true;
+     if(following){
+      if(following.extra)return open(following.id,true);
+      if(window.hmResumeStoryCheckpoint1216?.(next.id))return;
+      return hmStart(next.id);
+     }
      if(replay||alreadyReached(next,n))return hmChapters();
      return hmStart(next.id);
     }
@@ -1113,7 +1119,8 @@ const HMPart1309=(()=>{
     let label='つぎへ ›';
     if(i===8){
      const later=group(around(id).prev.id).find(r=>r.number>row.number&&!read().includes(r.id));
-     label=replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
+     label=following?'つぎへ　'+following.title+' ›':
+      replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
     }
     forward=button(label,()=>move(i+1));
     if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak();
@@ -1132,7 +1139,7 @@ const HMPart1309=(()=>{
     const btn=document.createElement('button'),done=read().includes(row.id);
     btn.type='button';btn.disabled=!available(row.id,n);btn.className=b.className;
     btn.textContent=(done?'♡ ':s.part1309?.positions?.[row.id]!=null?'つづき　':alreadyReached(around(row.id).next,n)?'あとから読める　':'')+row.title;
-    const owner=s;btn.onclick=()=>{if(owner===s&&btn.isConnected)open(row.id)};
+    const owner=s;btn.onclick=()=>{if(owner===s&&btn.isConnected)open(row.id,true)};
     b.before(btn);
    }
   }

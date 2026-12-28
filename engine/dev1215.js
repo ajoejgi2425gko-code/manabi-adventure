@@ -26,7 +26,7 @@
  const start=hmStart;
  hmStart=function(id,...args){const n=hmState();if(index(id)<0||!HMCore.unlocked(n,id))return;
   const d=pendingBefore(n,id);if(d&&!n.completed.includes(id))return enterAdventure(d.id);
-  const bonus=extra(id,n);if(bonus)return part.open(bonus.id);
+  const bonus=extra(id,n);if(bonus)return part.open(bonus.id,true);
   return start.call(this,id,...args);
  };
  const routeAfter=(id,n=hmState(),fromStory=false)=>{
@@ -36,7 +36,11 @@
   }
   const ep=nextEpisode(id),pending=pendingBefore(n,ep?.id);
   if(pending)return {title:pending.title,label:'まほうの ぼうけんへ',run:()=>enterAdventure(pending.id)};
-  const bonus=extra(ep?.id,n);if(bonus)return {title:bonus.title,label:"つぎの おはなしへ",run:()=>hmStart(ep.id)};
+  // A deliberate Next follows the table of contents, including previously read episodes.
+  const following=part?.group(id)[0];
+  if(following&&part.available(following.id,n)){
+   return {title:following.title,label:'つぎの おはなしへ',run:()=>part.open(following.id,true)};
+  }
   if(ep&&HMCore.unlocked(n,ep.id))return {title:ep.title,label:'つぎの おはなしへ',run:()=>{if(!window.hmResumeStoryCheckpoint1216?.(ep.id))hmStart(ep.id)}};
   return {title:'ものがたり',label:'おはなしの もくじへ',run:()=>hmChapters()};
  };
