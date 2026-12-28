@@ -53,7 +53,7 @@ async function check(){
   delta[k]=v.file;
  }
  const updates=JSON.parse(read('docs/dev1294/voice.json'));
- for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333,1339,1340,1341,1342,1343,1344,1360,1361,1362,1363,1364])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
+ for(const version of [1298,1300,1301,1302,1309,1310,1311,1312,1313,1314,1331,1333,1339,1340,1341,1342,1343,1344,1360,1361,1362,1363,1364,1366])for(const [key,v] of Object.entries(JSON.parse(read('docs/dev'+version+'/voice.json')))){
   if(updates[key])a.equal(updates[key].file,v.old);
   updates[key]={...v,old:updates[key]?.old??v.old};
  }
@@ -88,7 +88,7 @@ async function check(){
   a.equal(spoken,null);a.equal(recorded,school[JSON.stringify(['レイディ先生',text])]);clip.onerror();recorded=null;a.equal(spoken?.replaceAll(' ',''),r.replaceAll(' ',''));a.equal(recorded,null)
  }
  const cues=JSON.parse(read('docs/dev1261/代替読み.json'));
- a.equal(Object.keys(c.window.HMVoice1107).length,3552);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3555);
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
@@ -106,7 +106,7 @@ async function check(){
   a.equal(recorded,updates[key].file);
   a.equal(clip.playbackRate??1,line[0]==='フレア'?1.16:1);
  }
- console.log('PASS 3552 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3555 selections, 11 school clips and 89 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')
