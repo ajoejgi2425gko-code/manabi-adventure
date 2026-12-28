@@ -1,0 +1,30 @@
+{
+  "[\"リボン\",\"あっ、司書さん、寝てる。起こさないように、そーっと地図を取りに行こう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a14fd40070b10a8efa7e646a9cf62041d704a24cb1a9d21864561671e50d1140.wav",
+    "sha256": "a14fd40070b10a8efa7e646a9cf62041d704a24cb1a9d21864561671e50d1140",
+    "reading": "あっ、ししょさん、寝てる。起こさないように、そーっと地図を取りに行こう。",
+    "speakerId": 8
+  },
+  "[\"アクア\",\"聞こえる？　水門の下を、水が勢いよく流れてる。……リボン、一緒に泉を守ってくれて、ありがとう。\"]": {
+    "old": null,
+    "file": "assets/voice1107/97b6cf512bee32adeefebe3d224b64ac4b5f9d99d341c7dc189edd7eb3b5a3df.wav",
+    "sha256": "97b6cf512bee32adeefebe3d224b64ac4b5f9d99d341c7dc189edd7eb3b5a3df",
+    "reading": "聞こえる？すいもんの下を、水が勢いよく流れてる。……リボン、一緒に泉を守ってくれて、ありがとう。",
+    "speakerId": 10
+  },
+  "[\"リボン\",\"よかった！　じゃあ、庭の噴水も……あれ？　アクア、地図だと、ここで水路が二つに分かれてるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/5c5b8fa1ff00a0bb6cddea7e03289f8b027cb9c7feaf0003d2a95cf6d19ad992.wav",
+    "sha256": "5c5b8fa1ff00a0bb6cddea7e03289f8b027cb9c7feaf0003d2a95cf6d19ad992",
+    "reading": "よかった！じゃあ、庭のふんすいも……あれ？アクア、地図だと、ここで水路が二つに分かれてるよ。",
+    "speakerId": 8
+  },
+  "[\"ミティ\",\"右の水路は、石の壁で行き止まりだよ！　二人の魔法で、左の水路に水を流せば、庭の噴水まで届くよ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/83acd331b3ef8e91e2e34f783454c6ef1e50e0de06787b59b4ab4811113bdccb.wav",
+    "sha256": "83acd331b3ef8e91e2e34f783454c6ef1e50e0de06787b59b4ab4811113bdccb",
+    "reading": "右の水路は、石の壁でいきどまりだよ！ふたりの魔法で、左の水路に水を流せば、庭のふんすいまで届くよ！",
+    "speakerId": 43
+  }
+}

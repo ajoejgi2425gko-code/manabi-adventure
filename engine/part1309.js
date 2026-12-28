@@ -364,12 +364,12 @@ const HMPart1309=(()=>{
   ]
  },
  "p1-library": {
-  "opening": "王国の図書室。ミティが扉を押すと、机で眠っていた司書の耳がぴくりと動いた。",
+  "opening": "庭の噴水が止まった理由を調べに、二人は王国の図書室へ。本棚の前では、司書が机に顔を伏せて、すやすやと寝息を立てていた。",
   "bg": "magic-library",
   "lines": [
    [
     "リボン",
-    "図書室では、お静かに。うん、まかせて。わたし、忍び足は得意なの。"
+    "あっ、司書さん、寝てる。起こさないように、そーっと地図を取りに行こう。"
    ],
    [
     "ミティ",
@@ -1045,7 +1045,7 @@ const HMPart1309=(()=>{
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
    const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
    const opening=i===0&&story.opening;
-   panel.innerHTML='<header></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
+   panel.innerHTML='<header></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><nav></nav><footer></footer></article>';
    if(opening)panel.querySelector('aside').textContent=opening;
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
@@ -1068,7 +1068,7 @@ const HMPart1309=(()=>{
      discard=button('保存せずに もくじへ',leave,status);
     }
     retry.focus?.();
-   },header);
+   },panel.querySelector('nav'));
    header.append('第'+row.number+'話　'+row.title);
    const options=[];
    let forward=null;
@@ -1237,7 +1237,7 @@ const HMPart1309=(()=>{
     tree:'枝の陰から、聞き覚えのある声がした。'
    }[id]:'';
    const lighting=rose?' data-rose="'+stage+'"':'';
-   panel.innerHTML='<header></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><footer></footer></article>';
+   panel.innerHTML='<header></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><nav></nav><footer></footer></article>';
    if(cue)panel.querySelector('aside').textContent=cue;
    panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
    // Display name changes after the introduction. Keep the original voice key.
@@ -1248,7 +1248,7 @@ const HMPart1309=(()=>{
     b.onclick=()=>{if(!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
     parent.append(b);
    }
-   button('もくじへ（場面の最初から）',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('header'));
+   button('もくじへ（場面の最初から）',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('nav'));
    const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
    if(i)button('‹ もどる',()=>draw(i-1));
    button('よみあげ',speak);

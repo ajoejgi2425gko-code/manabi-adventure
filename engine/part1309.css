@@ -18,3 +18,10 @@
 }
 #app .part1309>img.singer1350{height:74%;align-self:end;filter:brightness(.42) drop-shadow(0 0 10px #b5dcff)}
 #app .part1309 header button{margin-right:1em}
+
+#app .part1309 article{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.3rem}
+#app .part1309 article>*{grid-column:1/-1}
+#app .part1309 article>nav{grid-column:1}
+#app .part1309 article>footer{grid-column:2}
+#app .part1309>img[alt="ミティ"]{height:min(40%,28dvh);width:min(42vw,320px);align-self:center;justify-self:center}
+#app .story285 .hmScene img:is(.mity620,[alt*="ミティ"],[src*="mity"]),#app .replayArt759 .hmScene img[src*="mity"]{max-height:28dvh!important;max-width:min(42vw,320px)!important;object-fit:contain!important}
