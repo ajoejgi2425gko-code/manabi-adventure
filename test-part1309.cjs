@@ -327,6 +327,9 @@ for(const id of ['pond','lantern','tree']){
  for(const [who,line] of story.lines){
   a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
   a.equal(scene.html.includes('assets/ch-roselia.png'),who==='謎の女');
+  const stage=scene.html.match(/data-rose="([^"]+)"/)?.[1];
+  a.equal(stage,who!=='謎の女'?undefined:revealed?'known':line.includes('ノクターンのロゼリア')?'reveal':id);
+  if(stage==='reveal')a.match(scene.querySelector('aside').textContent,/木漏れ日/);
   if(line.includes('ノクターンのロゼリア'))revealed=true;
   a.equal(scene.querySelector('p').textContent,line);
   const forward=buttons().at(-1);forward.onclick();forward.onclick();
@@ -340,6 +343,11 @@ a(namedLine>reveal);
 for(let i=0;i<namedLine;i++)click();
 a.equal(scene.querySelector('strong').textContent,'ロゼリア');
 for(let i=namedLine;i>reveal;i--)buttons()[0].onclick();
+a.match(scene.html,/data-rose="reveal"/);
+buttons()[0].onclick();buttons()[0].onclick();
+a.match(scene.html,/data-rose="tree"/);
+a.match(scene.querySelector('aside').textContent,/枝の陰/);
+click();click();
 a.equal(scene.querySelector('strong').textContent,'謎の女');
 a.match(missions.c4e3.ending,/窓ぎわ.*黒い バラ.*ノクターンの ネージュ/);
 click();

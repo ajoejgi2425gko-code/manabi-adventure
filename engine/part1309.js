@@ -1156,10 +1156,21 @@ const HMPart1309=(()=>{
     who==='フローラ'?'assets/ch-flora-casual-think684.webp':
     who==='アクア'?HMArt254.aquaCasual[0]:who==='フレア'?'assets/ch-flare-casual-worried.webp':
     who==='リボン'?'assets/ribbon-casual-worried.webp':'assets/'+story.enemy+'.webp';
-   panel.innerHTML='<header></header><img alt="" src="'+art+'"><article><strong></strong><p></p><footer></footer></article>';
+   const rose=who==='謎の女';
+   const reveal=rose&&text.includes('ノクターンのロゼリア');
+   const named=rose&&story.lines.slice(0,i).some(([speaker,line])=>speaker===who&&line.includes('ノクターンのロゼリア'));
+   const stage=rose?(named?'known':reveal?'reveal':id):'';
+   const first=rose&&!story.lines.slice(0,i).some(([speaker])=>speaker===who);
+   const cue=reveal?'木漏れ日の中へ、女が一歩、踏み出した。':first?{
+    pond:'水面に、黒いバラを手にした女の影が揺れた。',
+    lantern:'炎が跳ねた。階段の上に、泉で見たあの黒いバラ。',
+    tree:'枝の陰から、聞き覚えのある声がした。'
+   }[id]:'';
+   const lighting=rose?' data-rose="'+stage+'"':'';
+   panel.innerHTML='<header></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><footer></footer></article>';
+   if(cue)panel.querySelector('aside').textContent=cue;
    panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
-   // Keep the recording key stable when the masked speaker gives her name.
-   const named=who==='謎の女'&&story.lines.slice(0,i).some(([speaker,line])=>speaker===who&&line.includes('ノクターンのロゼリア'));
+   // Display name changes after the introduction. Keep the original voice key.
    panel.querySelector('strong').textContent=named?'ロゼリア':who;
    panel.querySelector('p').textContent=text;
    function button(label,action,parent=panel.querySelector('footer')){
