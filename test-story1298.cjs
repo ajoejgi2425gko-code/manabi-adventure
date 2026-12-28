@@ -70,6 +70,10 @@ const chapterArt=read('dev1241');
 const sourceArt=read('dev753');
 run(sourceArt.slice(sourceArt.indexOf('const storyArt753='),sourceArt.indexOf('if(typeof app',sourceArt.indexOf('const storyArt753='))));
 run(chapterArt.slice(chapterArt.indexOf('const storyCG=storyCG775'),chapterArt.indexOf('// Replay has its own scene')));
+const petals53=ep('c5e5');
+assert.equal(c.storyCG775(petals53,0),'cg-nocturne-lantern.png');
+assert.equal(c.storyCG775(petals53,2),'cg790-c5e5.webp');
+assert.equal(petals53.lines.filter((_,i)=>c.storyCG775(petals53,i)==='cg-nocturne-lantern.png').length,1);
 for(const [chapter,who,key,file,early] of [
  [4,'ルーナ','luna','cg808-luna.webp','cg757-c4e1.webp'],
  [5,'ステラ','stella','cg809-stella.webp','cg760-c5e1.webp']

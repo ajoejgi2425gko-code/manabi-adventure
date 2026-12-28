@@ -191,6 +191,8 @@ a.match(missions.c5e1.intro,/お父さん.*岩.*海図/);
 a.match(missions.c5e1.ending,/両端.*お城/);
 a.match(missions.c5e2.ending,/岩.*まだ 見えない/);
 a.match(missions.c5e4.ending,/最後の 船.*帆/);
+a.match(missions.c5e5.steps.join(''),/星形.*ネージュ.*ロゼリア.*三つ.*二つ.*塔/);
+a.match(missions.c6e3.steps[3],/今度は 三つ.*さん！.*とげを 抜いた/);
 a.match(missions.c5e5.intro,/二度目.*騎士/);
 const port=missions.c5e3;
 a.equal(port.steps.length,5);a.equal(port.steps[4],port.finish);
