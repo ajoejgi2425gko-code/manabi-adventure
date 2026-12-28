@@ -1,0 +1,44 @@
+{
+  "[\"リボン\",\"お母さん、今夜も玄関の明かりをつけて、わたしの足音を待ってるのかな。\"]": {
+    "old": null,
+    "file": "assets/voice1107/86b116fff49c8089e14a57d49ee51a746cda3908814b2e037cf8a7e799ab4d9f.wav",
+    "sha256": "86b116fff49c8089e14a57d49ee51a746cda3908814b2e037cf8a7e799ab4d9f",
+    "reading": "お母さん、今夜も玄関の明かりをつけて、わたしの足音を待ってるのかな。",
+    "speakerId": 8
+  },
+  "[\"月光の騎士\",\"……風に飛ばされるところだったよ。これは、水車の町かい？\"]": {
+    "old": null,
+    "file": "assets/voice1107/8d8298c62da4b101d3118ae864e97afbe6ef592e3817145937688d2d8fc5c392.wav",
+    "sha256": "8d8298c62da4b101d3118ae864e97afbe6ef592e3817145937688d2d8fc5c392",
+    "reading": "……風に飛ばされるところだったよ。これは、水車の町かい？",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"うん。そこに描いたのはミントだよ。お母さんにも見せたくて。……ほんとは今すぐ帰って、ぎゅってしてほしい。\"]": {
+    "old": null,
+    "file": "assets/voice1107/2e7d4468ca20f78112e5b7ed0f555f4bd9b958e31cde685d2fc1f6b02bdbc34e.wav",
+    "sha256": "2e7d4468ca20f78112e5b7ed0f555f4bd9b958e31cde685d2fc1f6b02bdbc34e",
+    "reading": "うん。そこに描いたのはミントだよ。お母さんにも見せたくて。……ほんとは今すぐ帰って、ぎゅってしてほしい。",
+    "speakerId": 8
+  },
+  "[\"月光の騎士\",\"少しここにいよう。みんなには、僕から伝えてくるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/1434aca351b4a401f9806ddc4bb3297e7c39854bfbb993713b5ed1e0163c80c0.wav",
+    "sha256": "1434aca351b4a401f9806ddc4bb3297e7c39854bfbb993713b5ed1e0163c80c0",
+    "reading": "少しここにいよう。みんなには、僕から伝えてくるよ。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"待って。……もうちょっとだけ、隣にいてくれる？\"]": {
+    "old": null,
+    "file": "assets/voice1107/95434fce6ebdedda9abaf4627dcae4bdeefc346788e7390718ccfa106c835eaa.wav",
+    "sha256": "95434fce6ebdedda9abaf4627dcae4bdeefc346788e7390718ccfa106c835eaa",
+    "reading": "待って。……もうちょっとだけ、隣にいてくれる？",
+    "speakerId": 8
+  },
+  "[\"月光の騎士\",\"うん。ここにいるよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/523093f90d59446edd371d4aad14d854df539428a5cf8a5989c61656a08aca50.wav",
+    "sha256": "523093f90d59446edd371d4aad14d854df539428a5cf8a5989c61656a08aca50",
+    "reading": "うん。ここにいるよ。",
+    "speakerId": 11
+  }
+}
