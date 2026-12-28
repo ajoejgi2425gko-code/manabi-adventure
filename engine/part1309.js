@@ -1036,14 +1036,25 @@ const HMPart1309=(()=>{
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
     const b=document.createElement('button');b.type='button';b.textContent=label;
-    b.onclick=()=>{if(live()&&b.isConnected)fn()};parent.append(b);
+    b.onclick=()=>{if(live()&&b.isConnected&&!b.disabled)fn()};parent.append(b);return b;
    }
    const header=panel.querySelector('header');
    button('‹ もくじ',()=>{stopStoryVoice611();hmChapters()},header);
    header.append('第'+row.number+'話　'+row.title);
+   const options=[];
+   let retry=null;
    function move(j){
-    const done=j===9;
-    if(!replay&&!saveStep(id,j,done)){status.textContent='保存できませんでした。もう一度ためしてね。';return}
+    const done=j===story.lines.length+1;
+    if(!replay&&!saveStep(id,j,done)){
+     const answerAccepted=quiz&&j===ask+1;
+     for(const option of options)option.disabled=answerAccepted;
+     if(retry)retry.disabled=true;
+     status.textContent=(answerAccepted?'正解！　':'')+'保存できませんでした。';
+     retry=button('もう一度 保存する',()=>move(j),status);
+     retry.focus?.();
+     return;
+    }
+    if(retry)retry.disabled=true;
     if(done){
      stopStoryVoice611();
      if(replay||alreadyReached(next,n))return hmChapters();
@@ -1068,7 +1079,10 @@ const HMPart1309=(()=>{
      }
      panel.querySelector('article').append(review);
     }
-    answers.forEach((a,j)=>button(a,()=>{if(j===correct)move(ask+1);else status.textContent=hint}));
+    answers.forEach((a,j)=>options.push(button(a,()=>{
+     if(j===correct)move(ask+1);
+     else status.textContent=hint;
+    })));
    }else{
     const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
     button('よみあげ',speak);
