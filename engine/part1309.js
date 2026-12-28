@@ -992,7 +992,8 @@ const HMPart1309=(()=>{
   hmPage(row.title,'<section class="part1309"></section>');
   const panel=app.querySelector('.part1309');
   panel.style.backgroundImage='url("assets/'+story.bg+'.webp")';
-  const live=()=>s===owner&&panel.isConnected;
+  let closed=false;
+  const live=()=>!closed&&s===owner&&panel.isConnected;
   function draw(){
    if(!live())return;
    stopStoryVoice611();
@@ -1039,17 +1040,38 @@ const HMPart1309=(()=>{
     b.onclick=()=>{if(live()&&b.isConnected&&!b.disabled)fn()};parent.append(b);return b;
    }
    const header=panel.querySelector('header');
-   button('‹ もくじ',()=>{stopStoryVoice611();hmChapters()},header);
+   function leave(){
+    closed=true;
+    stopStoryVoice611();
+    hmChapters();
+   }
+   let discard=null;
+   button('‹ もくじ',()=>{
+    if(!retry)return leave();
+    if(!discard){
+     const warning=document.createElement('p');
+     warning.textContent='保存していない分は、もう一度やり直すことになるよ。';
+     status.append(warning);
+     discard=button('保存せずに もくじへ',leave,status);
+    }
+    retry.focus?.();
+   },header);
    header.append('第'+row.number+'話　'+row.title);
    const options=[];
-   let retry=null;
+   let forward=null;
+   let retry=null,retryTarget=null;
    function move(j){
     const done=j===story.lines.length+1;
+    if(retry&&!retry.disabled&&j!==retryTarget){retry.focus?.();return}
     if(!replay&&!saveStep(id,j,done)){
+     retryTarget=j;
      const answerAccepted=quiz&&j===ask+1;
-     for(const option of options)option.disabled=answerAccepted;
+     for(const option of options)option.disabled=true;
+     if(back)back.disabled=j!==i-1;
+     if(forward)forward.disabled=j!==i+1;
+     if(discard){discard.disabled=true;discard=null}
      if(retry)retry.disabled=true;
-     status.textContent=(answerAccepted?'正解！　':'')+'保存できませんでした。';
+     status.textContent=(answerAccepted?'正解！　':j<i?'戻る位置を ':'')+'保存できませんでした。';
      retry=button('もう一度 保存する',()=>move(j),status);
      retry.focus?.();
      return;
@@ -1057,6 +1079,7 @@ const HMPart1309=(()=>{
     if(retry)retry.disabled=true;
     if(done){
      stopStoryVoice611();
+     closed=true;
      if(replay||alreadyReached(next,n))return hmChapters();
      return hmStart(next.id);
     }
@@ -1065,7 +1088,7 @@ const HMPart1309=(()=>{
    const [question,answers,correct,hint]=quizzes[id];
    panel.querySelector('strong').textContent=quiz?'一緒に考えよう':who;
    panel.querySelector('p').textContent=quiz?question:text;
-   if(i>0)button('‹ もどる',()=>move(i-1));
+   const back=i>0?button('‹ もどる',()=>move(i-1)):null;
    if(quiz){
     if(ask>0){
      const review=document.createElement('details');
@@ -1080,6 +1103,7 @@ const HMPart1309=(()=>{
      panel.querySelector('article').append(review);
     }
     answers.forEach((a,j)=>options.push(button(a,()=>{
+     if(retry){retry.focus?.();return}
      if(j===correct)move(ask+1);
      else status.textContent=hint;
     })));
@@ -1091,7 +1115,7 @@ const HMPart1309=(()=>{
      const later=group(around(id).prev.id).find(r=>r.number>row.number&&!read().includes(r.id));
      label=replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
     }
-    button(label,()=>move(i+1));
+    forward=button(label,()=>move(i+1));
     if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak();
    }
   }
