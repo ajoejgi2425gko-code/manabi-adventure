@@ -13,7 +13,7 @@ class Node {
 }
 const n={completed:['c1e1','c1e2']};
 const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,hmPage(){scene=new Node()},
- hmStart:id=>next=id,hmChapters(){next='menu'},stopStoryVoice611(){},hmSpeakLines1015(){},hmMityExpression271:()=> 'mity',
+ home(){next='home'},hmStart:id=>next=id,hmChapters(){next='menu'},stopStoryVoice611(){},hmSpeakLines1015(){},hmMityExpression271:()=> 'mity',
  HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
@@ -79,10 +79,10 @@ a(buttons().slice(1).every(b=>b.disabled));
 const firstRetry=retryButton();
 a.match(read('engine/part1309.css'),/img\[alt="ミティ"\].*28dvh/);
 a.match(read('engine/part1309.css'),/mity620.*max-height:28dvh/);
-const menu55=()=>scene.querySelector('nav').children[0].onclick();
+const menu55=()=>scene.querySelector('nav').children[1].onclick();
 buttons()[0].onclick();
 a.equal(retryButton(),firstRetry);
-menu55();const discard55=retryButton();menu55();
+scene.querySelector('nav').children[0].onclick();const discard55=retryButton();a.equal(discard55.textContent,'保存せずに トップへ');menu55();
 a.equal(retryButton(),discard55);
 a.equal(discard55.textContent,'保存せずに もくじへ');
 a.equal(stored,beforeCorrect);
@@ -237,7 +237,8 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
   const path=route(base.id,n,true);
   a.equal(path.title,group[0].title);path.run();
   for(const row of group){
-   a.equal(scene.querySelector('header').children.at(-1),'第'+row.number+'話　'+row.title);
+   a.deepEqual(scene.querySelector('nav').children.map(b=>b.textContent),['⌂ トップへ','‹ もくじ']);
+   a.equal(scene.querySelector('h2').children.at(-1),'第'+row.number+'話　'+row.title);
    const ask=part.stories[row.id].ask??5;
    for(let j=0;j<ask;j++)click();
    const quiz=buttons().slice(ask?1:0),before=draws;

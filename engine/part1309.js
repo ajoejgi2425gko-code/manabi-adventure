@@ -1045,30 +1045,36 @@ const HMPart1309=(()=>{
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
    const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
    const opening=i===0&&story.opening;
-   panel.innerHTML='<header></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><nav></nav><footer></footer></article>';
+   panel.innerHTML='<header><nav></nav><h2></h2></header>'+portrait+'<article>'+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
    if(opening)panel.querySelector('aside').textContent=opening;
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
     const b=document.createElement('button');b.type='button';b.textContent=label;
     b.onclick=()=>{if(live()&&b.isConnected&&!b.disabled)fn()};parent.append(b);return b;
    }
-   const header=panel.querySelector('header');
-   function leave(){
-    closed=true;
-    stopStoryVoice611();
-    hmChapters();
+   const header=panel.querySelector('h2');
+   let discard=null,discardAction;
+   function exitButton(label,destination,name){
+    button(label,()=>{
+     function leave(){
+      closed=true;
+      stopStoryVoice611();
+      destination();
+     }
+     if(!retry)return leave();
+     if(!discard){
+      const warning=document.createElement('p');
+      warning.textContent='保存していない分は、もう一度やり直すことになるよ。';
+      status.append(warning);
+      discard=button('',()=>discardAction(),status);
+     }
+     discard.textContent='保存せずに '+name+'へ';
+     discardAction=leave;
+     retry.focus?.();
+    },panel.querySelector('nav'));
    }
-   let discard=null;
-   button('‹ もくじ',()=>{
-    if(!retry)return leave();
-    if(!discard){
-     const warning=document.createElement('p');
-     warning.textContent='保存していない分は、もう一度やり直すことになるよ。';
-     status.append(warning);
-     discard=button('保存せずに もくじへ',leave,status);
-    }
-    retry.focus?.();
-   },panel.querySelector('nav'));
+   exitButton('⌂ トップへ',()=>home(),'トップ');
+   exitButton('‹ もくじ',()=>hmChapters(),'もくじ');
    header.append('第'+row.number+'話　'+row.title);
    const options=[];
    let forward=null;
@@ -1237,9 +1243,9 @@ const HMPart1309=(()=>{
     tree:'枝の陰から、聞き覚えのある声がした。'
    }[id]:'';
    const lighting=rose?' data-rose="'+stage+'"':'';
-   panel.innerHTML='<header></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><nav></nav><footer></footer></article>';
+   panel.innerHTML='<header><nav></nav><h2></h2></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><footer></footer></article>';
    if(cue)panel.querySelector('aside').textContent=cue;
-   panel.querySelector('header').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
+   panel.querySelector('h2').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
    // Display name changes after the introduction. Keep the original voice key.
    panel.querySelector('strong').textContent=named?'ロゼリア':who;
    panel.querySelector('p').textContent=text;
@@ -1248,7 +1254,8 @@ const HMPart1309=(()=>{
     b.onclick=()=>{if(!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
     parent.append(b);
    }
-   button('もくじへ（場面の最初から）',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('nav'));
+   button('⌂ トップへ',()=>{finished=true;stopStoryVoice611();home()},panel.querySelector('nav'));
+   button('‹ もくじ',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('nav'));
    const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
    if(i)button('‹ もどる',()=>draw(i-1));
    button('よみあげ',speak);

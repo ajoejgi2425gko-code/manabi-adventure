@@ -1,5 +1,5 @@
 #app .part1309{position:fixed;inset:0;z-index:9999;background:#46325d center/cover;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:clamp(6px,2vh,24px);color:#592550;overflow:auto}
-#app .part1309 header,#app .part1309 article{background:#fff9f2f5;border:2px solid #e7ab57;border-radius:1.2rem;padding:.5rem 1rem;box-shadow:0 4px 20px #53264640}
+#app .part1309 article{background:#fff9f2f5;border:2px solid #e7ab57;border-radius:1.2rem;padding:.5rem 1rem;box-shadow:0 4px 20px #53264640}
 #app .part1309>img{height:100%;width:100%;object-fit:contain;min-height:0}
 #app .part1309 article{width:min(100%,850px);box-sizing:border-box;font-size:clamp(16px,2.3vh,24px);max-height:60dvh;overflow:auto;text-align:left}
 #app .part1309 p{margin:.4em 0;line-height:1.6}
@@ -17,11 +17,11 @@
  @keyframes roseReveal1349{from{filter:brightness(.43) drop-shadow(0 0 9px #ecd2ff)}}
 }
 #app .part1309>img.singer1350{height:74%;align-self:end;filter:brightness(.42) drop-shadow(0 0 10px #b5dcff)}
-#app .part1309 header button{margin-right:1em}
-
-#app .part1309 article{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.3rem}
-#app .part1309 article>*{grid-column:1/-1}
-#app .part1309 article>nav{grid-column:1}
-#app .part1309 article>footer{grid-column:2}
+#app .part1309{padding:0 0 clamp(6px,2vh,24px)}
+#app .part1309>header{width:100%;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) 80px;align-items:center;gap:4px 8px;padding:8px 10px;background:linear-gradient(180deg,rgba(57,28,61,.92),rgba(79,40,76,.78));border-bottom:1px solid #dbb675}
+#app .part1309 header nav{display:flex;gap:6px}
+#app .part1309 header h2{color:white!important;text-shadow:0 1px 5px #38223d;margin:0!important;font-size:clamp(15px,4vw,24px);text-align:center;line-height:1.45}
+#app .part1309 header button{min-height:44px;padding:5px 10px!important;font-size:13px;background:#fff9f6!important;color:#70405f!important;border:1px solid #dbb675!important;box-shadow:0 2px 5px #38223d44}
+@media(max-width:560px){#app .part1309>header{grid-template-columns:1fr}}
 #app .part1309>img[alt="ミティ"]{height:min(40%,28dvh);width:min(42vw,320px);align-self:center;justify-self:center}
 #app .story285 .hmScene img:is(.mity620,[alt*="ミティ"],[src*="mity"]),#app .replayArt759 .hmScene img[src*="mity"]{max-height:28dvh!important;max-width:min(42vw,320px)!important;object-fit:contain!important}

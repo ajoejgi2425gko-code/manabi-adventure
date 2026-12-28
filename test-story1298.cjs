@@ -167,14 +167,16 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
  const revised1360=JSON.parse(fs.readFileSync('docs/dev1360/voice.json','utf8'));
  for(const i of [9,10,11])assert(revised1360[JSON.stringify(ep('c1e4').lines[i])]);
  const active1333=eps.slice(0,5).flatMap(e=>e.lines.filter(l=>revised1333[JSON.stringify(l)]));
- assert.equal(active1333.length,34);
+ assert.equal(active1333.length,33);
  assert.match(ep('c1e1').lines[14][1],/わたしはリボン.*ハンカチ/);
  const revised1314=JSON.parse(fs.readFileSync('docs/dev1314/voice.json','utf8'));
  const active=new Set(eps.flatMap(e=>e.lines.map(l=>JSON.stringify(l.slice(0,2)))));
  assert.equal(Object.keys(revised1314).length,18);
  const retired1314=Object.keys(revised1314).filter(key=>!active.has(key));
  assert.equal(retired1314.length,3);
- for(const [id,i] of [['c1e5',0]])assert(revised1333[JSON.stringify(ep(id).lines[i])]);
+ const garden=ep('c1e5').lines[0];
+ assert.match(garden[1],/タルトのあと.*花の様子/);
+ assert(JSON.parse(fs.readFileSync('docs/dev1361/voice.json','utf8'))[JSON.stringify(garden)]);
  assert.match(ep('c1e4').lines[0][1],/水門/);
  assert.match(ep('c1e5').lines[0][1],/噴水/);
  assert.match(ep('c5e5').lines[12][1],/次の朝/);
