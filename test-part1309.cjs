@@ -117,7 +117,11 @@ for(const [i,ep] of episodes.entries()){
   ui.s=JSON.parse(stored);ui.hmRun=null;ui.hmStart(ep.id);
   a.equal(ui.hmRun.line,ep.quiz.at+1);a(ui.hmRun.answered);
   while(ui.hmRun.line<ep.lines.length)ui.hmNext(1);
-  a(ui.hmRun.mission298);fail=true;ui.hmFinish();fail=false;
+  a(ui.hmRun.mission298);
+  const beforeFinish=JSON.stringify(ui.s);
+  fail='throw';a.equal(ui.hmFinish(),false);a.equal(JSON.stringify(ui.s),beforeFinish);
+  a.equal(ui.hmRun.id,ep.id);a(ui.hmRun.answered);
+  fail=true;ui.hmFinish();fail=false;
   a.equal(ui.hmState().completed.length,i);a.equal(ui.hmRun.id,ep.id);
   ui.hmFinish();a.equal(ui.hmRun,null,ep.id);
   a.equal(ui.s.hmStoryResume971,undefined);
