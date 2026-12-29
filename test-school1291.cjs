@@ -265,6 +265,40 @@ for(const challenge of [true,false]){
  assert.equal(challenge?row.challengeCorrect:row.correct,1);
 }
 console.log('PASS ratio feedback, delayed review and scoring');
+// Exercise all time questions through the same controls that a learner sees.
+for(const k of ['clock46','elapsed93','time44','time980'])for(const challenge of [true,false]){
+ const app=new El('app'),find=x=>app.querySelector('.'+x);
+ const ctx={app,window:{},s:{},elapsed(){},gradeMenu45(){},next(){},session:null,
+  document:{createElement:t=>new El(t)},HMCourse995:{keys:()=>[k],metrics:()=>({state:'ready'})},
+  units:{[k]:['','時間']},studyLimitReached709:()=>false,setInterval(){},clearInterval(){},day:()=>1,save:()=>true};
+ vm.runInNewContext(source,ctx);
+ assert(ctx.window.HMAssessment998.open('2','math',k,challenge));
+ const solutions=[];
+ for(let i=0;i<5;i++){
+  const prompt=find('assessmentQuestion1022').textContent,answer=solve(k,prompt);
+  const unit=prompt.includes('何時間')?'時間':'分';
+  const end='= '+answer+unit;
+  assert(!find('timeGuide1398'));
+  assert(!find('assessmentFeedback1205').textContent.includes(end));
+  const wrong=find('lessonChoices996').children.find(b=>Number(b.textContent)!==answer);
+  wrong.onclick();wrong.onclick();
+  solutions.push(end);
+  if(challenge){
+   const feedback=find('assessmentFeedback1205').textContent;
+   assert(feedback.includes(end),prompt+' → '+feedback);
+   if(k==='elapsed93')assert(feedback.includes('10時まで'));
+   find('assessmentNext1205').onclick();
+  }else if(i<4)assert(!find('timeGuide1398'));
+ }
+ if(!challenge){
+  const guides=app.querySelectorAll('.timeGuide1398');
+  assert.equal(guides.length,5);
+  guides.forEach((g,i)=>assert(g.textContent.includes(solutions[i]),g.textContent));
+ }
+ const row=ctx.s.assessment998[0];
+ assert.equal(challenge?row.challengeCorrect:row.correct,0);
+}
+console.log('PASS 40 time questions: worked answers, delayed review, duplicate taps and scoring');
 // Read the angle from the two rendered SVG endpoints, independently of the key.
 {
  const ctx={window:{},units:{},grades45:{4:[],6:[]},renderQ(){},question(){},

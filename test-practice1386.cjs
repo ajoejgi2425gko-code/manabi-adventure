@@ -14,6 +14,16 @@ vm.createContext(c);
 vm.runInContext([lines(1).find(l=>l.startsWith('function clockArt(')),source.slice(source.findIndex(l=>l.startsWith('function clockDrag')),source.findIndex(l=>l.startsWith('gamePaint=function'))).join('\n'),...source.filter(l=>/^(let letters=|function addLetter|renderQ=function)/.test(l))].join('\n'),c);
 c.clockDrag();
 function pointer(kind,x,y){handlers['pointer'+kind]({isPrimary:true,pointerId:1,clientX:x,clientY:y,preventDefault(){}})}
+for(const offset of [45,65]){
+ c.hour=12;c.minute=0;
+ pointer('down',100,100-offset);pointer('move',100,100);pointer('move',102,103);
+ assert.deepEqual([c.hour,c.minute],[12,0]);
+ pointer('move',100,100+offset);
+ assert.deepEqual([c.hour,c.minute],[12,0]);
+ pointer('move',100-offset,100);pointer('up');
+ assert.deepEqual([c.hour,c.minute],offset===45?[3,0]:[12,15]);
+}
+c.hour=12;c.minute=0;
 pointer('down',100,55);pointer('move',145,100);pointer('up');
 assert.deepEqual([c.hour,c.minute],[3,0]);
 c.hour=12;pointer('down',100,35);pointer('move',35,100);pointer('up');

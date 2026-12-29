@@ -21,7 +21,23 @@ function clockDrag(){const owner=session,q=owner.q;let svg=$('play').querySelect
   globalThis.removeEventListener?.('hmPracticeCancel1387',cancelClock);
   if(pointer!==null&&svg.hasPointerCapture?.(pointer))svg.releasePointerCapture(pointer);
  }
- function angle(e){let b=svg.getBoundingClientRect();return (Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))*180/Math.PI+360)%360}svg.addEventListener('pointerdown',e=>{if(!e.isPrimary||active!==null||!live())return;let a=angle(e),dist=(x,y)=>Math.abs((x-y+540)%360-180);const b=svg.getBoundingClientRect(),radius=200*Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)/Math.min(b.width,b.height);if(radius<8)return;const short=(hour%12+minute/60)*30,long=minute*6;hand=dist(short,long)<8?(radius<=52?'h':'m'):dist(a,short)<dist(a,long)?'h':'m';active=e.pointerId;last=a;svg.setPointerCapture(active);globalThis.addEventListener?.('hmPracticeCancel1387',cancelClock);e.preventDefault()});svg.addEventListener('pointermove',e=>{if(e.pointerId!==active||!live())return;let a=angle(e),delta=(a-last+540)%360-180,step=hand==='m'?6:30,n=Math.round(delta/step);if(!n)return;last=(last+n*step+360)%360;if(hand==='m'){let t=(hour%12*60+minute+n+720)%720;hour=Math.floor(t/60)||12;minute=t%60}else hour=(hour-1+n+12)%12+1;let fresh=document.createElement('div');fresh.innerHTML=clockArt(hour,minute);svg.innerHTML=fresh.firstElementChild.innerHTML});for(let ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,e=>{if(e.pointerId===active)cancelClock()})}
+ function clockPoint(e){
+  const b=svg.getBoundingClientRect(),size=Math.min(b.width,b.height);
+  const x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+  const radius=200*Math.hypot(x,y)/size;
+  if(!size||radius<8)return null;
+  return {radius,a:(Math.atan2(x,-y)*180/Math.PI+360)%360};
+ }
+ svg.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||active!==null||!live())return;
+  const point=clockPoint(e);if(!point)return;
+  const {a,radius}=point,dist=(x,y)=>Math.abs((x-y+540)%360-180);
+  const short=(hour%12+minute/60)*30,long=minute*6;hand=dist(short,long)<8?(radius<=52?'h':'m'):dist(a,short)<dist(a,long)?'h':'m';active=e.pointerId;last=a;svg.setPointerCapture(active);globalThis.addEventListener?.('hmPracticeCancel1387',cancelClock);e.preventDefault()});svg.addEventListener('pointermove',e=>{if(e.pointerId!==active||!live())return;
+  const point=clockPoint(e);
+  // A finger passing over the spindle has no meaningful angle.
+  if(!point){last=null;return}
+  if(last===null){last=point.a;return}
+  const delta=(point.a-last+540)%360-180,step=hand==='m'?6:30,n=Math.round(delta/step);if(!n)return;last=(last+n*step+360)%360;if(hand==='m'){let t=(hour%12*60+minute+n+720)%720;hour=Math.floor(t/60)||12;minute=t%60}else hour=(hour-1+n+12)%12+1;let fresh=document.createElement('div');fresh.innerHTML=clockArt(hour,minute);svg.innerHTML=fresh.firstElementChild.innerHTML});for(let ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,e=>{if(e.pointerId===active)cancelClock()})}
 gamePaint=function(){v4Paint();if(session.q.game==='clock')clockDrag()};
 let letters=[];function paintLetters(){let target=$('letterTarget');target.textContent=letters.map(x=>x.c).join('')||'ここに おいてね';const undo=$('letterUndo1386');if(undo)undo.disabled=!letters.length;document.querySelectorAll('[data-letter]').forEach(b=>b.disabled=letters.some(x=>x.i===Number(b.dataset.letter)))}
 function addLetter(i,c){if(session.locked||letters.some(x=>x.i===i))return;letters.push({i,c});paintLetters()}
