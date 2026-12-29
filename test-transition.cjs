@@ -217,3 +217,28 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  assert.equal(c.hmRun,pending);assert.equal(pending.line,0);
  console.log('PASS album awakenings, load failure, navigation, pond and cursor isolation');
 }
+
+// Run the production page music selector and story decorator without a browser.
+{
+ const noop=()=>{},frame={},scene={};
+ const style=target=>({setProperty(k,v){target[k]=v}});
+ const stage={matches:()=>true,style:style(scene),parentElement:{style:style(frame)}};
+ const panel={dataset:{},querySelector:k=>k.startsWith('.story285Frame')?stage:null};
+ const ctx={HMCore:core,HMAquaCostume1287:c.HMAquaCostume1287,s:{},hmPage:noop,home:noop,hmAudioSettings:noop,
+  addEventListener:noop,document:{addEventListener:noop},app:{querySelector:()=>panel},
+  HMStoryMission298:{question:noop},storyCG775:noop,hmRender:noop,hmGarden:noop,hmWater:noop,hmFinish:noop};
+ ctx.window=ctx;vm.createContext(ctx);
+ for(const file of ['hm-music','dev1241'])vm.runInContext(read('engine/'+file+'.js'),ctx);
+ const music=vm.runInContext('HMMusic',ctx),episode=core.episodes.find(e=>e.id==='c1e4');
+ const change=aqua.findIndex(([who,t])=>who==='アクア'&&t.includes('アクア・プリズムチェンジ'));
+ assert.equal(change+1,cue);
+ for(const [line,progress] of [[0,0],[change,0],[cue,0],[change,0],[cue,0],[cue+1,0],[aqua.length,4],[aqua.length,5],[aqua.length,2]]){
+  ctx.hmRun={id:'c1e4',line,owner:ctx.s,progress484:progress,mission298:progress===5};
+  ctx.hmRender();
+  const file=progress===5?'royal-garden':line<cue?'bg-pond-before':'bg-pond-after';
+  assert.equal(scene['background-image'],'url("assets/'+file+'.webp")');
+  if(line===aqua.length)for(const key of ['background-image','--end-bg1215'])assert.equal(frame[key],scene['background-image']);
+  assert.equal(music.forPage(episode.title),line===change?'prism':line<change?'orchestra10':'cyber31');
+ }
+ console.log('PASS Aqua transformation music and fountain mission backgrounds');
+}

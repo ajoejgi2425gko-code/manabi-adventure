@@ -24,7 +24,7 @@ if(typeof app!=='undefined'){
   let result, error;
   transaction685=true;
   try{result=fn()}catch(e){error=e}finally{transaction685=false}
-  if(!error&&save685()!==false)return result;
+  if(!error){try{if(save685()!==false)return result}catch(e){console.warn('Adventure save failed',e)}}
   // Keep the original profile identity so other active screens and guards remain valid.
   if(s===owner){for(const k of Object.keys(owner))delete owner[k];Object.assign(owner,before);
    hmAdventureRun=checkpoint?{...checkpoint,owner}:null;hmAdventureEffect='';
@@ -33,7 +33,14 @@ if(typeof app!=='undefined'){
   }
   if(error)throw error;return false;
  }
- const answer685=answer338;answer338=function(){if(!app.querySelector('.battle338')||app.querySelector('.battle338').hidden)return;const a=hmAdventureRun,z=a?.simple338,v=$('answer338')?.value.normalize('NFKC').trim();if(a?.owner!==s||!z||!/^\d{1,3}$/.test(v||'')||Number(v)!==Number(z.q.answer))return answer685();const result=atomic685(()=>answer685());
+ const answer685=answer338;answer338=function(){if(!app.querySelector('.battle338')||app.querySelector('.battle338').hidden)return;const a=hmAdventureRun,z=a?.simple338,v=$('answer338')?.value.normalize('NFKC').trim();if(a?.owner!==s||!z||!/^\d{1,3}$/.test(v||'')||Number(v)!==Number(z.q.answer))return answer685();
+ // Sound cannot be rolled back. Only play for a committed hit on this profile.
+ const hp=z.hp,key=HMAdventure.find(a.run.id)?.steps[a.run.step]?.[1];
+ const result=atomic685(()=>answer685());
+ if(result!==false&&s===a.owner&&hmAdventureRun===a&&z.hp<hp){
+  if(key)HMAudio.play(key);
+  if(z.hp===0&&a.run.phase==='done')HMAudio.play('victory');
+ }
  if(result===false&&s===a.owner&&hmAdventureRun?.owner===s&&hmAdventureRun.run.phase==='cast'){
   const input=$('answer338');if(input){input.value=v;input.focus({preventScroll:true})}
  }

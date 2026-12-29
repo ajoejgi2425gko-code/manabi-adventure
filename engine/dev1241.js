@@ -87,7 +87,13 @@ const HMStory1241=(()=>{
   panel.dataset.story1241=r.id;const stage=panel.querySelector('.story285Frame > .hmScene,.story285Frame > .hmCG259');
   if(r.id==='c1e2')stageGarden(panel,HMStory1241.gardenAt(r.line,ep.lines.length,hmState().garden));
   if(r.id==='c1e4'&&stage?.matches('.hmScene:not(.cgScene749)')){
-   stage.style.setProperty('background-image','url("'+HMStory1241.pondBackground(ep.lines,r.line)+'")','important');
+   const restored=r.line>=ep.lines.length&&r.mission298&&r.progress484===5;
+   const bg='url("'+(restored?spec.next:HMStory1241.pondBackground(ep.lines,r.line))+'")';
+   stage.style.setProperty('background-image',bg,'important');
+   if(r.line>=ep.lines.length){
+    stage.parentElement.style.setProperty('--end-bg1215',bg);
+    stage.parentElement.style.setProperty('background-image',bg,'important');
+   }
   }
   if(r.line<ep.lines.length)return;
   const box=panel.querySelector('.story285Choices');if(!box)return;
