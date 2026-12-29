@@ -126,12 +126,12 @@ const HMStory1241=(()=>{
  // The help action remains a real persisted quest; it leads straight into the existing mission.
  const oldGarden=hmGarden,oldWater=hmWater;
  const activeGarden=back=>back===true&&hmRun?.owner===s&&hmRun.id==='c1e2'&&hmRun.line>=HMCore.episodes.find(e=>e.id==='c1e2').lines.length;
- hmGarden=function(back=false){if(!activeGarden(back))return oldGarden.call(this,back);
+ hmGarden=function(back=false){if(!back)return oldGarden.call(this,back);if(!activeGarden(back))return false;
   hmPage('お花の おてつだい', '<section class="gardenHelp1241"><div class="gardenHelpStage1241" role="img" aria-label="色を失った庭"></div><div class="gardenHelpCard1241"><p>ミティ：噴水の 水は まだ 止まっているね。持ってきた 水を 小さな 花に あげよう。</p><button onclick="hmWater(true)">花に 水を あげる</button></div></section>');
   HMShell1047('お花の おてつだい','bg-garden-before1241.webp',()=>hmRender(),'‹ おはなしへ');
   const panel=app.querySelector('.hmPanel');panel?.classList.add('gardenHelpPanel1241');stageGarden(panel);window.scrollTo(0,0);
  };
- hmWater=function(back=false){if(!activeGarden(back))return oldWater.call(this,back);
+ hmWater=function(back=false){if(!back)return oldWater.call(this,back);if(!activeGarden(back))return false;
   if(!app.querySelector('.gardenHelp1241'))return false;
   const n=hmState();n.garden=true;
   if(!hmCommit865(n)){

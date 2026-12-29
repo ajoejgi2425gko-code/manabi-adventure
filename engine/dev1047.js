@@ -17,7 +17,7 @@
  const training=hmTraining;hmTraining=function(...a){const ret=training.apply(this,a);shell('魔法の れんしゅう','royal-garden.webp',()=>home(),'⌂ トップへ');return ret};
  const practice=hmPractice;hmPractice=function(...a){const ret=practice.apply(this,a);if(app.querySelector('.hmPanel > .hmGlow'))shell('変身！','royal-garden.webp',()=>hmTraining(),'‹ れんしゅうへ');return ret};
  const garden=hmGarden;hmGarden=function(back=false){const ret=garden.call(this,back);shell('お花の おてつだい','royal-garden.webp',()=>back?hmRender():home(),back?'‹ おはなしへ':'⌂ トップへ');return ret};
- const water=hmWater;hmWater=function(back=false){const ret=water.call(this,back);shell('お花が さいたよ！','royal-garden.webp',()=>back?hmRender():home(),back?'‹ おはなしへ':'⌂ トップへ');return ret};
+ const water=hmWater;hmWater=function(back=false){const ret=water.call(this,back);if(ret===false)return false;shell('お花が さいたよ！','royal-garden.webp',()=>back?hmRender():home(),back?'‹ おはなしへ':'⌂ トップへ');return ret};
  function parentShell(){if(app.querySelector('.parent1047'))return;const panels=[...app.children];if(!panels.length||!panels.every(p=>p.classList.contains('panel')))return;const root=E('section','parent1047'),top=E('header','top734 top1047'),body=E('div','parentBody1047');top.append(B('⌂ トップへ',()=>home()),E('h2','','保護者メニュー'));body.append(...panels);root.append(top,body);app.replaceChildren(root)}
  const oldParent=parent;parent=function(...a){const ret=oldParent.apply(this,a);parentShell();return ret};
  const gate=parentGate;parentGate=function(...a){const ret=gate.apply(this,a);parentShell();return ret};

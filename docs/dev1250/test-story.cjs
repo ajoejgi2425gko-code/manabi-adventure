@@ -77,3 +77,48 @@ for(const api of ['modern','legacy','resize']){
  assert.equal(callbacks.length,1);callbacks[0]();active=true;callbacks[0]();visible=false;callbacks[0]();assert.equal(renders,1);
 }
 console.log('PASS garden before/rollback/retry/partial/redraw and 3 album listener variants');
+// A delayed quest input must never fall through to free watering.
+for(const leave of [c=>c.hmRun=null,c=>c.hmRun.line=0,c=>c.s={}]){
+ const f=fixture('c1e2',0,'1',{help:true});
+ f.c.hmGarden(true);leave(f.c);
+ assert.equal(f.c.hmWater(true),false);
+ assert.equal(f.c.hmGarden(true),false);
+ assert.equal(f.save(),0);assert.deepEqual(f.counts(),[0,0,0,0]);
+}
+// Exercise free watering and training using the campaign's actual spell gates and growth.
+{
+ let mode,writes=0,stored,msg,pages=0,shown=0;
+ const button={before(m){assert.equal(m,msg);shown++},focus(){}};
+ const panel={prepend(m){assert(!msg);msg=m},querySelector(q){return q==='.friendSave865'?msg:null}};
+ const c=vm.createContext({
+  s:{},app:{querySelector:q=>q==='.hmPanel'?panel:q.startsWith('button')?button:null},
+  document:{getElementById:()=>null,createElement:()=>({setAttribute(k,v){this[k]=v},remove(){msg=null}})},
+  hmScene:()=>'',HMRibbonExpression:{key:()=>''},hmPage(){pages++;msg=null},
+  save(){writes++;if(mode==='throw')throw Error('quota');if(!mode)return false;stored=JSON.stringify(c.s);return true}
+ });
+ const run=code=>vm.runInContext(code,c);
+ for(const file of ['data/campaign','engine/hm-life','engine/hm-core'])run(fs.readFileSync(file+'.js','utf8'));
+ run(fs.readFileSync('engine/hm-ui.js','utf8').split('\n').filter(line=>/^function hm(State|Commit865|ActivitySave1400|Practice|Water)\(/.test(line)).join('\n'));
+ for(const id of ['water','flower','invalid'])c.hmPractice(id);
+ assert.equal(writes,0);
+ function check(action){
+  const initial=c.s.hmCampaign,before=JSON.stringify(c.s),n=pages;
+  for(mode of [false,'throw']){
+   const count=shown;
+   assert.equal(action(),false);assert.equal(shown,count+1);assert.equal(msg.role,'alert');
+   assert.equal(c.s.hmCampaign,initial);assert.equal(JSON.stringify(c.s),before);assert.equal(pages,n);
+  }
+  mode=true;action();assert.equal(pages,n+1);c.s=JSON.parse(stored);
+ }
+ check(()=>c.hmWater(false));assert.equal(c.s.hmCampaign.garden,true);
+ c.s.hmCampaign.completed=['c1e1','c1e2','c1e3'];
+ c.s.hmStoryResume971={id:'c1e4',line:2};
+ for(const [id,,trait] of run('HMData.spells')){
+  const growth=()=>run('HMCore.growth(hmState())')[trait],before=growth();
+  check(()=>c.hmPractice(id));assert.equal(growth(),before+1);
+  c.hmPractice(id);assert.equal(growth(),before+1);
+  assert.deepEqual(c.s.hmStoryResume971,{id:'c1e4',line:2});
+ }
+ assert.equal(c.s.hmCampaign.practice.length,3);
+}
+console.log('PASS stale quest guards, free garden and all spells: rollback, retry, reload, growth');
