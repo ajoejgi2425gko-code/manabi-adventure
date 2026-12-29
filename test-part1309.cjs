@@ -288,7 +288,10 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
    const quiz=buttons().slice(ask?1:0),before=draws;
    for(const answer of quiz){answer.onclick();if(draws!==before)break}
    a.notEqual(draws,before);
-   for(let j=ask+1;j<=part.stories[row.id].lines.length;j++)click();
+   for(let j=ask+1;j<=part.stories[row.id].lines.length;j++){
+    if(row.id==='p1-letter')a.equal(scene.html.includes('ch-eclipse-regret.png'),j===5||j===7);
+    click();
+   }
    visited++;
   }
   a.equal(next,part.rows[group.at(-1).number].id);

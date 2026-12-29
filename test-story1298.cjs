@@ -134,6 +134,12 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
  const singingLine=eps.find(e=>e.id==='c6e4').lines.find(l=>l[0]==='ヴィオラ');
  assert.equal(songArt('c6e4',singingLine[1]),'violaSong');
  assert.equal(songArt('c6e3','わたしは みんなと 歌いたい。'),'viola');
+ const queenPose=vm.runInNewContext(read('hm-ui').match(/function hmEclipseArt1378[^]*?\n}/)[0]+';hmEclipseArt1378');
+ const queenLines=eps.flatMap(e=>e.lines).filter(l=>l[0]==='エクリプス');
+ for(const [cue,key] of [['その港','eclipseRegret'],['窓を閉めても','eclipseStop'],['六つ目','eclipse'],['ごめんなさい','eclipseRegret']]){
+  assert.equal(queenPose(queenLines.find(l=>l[1].includes(cue))[1]),key);
+ }
+ assert.ok(read('dev759').includes('hmEclipseArt1378(text)'));
  const snowArt=vm.runInNewContext(read('hm-ui').match(/function hmNeigeArt1377[^]*?\n}/)[0]+';hmNeigeArt1377');
  for(const [id,name,art,normal,special] of [['c4e4','ネージュ',snowArt,'neigeIce','neigeReach'],['c5e4','ヴィオラ',songArt,'violaSong','violaRemorse']]){
   const lines=eps.find(e=>e.id===id).lines.filter(l=>l[0]===name);

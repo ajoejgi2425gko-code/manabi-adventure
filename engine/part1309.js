@@ -1445,7 +1445,7 @@ const HMPart1309=(()=>{
    if(who==='ミティ')src=HMArt254[hmMityExpression271(text)][0];
    if(who==='アクア')src=HMArt254.aquaCasual[0];
    if(who==='セレナイト')src='assets/ch-selenite-unmasked.webp';
-   if(who==='エクリプス')src='assets/ch-eclipse.webp';
+   if(who==='エクリプス')src=at===4||at===6?'assets/ch-eclipse-regret.png':'assets/ch-eclipse.webp';
    if(who==='ネージュ')src='assets/ch-neige.webp';
    if(who==='ステラ')src='assets/ch-stella-casual.webp';
    const knight=who==='ナレーション'&&id==='p1-watch'&&at>=5;
