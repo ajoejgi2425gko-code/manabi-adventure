@@ -175,9 +175,10 @@ function answerGuide(k,prompt){
 function open(g,t,k,challenge=false){
  if(!eligible(g,t,k)||session||app.querySelector('.assessment998'))return false;
  if(studyLimitReached709()){studyLimitScreen709();return false}
- const owner=s,qs=questions(k,challenge),begin=Date.now();let i=0,correct=0,locked=false,ended=false,timer;const answers=[];
+ const clock=globalThis.studyNow1403||Date.now;
+ const owner=s,qs=questions(k,challenge),begin=clock();let i=0,correct=0,locked=false,ended=false,timer;const answers=[];
  const panel=E('section','lesson996 assessment998'),live=()=>s===owner&&panel.isConnected;panel.setAttribute('aria-label',challenge?'魔法学園のチャレンジ':'魔法学園の確認テスト');
- const seconds=()=>Math.max(1,Math.ceil((Date.now()-begin)/1000));
+ const seconds=()=>Math.max(1,Math.ceil((clock()-begin)/1000));
  app.replaceChildren(panel);
  function stopIfLimit(){if(!live()||ended)return false;if(studyLimitReached709(seconds())){finish('limit');return true}return false}
  function draw(){if(stopIfLimit())return;panel.replaceChildren();

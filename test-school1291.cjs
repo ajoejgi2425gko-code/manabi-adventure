@@ -392,3 +392,55 @@ function temporaryTest(score,reason){
 for(const score of [3,4])temporaryTest(score,'complete');
 for(const reason of ['abort','limit'])temporaryTest(0,reason);
 console.log('PASS persistent write failure, confirmation, profile, time limit and 3/5 vs 4/5');
+// Exercise the real page lifecycle listeners, answer logging and per-day limit.
+{
+ const read=n=>fs.readFileSync('engine/'+n+'.js','utf8');
+ const p0=read('part-00'),p1=read('part-01');
+ const lifecycle=p1.slice(p1.indexOf('globalThis.studyNow1403='),p1.indexOf('function home()'));
+ function fixture(){
+  const handlers={},timers=[],app=new El('app');
+  let now=1000000,stored,limits=0;
+  function on(k,fn){handlers[k]=fn}
+  const ctx=vm.createContext({app,window:{addEventListener:on},document:{hidden:false,addEventListener:on,createElement:t=>new El(t)},
+   Date:{now:()=>now},s:{logs:[],units:{},stars:0,xp:0,due:{},limit:1},session:null,
+   setInterval(fn){timers.push(fn)},clearInterval(){},today:()=>1,day:()=>1,
+   save(){stored=JSON.stringify(ctx.s);return true},studyLimitScreen709(){limits++},
+   $:()=>({}),gradeMenu45(){},next(){},missionKey:()=>'',practiceKey430:()=>'',renderQ(){},
+   question:()=>({opts:[2,3],c:2}),HMCourse995:{keys:()=>['compare'],metrics:()=>({state:'ready'})},units:{compare:['','数']}});
+  const run=s=>vm.runInContext(s,ctx);
+  for(const name of ['elapsed','studyLimitMode709','studyLimitReached709','v2_start','v2_next'])
+   run(p0.split('\n').find(l=>l.startsWith('function '+name+'(')));
+  run('const baseNext=v2_next;');
+  for(const name of ['answer','finishPartial','next'])run(p1.split('\n').find(l=>l.startsWith('function '+name+'(')));
+  run(lifecycle);
+  return {ctx,run,app,handlers,limits:()=>limits,read:()=>JSON.parse(stored),
+   advance(ms){now+=ms;timers.forEach(fn=>fn())},
+   hidden(value){ctx.document.hidden=value;handlers.visibilitychange()}};
+ }
+ const f=fixture(),c=f.ctx;
+ c.v2_start('add');c.session.count610=1;const original=c.session;
+ f.advance(4000);f.hidden(true);f.advance(120000);f.handlers.pagehide({persisted:true});
+ f.advance(60000);f.handlers.pageshow();f.hidden(false);f.advance(3000);
+ assert.equal(c.session,original);assert.equal(f.limits(),0);assert.equal(c.elapsed(),0);
+ c.answer(0);c.answer(0);assert.equal(f.read().logs[0].seconds,7);
+ f.handlers.pagehide({persisted:true});f.advance(120000);f.handlers.pageshow();f.advance(2000);
+ c.next();c.next();assert.equal(c.elapsed(),9);assert.equal(f.read().stars,1);assert.equal(f.read().xp,1);
+ c.v2_start('add');f.advance(3000);f.hidden(true);f.advance(60000);f.handlers.pagehide({persisted:false});
+ assert.equal(c.session,null);assert.equal(f.read().logs.at(-1).seconds,3);
+ const g=fixture();g.ctx.v2_start('add');g.advance(59000);g.hidden(true);g.advance(180000);g.hidden(false);
+ assert.equal(g.limits(),0);g.advance(1000);assert.equal(g.limits(),1);assert.equal(g.ctx.elapsed(),60);
+ for(const challenge of [true,false]){
+  const h=fixture();h.run(source);
+  const find=x=>h.app.querySelector('.'+x);
+  assert(h.ctx.window.HMAssessment998.open('1','math','compare',challenge));
+  h.advance(5000);h.hidden(true);h.advance(90000);h.hidden(false);h.advance(4000);
+  for(let i=0;i<5;i++){
+   const right=String(solve('compare',find('assessmentQuestion1022').textContent));
+   find('lessonChoices996').children.find(b=>b.textContent===right).onclick();
+   if(challenge)find('assessmentNext1205').onclick();
+  }
+  const row=h.read().assessment998[0];assert.equal(row.seconds,9);
+  assert.equal(challenge?row.challengeCorrect:row.correct,5);
+ }
+ console.log('PASS background time, history restore, single reward, exit logs, daily limit and both assessment modes');
+}
