@@ -65,7 +65,7 @@
   job.timer=setTimeout(()=>stop(job),duration);
   preload(spec.pose).then(()=>{job.ready=true;update()},()=>stop(job));
  }
- const cutIn='assets/ch-ribbon-magic.webp';
+ const cutIn='assets/cg-ribbon-heart1396.png';
  let victoryArt;
  const render=hmAdventureRender;
  hmAdventureRender=function(...args){
@@ -88,10 +88,10 @@
   scene.setAttribute('aria-label','ハートの光！');
   const sparks=Array.from({length:14},(_,i)=>'<i style="--angle:'+i*137.5+'deg;--delay:'+(800+i%5*85)+'ms;--tone:'+(328+i%5*7)+'deg"></i>').join('');
   scene.innerHTML='<img class="caster" alt="リボンがピンクのハートの光を放つ">'+
-   '<div class="heart1395" aria-hidden="true"></div><div class="prism1394" aria-hidden="true"><span></span>'+sparks+'</div>'+
+   '<div class="prism1394" aria-hidden="true"><span></span>'+sparks+'</div>'+
    '<div class="triumph1394"><strong>ハートの<ruby>光<rt>ひかり</rt></ruby>！</strong><small>'+ (rescue[id]||'やったね！')+'</small></div><button type="button">つぎへ ›</button>';
   const art=scene.querySelector('.caster');
-  art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';art.src='assets/ribbon-magic-resolve.webp'};
+  art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';scene.classList?.add('fallbackHeart1396');art.src='assets/ribbon-magic-resolve.webp'};
   art.src=cutIn;
   panel.append(scene);
   let closed=false;

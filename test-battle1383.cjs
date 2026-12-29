@@ -50,8 +50,8 @@ for(const {id} of run('HMAdventureData')){
  context.answer338();assert.equal(opened,0);
  context.answer338();assert.equal(opened,1);
  assert(dialog.innerHTML.includes(expected[id]),id);
- assert.match(dialog.innerHTML,/heart1395/);assert.doesNotMatch(dialog.innerHTML,/レインボー|虹の光/);
- assert.equal(art.src,'assets/ch-ribbon-magic.webp');assert(fs.existsSync(art.src));
+ assert.doesNotMatch(dialog.innerHTML,/heart1395/);assert.doesNotMatch(dialog.innerHTML,/レインボー|虹の光/);
+ assert.equal(art.src,'assets/cg-ribbon-heart1396.png');assert(fs.existsSync(art.src));
  art.onerror();assert.equal(art.src,'assets/ribbon-magic-resolve.webp');
  button.onclick();timeout();assert.equal(removed,1);
  context.answer338();assert.equal(opened,1);
