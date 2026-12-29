@@ -9,6 +9,7 @@
   if(need===blocked)return;
   blocked=need;
   if(need){
+   window.dispatchEvent(new Event('hmPracticeCancel1387'));
    lastFocus=document.activeElement;wasInert=main.hasAttribute('inert');
    main.setAttribute('inert','');
    if(gate.showModal&&!gate.open)gate.showModal();else gate.setAttribute('open','');
@@ -24,14 +25,14 @@
   try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(_){}
   try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(_){}
   refresh();
-  if(!media.matches)gate.querySelector('[role=status]').textContent='じどうかいてんを オンにしてね。';
+  if(!media.matches)gate.querySelector('[role=status]').textContent=mobile?'じどうかいてんを オンにしてね。':'ウィンドウを よこに ひろげてね。';
  }
  function init(){
-  if(!mobile&&screen.width>900)gate.querySelector('[role=status]').textContent='ウィンドウを よこに ひろげてね。';
+  if(!mobile)gate.querySelector('[role=status]').textContent='ウィンドウを よこに ひろげてね。';
   gate.addEventListener('cancel',e=>e.preventDefault());
   gate.querySelector('button').onclick=landscape;
   const guard=e=>{if(!media.matches&&!gate.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}};
-  for(const name of ['keydown','keyup','click','pointerdown','pointerup','touchstart','touchend','submit'])window.addEventListener(name,guard,{capture:true,passive:false});
+  for(const name of ['keydown','keyup','click','pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','submit'])window.addEventListener(name,guard,{capture:true,passive:false});
   if(media.addEventListener)media.addEventListener('change',refresh);else media.addListener?.(refresh);
   window.addEventListener('resize',refresh,{passive:true});window.addEventListener('pageshow',refresh);refresh()
  }

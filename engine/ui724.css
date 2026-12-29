@@ -1,3 +1,9 @@
+/* Keep the model, answer and pieces on separate rows in the scrollable practice panel. */
+#app .choices :is(.shapeExample1387,#letterTarget,#letterPool){grid-column:1/-1;min-width:0;margin:0}
+#app .choices #letterTarget{min-height:48px;padding:6px;overflow-wrap:anywhere;line-height:1.35}
+#app .choices #letterPool{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#app .choices #letterPool button{flex:0 1 58px;min-width:44px;min-height:44px!important}
+#app .choices :is(#letterUndo1386,#letterReset1386){grid-column:1/-1;min-height:44px!important}
 .fullscreen724{position:absolute!important;z-index:30;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:36px!important;min-width:38px!important;width:38px!important;padding:0!important;font-size:22px!important;background:#fff5e6!important;color:#793a6a!important;border:1px solid #d9b370!important;border-radius:12px!important}.roomCompatibility724{font-size:11px;color:#74375e;background:#fff6df;padding:4px;border-radius:6px}.roomLayout724{display:none!important}
 @media (orientation:landscape) and (min-width:560px){
  #app .roomLayout724{display:block!important;min-height:30px!important;font-size:11px!important;padding:3px 6px!important}

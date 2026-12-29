@@ -11,7 +11,7 @@ const c={hour:12,minute:0,session:{q:{game:'clock'}},$:id=>id==='play'?{querySel
  document:{createElement:()=>({dataset:{},firstElementChild:{}}),querySelector:()=>choices,querySelectorAll:()=>buttons},
  v4Render(){},shuffle:x=>x,drag(){},answer(){score++;c.session.locked=true},hint(){miss++}};
 vm.createContext(c);
-vm.runInContext([lines(1).find(l=>l.startsWith('function clockArt(')),...source.filter(l=>/^(function clockDrag|let letters=|function addLetter|renderQ=function)/.test(l))].join('\n'),c);
+vm.runInContext([lines(1).find(l=>l.startsWith('function clockArt(')),source.slice(source.findIndex(l=>l.startsWith('function clockDrag')),source.findIndex(l=>l.startsWith('gamePaint=function'))).join('\n'),...source.filter(l=>/^(let letters=|function addLetter|renderQ=function)/.test(l))].join('\n'),c);
 c.clockDrag();
 function pointer(kind,x,y){handlers['pointer'+kind]({isPrimary:true,pointerId:1,clientX:x,clientY:y,preventDefault(){}})}
 pointer('down',100,55);pointer('move',145,100);pointer('up');
