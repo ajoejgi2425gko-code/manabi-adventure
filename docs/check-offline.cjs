@@ -8,6 +8,8 @@ function check(args,cwd='.'){
 }
 for(const f of fs.readdirSync('.').filter(n=>/^test.*\.cjs$/.test(n)))check([f,'.']);
 for(const name of ['test-expressions1285','dev1262/art','dev1261/voice','dev1261/cache','dev1258/audio','dev1257/save','dev1250/test-story'])check(['docs/'+name+'.cjs','.']);
+check(['docs/check-core.cjs']);
+check(['--test','tests/pwa458.test.cjs']);
 check(['integration-audit1280.cjs'],'docs');
 check(['--test',...['adventure','adventure474','battle338','dev684','growth731','restore388','story382','story383','story384','story386','story387','story389'].map(n=>'tests/'+n+'.test.cjs')]);
 const hashes=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const assetHashes = Object.freeze\((.*)\)/)[1]);

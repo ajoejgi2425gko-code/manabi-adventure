@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 test('service worker install, scope cleanup, offline fallback (mock)',async()=>{
  const scope='https://example.test/game/', handlers={}, entries=new Map(), removed=[];let network=true, status=200, added=[];
- const cache={addAll:async a=>{added.push(...a);for(const r of a){const p=new URL(r.url).pathname.slice(6);assert.ok(fs.existsSync(p),p);entries.set(r.url,new Response(p==="index.html"?html:p));}},match:async r=>entries.get(typeof r==='string'?r:r.url)?.clone(),put:async(r,v)=>entries.set(typeof r==='string'?r:r.url,v)};
+ const cache={addAll:async a=>{added.push(...a);for(const r of a){const p=new URL(r.url).pathname.slice(6);assert.ok(fs.existsSync(p),p);entries.set(r.url,new Response(fs.readFileSync(p),{headers:{'Content-Type':p.endsWith('.css')?'text/css':p.endsWith('.js')?'application/javascript':p.endsWith('.html')?'text/html':p.endsWith('.svg')?'image/svg+xml':'application/manifest+json'}}));}},match:async r=>entries.get(typeof r==='string'?r:r.url)?.clone(),put:async(r,v)=>entries.set(typeof r==='string'?r:r.url,v)};
  const sw=fs.readFileSync('sw.js','utf8'),html=fs.readFileSync('index.html','utf8');
  const hashes=JSON.parse(sw.match(/const assetHashes = Object.freeze\((.*)\)/)[1]);
  const image='assets/bg-castle-night.webp';

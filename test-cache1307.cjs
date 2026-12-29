@@ -73,7 +73,10 @@ function invoke(name,request){
   const url=scope+path,request=new Request(url),content=fs.readFileSync(path,'utf8');
   const response=type=>new Response(content,{headers:{'Content-Type':type+'; charset=utf-8'}});
   let hit,network;
-  const cache={...target,async addAll(){},async match(req){
+  let repairs=0;
+  const cache={...target,async addAll(){},async put(key,response){
+   assert.equal(key,url);hit=response;repairs++;
+  },async match(req){
    return (req.url||req)===url?hit:target.match(req)
   }};
   const local={...ctx,subset:{},caches:{...ctx.caches,open:async()=>cache,keys:async()=>[]},
@@ -85,12 +88,26 @@ function invoke(name,request){
    await assert.rejects(invoke('install'),/Release code mismatch/);
    assert(!activated);assert.equal((await invoke('fetch',request)).status,503);
   }
+  for(const bad of [content.slice(0,-30),content+'/* stale release */']){
+   hit=network=new Response(bad,{headers:{'Content-Type':mime}});
+   await assert.rejects(invoke('install'),/Release code mismatch/);
+   assert(!activated);assert(!removed.includes(old+'other/'));
+   assert.equal((await invoke('fetch',request)).status,503);
+  }
+  assert.equal(repairs,0);
   network=response(mime);
+  Object.defineProperty(network,'type',{value:'basic'});
   assert.equal(await (await invoke('fetch',request)).text(),content);
-  hit=response(mime);network=undefined;
+  assert.equal(repairs,1);
+  network=undefined;
+  assert.equal(await (await invoke('fetch',request)).text(),content);
+  const crlf=content.replace(/\r?\n/g,'\r\n');
+  hit=new Response(crlf,{headers:{'Content-Type':mime}});
+  assert.equal(await (await invoke('fetch',request)).text(),crlf);
+  hit=response(mime);
   await invoke('install');assert(activated);
   assert.equal(await (await invoke('fetch',request)).text(),content);
  }
- console.log('PASS reject HTML and wrong JS/CSS types during install and offline load');
+ console.log('PASS JS/CSS type, truncated and mixed versions, offline repair, LF/CRLF');
  console.log('PASS update, voice reuse, quota, offline repair and scope isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});
