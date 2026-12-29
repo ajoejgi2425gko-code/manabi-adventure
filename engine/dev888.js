@@ -94,9 +94,31 @@
   art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';scene.classList?.add('fallbackHeart1396');art.src='assets/ribbon-magic-resolve.webp'};
   art.src=cutIn;
   panel.append(scene);
-  let closed=false;
-  const close=()=>{if(closed)return;closed=true;clearTimeout(timer);scene.remove()};
-  const timer=setTimeout(close,5400);
+  const wide=globalThis.matchMedia?.('(orientation: landscape)');
+  let remaining=5400,start=null,timer,closed=false;
+  const close=()=>{
+   if(closed)return;
+   closed=true;clearTimeout(timer);
+   document.removeEventListener?.('visibilitychange',sync);
+   if(wide?.removeEventListener)wide.removeEventListener('change',sync);
+   else wide?.removeListener?.(sync);
+   scene.remove();
+  };
+  function sync(){
+   if(closed)return;
+   if(scene.isConnected===false){close();return}
+   const now=globalThis.performance?.now()??Date.now();
+   if(document.hidden||wide?.matches===false){
+    if(start!==null){remaining-=Math.max(0,now-start);start=null;clearTimeout(timer)}
+   }else if(start===null){
+    start=now;
+    timer=setTimeout(()=>{if(start!==null)close()},Math.max(0,remaining));
+   }
+  }
+  document.addEventListener('visibilitychange',sync);
+  if(wide?.addEventListener)wide.addEventListener('change',sync);
+  else wide?.addListener?.(sync);
+  sync();
   scene.querySelector('button').onclick=close;
   scene.oncancel=close;
   if(scene.showModal)scene.showModal();else scene.open=true;

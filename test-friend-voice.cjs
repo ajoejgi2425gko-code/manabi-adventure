@@ -20,6 +20,9 @@ block('const replies512=','const replies512=');
 block('const extra514=','const scenes514=');
 block('const extra531=','for(const [f,episodes] of Object.entries(extra531)');
 block('for(const [f,episodes] of Object.entries({','}))for(const e of episodes)');
+const wide={matches:true,addEventListener(k,f){this.change=f}};
+const rotate=landscape=>{wide.matches=landscape;wide.change()};
+c.matchMedia=()=>wide;
 const v=read('engine/dev1107.js');
 run(v.slice(0,v.indexOf(" document.addEventListener('visibilitychange'"))+'\nwindow.adaptTest=adapt;})();');
 const shop='すてきな 宝物を えらんでね！';
@@ -69,5 +72,26 @@ c.document.hidden=true;c.adaptTest();a.equal(spoken.length,0);
 c.document.hidden=false;c.adaptTest();const old=spoken.shift();
 c.app.firstElementChild=panel();c.friendshipRun510=null;c.adaptTest();
 old.onend();a.equal(spoken.length,0);
+// Rotation must preserve the current recording and invalidate a delayed play rejection.
+{
+ const [water]=Object.keys(c.HMVoice1107).map(k=>JSON.parse(k)).filter(([who])=>who==='水の精霊');
+ a.ok(water);
+ let reject;
+ c.Audio.prototype.play=function(){this.plays=(this.plays||0)+1;this.paused=false;return {catch(fn){reject=fn}}};
+ c.hmSpeakLines1015([water,['きらら',shop]]);
+ const first=media.at(-1),late=reject;first.currentTime=1.25;
+ rotate(false);a.equal(first.paused,true);late();a.equal(spoken.length,0);
+ rotate(true);rotate(true);a.equal(first.plays,2);a.equal(first.currentTime,1.25);a.equal(first.playbackRate,1.3);
+ first.onended();a.equal(media.at(-1).path,c.HMVoice1107[JSON.stringify(['きらら',shop])]);
+ const second=media.at(-1);rotate(false);c.app.firstElementChild=panel();rotate(true);a.equal(second.plays,1);
+ rotate(false);c.hmSpeakLines1015([water]);const queued=media.at(-1);a.equal(queued.plays,undefined);
+ rotate(true);a.equal(queued.plays,1);rotate(false);c.s={};rotate(true);a.equal(queued.plays,1);
+ const text=['ミティ','テストの ことば'];
+ c.hmSpeakLines1015([text,water]);const synth=spoken.pop(),n=media.length;
+ rotate(false);synth.onend();rotate(true);a.equal(media.length,n);
+ const resumed=spoken.pop();a.equal(resumed.text,synth.text);resumed.onend();a.equal(media.length,n+1);
+ rotate(false);c.stopStoryVoice611();rotate(true);a.equal(media.at(-1).plays,1);
+ if(!process.argv.includes('--candidates'))console.log('PASS rotation: water voice, stale play rejection, queue, synthesis, cancellation and profile switch');
+}
 if(process.argv.includes('--candidates'))process.stdout.write(JSON.stringify([...candidates.values()]));
 else console.log('PASS',count/7,'friend events,',count,'lines,',clips,'recorded selections, shop fallback and spacing');

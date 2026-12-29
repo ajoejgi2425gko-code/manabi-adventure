@@ -43,9 +43,16 @@ for(const {id} of run('HMAdventureData')){
  const dialog={setAttribute:noop,showModal(){opened++},remove(){removed++},querySelector:k=>k==='.caster'?art:button};
  const state={},active={owner:state,run:{id,phase:'cast'},simple338:{hp:2}};
  const context={s:state,hmAdventureRun:active,hmAdventureRender:noop,hmAdventureFriendKey:noop,
-  speak:noop,addEventListener:noop,clearTimeout:noop,setTimeout(fn,ms){assert.equal(ms,5400);timeout=fn},
+  speak:noop,addEventListener:noop,
   document:{createElement:()=>dialog,addEventListener:noop},app:{querySelector:k=>k==='.victory708'?panel:null},
   answer338(){if(active.simple338.hp>0&&!--active.simple338.hp)active.run.phase='done'}};
+ let now=0,delay;
+ const wide={matches:true,addEventListener(k,fn){this.change=fn},removeEventListener(k,fn){if(this.change===fn)this.change=null}};
+ const visibility=new Set();
+ Object.assign(context,{performance:{now:()=>now},matchMedia:()=>wide,
+  setTimeout(fn,ms){delay=ms;timeout=fn;return fn},clearTimeout(fn){if(timeout===fn)timeout=null}});
+ Object.assign(context.document,{addEventListener(k,fn){if(k==='visibilitychange')visibility.add(fn)},removeEventListener(k,fn){visibility.delete(fn)}});
+ const hide=value=>{context.document.hidden=value;for(const fn of visibility)fn()};
  vm.runInNewContext(read('engine/dev888'),context);
  context.answer338();assert.equal(opened,0);
  context.answer338();assert.equal(opened,1);
@@ -53,7 +60,14 @@ for(const {id} of run('HMAdventureData')){
  assert.doesNotMatch(dialog.innerHTML,/heart1395/);assert.doesNotMatch(dialog.innerHTML,/レインボー|虹の光/);
  assert.equal(art.src,'assets/cg-ribbon-heart1396.png');assert(fs.existsSync(art.src));
  art.onerror();assert.equal(art.src,'assets/ribbon-magic-resolve.webp');
- button.onclick();timeout();assert.equal(removed,1);
+ assert.equal(delay,5400);
+ const count=visibility.size;
+ now=1400;wide.matches=false;wide.change();assert.equal(timeout,null);
+ now+=5000;hide(true);wide.matches=true;wide.change();assert.equal(timeout,null);
+ now+=6000;hide(false);assert.equal(delay,4000);assert.equal(removed,0);
+ now+=500;hide(true);now+=7000;hide(false);assert.equal(delay,3500);
+ const end=timeout;if(id==='pond')button.onclick();end();button.onclick();
+ assert.equal(removed,1);assert.equal(wide.change,null);assert.equal(visibility.size,count-1);
  context.answer338();assert.equal(opened,1);
 }
 console.log('PASS five final-hit CGs, rescue captions, fallback art, skip and timeout');

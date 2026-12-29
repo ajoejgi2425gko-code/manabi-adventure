@@ -85,3 +85,4 @@ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveT
 @keyframes spell1394{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
 @media(orientation:portrait){.finish1367 .triumph1394{padding:10vh 1vw 17vh}.triumph1394 strong{font-size:8vw}}
 @media(prefers-reduced-motion:reduce){.finish1367 .prism1394{display:none}.finish1367 .triumph1394 *{animation:none}}
+@media (orientation:portrait){#app .finish1367,#app .finish1367 *,#app .finish1367::after,#app .finish1367 *::before,#app .finish1367 *::after{animation-play-state:paused!important}}
