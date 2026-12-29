@@ -72,3 +72,41 @@ console.log('PASS 35 mission definitions, 175 answers and reloads, 35 failed sav
  }
 }
 console.log('PASS contextual retry hints and first-attempt scoring across 35 missions');
+// Real mission renderer, visibility checkpoint and answer transaction with a failing store.
+{
+ let writes=0,warning,status,portrait,input,visible,screen,failMode,latest;
+ const element=()=>({isConnected:true,children:[],append(...nodes){this.children.push(...nodes)},
+  set textContent(v){this.text=v;for(const n of this.children)n.isConnected=false;this.children=[]},
+  get textContent(){return this.text},setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},
+  remove(){this.isConnected=false;if(this===warning)warning=null}});
+ const owner={grade:'1',units:{},logs:[],stars:18},episode=episodes.find(e=>!e.quiz);
+ const q={key:'add',text:'2 ＋ 3 は？',answer:'5',options:['5','7'],hint:'たしてね'};
+ const ctx={s:owner,hmRun:{owner,id:episode.id,choice:0,questions484:Array(5).fill(q)},
+  HMCore:{episodes},hmFinish(){},next(){},today:()=>1,units:{add:{}},copyRecord:structuredClone,
+  document:{createElement:element,addEventListener(k,fn){if(k==='visibilitychange')visible=fn}},
+  learningPortrait292:()=> 'ready',outfit240:()=>1,$:k=>screen.querySelector('#'+k),
+  app:{childNodes:[],querySelector(k){return k==='.mission298'?screen:btn},replaceChildren(...nodes){screen=nodes[0];this.childNodes=nodes}},
+  hmRender(){screen=null},save(){writes++;if(failMode==='throw')throw Error('quota');if(failMode)return false;latest=JSON.stringify(owner);return true}};
+ const btn={set outerHTML(html){
+  warning=null;status=element();portrait=element();portrait.src='ready';input=null;
+  screen={prepend(n){warning=n},querySelector:k=>({'.missionSave1409':warning,'#missionStatus298':status,'#missionPortrait487':portrait,'#number298':input}[k])};
+  ctx.app.childNodes=[screen];
+ },insertAdjacentHTML(){}};
+ vm.createContext(ctx);vm.runInContext(read('ui298'),ctx);
+ vm.runInContext(tx.slice(tx.indexOf('(()=>{'),tx.indexOf('})();')+5),ctx);
+ failMode='throw';ctx.hmRender();a.ok(warning);a(!Object.hasOwn(owner,'hmMission485'));
+ const retry=warning.children[1];failMode=true;visible();a.equal(retry,warning.children[1]);
+ ctx.s={};const n=writes;retry.onclick();a.equal(writes,n);ctx.s=owner;
+ failMode=false;retry.onclick();retry.onclick();a.equal(writes,n+1);a(!warning);
+ const previous=owner.hmMission485;failMode='throw';visible();a.equal(owner.hmMission485,previous);a.ok(warning);
+ failMode=false;visible();a(!warning);a.equal(JSON.parse(latest).hmMission485[episode.id].progress,0);
+ failMode='throw';a.equal(ctx.hmMissionAnswer298(0),false);a.equal(owner.logs.length,0);
+ const again=status.children[0];failMode=false;again.onclick();again.onclick();
+ a.equal(owner.logs.length,1);a.equal(JSON.parse(latest).hmMission485[episode.id].progress,1);
+ ctx.hmRun.questions484[1]={...q,options:[]};input={value:'7'};failMode=true;
+ a.equal(ctx.hmMissionAnswer298(),false);a.equal(input.value,'7');
+ const stale=status.children[0];input.value='5';failMode=false;stale.onclick();a.equal(owner.logs.length,1);
+ ctx.hmMissionAnswer298();a.equal(owner.logs.length,2);a.equal(owner.stars,18);
+ a.equal(JSON.parse(latest).hmMission485[episode.id].progress,2);
+}
+console.log('PASS mission checkpoint and input recovery, stale retry, reload and single scoring');

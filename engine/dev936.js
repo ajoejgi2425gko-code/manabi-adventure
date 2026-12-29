@@ -123,10 +123,25 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   const input=section.querySelector('#number298'),value=input?.value,portrait=section.querySelector('#missionPortrait487'),src=portrait?.getAttribute('src');
   let requested=false,result,error;save=()=>{requested=true;return true};
   try{result=answer.apply(this,args)}catch(e){error=e}finally{save=persist}
-  let ok=!error;if(ok&&requested){try{ok=persist()!==false}catch(e){ok=false;error=e}}
-  if(ok)return result;
+  let ok=!error;if(ok&&requested){try{ok=persist()!==false}catch(_){ok=false}}
+  if(ok){
+   if(requested)section.querySelector('.missionSave1409')?.remove();
+   return result;
+  }
   if(s===owner){restore(owner,snapshot);restore(run,{...runSnapshot,owner});hmRun=run;app.replaceChildren(...nodes);if(input)input.value=value;if(portrait&&src)portrait.setAttribute('src',src);
-   const message=section.querySelector('#missionStatus298');if(message){message.textContent='ほぞん できなかったよ。こたえを もういちど えらんでね。';message.setAttribute('role','alert');}
+   const message=section.querySelector('#missionStatus298');
+   if(message&&!error){
+    message.textContent='こたえを ほぞん できなかったよ。';
+    message.setAttribute('role','alert');
+    const retry=document.createElement('button'),progress=run.progress484||0;
+    retry.type='button';retry.textContent='こたえを もういちど ほぞん';
+    retry.onclick=()=>{
+     if(!retry.isConnected||s!==owner||hmRun!==run||run.mission298||(run.progress484||0)!==progress||app.querySelector('.mission298')!==section)return;
+     if(input&&input.value!==value){message.textContent='こたえを かえたら、けっていを おしてね。';return}
+     hmMissionAnswer298(...args);
+    };
+    message.append(retry);
+   }
   }
   if(error)throw error;return false;
  };
