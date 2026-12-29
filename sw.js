@@ -1,5 +1,5 @@
 const scope = self.registration.scope;
-const C = 'manabi-network-first-dev1407:' + scope;
+const C = 'manabi-network-first-dev1408:' + scope;
 const index = new URL('index.html', scope).href;
 // Image bytes are versioned; reuse only SHA-256-verified images from the newest prior release of this game.
 function priorReleaseCache(keys) {
@@ -67,6 +67,26 @@ async function validCode1402(url,response){
   const expected=codeHashes1407[url.slice(scope.length)];
   return !!(validType&&expected)&&matchesAsset(response,expected,true);
 }
+// Only reuse code whose bytes and media type match this release. Always refresh the shell.
+async function installCoreBatch1408(batch,prior,target){
+  const pending=await Promise.allSettled(batch.map(async req=>{
+    if(!prior||!Object.hasOwn(codeHashes1407,req.url.slice(scope.length)))return req;
+    let old;
+    try{old=await prior.match(req)}catch(_){return req}
+    if(!old||!await validCode1402(req.url,old))return req;
+    // Wait for all writes before cleanup. A full cache cannot be repaired by downloading again.
+    await target.put(req,old);
+    return null;
+  }));
+  const failure=pending.find(r=>r.status==='rejected');
+  if(failure)throw failure.reason;
+  const fresh=pending.map(r=>r.value).filter(Boolean);
+  if(!fresh.length)return;
+  await target.addAll(fresh);
+  await Promise.all(fresh.filter(req=>/\.(js|css)$/.test(req.url)).map(async req=>{
+    if(!await validCode1402(req.url,await target.match(req)))throw Error('Release code mismatch: '+req.url);
+  }));
+}
 async function installRelease() {
   const c = await caches.open(C);
   let prior;
@@ -75,13 +95,8 @@ async function installRelease() {
     if(previous)prior=await caches.open(previous);
   } catch (_) { /* A damaged prior cache must not block a fresh install. */ }
   try {
-    // Always fetch the new executable code and document. Limit concurrent transfers.
-    for (let i=0;i<corePaths.length;i+=12) {
-      const batch=corePaths.slice(i,i+12).map(requestFor);
-      await c.addAll(batch);
-      await Promise.all(batch.filter(req=>/\.(js|css)$/.test(req.url)).map(async req=>{
-        if(!await validCode1402(req.url,await c.match(req)))throw Error('Release code mismatch: '+req.url);
-      }));
+    for(let i=0;i<corePaths.length;i+=12){
+      await installCoreBatch1408(corePaths.slice(i,i+12).map(requestFor),prior,c);
     }
     if(!await sameReleasePage(await c.match(requestFor('index.html'))))throw Error('Release document mismatch');
     const paths=Object.keys(assetHashes).filter(path=>!path.endsWith('.wav')||legacyVoicePaths1151.has(path));
