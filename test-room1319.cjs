@@ -48,18 +48,55 @@ a(editor.includes('if(p.figureMove1012||e.detail!==0'));
 console.log('PASS room aspect ratios, scale anchor, layers, single-axis drag, cancel and undo');
 
 const reactions=read('reactions1253');
-let open=true,hits=0,late;
+let open=true,hits=0,late,expire;
 const portrait={src:'base',getAttribute(){return this.src}};
 const box={dataset:{},querySelector:()=>portrait,setAttribute(){},removeAttribute(){},append(){},click(){this.onclick()}};
 const bind=vm.runInNewContext(reactions.slice(reactions.indexOf(' function club(){'),reactions.indexOf(' function room(){'))+';club',{
  s:{},app:{querySelector:q=>q.includes('portrait')?box:{dataset:{friend734:'aqua'}}},
  document:{createElement:()=>({setAttribute(){},remove(){}})},HMLife:{available:()=>open},hmState(){},
- teaName357:()=>'',poses:{base:{joy:{path:'happy'}}},bind62(){},pick:()=> 'joy',safe:()=>true,
- preload:(path,fn)=>{late=fn},live:()=>true,words:{joy:'hello'},HMAudio:{play(){hits++}},clearTimeout(){},setTimeout(){}
+ teaName357:()=>'',poses:{base:{joy:{path:'happy'}}},bind62(){},pick:set=>set?'joy':null,safe:()=>true,
+ preload:(path,fn)=>{late=fn},live:()=>true,words:{joy:'hello'},HMAudio:{play(){hits++}},clearTimeout(){},setTimeout(fn){expire=fn}
 });
 bind();const stale=box.onclick;
 for(const repeat of [false,true,true])box.onkeydown({key:'Enter',repeat,preventDefault(){}});
 a.equal(hits,1);open=false;bind();late();stale();a.equal(hits,1);a.equal(portrait.src,'base');
 open=true;bind();box.click();late();a.equal(hits,2);a.equal(portrait.src,'happy');
 open=false;bind();a.equal(portrait.src,'base');
+open=true;bind();box.click();portrait.src='changed';late();expire();a.equal(portrait.src,'changed');
+box.click();a.equal(hits,4);a.equal(portrait.src,'changed');
 console.log('PASS friend unlock, stale image callback, held key and pose cleanup');
+
+// A layout change invalidates a pending furniture drop, including tap-to-place.
+{
+ const env={app:{},s:{},roomOpen61(){},friendRoom551(){},roomFit511:v=>v,roomDisplayX1012:v=>v.x,roomDepth565:()=>1,HMRoom816:{isWindow:()=>false}};
+ env.window=env;vm.runInNewContext(read('dev752'),env);
+ const handlers={},bounds={width:300,height:150,top:10,left:0},piece={dataset:{piece:'0'},style:{}};
+ const board={dataset:{},isConnected:true,closest:()=>null,getBoundingClientRect:()=>bounds,setPointerCapture(){},addEventListener:(k,f)=>handlers[k]=f};
+ let saves=0,renders=0;
+ env.bindRoom752(board,{buttons:[],read:()=>[{id:'chair',x:20,y:60}],pick:()=>'',selected:()=>'',render(){renders++},save(){saves++}});
+ const fire=(k,x)=>handlers['pointer'+k]({button:0,pointerId:1,target:{closest:()=>piece},clientX:x,clientY:80,preventDefault(){},stopImmediatePropagation(){}});
+ fire('down',60);fire('move',90);bounds.width=450;fire('up',100);
+ fire('down',60);bounds.top=35;fire('move',90);fire('up',100);
+ a.equal(saves,0);a.equal(renders,2);
+ fire('down',60);fire('up',110);a.equal(saves,1);
+}
+{
+ const base='assets/ch-aqua-casual.webp',im={src:base,getAttribute(){return this.src}};
+ const pending=[],nav={append(b){this.toggle=b}};
+ let sheet,failed=true,count=0;
+ const panel={dataset:{roomEditor755:'aqua'},querySelector:k=>k.includes('resident')?im:nav,querySelectorAll:()=>[],append(n){sheet=n}};
+ const make=()=>({dataset:{},children:[],append(...items){this.children.push(...items)},remove(){sheet=null},focus(){},setAttribute(k,v){this[k]=v},
+  get firstChild(){return this.children[0]},querySelectorAll(){return this.children.filter(x=>'pose1253' in x.dataset)}});
+ const ctx={s:{roomPoses1242:{aqua:'joy'}},app:{querySelector:()=>panel},document:{createElement:make},live:owner=>owner===ctx.s,safe:()=>true,bind62(){},positionSheet(){},preload:(path,ok)=>pending.push(ok),save(){count++;return !failed}};
+ const src=reactions.slice(reactions.indexOf(' const poses='),reactions.indexOf(';',reactions.indexOf('const poses='))+1);
+ vm.runInNewContext(read('poses1242')+'\n'+src+'\n'+reactions.slice(reactions.indexOf(' function room(){'),reactions.indexOf(' let queued=false'))+';room()',ctx);
+ const toggle=()=>nav.toggle.onclick(),choose=k=>sheet.children.find(b=>b.dataset.pose1253===k).onclick();
+ toggle();toggle();toggle();pending.shift()();
+ a.equal(im.src,'assets/ch-aqua-casual-joy.webp');a.equal(count,0);
+ a.equal(sheet.children.find(b=>b.dataset.pose1253==='joy')['aria-pressed'],'true');
+ choose('surprise');pending.shift()();a.match(sheet.firstChild.textContent,/ほぞん/);a.equal(ctx.s.roomPoses1242.aqua,'joy');
+ failed=false;choose('surprise');toggle();pending.shift()();a.equal(count,1);
+ toggle();choose('surprise');pending.shift()();a.equal(ctx.s.roomPoses1242.aqua,'surprise');
+ toggle();choose('');pending.shift()();a.equal(im.src,base);a.equal(ctx.s.roomPoses1242.aqua,undefined);
+}
+console.log('PASS furniture resize, saved pose restore, cancellation, rollback, retry and reset');

@@ -966,16 +966,18 @@
    delete box._bound1253;delete box._talkOwner1319;delete box._clearTalk1319;
   };
   let lastPose;
+  const currentArt=()=>im.getAttribute('src')===base||im.getAttribute('src')===set?.[lastPose]?.path;
   box.onclick=()=>{
    if(disposed||!live(owner,im))return;
+   if(!currentArt()){box._clearTalk1319();club();box.onclick?.();return}
    const n=count++,key=pick(set,n),token=++ticket;
    lastPose=key;
    clearTimeout(timer);im.src=base;
    bubble.textContent=words[key]||['いっしょに あそぼう！','あえて うれしいな！','いつも ありがとう！'][n%3];bubble.hidden=false;
-   if(key&&safe(im,base))preload(set[key].path,()=>{if(live(owner,im)&&ticket===token&&safe(im,base))im.src=set[key].path},()=>{});
+   if(key&&safe(im,base))preload(set[key].path,()=>{if(live(owner,im)&&ticket===token&&currentArt()&&safe(im,base))im.src=set[key].path},()=>{});
    if(im.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)im.animate([{translate:'0 0'},{translate:'0 -7px'},{translate:'0 0'}],{duration:340});
    HMAudio.play('homeRibbon');
-   timer=setTimeout(()=>{if(ticket===token&&live(owner,im)){ticket++;im.src=base;bubble.hidden=true}},2400)
+   timer=setTimeout(()=>{if(ticket===token&&live(owner,im)){ticket++;if(currentArt())im.src=base;bubble.hidden=true}},2400)
   };
   box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!e.isComposing&&!disposed)box.click()}};
  }
@@ -992,12 +994,16 @@
   const close=()=>{serial++;menu?.remove();menu=null;toggle.setAttribute('aria-expanded','false')};
   function choose(key,restore=false){
    const token=++serial,src=key?set[key].path:base;
-   const valid=()=>live(owner,im)&&token===serial&&safe(im,base);
+   // Closing the picker cancels pending edits, not the saved pose on entry.
+   const valid=()=>live(owner,im)&&p._bound1253===im&&safe(im,base)&&
+    (restore?HMPoses1242.read(owner,slot,set)===key&&im.getAttribute('src')===base:token===serial);
    const error=t=>{if(menu&&valid())menu.firstChild.textContent=t};
    preload(src,()=>{
     if(!valid())return;
     if(!restore&&!HMPoses1242.commit(owner,slot,key,set)){error('ほぞん できなかったよ。もういちど ためしてね。');return}
-    im.src=src;if(!restore){close();toggle.focus({preventScroll:true})}
+    im.src=src;
+    if(restore)menu?.querySelectorAll('[data-pose1253]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose1253===key)));
+    else{close();toggle.focus({preventScroll:true})}
    },()=>error('よみこめなかったよ。もういちど ためしてね。'))
   }
   const toggle=button('しぐさ',()=>{
@@ -1005,7 +1011,8 @@
    menu=document.createElement('section');menu.className='sheet1253';menu.setAttribute('aria-label','しぐさ');toggle.setAttribute('aria-expanded','true');
    const h=document.createElement('span');h.textContent='しぐさを えらんでね';h.setAttribute('role','status');menu.append(h);
    for(const [k,o] of Object.entries(set)){const b=button(o.label,()=>choose(k));b.dataset.pose1253=k;b.setAttribute('aria-pressed',String(im.getAttribute('src')===o.path));menu.append(b)}
-   menu.append(button('いつもの ポーズ',()=>choose(null)),button('とじる',close));p.append(menu);positionSheet();
+   const reset=button('いつもの ポーズ',()=>choose(null));reset.dataset.pose1253='';reset.setAttribute('aria-pressed',String(im.getAttribute('src')===base));
+   menu.append(reset,button('とじる',()=>{close();toggle.focus({preventScroll:true})}));p.append(menu);positionSheet();
    menu.onkeydown=e=>{if(e.key==='Escape'){close();toggle.focus()}};
   });
   toggle.className='pose1253';toggle.setAttribute('aria-expanded','false');nav.append(toggle);
