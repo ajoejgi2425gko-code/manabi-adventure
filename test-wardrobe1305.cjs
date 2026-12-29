@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
-const coord=require('./engine/dev704.js');
+const coord={...require('./engine/dev704.js'),art:require('./engine/dev706.js').art};
 const read=n=>fs.readFileSync('engine/'+n+'.js','utf8');
 let notice,retry,refresh,timeout,calls=0,fail=true,saved;
 const element=()=>({children:[],dataset:{},classList:{add(){}},setAttribute(){},prepend(){},
@@ -36,12 +36,18 @@ for(const key of keys){
  preview.complete=false;retry.onclick();a.equal(preview.src,coord.art(key));a(fs.existsSync(preview.src));
  timeout();a(!retry.hidden);retry.onclick();preview.complete=true;refresh();
  a(commit.disabled&&!retry.hidden);preview.currentSrc=preview.src;refresh();a(!commit.disabled);
+ // A completed cached image can be visible before the load event is delivered.
+ preview.complete=false;refresh();a(commit.disabled);
+ preview.complete=true;timeout();a(!commit.disabled&&retry.hidden);
  const count=calls,owner=c.s;c.s={};commit.onclick();a.equal(calls,count);c.s=owner;
  for(fail of [true,'throw']){
   commit.onclick();a.equal(c.roomDraft638,key);a.deepEqual(c.s,before);
   a(notice);a.match(commit.textContent,/もういちど/);
  }
  fail=false;commit.onclick();commit.onclick();a.equal(calls,count+3);a(!notice);
- a.deepEqual(JSON.parse(saved),{hmRoomCoord638:key,score:36});
+ const restored=JSON.parse(saved);
+ a.equal(coord.encode(coord.decode(restored.hmRoomCoord638)),key);
+ a.equal(coord.art(restored.hmRoomCoord638),preview.src);
+ a.deepEqual(restored,{hmRoomCoord638:key,score:36});
 }
 console.log('PASS 27 outfits, stale image, timeout, retry, ownership, rollback, persisted selection');

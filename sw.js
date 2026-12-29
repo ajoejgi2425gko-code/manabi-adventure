@@ -1,5 +1,5 @@
 const scope = self.registration.scope;
-const C = 'manabi-network-first-dev1384:' + scope;
+const C = 'manabi-network-first-dev1385:' + scope;
 const index = new URL('index.html', scope).href;
 // Image bytes are versioned; reuse only SHA-256-verified images from the newest prior release of this game.
 function priorReleaseCache(keys) {
@@ -43,8 +43,11 @@ async function carryVoice1307(prior,target){
 async function sameReleasePage(response){
   if(!response||response.status!==200||response.redirected)return false;
   const version=C.slice('manabi-network-first-'.length,C.indexOf(':'));
-  const title=(await response.clone().text()).match(/<title>([^<]+)<\/title>/i);
-  return !!title && title[1].trim().endsWith(' '+version);
+  let html;
+  try { html=await response.clone().text(); } catch (_) { return false; }
+  const title=html.match(/<title>([^<]+)<\/title>/i);
+  return !!title && title[1].trim()==='ハートミネラル ～七色の魔法石～ '+version &&
+    /<\/html>\s*$/i.test(html);
 }
 async function installRelease() {
   const c = await caches.open(C);
@@ -137,7 +140,14 @@ self.addEventListener('fetch', e => {
     }
     const appNavigation = r.mode === 'navigate' && [scope,index].includes(url.origin + url.pathname);
     const key=appNavigation?index:coreURLs.has(r.url)?r.url:null;
-    const cached=async()=>key&&cache?await cache.match(key).catch(()=>undefined):undefined;
+    const cached=async()=>{
+      if(!key||!cache)return;
+      const hit=await cache.match(key).catch(()=>undefined);
+      if(!hit)return;
+      // A stale document must never bootstrap the current release's scripts.
+      if(key===index&&!await sameReleasePage(hit))return;
+      return hit;
+    };
     // Keep the active release's document and executable code together until the new worker installs.
     if(key){const stable=await cached();if(stable)return stable;}
     try {

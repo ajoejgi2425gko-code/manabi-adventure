@@ -4,14 +4,14 @@ const image='assets/cg-aqua-smile1306.png',bytes=fs.readFileSync(image);
 let activated=false,online=true,downloads=0,quota=false;
 const data=new Map(),removed=[];
 const currentPage=fs.readFileSync('index.html','utf8');
-let page=currentPage;
+let page=currentPage,cachedPage;
 const target={
  async addAll(reqs){assert.deepEqual(Array.from(reqs,r=>r.url),[scope+'index.html'])},
  async put(req,r){
   if(quota&&req.url.endsWith('.wav'))throw Object.assign(Error(),{name:'QuotaExceededError'});
   data.set(req.url,Buffer.from(await r.arrayBuffer()));
  },
- async match(req){if(req.url===scope+'index.html')return new Response(page);if(data.has(req.url))return new Response(data.get(req.url))},
+ async match(req){if(req===scope+'index.html'&&cachedPage)return new Response(cachedPage);if(req.url===scope+'index.html')return new Response(page);if(data.has(req.url))return new Response(data.get(req.url))},
  async delete(req){data.delete(req.url)}
 };
 const prior=new Map();
@@ -41,14 +41,20 @@ function invoke(name,request){
  let task;events[name]({request,waitUntil:p=>task=p,respondWith:p=>task=p});assert(task);return task;
 }
 (async()=>{
- for(const bad of [currentPage.replace(/(dev|v)\d+(?=<\/title>)/,'v999'),'<title>Not found</title>']){
+ for(const bad of [currentPage.replace(/(dev|v)\d+(?=<\/title>)/,'v999'),'<title>Not found</title>',currentPage.slice(0,currentPage.indexOf('</title>')+8),currentPage.replace('ハートミネラル','別の作品')]){
   page=bad;await assert.rejects(invoke('install'),/document mismatch/);
   assert(!activated);assert(!removed.includes(old));assert.equal(downloads,0);
  }
  const navigation=new Request(scope+'index.html');
+ cachedPage='<title>stale dev1000</title>';
  assert.equal((await invoke('fetch',navigation)).status,503);
  page=currentPage;
  assert.equal(await (await invoke('fetch',navigation)).text(),currentPage);
+ cachedPage=currentPage.slice(0,-20);page='<title>wrong</title>';
+ assert.equal((await invoke('fetch',navigation)).status,503);
+ cachedPage=currentPage;
+ assert.equal(await (await invoke('fetch',navigation)).text(),currentPage);
+ cachedPage=undefined;page=currentPage;
  online=false;await assert.rejects(invoke('install'));assert(!activated);assert(!removed.includes(old));
  online=true;await invoke('install');assert(activated);assert.equal(downloads,2);
  assert.equal(data.size,2);assert.deepEqual(data.get(scope+a),wav);

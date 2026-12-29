@@ -32,7 +32,7 @@
    }
    let timer=0;
    function clear(){clearTimeout(timer);timer=0}
-   function failed(){if(!live()||ready())return;clear();commit.disabled=true;status.textContent='よみこめなかったよ。もういちど ためしてね。';status.hidden=false;retry.hidden=false}
+   function failed(){if(!live())return;if(ready()){refresh();return}clear();commit.disabled=true;status.textContent='よみこめなかったよ。もういちど ためしてね。';status.hidden=false;retry.hidden=false}
    function refresh(){clear();if(!live())return;if(failedDraft!==roomDraft638)clearSaveError();retry.hidden=true;if(ready()){status.hidden=true;commit.disabled=false;return}commit.disabled=true;status.textContent='ふくを よみこんでいるよ…';status.hidden=false;if(!matching()||preview.complete){failed();return}timer=setTimeout(failed,8000)}
    const observer=new MutationObserver(refresh);observer.observe(preview,{attributes:true,attributeFilter:['src']});
    preview.addEventListener('load',refresh);preview.addEventListener('error',failed);
