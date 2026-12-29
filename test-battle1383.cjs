@@ -33,3 +33,23 @@ mode='ok';c.answer338();assert.equal(saved.coins,10);assert.equal(saved.hmAdvent
 assert.deepEqual(events,['save','water','victory','レインボー・ハート！']);assert.equal(shown,1);
 c.answer338();assert.equal(s.coins,10);assert.equal(shown,1);assert.equal(events.length,4);
 console.log('PASS pond victory rollback, retry and single reward');
+
+const expected={pond:'いずみ',lantern:'ランタン',tree:'はなどけい',dream:'ルル',star:'ほしの'};
+for(const {id} of run('HMAdventureData')){
+ const art={},button={};let removed=0,timeout,opened=0;
+ const dialog={setAttribute:noop,showModal(){opened++},remove(){removed++},querySelector:k=>k==='.caster'?art:button};
+ const state={},active={owner:state,run:{id,phase:'cast'},simple338:{hp:2}};
+ const context={s:state,hmAdventureRun:active,hmAdventureRender:noop,hmAdventureFriendKey:noop,
+  speak:noop,addEventListener:noop,clearTimeout:noop,setTimeout(fn,ms){assert.equal(ms,5400);timeout=fn},
+  document:{createElement:()=>dialog,addEventListener:noop},app:{querySelector:k=>k==='.victory708'?panel:null},
+  answer338(){if(active.simple338.hp>0&&!--active.simple338.hp)active.run.phase='done'}};
+ vm.runInNewContext(read('engine/dev888'),context);
+ context.answer338();assert.equal(opened,0);
+ context.answer338();assert.equal(opened,1);
+ assert(dialog.innerHTML.includes(expected[id]),id);
+ assert.equal(art.src,'assets/cg-rainbow-heart1394.png');assert(fs.existsSync(art.src));
+ art.onerror();assert.equal(art.src,'assets/ribbon-magic-resolve.webp');
+ button.onclick();timeout();assert.equal(removed,1);
+ context.answer338();assert.equal(opened,1);
+}
+console.log('PASS five final-hit CGs, rescue captions, fallback art, skip and timeout');

@@ -65,25 +65,38 @@
   job.timer=setTimeout(()=>stop(job),duration);
   preload(spec.pose).then(()=>{job.ready=true;update()},()=>stop(job));
  }
+ const cutIn='assets/cg-rainbow-heart1394.png';
+ let victoryArt;
  const render=hmAdventureRender;
  hmAdventureRender=function(...args){
   stop();
   const ret=render.apply(this,args),a=hmAdventureRun;
+  if(a?.owner===s&&a.run.phase==='cast'&&!victoryArt&&typeof Image!=='undefined'){
+   victoryArt=new Image();victoryArt.src=cutIn;
+  }
   const spec=reaction(a?.run);
   if(spec&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
   return ret;
  };
  // The win has already been saved. This scene never casts again or awards jewels.
- function finish1367(){
+ function finish1367(id){
+  const rescue={pond:'いずみに にじが かかったよ！',lantern:'ランタンが みんなの みちを てらしたよ！',tree:'はなどけいが うたいはじめたよ！',dream:'ルルの ところまで ひかりが とどいたよ！',star:'ほしの はしで みんなが かえれたよ！'};
   const panel=app.querySelector('.victory708');
   if(!panel||panel.querySelector('.finish1367'))return;
   const scene=document.createElement('dialog');
   scene.className='finish1367';
   scene.setAttribute('aria-label','レインボー・ハート！');
-  scene.innerHTML='<img class="caster" src="assets/ribbon-magic-resolve.webp" alt="リボン"><div class="ray"></div><img class="burst" src="assets/fx788-purification.webp" alt=""><strong>レインボー・ハート！</strong><button type="button">つぎへ ›</button>';
+  const sparks=Array.from({length:14},(_,i)=>'<i style="--angle:'+i*137.5+'deg;--delay:'+(800+i%5*85)+'ms;--tone:'+i*51+'deg"></i>').join('');
+  scene.innerHTML='<img class="caster" alt="リボンが杖から虹の光を放つ">'+
+   '<div class="prism1394" aria-hidden="true"><span></span>'+sparks+'</div>'+
+   '<div class="triumph1394"><strong>レインボー・ハート！</strong><small>'+ (rescue[id]||'やったね！')+'</small></div><button type="button">つぎへ ›</button>';
+  const art=scene.querySelector('.caster');
+  art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';art.src='assets/ribbon-magic-resolve.webp'};
+  art.src=cutIn;
   panel.append(scene);
-  const close=()=>{clearTimeout(timer);scene.remove()};
-  const timer=setTimeout(close,3400);
+  let closed=false;
+  const close=()=>{if(closed)return;closed=true;clearTimeout(timer);scene.remove()};
+  const timer=setTimeout(close,5400);
   scene.querySelector('button').onclick=close;
   scene.oncancel=close;
   if(scene.showModal)scene.showModal();else scene.open=true;
@@ -99,7 +112,7 @@
    const line=a.simple338.hp===0?'レインボー・ハート！':'せいかい！';
    speak(line,'リボン');
   }
-  if(ret!==false&&owner===s&&a?.owner===owner&&a===hmAdventureRun&&hp>0&&a.simple338.hp===0&&a.run.phase==='done'&&!document.hidden)finish1367();
+  if(ret!==false&&owner===s&&a?.owner===owner&&a===hmAdventureRun&&hp>0&&a.simple338.hp===0&&a.run.phase==='done'&&!document.hidden)finish1367(a.run.id);
   if(!eligible||ret===false||s!==owner||a!==hmAdventureRun||!(a.simple338?.hp<hp)||document.hidden)return ret;
   const stage=app.querySelector('.combat708 .battle338art')||app.querySelector('.victory708 .lastArt708');
   const im=[...(stage?.querySelectorAll('.hmScene img')||[])].find(e=>e.getAttribute('src')===spec.base);

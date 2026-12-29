@@ -68,12 +68,19 @@ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveT
  width:100vw;height:100dvh;max-width:none;max-height:none;
  background:radial-gradient(ellipse at 75% 45%,#fff3a4,#f680c8 28%,#7031a1 62%,#271454);
 }
-.finish1367 .caster,.finish1367 .burst{position:absolute;object-fit:contain;pointer-events:none}
-.finish1367 .caster{left:0;top:3%;width:55%;height:94%}
-.finish1367 .burst{left:47%;top:6%;width:56%;height:80%;animation:purify1367 1.4s .85s both}
-.finish1367 .ray{position:absolute;top:43%;left:32%;width:47%;height:5%;border-radius:100%;background:white;box-shadow:0 0 24px 8px #fff8a6,0 0 50px 20px #ff74c8;transform-origin:left;animation:ray1367 .65s .4s both}
-.finish1367 strong{position:absolute;bottom:15%;left:0;width:100%;text-align:center;font-size:clamp(24px,6vw,76px);color:white;text-shadow:0 2px 5px #80204e,0 0 12px #c82276;letter-spacing:.04em}
-#app .finish1367 button{position:absolute;right:4%;bottom:3%;width:auto;min-height:44px;padding:6px 18px}
-@keyframes ray1367{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes purify1367{from{opacity:0;transform:scale(.15) rotate(-35deg)}to{opacity:1;transform:scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.finish1367 .burst,.finish1367 .ray{animation:none}}
+.finish1367 .caster{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:42% 38%;pointer-events:none}
+.finish1367 .caster.fallback1394{object-fit:contain;object-position:10% 50%}
+.finish1367 .prism1394{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.prism1394 span,.prism1394 i{position:absolute;left:60%;top:35%;opacity:0;pointer-events:none}
+.prism1394 span{width:44vmin;aspect-ratio:1;border-radius:50%;border:1vmin double #fff7c9;box-shadow:0 0 4vmin #fff,inset 0 0 6vmin #ffd3b3;background:radial-gradient(white,transparent 65%);animation:halo1394 1.6s .36s ease-out both}
+.prism1394 i{width:2.4vmin;height:5.2vmin;background:linear-gradient(115deg,#fff 38%,hsl(var(--tone) 100% 75%) 40% 62%,white 64%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:gem1394 2s var(--delay) ease-out both}
+.finish1367 .triumph1394{position:absolute;inset:auto 0 0;padding:10vh 17vw 5vh 4vw;text-align:center;color:white;background:linear-gradient(transparent,#270d4dc9 58%,#190d3d);pointer-events:none}
+.triumph1394 strong,.triumph1394 small{display:block;color:white;line-height:1.4}
+.triumph1394 strong{font-size:min(6vw,11vh);letter-spacing:.03em;text-shadow:0 2px #8d175d,0 0 .24em #ff69ca;animation:spell1394 .55s .45s both}
+.triumph1394 small{font-size:clamp(14px,2.7vw,30px);font-weight:700;color:#fff3b7;animation:spell1394 .6s 1.65s both}
+#app .finish1367 button{position:absolute;right:max(3%,env(safe-area-inset-right));bottom:max(4%,env(safe-area-inset-bottom));width:auto;min-height:44px;padding:6px 14px;border:2px solid #ffe195;border-radius:2em;background:#87235f;color:white}
+@keyframes halo1394{0%{transform:translate(-50%,-50%) scale(.08);opacity:0}28%{opacity:.95}100%{transform:translate(-50%,-50%) scale(3.6);opacity:0}}
+@keyframes gem1394{0%{transform:rotate(var(--angle)) translateY(0);opacity:0}24%{opacity:1}100%{transform:rotate(var(--angle)) translateY(-56vmin) rotate(175deg);opacity:0}}
+@keyframes spell1394{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@media(orientation:portrait){.finish1367 .caster{object-fit:contain;object-position:center 35%}.finish1367 .triumph1394{padding:10vh 1vw 17vh}.triumph1394 strong{font-size:8vw}}
+@media(prefers-reduced-motion:reduce){.finish1367 .prism1394{display:none}.finish1367 .triumph1394 *{animation:none}}

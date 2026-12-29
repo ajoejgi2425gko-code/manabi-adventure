@@ -92,6 +92,8 @@ async function check(){
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
+  if(w==='水の精霊'){a.equal(clip.playbackRate,1.30);a.equal(clip.preservesPitch,true)}
+  else if(w!=='フレア'&&w!=='クリスタル女王')a.equal(clip.playbackRate??1,1);
   if(t.startsWith('（仮面をそっと外す）')){
    clip.onerror();a.equal(spoken,t.split('）')[1]);
   }
