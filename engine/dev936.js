@@ -38,13 +38,15 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
    if(c.line===e.lines.length-added[e.id])c={...c,line:e.lines.length};
   }
   if(!e||!Number.isInteger(c.line)||c.line<0||c.line>e.lines.length||!HMCore.unlocked(hmState(),e.id)||hmState().completed.includes(e.id))return null;
-  if(c.line===e.lines.length&&c.choice!=null&&(!Number.isInteger(c.choice)||!e.choices[c.choice]))return null;
+  if(e.quiz&&c.line>e.quiz.at&&c.answered!==true)return null;
+  if(!e.quiz&&c.line===e.lines.length&&c.choice!=null&&(!Number.isInteger(c.choice)||!e.choices[c.choice]))return null;
   return c;
  }
  function resume971(){const c=checkpoint971();if(!c||profileBlocked971)return false;
   // The title and chapter-list resume actions must obey the same adventure gate as hmStart.
   if(window.hmStoryResumeGate1216?.(c.id))return true;
   hmRun={owner:s,id:c.id,line:c.line,choice:c.choice??null,branchDone780:c.branchDone780===true};
+  if(c.answered===true)hmRun.answered=true;
   if(c.id==='c1e2'){
    if(c.transformed1294===true&&c.line>=2){
     hmRun.transformed1294=true;
@@ -69,6 +71,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  };
  function persistPosition(p,e,dialogue,transform){
   const next={id:p.id,line:p.line,anchor1257:anchor1257(e,p.line),choice:dialogue?null:p.choice??null,branchDone780:!dialogue&&p.branchDone780===true};
+  if(e.quiz&&p.answered)next.answered=true;
   if(transform)next.transform1295=transform;
   if(p.id==='c1e2'&&p.transformed1294){next.transformed1294=true;next.lastChoice1333=p.lastChoice1333}
   const old=s.hmStoryResume971;if(old?.id===next.id&&old.line===next.line&&old.anchor1257===next.anchor1257&&(old.choice??null)===next.choice&&!!old.branchDone780===next.branchDone780&&
@@ -76,7 +79,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
   // dev976: an unsaved story position must be visible and retryable without repeating dialogue or rewards.
   const owner=s, panel=app.querySelector('.hmPanel'), notice=document.getElementById('notice');
   const current=()=>owner===s&&hmRun===p&&(!transform||p.transform1295===transform)&&panel?.isConnected&&p.id===next.id&&p.line===next.line&&(dialogue?null:p.choice??null)===next.choice&&(!dialogue&&p.branchDone780===true)===next.branchDone780;
-  const savePosition=()=>{if(!current())return false;const before=owner.hmStoryResume971;owner.hmStoryResume971=next;if(save()===false){if(before===undefined)delete owner.hmStoryResume971;else owner.hmStoryResume971=before;return false}return true};
+  const savePosition=()=>{if(!current())return false;const before=owner.hmStoryResume971;owner.hmStoryResume971=next;let ok=false;try{ok=save()!==false}catch{}if(!ok){if(before===undefined)delete owner.hmStoryResume971;else owner.hmStoryResume971=before;return false}return true};
   const clearNotice=()=>{if(notice?.textContent==='プロフィールを保存できません。保護者画面からバックアップしてください。')notice.textContent=''};
   if(!savePosition()){
    const target=transform?panel?.querySelector('.introDialog740'):panel?.querySelector('.hmDialog,.branchBox780,.mission298,.story285Choices');
@@ -91,21 +94,14 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  function resumeButton971(panel,chapters){
   if(!panel||profileBlocked971)return;
   const owner=s,main=checkpoint971();
-  const extra=main||typeof HMPart1309==='undefined'?null:HMPart1309.resumeExtra(hmState());
-  if(!main&&!extra)return;
+  if(!main)return;
   const b=document.createElement('button');
   b.type='button';
   b.className='resumeStory971'+(chapters?' resumeStory972':'');
   b.textContent='ものがたりの つづき';
   b.onclick=()=>{
    if(s!==owner||profileBlocked971||!b.isConnected)return false;
-   if(main)return resume971();
-   const current=HMPart1309.resumeExtra(hmState());
-   if(current?.id!==extra.id||checkpoint971())return false;
-   // hmStart would reopen the already completed base episode for a catch-up.
-   if(current.catchUp)return HMPart1309.open(current.id,true);
-   // hmStart applies the adventure gate and opens the pending extra at its saved line.
-   return hmStart(current.next);
+   if(checkpoint971()?.id===main.id)return resume971();
   };
   if(chapters)(panel.querySelector('.storySide734')||panel).prepend(b);
   else panel.querySelector('button')?.after(b);

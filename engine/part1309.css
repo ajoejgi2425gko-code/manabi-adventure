@@ -9,15 +9,17 @@
 #app .part1309 .hmDialog aside{font-size:.88em;line-height:1.5;margin-bottom:.25em}
 #app .part1309 .hmDialog [role=status]:empty{display:none}
 #app .part1309 .hmDialog details{max-height:24dvh;overflow:auto}
-#app .story707 .part1309.story285Frame.viewFrame1107>.hmDialog.viewDialog1107:is(.quiz1309,:has([role=status] button)){
+#app .story707 .story285Frame.viewFrame1107>.hmDialog.viewDialog1107:is(.quiz1309,:has([role=status] button)){
  max-height:calc(100dvh - 86px)!important;overflow:auto!important;overscroll-behavior:contain
 }
 #app .part1309 .hmDialog .story285Controls button:disabled{opacity:.42}
 #app .part1309 .hmDialog summary{cursor:pointer;padding:.5em 0}
-#app .part1309 .quiz1309 .story285Controls button{flex:1 1 5em;min-height:44px!important}
+#app .story285Frame .quiz1309 .story285Controls{flex-wrap:wrap}
+#app .story285Frame .quiz1309 details{max-height:22dvh;overflow:auto}
+#app .story285Frame .quiz1309 .story285Controls button{flex:1 1 5em;min-height:44px!important}
 #app .part1309 .hmScene img[alt="ミティ"]{max-height:28dvh!important;align-self:center!important}
-#app .part1309 .hmScene img:is([alt="ミント"],[src$="ch-mint-scared.png"]){max-height:68%!important}
-#app .part1309 .hmScene img.singer1350{filter:brightness(.42) drop-shadow(0 0 10px #b5dcff)}
+#app :is(.story285Frame,.replayArt759) .hmScene img:is([alt="ミント"],[src$="ch-mint-scared.png"]){max-height:68%!important}
+#app :is(.story285Frame,.replayArt759) .hmScene img.singer1350{filter:brightness(.42) drop-shadow(0 0 10px #b5dcff)}
 #app .part1309 .hmScene:has([data-rose])+article aside{color:#713452;font-size:.88em;margin-bottom:.4em;line-height:1.5}
 #app .part1309 [data-rose=pond]{filter:brightness(.22) drop-shadow(0 0 12px #89dcff);mask-image:linear-gradient(black 55%,transparent 98%)}
 #app .part1309 [data-rose=lantern]{filter:brightness(.58) drop-shadow(3px 0 10px #ffb353)}
@@ -28,10 +30,10 @@
  @keyframes roseReveal1349{from{filter:brightness(.43) drop-shadow(0 0 9px #ecd2ff)}}
 }
 #app .story285 .hmScene img:is(.mity620,[alt*="ミティ"],[src*="mity"]),#app .replayArt759 .hmScene img[src*="mity"]{max-height:28dvh!important;max-width:min(42vw,320px)!important;object-fit:contain!important}
-#app .part1309 article>span.mother1373{
+#app .story285Frame .hmDialog>span.mother1373{
  float:left;width:clamp(64px,16vw,116px);height:auto;aspect-ratio:4/5;
  overflow:hidden;position:relative;margin:0 .75em .35em 0;
  border-radius:50%;border:2px solid #d89c54;box-sizing:border-box;
  background:radial-gradient(ellipse,#fff8e4,#f6c8cf);box-shadow:0 0 0 2px #ffefd2;
 }
-#app .part1309 .mother1373>img{position:absolute;top:0;left:-45%;width:190%;height:auto;max-width:none}
+#app .story285Frame .mother1373>img{position:absolute;top:0;left:-45%;width:190%;height:auto;max-width:none}

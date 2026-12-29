@@ -1,4 +1,4 @@
-// Part I: display order is separate from the original 35 reward-bearing IDs.
+// Part I: one ordered book. Inline questions are steps in the regular episode run.
 const HMPart1309=(()=>{
  const order=[
  [
@@ -1351,68 +1351,6 @@ const HMPart1309=(()=>{
 }
 };
  const rows=order.map(([id,title],i)=>({id,title,number:i+1,extra:id.startsWith('p1-')}));
- const base=rows.filter(r=>!r.extra);
- const group=id=>{
-  const i=rows.findIndex(r=>r.id===id);
-  if(i<0)return [];
-  const end=rows.findIndex((r,j)=>j>i&&!r.extra);
-  return rows.slice(i+1,end<0?rows.length:end).filter(r=>stories[r.id]);
- };
- const around=id=>{
-  const i=rows.findIndex(r=>r.id===id);
-  return {prev:rows.slice(0,i).filter(r=>!r.extra).at(-1),next:rows.slice(i+1).find(r=>!r.extra)};
- };
- const read=()=>Array.isArray(s.part1309?.read)?s.part1309.read:[];
- const alreadyReached=(next,n)=>base.some(r=>r.number>=next.number&&(n.completed.includes(r.id)||s.hmStoryResume971?.id===r.id));
- function savedLine(id){
-  const line=s.part1309?.positions?.[id];
-  return Object.hasOwn(stories,id)&&Number.isInteger(line)&&line>=0&&line<=stories[id].lines.length;
- }
- function pending(id,n){
-  const next=base.find(r=>r.id===id);
-  if(!next||!n.completed.includes(around(id).prev?.id))return;
-  if(alreadyReached(next,n))return;
-  const unread=group(around(id).prev.id).filter(r=>!read().includes(r.id));
-  // A pre-expansion save can already be halfway through the library.
-  if(id==='c1e3'&&!savedLine('p1-school')&&(read().includes('p1-library')||savedLine('p1-library')))
-   return unread.find(r=>r.id==='p1-library');
-  return unread[0];
- }
- // Prefer the current journey. A saved catch-up in a completed chapter can also resume.
- function resumeExtra(n){
-  const positions=s.part1309?.positions;
-  if(!positions)return null;
-  const valid=id=>Object.hasOwn(stories,id)&&Number.isInteger(positions[id])&&
-   positions[id]>=0&&positions[id]<=stories[id].lines.length;
-  const next=base.find(r=>!n.completed.includes(r.id));
-  const row=next&&pending(next.id,n);
-  if(row&&valid(row.id))return {id:row.id,next:next.id,line:positions[row.id]};
-  for(const id of Object.keys(positions).reverse()){
-   if(!valid(id)||read().includes(id)||!available(id,n))continue;
-   const after=around(id).next;
-   if(n.completed.includes(after.id))return {id,next:after.id,line:positions[id],catchUp:true};
-  }
-  return null;
- }
- function saveStep(id,line,done,following){
-  const previous=s.part1309;
-  const marks=read();
-  const state={read:marks,next1380:previous?.next1380||id==='p1-next',nest1375:previous?.nest1375||id==='p1-nest',positions:{...previous?.positions},lesson1370:previous?.lesson1370||id==='p1-lesson'||following?.id==='p1-lesson'&&!previous?.positions?.['p1-lesson']};
-  // Keep the most recently visited position last without changing the save schema.
-  delete state.positions[id];
-  if(done){
-   state.read=[...new Set([...marks,id])];
-   if(following?.extra&&!state.read.includes(following.id)){
-    const cursor=state.positions[following.id];
-    delete state.positions[following.id];
-    state.positions[following.id]=Number.isInteger(cursor)&&cursor>=0&&cursor<=stories[following.id].lines.length?cursor:0;
-   }
-  }else state.positions[id]=line;
-  s.part1309=state;
-  try{if(save()!==false)return true}catch{}
-  if(previous===undefined)delete s.part1309;else s.part1309=previous;
-  return false;
- }
  const quizzes={
  "p1-school": [
   "水車に水が来ない原因を調べるには、川をどちらへたどる？",
@@ -1462,20 +1400,7 @@ const HMPart1309=(()=>{
   'p1-lesson':['ノートのすみに「左の水路は3杯、右は□杯、合わせて7杯」。3 ＋ □ ＝ 7。右は何杯？',['3','5','4'],2,'3から7まで、あといくつ？'],
   'p1-tart':['箱には「4切れ入り」。食べ終えたタルトの包み紙が3枚。1切れに紙は1枚。残りは何切れ？',['1切れ','2切れ','3切れ'],0,'4本の指を立てて、3本おってみよう。']
  };
- function progress(n,chapter){
-  const list=rows.filter(r=>!r.extra||stories[r.id]).filter(r=>!chapter||chapter.some(e=>e.id===(r.extra?around(r.id).next.id:r.id)));
-  return list.filter(r=>r.extra?read().includes(r.id):n.completed.includes(r.id)).length+' / '+list.length;
- }
- function available(id,n){
-  const {prev,next}=around(id);
-  if(!prev||!next||!n.completed.includes(prev.id))return false;
-  const first=pending(next.id,n);
-  // A library save predating the school episode must not lock either story.
-  if(id==='p1-school'||(id==='p1-library'&&savedLine(id)))return true;
-  return read().includes(id)||!first||first.id===id;
- }
- // Keep story state separate, but use the same scene, speaker, ruby, voice
- // and art-only controls as the original story renderer (dev707–1107).
+ // The encounter prologue is an adventure scene, not a second story player.
  function storyPanel(title){
   hmPage(title,'<section class="part1309 story285Frame"></section>');
   const frame=app.querySelector('.part1309'),host=frame.closest('.hmPanel');
@@ -1502,31 +1427,14 @@ const HMPart1309=(()=>{
   head.append(storyVoiceRow611(speak));
   compactStoryVoice707(head);
  }
- function open(id,sequence=false){
-  const story=stories[id],owner=s,n=hmState();
-  if(!story||!available(id,n))return;
-  const {next}=around(id),row=rows.find(r=>r.id===id);
-  const replay=read().includes(id);
-  const following=sequence?rows[rows.indexOf(row)+1]:null;
-  let cursor=s.part1309?.positions?.[id];
-  if(id==='p1-next'&&!s.part1309?.next1380&&Number.isInteger(cursor)&&cursor>0&&cursor<=8)cursor+=8;
-  if(id==='p1-nest'&&!s.part1309?.nest1375&&Number.isInteger(cursor)&&cursor>=9&&cursor<=18)cursor+=8;
-  if(id==='p1-lesson'&&!s.part1309?.lesson1370&&Number.isInteger(cursor)&&cursor>0&&cursor<=8)cursor+=8;
-  let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=story.lines.length?cursor:0;
-  hmRun=null;
-  stopStoryVoice611();
-  const panel=storyPanel(row.title);
-  panel.style.backgroundImage=id==='p1-bread'?'url("assets/bg-watermill.png")':'url("assets/'+story.bg+'.webp")';
-  let closed=false;
-  const live=()=>!closed&&s===owner&&panel.isConnected;
-  function draw(){
-   if(!live())return;
-   stopStoryVoice611();
+ function illustration(id,i,album=false){
+   const story=stories[id];
+   let background=id==='p1-bread'?'url("assets/bg-watermill.png")':'url("assets/'+story.bg+'.webp")';
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
-   if(id==='p1-next')panel.style.backgroundImage='url("assets/'+(at<8?'royal-garden':at>=16?'ribbon-room':story.bg)+'.webp")';
+   if(id==='p1-next')background='url("assets/'+(at<8?'royal-garden':at>=16?'ribbon-room':story.bg)+'.webp")';
    const mill=id==='p1-nest'&&at>=8&&at<16;
    const inClass=id==='p1-name'&&at>=8||id==='p1-nest'&&at>=16;
-   if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage=mill?'url("assets/bg-watermill.png")':'url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
+   if(id==='p1-name'||id==='p1-nest')background=mill?'url("assets/bg-watermill.png")':'url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
    const [who,text]=story.lines[quiz?Math.max(0,ask-1):at];
    let src='';
    if(who==='ミント'){
@@ -1570,7 +1478,7 @@ const HMPart1309=(()=>{
     if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を|あのときから|インクが|あの町で|手紙が送れたら/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
     if(who==='フレア')src='assets/ch-flare-casual'+(/ごめん/.test(text)?'-worried':'-joy')+'.webp';
     if(who==='月光の騎士')src='assets/'+(at===3?'ch-selenite-mask':'selenite951-smile')+'.webp';
-    if(id==='p1-dance'&&typeof HMMusic!=='undefined'){
+    if(!album&&id==='p1-dance'&&typeof HMMusic!=='undefined'){
      const theme=quiz?'acoustic32':at<2?'ethnic19':HMMusic.trial1304?.()?'piano21':'piano39';
      HMMusic.start(theme,{id,line:i});
     }
@@ -1580,122 +1488,22 @@ const HMPart1309=(()=>{
    const opening=i===0?story.opening:!quiz&&story.notes?.[at];
    const letter=opening&&id==='p1-watch'&&at===6;
    const memory=letter?'<span class="mother1373"><img src="assets/ch-mother-letter.png" alt="リボンが思い浮かべたお母さん"></span>':'';
-   dialogue(panel,portrait,quiz?'一緒に考えよう':who,quiz?quizzes[id][0]:text,opening,memory,quiz);
-   const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
-   function button(label,fn,parent=footer){
-    const b=document.createElement('button');b.type='button';b.textContent=label;
-    b.onclick=()=>{if(live()&&b.isConnected&&!b.disabled)fn()};parent.append(b);return b;
-   }
-   const header=panel.querySelector('h2');
-   let discard=null,discardAction;
-   function exitButton(label,destination,name){
-    button(label,()=>{
-     function leave(){
-      closed=true;
-      stopStoryVoice611();
-      destination();
-     }
-     if(!retry)return leave();
-     if(!discard){
-      const warning=document.createElement('p');
-      warning.textContent='保存していない分は、もう一度やり直すことになるよ。';
-      status.append(warning);
-      discard=button('',()=>discardAction(),status);
-     }
-     discard.textContent='保存せずに '+name+'へ';
-     discardAction=leave;
-     retry.focus?.();
-    },panel.querySelector('nav'));
-   }
-   exitButton('⌂ トップへ',()=>home(),'トップ');
-   exitButton('‹ もくじ',()=>hmChapters(),'もくじ');
-   header.append('第'+row.number+'話　'+row.title);
-   const options=[];
-   let forward=null;
-   let retry=null,retryTarget=null;
-   function move(j){
-    const done=j===story.lines.length+1;
-    if(retry&&!retry.disabled&&j!==retryTarget){retry.focus?.();return}
-    const startsUnread=done&&following?.extra&&!read().includes(following.id);
-    if((!replay||startsUnread)&&!saveStep(id,j,done,following)){
-     retryTarget=j;
-     const answerAccepted=quiz&&j===ask+1;
-     for(const option of options)option.disabled=true;
-     if(back)back.disabled=i===0||j!==i-1;
-     if(forward)forward.disabled=j!==i+1;
-     if(discard){discard.disabled=true;discard=null}
-     if(retry)retry.disabled=true;
-     status.textContent=(answerAccepted?'正解！　':j<i?'戻る位置を ':'')+'保存できませんでした。';
-     retry=button('もう一度 保存する',()=>move(j),status);
-     retry.focus?.();
-     return;
-    }
-    if(retry)retry.disabled=true;
-    if(done){
-     stopStoryVoice611();
-     closed=true;
-     if(following){
-      if(following.extra)return open(following.id,true);
-      if(window.hmResumeStoryCheckpoint1216?.(next.id))return;
-      return hmStart(next.id);
-     }
-     if(replay||alreadyReached(next,n))return hmChapters();
-     return hmStart(next.id);
-    }
-    i=j;draw();
-   }
-   const [,answers,correct,hint]=quizzes[id];
-   const back=i>0||!quiz?button('‹ もどる',()=>move(i-1)):null;
-   if(back&&i===0)back.disabled=true;
-   if(quiz){
-    if(ask>0){
-     const review=document.createElement('details');
-     const summary=document.createElement('summary');
-     summary.textContent='ここまでの おはなしを 見返す';
-     review.append(summary);
-     for(const [speaker,line] of story.lines.slice(0,ask)){
-      const entry=document.createElement('p');
-      entry.textContent=speaker+'　'+line;
-      review.append(entry);
-     }
-     panel.querySelector('article').append(review);
-    }
-    answers.forEach((a,j)=>options.push(button(a,()=>{
-     if(retry){retry.focus?.();return}
-     if(j===correct)move(ask+1);
-     else status.textContent=hint;
-    })));
-   }else{
-    const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
-    voiceControls(panel,speak);
-    button('よみあげ',speak);
-    let label='つぎへ ›';
-    if(i===story.lines.length){
-     const later=group(around(id).prev.id).find(r=>r.number>row.number&&!read().includes(r.id));
-     label=following?'つぎへ　'+following.title+' ›':
-      replay||alreadyReached(next,n)?'おえて もくじへ':'つぎへ　'+(later||next).title+' ›';
-    }
-    forward=button(label,()=>move(i+1));
-    if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak();
-   }
-  }
-  draw();
+   return {background,portrait,opening,memory};
  }
- function decorate(panel,n){
-  const buttons=[...panel.querySelectorAll('button[onclick^="hmStart("]')];
-  for(const b of buttons){
-   const id=b.getAttribute('onclick').match(/'([^']+)'/)?.[1];
-   if(pending(id,n))b.disabled=true;
-   const prev=around(id).prev;
-   if(!prev)continue;
-   for(const row of group(prev.id)){
-    const btn=document.createElement('button'),done=read().includes(row.id);
-    btn.type='button';btn.disabled=!available(row.id,n);btn.className=b.className;
-    btn.textContent=(done?'♡ ':s.part1309?.positions?.[row.id]!=null?'つづき　':alreadyReached(around(row.id).next,n)?'あとから読める　':'')+row.title;
-    const owner=s;btn.onclick=()=>{if(owner===s&&btn.isConnected)open(row.id,true)};
-    b.before(btn);
-   }
-  }
+ const original=new Map(HMCore.episodes.map((e,index)=>[e.id,{e,index}]));
+ const book=rows.map(({id,title,number})=>{
+  const source=original.get(id);
+  if(source)return Object.assign(source.e,{number,missionIndex:source.index});
+  const story=stories[id],at=story.ask??5;
+  const [prompt,options,correct,hint]=quizzes[id];
+  const lines=story.lines.slice();
+  lines.splice(at,0,['一緒に考えよう',prompt]);
+  return {id,title,number,lines,scene:'room',choices:[['','おはなしを おもいでに のこそう。']],quiz:{at,options,correct,hint},
+   illustration:(i,album)=>illustration(id,Math.min(i,lines.length-1),album)};
+ });
+ HMCore.installStory(book);
+ function progress(n,chapter=book){
+  return chapter.filter(e=>n.completed.includes(e.id)).length+' / '+chapter.length;
  }
  const shadows={
   tree:{
@@ -1796,5 +1604,5 @@ const HMPart1309=(()=>{
   }
   draw(0);
  }
- return {rows,stories,shadows,encounter,group,pending,resumeExtra,saveStep,open,decorate,available,progress};
+ return {rows,stories,shadows,encounter,progress};
 })();

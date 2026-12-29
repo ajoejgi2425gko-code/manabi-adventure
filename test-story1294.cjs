@@ -24,7 +24,7 @@ for(const cleared of [[],['pond']]){
  route('c1e3',state).run();assert.equal(entered,'c1e4');
 }
 const mission=read('ui298'),owner={},button={};
-const ctx={s:owner,hmRender(){},hmState:()=>({completed:eps.map(e=>e.id)}),document:{hidden:false},
+const ctx={HMCore:{episodes:eps},s:owner,hmRender(){},hmState:()=>({completed:eps.map(e=>e.id)}),document:{hidden:false},
  app:{querySelector:q=>q.includes('hmFinish')?button:null},missionSave485(){},missionQuestion484:()=>({text:'1+1',options:['2'],hint:''}),
  learningPortrait292(){},outfit240(){}};
 vm.runInNewContext(mission.slice(mission.indexOf('const render298='),mission.indexOf('function hmMissionAnswer298')),ctx);

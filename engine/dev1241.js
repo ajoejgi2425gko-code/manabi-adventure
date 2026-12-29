@@ -58,10 +58,11 @@ const HMStory1241=(()=>{
 (()=>{
  const {specs,gardenBefore,gardenPartial,contextualQuestion}=HMStory1241,make=(tag,cls='',txt)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt||''});
  const oldQ=HMStoryMission298.question;
- HMStoryMission298.question=function(i,j){const q=oldQ.call(this,i,j);return contextualQuestion(q,HMCore.episodes[i]?.id)};
+ HMStoryMission298.question=function(i,j){const q=oldQ.call(this,HMCore.episodes[i]?.missionIndex??i,j);return contextualQuestion(q,HMCore.episodes[i]?.id)};
  // The original illustration contains flowing water. Retain its album identity; use after water is restored.
  const storyCG=storyCG775;
  storyCG775=function(e,i){
+  if(e?.illustration)return null;
   if(e?.id==='c5e5'&&i===0&&e.lines[i]?.[0]==='ヴィオラ')return 'cg-nocturne-lantern.png';
   // The original group illustrations already show the friends in magical costumes.
   if(['c1e2','c1e3','c2e1','c2e2','c2e3','c3e2','c3e3','c4e1','c5e1'].includes(e?.id))return null;
