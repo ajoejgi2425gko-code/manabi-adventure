@@ -127,6 +127,16 @@ function certified(k){return records().some(r=>r?.k===k&&r.n===5&&r.correct>=4)}
 const eligible=(g,t,k)=>['math','lang'].includes(t)&&/^[1-6]$/.test(String(g))&&HMCourse995.keys(g,t).includes(k)&&supported(k)&&HMCourse995.metrics(s,k).state==='ready';
 const elapsedBase=elapsed;elapsed=function(){return elapsedBase.apply(this,arguments)+records().filter(r=>r?.date===day()).reduce((a,r)=>a+(Number.isFinite(r.seconds)&&r.seconds>0?r.seconds:0),0)};
 function map(g,t){gradeMenu45(g,t);app.querySelector('.academyTabs746 [data-key="quick"]')?.click()}
+function ratioGuide(k,prompt){
+ if(k!=='ratio45')return '';
+ const pair=prompt.match(/^(\d+)\s*:\s*(\d+)/);
+ if(!pair)return '';
+ const a=Number(pair[1]),b=Number(pair[2]);
+ let d=a,r=b;
+ while(r)[d,r]=[r,d%r];
+ if(d<2)return '';
+ return '両方の数を 最大公約数の '+d+' で割ろう。'+a+' ÷ '+d+' = '+a/d+'、'+b+' ÷ '+d+' = '+b/d+'。比の 順番は そのままだよ。';
+}
 function open(g,t,k,challenge=false){
  if(!eligible(g,t,k)||session||app.querySelector('.assessment998'))return false;
  if(studyLimitReached709()){studyLimitScreen709();return false}
@@ -187,7 +197,7 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
  const current=i,choices=E('div','lessonChoices996');const feedback=E('p','assessmentFeedback1205','');feedback.setAttribute('role','status');feedback.hidden=true;const actions=E('div','assessmentActions1205');
  for(const v of qs[i].opts){const button=B(String(v),()=>{if(!live()||ended||locked||i!==current||stopIfLimit())return;locked=true;answers.push({prompt:qs[i].prompt,chosen:v,correct:qs[i].c,diagram:v!==qs[i].c?(()=>{const nodes=panel.querySelectorAll('svg,.assessmentTable1041,.assessmentVisual1028');if(!nodes.length)return null;const wrap=E('div');nodes.forEach(n=>wrap.append(n.cloneNode(true)));return wrap})():null});correct+=Number(v===qs[i].c);if(challenge){
   const isCorrect=v===qs[i].c;choices.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(qs[i].opts[j]===qs[i].c){b.dataset.assessmentResult1205='correct';b.setAttribute('aria-label',String(qs[i].opts[j])+'、せいかい')}else if(b===button){b.dataset.assessmentResult1205='retry';b.setAttribute('aria-label',String(v)+'、えらんだ こたえ')}});
-  bar.value=i+1;feedback.hidden=false;feedback.dataset.result1205=isCorrect?'correct':'retry';feedback.textContent=isCorrect?'せいかい！ よくできたね。':'おしいね。せいかいは '+qs[i].c+' だよ。';
+  bar.value=i+1;feedback.hidden=false;feedback.dataset.result1205=isCorrect?'correct':'retry';feedback.textContent=isCorrect?'せいかい！ よくできたね。':'おしいね。せいかいは '+qs[i].c+' だよ。'+ratioGuide(k,qs[i].prompt);
   const nextButton=B(i===4?'結果を みる':'つぎの もんだい',()=>{if(!live()||ended||i!==current||stopIfLimit())return;i++;if(i===5)finish('complete');else{locked=false;draw()}});nextButton.className='assessmentNext1205';actions.append(nextButton);nextButton.focus();
  }else{i++;if(i===5)finish('complete');else{locked=false;draw()}}});choices.append(button)}
  const abort=B(challenge?'チャレンジを やめる':'テストを やめる',()=>{if(live()&&!ended&&!stopIfLimit())finish('abort')});abort.className='assessmentAbort1205';actions.append(abort);panel.append(choices,feedback,actions);
@@ -207,7 +217,7 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
    const missed=answers.filter(a=>a.chosen!==a.correct);
    if(missed.length){
     const review=E('details','assessmentReview1025');review.append(E('summary','','まちがえた もんだいを ふりかえる'));
-    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));list.append(item)}review.append(list);panel.append(review);
+    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));const guide=ratioGuide(k,a.prompt);if(guide)item.append(E('p','ratioGuide1384',guide));list.append(item)}review.append(list);panel.append(review);
    }else panel.append(E('p','assessmentReview1025','ぜんもん せいかい！'));
   }
 

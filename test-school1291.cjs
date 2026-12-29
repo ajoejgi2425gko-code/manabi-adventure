@@ -234,6 +234,66 @@ function sessionTest(k,challenge){
 for(const k of ['protractor993','drawAngle994'])for(const challenge of [true,false])sessionTest(k,challenge);
 console.log('PASS 20 SVG answers, label spacing, failed saves, retry, reload and certification');
 assert.equal(negative.length,0);
+for(const challenge of [true,false]){
+ const app=new El('app'),find=x=>app.querySelector('.'+x);
+ const ctx={app,window:{},s:{},elapsed(){},gradeMenu45(){},next(){},session:null,
+ document:{createElement:t=>new El(t)},HMCourse995:{keys:()=>['ratio45'],metrics:()=>({state:'ready'})},
+ units:{ratio45:['','比']},studyLimitReached709:()=>false,setInterval(){},clearInterval(){},day:()=>1,save:()=>true};
+ vm.runInNewContext(source,ctx);
+ assert(ctx.window.HMAssessment998.open('6','math','ratio45',challenge));
+ const expected=[];
+ for(let i=0;i<5;i++){
+  const prompt=find('assessmentQuestion1022').textContent;
+  const [a,b]=prompt.match(/\d+/g).map(Number),d=gcd(a,b);
+  const rule=a+' ÷ '+d+' = '+a/d+'、'+b+' ÷ '+d+' = '+b/d+'。';
+  assert(!find('ratioGuide1384'));
+  const buttons=find('lessonChoices996').children;
+  const answer=i===0?a/d+' : '+b/d:a+' : '+b;
+  buttons.find(x=>x.textContent===answer).onclick();
+  if(i)expected.push(rule);
+  if(challenge){
+   assert.equal(find('assessmentFeedback1205').textContent.includes(rule),i>0);
+   find('assessmentNext1205').onclick();
+  }
+ }
+ if(!challenge){
+  const guides=app.querySelectorAll('.ratioGuide1384');
+  assert.equal(guides.length,4);
+  guides.forEach((g,i)=>assert(g.textContent.includes(expected[i])));
+ }
+ const row=ctx.s.assessment998[0];
+ assert.equal(challenge?row.challengeCorrect:row.correct,1);
+}
+console.log('PASS ratio feedback, delayed review and scoring');
+// Read the angle from the two rendered SVG endpoints, independently of the key.
+{
+ const ctx={window:{},units:{},grades45:{4:[],6:[]},renderQ(){},question(){},
+  make:(t,c,opts,v,hint)=>({t,c,opts:[c,...opts],v,hint})};
+ vm.createContext(ctx);
+ for(const n of [993,994])vm.runInContext(fs.readFileSync('engine/dev'+n+'.js','utf8'),ctx);
+ for(let n=1;n<=17;n++)for(const left of [0,1]){
+  ctx.r=min=>min===0?left:n;
+  const q=ctx.question('protractor993');
+  const points=q.v.match(/M([\d.]+) ([\d.]+)L160 145L([\d.]+) ([\d.]+)/).slice(1).map(Number);
+  const [x,y,u,v]=points;
+  const angle=Math.acos(((x-160)*(u-160)+(y-145)*(v-145))/14400)*180/Math.PI;
+  assert.equal(Math.round(angle),q.c);
+  assert.equal(x<160,!!left);
+  assert.equal(new Set(q.opts.slice(0,3)).size,3);
+  assert(q.v.indexOf('stroke="#a73c78"')<q.v.indexOf('<text'));
+ }
+ for(let n=2;n<=16;n++){
+  ctx.r=()=>n;
+  const q=ctx.question('drawAngle994');
+  assert.equal(q.c,n*10);
+  assert.match(q.v,/step="5"/);
+  const ticks=[...q.v.matchAll(/<path d="M([\d.]+) ([\d.]+)L[^"]+" stroke="#795e8d"/g)];
+  assert.equal(ticks.length,37);
+  ticks.forEach(([,x,y],i)=>assert.equal(Math.round(Math.atan2(145-y,x-160)*180/Math.PI)+0,i*5));
+  assert.deepEqual([...q.v.matchAll(/>(\d+)<\/text>/g)].map(m=>+m[1]),[0,30,60,90,120,150,180]);
+ }
+}
+console.log('PASS 34 reading diagrams and 15 angle slider targets');
 function temporaryTest(score,reason){
  const app=new El('app'),find=x=>app.querySelector('.'+x);
  let maps=0,limits=0,expired=false,writes=0;

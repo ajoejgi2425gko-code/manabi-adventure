@@ -22,6 +22,9 @@ vm.runInContext(`
  t.input.value='30';HMDraw994.update(t.input);
  if(t.label.textContent!=='30'||!t.arm.d)throw Error('slider update');
  HMDraw994.submit(t.submit);if(!session.miss||session.locked||grades!==0)throw Error('wrong angle graded/ignored');
+ if(!t.feedback.textContent.includes('せばめ'))throw Error('narrow hint');
+ t.input.value='10';HMDraw994.update(t.input);HMDraw994.submit(t.submit);
+ if(!t.feedback.textContent.includes('広げ')||grades!==0)throw Error('widen hint');
  t.input.value=String(t.q.c);HMDraw994.update(t.input);HMDraw994.submit(t.submit);
  if(!session.locked||grades!==1||!t.input.disabled||!t.submit.disabled)throw Error('correct angle not committed');
  HMDraw994.submit(t.submit);if(grades!==1)throw Error('double submission');
