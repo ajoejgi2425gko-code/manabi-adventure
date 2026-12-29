@@ -38,6 +38,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
    if(c.line===e.lines.length-added[e.id])c={...c,line:e.lines.length};
   }
   if(!e||!Number.isInteger(c.line)||c.line<0||c.line>e.lines.length||!HMCore.unlocked(hmState(),e.id)||hmState().completed.includes(e.id))return null;
+  if(e.quiz&&c.line===e.lines.length)c={...c,line:c.answered===true?e.lines.length-1:e.quiz.at,choice:null};
   if(e.quiz&&c.line>e.quiz.at&&c.answered!==true)return null;
   if(!e.quiz&&c.line===e.lines.length&&c.choice!=null&&(!Number.isInteger(c.choice)||!e.choices[c.choice]))return null;
   return c;

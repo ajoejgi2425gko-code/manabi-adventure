@@ -1408,18 +1408,17 @@ const HMPart1309=(()=>{
   host.replaceChildren(frame);
   return frame;
  }
- function dialogue(frame,portrait,name,text,note,memory='',quiz=false){
+ function dialogue(frame,portrait,name,text){
   const kind=storyPortrait707(name,portrait.includes('<img')?portrait:'')?' portrait707':'';
   frame.classList.remove('artOnly1107');
   frame.innerHTML='<div class="storyHead707"><nav></nav><h2></h2></div>'+
    '<div class="hmScene'+kind+'">'+portrait+'</div>'+
-   '<article class="hmDialog'+(quiz?' quiz1309':'')+'">'+memory+(note?'<aside></aside>':'')+
+   '<article class="hmDialog">'+
    '<strong class="story285Name"></strong><p></p><div role="status"></div>'+
    '<footer class="story285Controls dialogControls759"></footer></article>';
-  if(note)frame.querySelector('aside').textContent=note;
   frame.querySelector('strong').textContent=name==='リボン'?'ハートミネラルリボンちゃん':name;
   const line=frame.querySelector('p');
-  if(quiz)line.textContent=text;else storyText419(line,text);
+  storyText419(line,text);
   HMStudyLayout763.dialogue(frame.querySelector('article'));
  }
  function voiceControls(frame,speak){
@@ -1485,21 +1484,23 @@ const HMPart1309=(()=>{
    }
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
    const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
-   const opening=i===0?story.opening:!quiz&&story.notes?.[at];
-   const letter=opening&&id==='p1-watch'&&at===6;
+   const letter=!quiz&&id==='p1-watch'&&at===6;
    const memory=letter?'<span class="mother1373"><img src="assets/ch-mother-letter.png" alt="リボンが思い浮かべたお母さん"></span>':'';
-   return {background,portrait,opening,memory};
+   return {background,portrait,memory};
  }
  const original=new Map(HMCore.episodes.map((e,index)=>[e.id,{e,index}]));
  const book=rows.map(({id,title,number})=>{
   const source=original.get(id);
   if(source)return Object.assign(source.e,{number,missionIndex:source.index});
-  const story=stories[id],at=story.ask??5;
+  const story=stories[id],ask=story.ask??5;
   const [prompt,options,correct,hint]=quizzes[id];
-  const lines=story.lines.slice();
-  lines.splice(at,0,['一緒に考えよう',prompt]);
-  return {id,title,number,lines,scene:'room',choices:[['','おはなしを おもいでに のこそう。']],quiz:{at,options,correct,hint,hideChoiceReading:id==='p1-gate'},
-   illustration:(i,album)=>illustration(id,Math.min(i,lines.length-1),album)};
+  // Keep source indices for portraits and audio. Only spoken lines belong in the dialogue frame.
+  const sourceLines=story.lines.slice();
+  sourceLines.splice(ask,0,['一緒に考えよう',prompt]);
+  const positions=sourceLines.map((_,i)=>i).filter(i=>sourceLines[i][0]!=='ナレーション'||sourceLines[i][1].startsWith('「'));
+  const lines=positions.map(i=>sourceLines[i]),at=positions.indexOf(ask);
+  return {id,title,number,lines,scene:'room',choices:[],quiz:{at,options,correct,hint,hideChoiceReading:id==='p1-gate'},
+   illustration:(i,album)=>illustration(id,positions[Math.min(i,lines.length-1)],album)};
  });
  HMCore.installStory(book);
  function progress(n,chapter=book){
@@ -1578,14 +1579,8 @@ const HMPart1309=(()=>{
    const reveal=rose&&text.includes('ノクターンのロゼリア');
    const named=rose&&story.lines.slice(0,i).some(([speaker,line])=>speaker===who&&line.includes('ノクターンのロゼリア'));
    const stage=rose?(named?'known':reveal?'reveal':id):'';
-   const first=rose&&!story.lines.slice(0,i).some(([speaker])=>speaker===who);
-   const cue=reveal?'木漏れ日の中へ、女が一歩、踏み出した。':first?{
-    pond:'水面に、黒いバラを手にした女の影が揺れた。',
-    lantern:'広場から逃げたミントが、城の階段で立ちすくんでいた。ランタンの炎が跳ね、その上に黒いバラが浮かんだ。',
-    tree:'枝の陰から、聞き覚えのある声がした。'
-   }[id]:'';
    const lighting=rose?' data-rose="'+stage+'"':'';
-   dialogue(panel,'<img alt=""'+lighting+' src="'+art+'">',named?'ロゼリア':who,text,cue);
+   dialogue(panel,'<img alt=""'+lighting+' src="'+art+'">',named?'ロゼリア':who,text);
    panel.querySelector('h2').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
    function button(label,action,parent=panel.querySelector('footer')){
     const b=document.createElement('button');b.type='button';b.textContent=label;

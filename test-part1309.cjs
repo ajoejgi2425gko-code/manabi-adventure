@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'
 const read=p=>fs.readFileSync(p,'utf8');
 let fail=false,stored,scene,next,draws=0;
 class Node {
- constructor(){this.nodes={};this.classList={add:(...keys)=>keys.forEach(k=>this.classes.add(k)),remove:k=>this.classes.delete(k)};this.classes=new Set();this.children=[];this.style={};this.isConnected=true}
+ constructor(){this.nodes={};this.classList={add:(...keys)=>keys.forEach(k=>this.classes.add(k)),remove:k=>this.classes.delete(k)};this.classes=new Set();this.children=[];this.style={setProperty(){}};this.isConnected=true}
  closest(){return this.host??=new Node()}
  prepend(...xs){this.children.unshift(...xs)}
  replaceChildren(...xs){this.children=xs}
@@ -16,6 +16,7 @@ class Node {
   this.nodes={};draws++;
  }
  querySelector(k){
+  if(k==='.clearNext775')return this.children[0]?.children.at(-1)?.children.find(b=>b.className==='clearNext775');
   if(k==='.dialogName759,strong')return scene.querySelector('strong');
   if(k==='.voiceRow611 button')return this.children.at(-1).children[0];
   return this.nodes[k]??=new Node()
@@ -61,7 +62,7 @@ a.deepEqual(Array.from(book.filter(e=>!e.quiz),e=>e.missionIndex),Array.from({le
 const main=read('engine/hm-ui.js'),quizUI=read('engine/ui298.js'),resume=read('engine/dev936.js');
 function segment(src,from,to){const i=src.indexOf(from),j=src.indexOf(to,i+1);a(i>=0&&j>i,from);return src.slice(i,j)}
 const ui=vm.createContext({s:{},hmRun:null,profileBlocked971:false,missionTick488(){},window:null,document:{createElement:()=>new Node(),getElementById:()=>null},
- hmTitle293(){},hmChapters(){},hmJourney330(){},hmAdventureRender(){},hmAdventureFinish(){},hmAdventureHub(){},hmAdventureStart(id){gate=id},
+ hmWallet295:()=>({jewels:0}),hmIntroStep302(){},scrollTo(){},hmTitle293(){},hmChapters(){},hmJourney330(){},hmAdventureRender(){},hmAdventureFinish(){},hmAdventureHub(){},hmAdventureStart(id){gate=id},
  hmMityExpression271:c.hmMityExpression271,HMArt254:c.HMArt254,
  hmRibbonStoryKey(){},hmFlareStoryKey(){},hmFloraStoryKey(){},hmLunaStoryKey(){},hmStellaStoryKey(){},hmKnightSpeaker580(){},hmEclipseArt1378(){},hmNeigeArt1377(){},hmViolaArt1352(){},hmScene:()=>'<div class="hmScene"></div>',hmSpeakerKey636:x=>x,hmStoryName1350:(_,i,x)=>x,
  hmPage(title,html){if(page)page.isConnected=false;page=new Node();page.html=html;controls=new Node();status=null;
@@ -69,6 +70,7 @@ const ui=vm.createContext({s:{},hmRun:null,profileBlocked971:false,missionTick48
  save(){if(fail==='throw')throw Error('storage');if(fail)return false;stored=JSON.stringify(ui.s);return true},
  app:{querySelector(k){
   if(k==='.hmPanel')return page;
+  if(k==='.storyClear775'&&page?.className==='hmPanel storyClear775')return page;
   if(!page)return null;
   if(k==='.story285 .hmDialog'&&page.html.includes('hmDialog'))return page;
   if(k.includes('hmFinish()')&&page.html.includes('hmFinish()'))return page;
@@ -82,7 +84,7 @@ exec(segment(main,'function hmState()','function hmSave(')+main.split('\n').find
 exec(segment(main,'function hmStart(','function hmGarden('));
 exec(segment(quizUI,'const render298=','function hmMissionKey298').split('function hmMissionAnswer298')[0]);
 exec(quizUI.split('\n').find(l=>l.startsWith('const finish298=')));
-exec(read('engine/ui341.js'));exec(read('engine/dev856.js'));
+exec(read('engine/ui341.js'));exec(read('engine/dev775.js'));exec(read('engine/dev856.js'));
 exec(segment(resume,'/* dev972','/* dev973'));
 exec(read('engine/dev1215.js'));
 // Install the actual ruby renderer after the mock story renderer.
@@ -105,16 +107,16 @@ for(const [i,ep] of episodes.entries()){
  a.equal(state.completed.length,i);
  if(i+1<55)a(!core.unlocked(state,ids[i+1]));
  a(core.unlocked(state,ep.id),ep.id);
- gate=null;ui.hmStart(ep.id);
+ if(!ui.hmRun&&!gate)ui.hmStart(ep.id);
  if(gate){
   a.equal(gate,adventures.find(d=>d.unlock===ids[i-1]).id);
-  ui.s.hmCampaign.adventure.cleared.push(gate);ui.hmStart(ep.id);
+  ui.s.hmCampaign.adventure.cleared.push(gate);gate=null;ui.hmStart(ep.id);
  }
  a.equal(ui.hmRun.id,ep.id);a.equal(ui.s.hmStoryResume971.id,ep.id);
  if(ep.quiz){
   for(let k=0;k<ep.lines.length;k++){
    const art=ep.illustration(k,false),album=ep.illustration(k,true);
-   a.equal(art.background,album.background);a.equal(art.portrait,album.portrait);
+   a(!art.opening&&!album.opening);a.equal(art.background,album.background);a.equal(art.portrait,album.portrait);
    a(fs.existsSync(art.background.split('"')[1]),art.background);
   }
   a.equal(core.complete(state,ep.id,0),null);
@@ -136,15 +138,22 @@ for(const [i,ep] of episodes.entries()){
   ui.hmNext(-1);a(!ui.hmRun.answered);controls.children[1+ep.quiz.correct].onclick();
   ui.s=JSON.parse(stored);ui.hmRun=null;ui.hmStart(ep.id);
   a.equal(ui.hmRun.line,ep.quiz.at+1);a(ui.hmRun.answered);
-  while(ui.hmRun.line<ep.lines.length)ui.hmNext(1);
-  a(ui.hmRun.mission298);
+  while(ui.hmRun.line<ep.lines.length-1)ui.hmNext(1);
+  a(!page.html.includes('<aside'));a(!page.html.includes('おもいでに'));
+  ui.s.hmStoryResume971={id:ep.id,line:ep.lines.length,anchor1257:'end',answered:true,choice:0};
+  ui.hmRun=null;ui.hmStart(ep.id);a.equal(ui.hmRun.line,ep.lines.length-1);
   const beforeFinish=JSON.stringify(ui.s);
-  fail='throw';a.equal(ui.hmFinish(),false);a.equal(JSON.stringify(ui.s),beforeFinish);
+  fail='throw';a.equal(ui.hmNext(1),false);a.equal(JSON.stringify(ui.s),beforeFinish);
   a.equal(ui.hmRun.id,ep.id);a(ui.hmRun.answered);
-  fail=true;ui.hmFinish();fail=false;
-  a.equal(ui.hmState().completed.length,i);a.equal(ui.hmRun.id,ep.id);
-  ui.hmFinish();a.equal(ui.hmRun,null,ep.id);
+  fail=true;ui.hmNext(1);fail=false;
+  a.equal(ui.hmState().completed.length,i);a.equal(ui.hmRun.id,ep.id);a.equal(ui.hmRun.line,ep.lines.length-1);
+  ui.hmNext(1);a.equal(ui.hmRun,null,ep.id);
   a.equal(ui.s.hmStoryResume971,undefined);
+  a.equal(page.className,'hmPanel storyClear775');
+  const nextButton=page.querySelector('.clearNext775');
+  a(nextButton,ep.id);nextButton.onclick();
+  a(gate||ui.hmRun?.id===ids[i+1],ep.id);
+  if(ep.id==='p1-bread')a.equal(ui.hmRun.id,'p1-gate');
  }else{
   // Dedicated five-question missions and transformations have their own tests.
   const finished=core.complete(ui.hmState(),ep.id,0);a(finished,ep.id);
@@ -189,7 +198,7 @@ for(const id of ['pond','lantern','tree']){
   a.equal(scene.html.includes('ch-mint-scared.png'),who==='ミント');
   const stage=scene.html.match(/data-rose="([^"]+)"/)?.[1];
   a.equal(stage,who!=='謎の女'?undefined:revealed?'known':line.includes('ノクターンのロゼリア')?'reveal':id);
-  if(stage==='reveal')a.match(scene.querySelector('aside').textContent,/木漏れ日/);
+  a(!scene.html.includes('<aside'));
   if(line.includes('ノクターンのロゼリア'))revealed=true;
   a.equal(scene.querySelector('p').textContent,line);
   const forward=buttons().at(-1);forward.onclick();forward.onclick();
@@ -206,7 +215,7 @@ for(let i=namedLine;i>reveal;i--)buttons()[0].onclick();
 a.match(scene.html,/data-rose="reveal"/);
 buttons()[0].onclick();buttons()[0].onclick();
 a.match(scene.html,/data-rose="tree"/);
-a.match(scene.querySelector('aside').textContent,/枝の陰/);
+a(!scene.html.includes('<aside'));
 click();click();
 a.equal(scene.querySelector('strong').textContent,'謎の女');
 const missionFile=read('engine/dev1241.js');
