@@ -54,12 +54,53 @@ function scene(replay,resume,state,run){
  panel.style.setProperty?.('background','url("assets/bg-garden-before1241.webp") center / cover no-repeat','important');panel.replaceChildren();
  const portrait=document.createElement('img');portrait.src='assets/ch-ribbon-casual.webp';portrait.alt='リボン（変身前）';
  const dialog=document.createElement('div');dialog.className='introDialog740';dialog.setAttribute('role','group');dialog.setAttribute('aria-label','リボンの初変身');const who=document.createElement('strong');const line=document.createElement('p');line.setAttribute('aria-live','polite');const controls=document.createElement('div');controls.className='transformControls1271';
- const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',()=>{if(owner===s&&app.contains(panel)&&el.parentNode===controls&&(!run||hmRun===run))fn()});return el};
+ const button=(label,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',()=>{if(live()&&!blocked()&&!el.disabled&&el.parentNode===controls)fn()});return el};
  let i=state?.beat??0,choice=state?.choice??null,cgShown=false;
- const cg=new Image();let cgFailed=false,waitTimer=null;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
+ const cg=new Image();let cgFailed=false;cg.src='assets/cg-transform743.webp';cg.alt='リボンの初変身CG';cg.className='transformCG743';
  const back=()=>{if(owner!==s)return;if(resume)return resume(false);if(replay&&typeof hmDiary==='function')hmDiary();else if(typeof home==='function')home()};
+ const wide=globalThis.matchMedia?.('(orientation: landscape)');
+ const blocked=()=>document.hidden||wide?.matches===false;
+ const live=()=>owner===s&&app.contains(panel)&&(!run||run===hmRun);
+ let wait=null;
+ function stopWait(){
+  if(!wait)return;
+  clearTimeout(wait.timer);
+  document.removeEventListener?.('visibilitychange',wait.sync);
+  if(wide?.removeEventListener)wide.removeEventListener('change',wait.sync);
+  else wide?.removeListener?.(wait.sync);
+  wait=null;
+ }
+ function startWait(){
+  if(wait)return;
+  const job=wait={left:3000,start:null,timer:null,sync};
+  function sync(){
+   if(job!==wait)return;
+   if(!live()||i!==spellIndex){stopWait();return}
+   const now=globalThis.performance?.now()??Date.now();
+   if(blocked()){
+    if(job.start!==null){
+     job.left=Math.max(0,job.left-Math.max(0,now-job.start));
+     clearTimeout(job.timer);job.start=null;
+    }
+    return;
+   }
+   if(cgFailed||(cg.complete&&cg.naturalWidth>0)){render(true);return}
+   if(job.start!==null)return;
+   job.start=now;
+   job.timer=setTimeout(()=>{
+    if(job!==wait||job.start===null)return;
+    if(!live()){stopWait();return}
+    if(blocked()){sync();return}
+    cgFailed=!(cg.complete&&cg.naturalWidth>0);render(true);
+   },job.left);
+  }
+  document.addEventListener?.('visibilitychange',sync);
+  if(wide?.addEventListener)wide.addEventListener('change',sync);
+  else wide?.addListener?.(sync);
+  sync();
+ }
  let musicBeat=-1;
- function render(){if(owner!==s||!app.contains(panel))return;
+ function render(artOnly=false){if(!live()){stopWait();return}
   if(typeof HMMusic!=='undefined'&&HMMusic.trial1304?.()&&musicBeat!==i){
    musicBeat=i;
    HMMusic.start(i>=spellIndex-1?'prism':'story');
@@ -67,22 +108,15 @@ function scene(replay,resume,state,run){
    if(i===2)HMMusic.effect1304('01');
    if(i===spellIndex)HMMusic.effect1304('25');
   }
-  if(run){
-   if(run!==hmRun)return;
+  if(run&&!artOnly){
    dialog.querySelector?.('.storySaveRetry976')?.remove();
    run.lastChoice1333=choice;
    run.transform1295={beat:i,choice};
    window.hmSaveTransform1295?.(run,run.transform1295);
   }
-  const [speaker,text]=beats[i];who.textContent=speaker;line.textContent=i===7&&choice==='together'?'ミティと一緒なら、わたしも前に進める！':text;
-  if(waitTimer!==null){clearTimeout(waitTimer);waitTimer=null}
-  const waiting=i===spellIndex&&!cgFailed&&!(cg.complete&&cg.naturalWidth>0);
-  if(waiting){
-   waitTimer=setTimeout(()=>{
-    if(owner!==s||i!==spellIndex||!app.contains(panel))return;
-    cgFailed=true;render();
-   },3000);
-  }
+  if(!artOnly){const [speaker,text]=beats[i];who.textContent=speaker;line.textContent=i===7&&choice==='together'?'ミティと一緒なら、わたしも前に進める！':text;}
+  const waiting=i===spellIndex&&(blocked()||(!cgFailed&&!(cg.complete&&cg.naturalWidth>0)));
+  if(waiting)startWait();else stopWait();
   if(i===spellIndex&&!waiting){
    portrait.src='assets/ch-ribbon-magic.webp';portrait.alt='魔法少女リボン';
    if(!cgFailed&&cg.complete&&cg.naturalWidth>0){
@@ -110,8 +144,8 @@ function scene(replay,resume,state,run){
   }
   controls.append(button('‹ もどる',()=>{if(i===0){back();return;}i--;if(i<=7)choice=null;render()}));
  }
- cg.addEventListener('load',()=>{cgFailed=false;if(owner===s&&i===spellIndex&&app.contains(panel))render()});
- cg.addEventListener('error',()=>{cgFailed=true;if(owner===s&&i===spellIndex&&app.contains(panel))render()});
+ cg.addEventListener('load',()=>{cgFailed=false;if(i!==spellIndex||!live())return;if(blocked())startWait();else render(true)});
+ cg.addEventListener('error',()=>{cgFailed=true;if(i===spellIndex&&!blocked())render(true)});
  dialog.append(who,line,controls);panel.append(portrait,dialog);if(typeof HMMusic!=='undefined')HMMusic.start('story');render();
 }
 if(typeof firstMagic373==='function'&&typeof replayMagic374==='function'){

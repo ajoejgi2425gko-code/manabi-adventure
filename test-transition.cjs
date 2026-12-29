@@ -10,11 +10,16 @@ class Element {
 }
 function scene(mode,replay=false,story=false){
  const panel=new Element();
- let image,timer,unlocks=0;
+ let image,timer,unlocks=0,now=0,delay,writes=0;
+ const wide={matches:true,addEventListener(k,fn){this.change=fn},removeEventListener(k,fn){if(fn===this.change)this.change=null}};
+ const rotate=value=>{wide.matches=value;wide.change?.()};
  const ctx={s:{},firstMagic373(){},replayMagic374(){},hmPage(){},cgUnlock710(){unlocks++},
-  setTimeout(fn){timer=fn;return 1},clearTimeout(){timer=null},
+  matchMedia:()=>wide,performance:{now:()=>now},hmSaveTransform1295(){writes++},
+  setTimeout(fn,ms){timer=fn;delay=ms;return 1},clearTimeout(){timer=null},
   app:{contains:p=>p===panel,querySelector:()=>panel},document:{createElement:()=>new Element()},
   Image:class extends Element{constructor(){super();image=this;this.complete=mode==='ready';this.naturalWidth=this.complete?100:0}}};
+ ctx.document.addEventListener=(k,fn)=>ctx.document[k]=fn;
+ ctx.document.removeEventListener=(k,fn)=>{if(ctx.document[k]===fn)delete ctx.document[k]};
  ctx.window=ctx;
  if(story){
   ctx.hmRun={owner:ctx.s,id:'c1e2',line:1};
@@ -31,12 +36,26 @@ function scene(mode,replay=false,story=false){
  assert.equal(line.textContent,'ハート・プリズムチェンジ！');
  if(mode!=='ready'){
   assert.match(src(),/casual/);assert.ok(buttons.children[0].disabled);
+  if(mode.startsWith('rotate')){
+   const before=writes,stale=timer;
+   assert.equal(delay,3000);now=1200;rotate(false);assert.equal(timer,null);
+   now+=5000;stale();buttons.children[0].events.click();
+   assert.equal(line.textContent,'ハート・プリズムチェンジ！');
+   ctx.document.hidden=true;ctx.document.visibilitychange();
+   if(mode==='rotateLoad'){image.complete=true;image.naturalWidth=100;image.events.load()}
+   if(mode==='rotateError')image.events.error();
+   rotate(true);assert.equal(timer,null);assert.equal(unlocks,0);assert.match(src(),/casual/);
+   now+=9000;ctx.document.hidden=false;ctx.document.visibilitychange();
+   if(mode==='rotateTimeout'){assert.equal(delay,1800);now+=1800;timer()}
+   assert.equal(writes,before);assert.equal(wide.change,null);assert.equal(ctx.document.visibilitychange,undefined);
+   assert.equal(unlocks,mode==='rotateLoad'&&!replay?1:0);
+  }
   if(mode==='late'){image.complete=true;image.naturalWidth=100;image.events.load()}
   if(mode==='error')image.events.error();
   if(mode==='timeout')timer();
   if(mode==='back'){click(-1);assert.equal(timer,null);image.events.load();assert.match(src(),/casual/);return}
  }
- const cg=mode==='ready'||mode==='late';
+ const cg=mode==='ready'||mode==='late'||mode==='rotateLoad';
  assert.match(src(),cg?/cg-transform743/:/ribbon-magic/);
  click();assert.match(src(),/ribbon-magic/);
  if(story){
@@ -48,6 +67,9 @@ function scene(mode,replay=false,story=false){
  assert.equal(unlocks,cg&&!replay?1:0);
 }
 for(const mode of ['late','ready','error','timeout','back'])scene(mode);
+for(const mode of ['rotateLoad','rotateTimeout','rotateError']){
+ scene(mode,false,true);scene(mode,true);
+}
 scene('ready',true);scene('ready',false,true);
 console.log('PASS first transformation load, navigation, fallback, replay');
 const c={};c.window=c;vm.createContext(c);
@@ -205,9 +227,10 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
   const img=art.children[0];
   assert.equal(img.src,'assets/'+file+(id==='c1e4'?'.png':'.webp'));
   assert.equal(portrait.style.visibility,undefined);
+  assert.equal(img.style.visibility,'hidden');
   img.events.error();assert.equal(portrait.style.visibility,undefined);
   controls()[0].click();assert.equal(art.children.length,0);
-  controls()[2].click();art.children[0].events.load();assert.equal(portrait.style.visibility,'hidden');
+  controls()[2].click();art.children[0].events.load();assert.equal(art.children[0].style.visibility,'visible');assert.equal(portrait.style.visibility,'hidden');
   controls()[2].click();assert.equal(art.children.length,0);
   if(id==='c1e4'){
    assert.equal(stage.innerHTML,'aquaMagic');

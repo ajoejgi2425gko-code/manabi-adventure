@@ -26,17 +26,19 @@ function attach(panel,ep,index){
  const img=document.createElement('img');
  img.className='hmAwakeningCG1286';img.alt=cfg.speaker+'の魔法覚醒';img.decoding='async';
  img.addEventListener('error',()=>{img.remove();panel.classList.remove('hmAwakening1286')},{once:true});
- const layout={position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'100%','max-height':'100%',margin:'0',transform:'none','object-fit':'contain','z-index':'3'};
+ const layout={visibility:'hidden',position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'100%','max-height':'100%',margin:'0',transform:'none','object-fit':'contain','z-index':'3'};
  if(ep.id==='c1e4')Object.assign(layout,{'object-position':'center center',filter:'none',background:'url("assets/bg-pond-after.webp") center/cover no-repeat'});
  for(const [key,value] of Object.entries(layout))img.style?.setProperty(key,value,'important');
  img.addEventListener('load',()=>{
-  if(img.parentNode!==panel)return;
+  if(img.parentNode!==panel||panel.querySelector('.hmAwakeningCG1286')!==img)return;
+  img.style?.setProperty('visibility','visible','important');
+  img.classList?.add('ready1406');
   for(const other of panel.querySelectorAll('img'))if(other!==img)other.style.setProperty('visibility','hidden','important');
  },{once:true});
  panel.appendChild(img);panel.classList.add('hmAwakening1286');img.src=cfg.asset;
 }
 const style=document.createElement('style');
-style.textContent='.hmScene.hmAwakening1286{position:relative;overflow:hidden;isolation:isolate}.hmScene .hmAwakeningCG1286{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;background:transparent;animation:hmAwakeningIn1286 .45s ease-out both}@keyframes hmAwakeningIn1286{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.hmScene .hmAwakeningCG1286{animation:none}}';
+style.textContent='.hmScene.hmAwakening1286{position:relative;overflow:hidden;isolation:isolate}.hmScene .hmAwakeningCG1286{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;background:transparent}.hmScene .hmAwakeningCG1286.ready1406{animation:hmAwakeningIn1286 .45s ease-out both}@media(orientation:portrait){.hmScene .hmAwakeningCG1286.ready1406{animation-play-state:paused}}@keyframes hmAwakeningIn1286{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.hmScene .hmAwakeningCG1286.ready1406{animation:none}}';
 document.head.appendChild(style);
 window.HMAwakeningArt1286=Object.freeze({integrated:true,attach,episodes:Object.keys(scenes),saveWrites:false,revision:1286});
 })();
