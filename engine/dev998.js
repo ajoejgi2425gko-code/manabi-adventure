@@ -128,6 +128,24 @@ const eligible=(g,t,k)=>['math','lang'].includes(t)&&/^[1-6]$/.test(String(g))&&
 const elapsedBase=elapsed;elapsed=function(){return elapsedBase.apply(this,arguments)+records().filter(r=>r?.date===day()).reduce((a,r)=>a+(Number.isFinite(r.seconds)&&r.seconds>0?r.seconds:0),0)};
 function map(g,t){gradeMenu45(g,t);app.querySelector('.academyTabs746 [data-key="quick"]')?.click()}
 function answerGuide(k,prompt){
+ const conversions={
+  length44:['cm','mm',10],volume44:['L','dL',10],weight46:['kg','g',1000],
+  areaunit980:['m²','cm²',10000]
+ };
+ if(Object.hasOwn(conversions,k)){
+  const [large,small,scale]=conversions[k],m=prompt.match(/^(\d+)(\S+)\s*は\s*何(\S+)？$/);
+  if(!m)return '';
+  const [,value,from,to]=m,forward=from===large&&to===small;
+  if(!forward&&!(from===small&&to===large))return '';
+  const rule=k==='areaunit980'?' 1m²は 100cm × 100cm で 10000cm²だよ。':' 1'+large+'は '+scale+small+'だよ。';
+  return rule+value+(forward?' × ':' ÷ ')+scale+' = '+(forward?value*scale:value/scale)+to+'。';
+ }
+ if(k==='length980'){
+  const m=prompt.match(/^(\d+)km\s*(\d+)m\s*は\s*何m？$/);
+  if(!m)return '';
+  const base=Number(m[1])*1000;
+  return ' 1kmは 1000mだよ。'+m[1]+' × 1000 = '+base+'m。'+base+' ＋ '+m[2]+' = '+(base+Number(m[2]))+'m。';
+ }
  if(k==='clock46'||k==='elapsed93'){
   const times=prompt.match(/^(\d+)時(\d+)分から(\d+)時(\d+)分/);
   if(!times)return '';
@@ -234,7 +252,7 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
    const missed=answers.filter(a=>a.chosen!==a.correct);
    if(missed.length){
     const review=E('details','assessmentReview1025');review.append(E('summary','','まちがえた もんだいを ふりかえる'));
-    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));const guide=answerGuide(k,a.prompt);if(guide)item.append(E('p',k==='ratio45'?'ratioGuide1384':'timeGuide1398',guide));list.append(item)}review.append(list);panel.append(review);
+    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));const guide=answerGuide(k,a.prompt);if(guide)item.append(E('p',k==='ratio45'?'ratioGuide1384':['clock46','elapsed93','time44','time980'].includes(k)?'timeGuide1398':'unitGuide1401',guide));list.append(item)}review.append(list);panel.append(review);
    }else panel.append(E('p','assessmentReview1025','ぜんもん せいかい！'));
   }
 

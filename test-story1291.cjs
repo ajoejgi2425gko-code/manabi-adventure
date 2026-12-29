@@ -52,3 +52,23 @@ a.equal(resume.progress484,2);a.ok(repaired.options.includes(repaired.answer));
 a.equal(JSON.stringify(checkpoint),snapshot);
 for(const j of [0,1,3,4])a.equal(resume.questions484[j],checkpoint.questions[j]);
 console.log('PASS 35 mission definitions, 175 answers and reloads, 35 failed saves and retries');
+// Retry a contextual question after reopening the saved mission. Preserve first-attempt scoring.
+{
+ const status={},portrait={};
+ Object.assign(c,{$:id=>({missionStatus298:status,missionPortrait487:portrait})[id],learningPortrait292:()=>'',outfit240:()=>''});
+ for(const e of episodes)for(const [key,text,answer,op] of [
+  ['add','2 ＋ 3 は？','5','2 ＋ 3'],['sub','8 − 3 は？','5','8 − 3'],
+  ['add43','12 ＋ 26 は？','38','12 ＋ 26'],['sub43','57 − 24 は？','33','57 − 24']
+ ]){
+  const q=run('HMStory1241').contextualQuestion({key,text,answer,hint:'ヒント',options:['0',answer]},e.id);
+  c.units[key]={};c.s={grade:key.endsWith('43')?'2':'1',units:{},logs:[]};
+  c.hmRun={owner:c.s,id:e.id,choice:0,questions484:Array(5).fill(q)};
+  c.missionSave485(c.hmRun);c.s=JSON.parse(stored);c.hmRun={owner:c.s,id:e.id,choice:0};
+  c.hmMissionAnswer298(0);
+  a.ok(status.textContent.includes(op),e.id+' '+status.textContent);
+  a.ok(!status.textContent.includes('= '+answer));a.equal(c.s.logs.length,0);
+  c.s=JSON.parse(stored);c.hmRun={owner:c.s,id:e.id,choice:0};
+  c.hmMissionAnswer298(1);a.equal(c.hmRun.progress484,1);a.equal(c.s.logs[0].c,0);
+ }
+}
+console.log('PASS contextual retry hints and first-attempt scoring across 35 missions');

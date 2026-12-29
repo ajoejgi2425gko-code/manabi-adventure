@@ -45,7 +45,8 @@ const HMStory1241=(()=>{
   if(!m)return q;const a=+m[1],b=+m[3],plus=m[2]==='+';
   if(String(plus?a+b:a-b)!==q.answer||a<b&&!plus)return q;
   const noun=spec.math;
-  return {...q,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
+  const retry1401=plus?'あわせると いくつかな。'+a+' ＋ '+b+' を かんがえよう。':'のこりは いくつかな。'+a+' − '+b+' を かんがえよう。';
+  return {...q,retry1401,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
  }
  function gardenAt(line,end,watered){return line>=end&&!!watered}
  function pondBackground(lines,line){

@@ -299,6 +299,37 @@ for(const k of ['clock46','elapsed93','time44','time980'])for(const challenge of
  assert.equal(challenge?row.challengeCorrect:row.correct,0);
 }
 console.log('PASS 40 time questions: worked answers, delayed review, duplicate taps and scoring');
+// Check both directions, unit labels and delayed explanations through the answer buttons.
+for(const [k,g] of Object.entries({length44:'2',volume44:'2',weight46:'3',length980:'3',areaunit980:'4'}))for(const challenge of [true,false]){
+ const app=new El('app'),find=x=>app.querySelector('.'+x);
+ const ctx={app,window:{},s:{},elapsed(){},gradeMenu45(){},next(){},session:null,
+  document:{createElement:t=>new El(t)},HMCourse995:{keys:()=>[k],metrics:()=>({state:'ready'})},
+  units:{[k]:['','単位']},studyLimitReached709:()=>false,setInterval(){},clearInterval(){},day:()=>1,save:()=>true};
+ vm.runInNewContext(source,ctx);
+ assert(ctx.window.HMAssessment998.open(g,'math',k,challenge));
+ const expected=[];
+ for(let i=0;i<5;i++){
+  const p=find('assessmentQuestion1022').textContent,answer=solve(k,p);
+  const target=p.match(/何(.+)？/)[1],end='= '+answer+target+'。';
+  const op=k==='length980'?' ＋ ':/^(cm|L|kg)$/.test(target)?' ÷ ':' × ';
+  const factor=k==='areaunit980'?'100 × 100':k==='length980'||k==='weight46'?'1000':'10';
+  expected.push(text=>{
+   assert(text.includes(end)&&text.includes(op),p+' → '+text);
+   assert(text.includes(k==='areaunit980'?'100cm × 100cm':factor),text);
+  });
+  assert(!find('unitGuide1401'));assert(!find('assessmentFeedback1205').textContent.includes(end));
+  const wrong=find('lessonChoices996').children.find(b=>Number(b.textContent)!==answer);
+  wrong.onclick();wrong.onclick();
+  if(challenge){expected[i](find('assessmentFeedback1205').textContent);find('assessmentNext1205').onclick()}
+  else if(i<4)assert(!find('unitGuide1401'));
+ }
+ if(!challenge){
+  const guides=app.querySelectorAll('.unitGuide1401');assert.equal(guides.length,5);
+  guides.forEach((el,i)=>expected[i](el.textContent));
+ }
+ const row=ctx.s.assessment998[0];assert.equal(challenge?row.challengeCorrect:row.correct,0);
+}
+console.log('PASS 50 unit conversions: worked answers, delayed review, duplicate taps and scoring');
 // Read the angle from the two rendered SVG endpoints, independently of the key.
 {
  const ctx={window:{},units:{},grades45:{4:[],6:[]},renderQ(){},question(){},
