@@ -1474,6 +1474,34 @@ const HMPart1309=(()=>{
   if(id==='p1-school'||(id==='p1-library'&&savedLine(id)))return true;
   return read().includes(id)||!first||first.id===id;
  }
+ // Keep story state separate, but use the same scene, speaker, ruby, voice
+ // and art-only controls as the original story renderer (dev707–1107).
+ function storyPanel(title){
+  hmPage(title,'<section class="part1309 story285Frame"></section>');
+  const frame=app.querySelector('.part1309'),host=frame.closest('.hmPanel');
+  host.classList.add('story285','story707','story719');
+  host.replaceChildren(frame);
+  return frame;
+ }
+ function dialogue(frame,portrait,name,text,note,memory='',quiz=false){
+  const kind=storyPortrait707(name,portrait.includes('<img')?portrait:'')?' portrait707':'';
+  frame.classList.remove('artOnly1107');
+  frame.innerHTML='<div class="storyHead707"><nav></nav><h2></h2></div>'+
+   '<div class="hmScene'+kind+'">'+portrait+'</div>'+
+   '<article class="hmDialog'+(quiz?' quiz1309':'')+'">'+memory+(note?'<aside></aside>':'')+
+   '<strong class="story285Name"></strong><p></p><div role="status"></div>'+
+   '<footer class="story285Controls dialogControls759"></footer></article>';
+  if(note)frame.querySelector('aside').textContent=note;
+  frame.querySelector('strong').textContent=name==='リボン'?'ハートミネラルリボンちゃん':name;
+  const line=frame.querySelector('p');
+  if(quiz)line.textContent=text;else storyText419(line,text);
+  HMStudyLayout763.dialogue(frame.querySelector('article'));
+ }
+ function voiceControls(frame,speak){
+  const head=frame.querySelector('.storyHead707');
+  head.append(storyVoiceRow611(speak));
+  compactStoryVoice707(head);
+ }
  function open(id,sequence=false){
   const story=stories[id],owner=s,n=hmState();
   if(!story||!available(id,n))return;
@@ -1487,8 +1515,7 @@ const HMPart1309=(()=>{
   let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=story.lines.length?cursor:0;
   hmRun=null;
   stopStoryVoice611();
-  hmPage(row.title,'<section class="part1309"></section>');
-  const panel=app.querySelector('.part1309');
+  const panel=storyPanel(row.title);
   panel.style.backgroundImage=id==='p1-bread'?'url("assets/bg-watermill.png")':'url("assets/'+story.bg+'.webp")';
   let closed=false;
   const live=()=>!closed&&s===owner&&panel.isConnected;
@@ -1553,8 +1580,7 @@ const HMPart1309=(()=>{
    const opening=i===0?story.opening:!quiz&&story.notes?.[at];
    const letter=opening&&id==='p1-watch'&&at===6;
    const memory=letter?'<span class="mother1373"><img src="assets/ch-mother-letter.png" alt="リボンが思い浮かべたお母さん"></span>':'';
-   panel.innerHTML='<header><nav></nav><h2></h2></header>'+portrait+'<article>'+memory+(opening?'<aside></aside>':'')+'<strong></strong><p></p><div role="status"></div><footer></footer></article>';
-   if(opening)panel.querySelector('aside').textContent=opening;
+   dialogue(panel,portrait,quiz?'一緒に考えよう':who,quiz?quizzes[id][0]:text,opening,memory,quiz);
    const footer=panel.querySelector('footer'),status=panel.querySelector('[role=status]');
    function button(label,fn,parent=footer){
     const b=document.createElement('button');b.type='button';b.textContent=label;
@@ -1595,7 +1621,7 @@ const HMPart1309=(()=>{
      retryTarget=j;
      const answerAccepted=quiz&&j===ask+1;
      for(const option of options)option.disabled=true;
-     if(back)back.disabled=j!==i-1;
+     if(back)back.disabled=i===0||j!==i-1;
      if(forward)forward.disabled=j!==i+1;
      if(discard){discard.disabled=true;discard=null}
      if(retry)retry.disabled=true;
@@ -1618,10 +1644,9 @@ const HMPart1309=(()=>{
     }
     i=j;draw();
    }
-   const [question,answers,correct,hint]=quizzes[id];
-   panel.querySelector('strong').textContent=quiz?'一緒に考えよう':who;
-   panel.querySelector('p').textContent=quiz?question:text;
-   const back=i>0?button('‹ もどる',()=>move(i-1)):null;
+   const [,answers,correct,hint]=quizzes[id];
+   const back=i>0||!quiz?button('‹ もどる',()=>move(i-1)):null;
+   if(back&&i===0)back.disabled=true;
    if(quiz){
     if(ask>0){
      const review=document.createElement('details');
@@ -1642,6 +1667,7 @@ const HMPart1309=(()=>{
     })));
    }else{
     const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
+    voiceControls(panel,speak);
     button('よみあげ',speak);
     let label='つぎへ ›';
     if(i===story.lines.length){
@@ -1729,8 +1755,7 @@ const HMPart1309=(()=>{
   const story=shadows[id],owner=s;
   if(!story)return begin();
   stopStoryVoice611();
-  hmPage(story.title,'<section class="part1309"></section>');
-  const panel=app.querySelector('.part1309');
+  const panel=storyPanel(story.title);
   panel.style.backgroundImage='linear-gradient(#170b36aa,#170b3655),url("assets/'+story.bg+'.webp")';
   let current=0,finished=false;
   function draw(i){
@@ -1752,21 +1777,18 @@ const HMPart1309=(()=>{
     tree:'枝の陰から、聞き覚えのある声がした。'
    }[id]:'';
    const lighting=rose?' data-rose="'+stage+'"':'';
-   panel.innerHTML='<header><nav></nav><h2></h2></header><img alt=""'+lighting+' src="'+art+'"><article>'+(cue?'<aside></aside>':'')+'<strong></strong><p></p><footer></footer></article>';
-   if(cue)panel.querySelector('aside').textContent=cue;
+   dialogue(panel,'<img alt=""'+lighting+' src="'+art+'">',named?'ロゼリア':who,text,cue);
    panel.querySelector('h2').textContent=story.title+'　'+(i+1)+' / '+story.lines.length;
-   // Display name changes after the introduction. Keep the original voice key.
-   panel.querySelector('strong').textContent=named?'ロゼリア':who;
-   panel.querySelector('p').textContent=text;
    function button(label,action,parent=panel.querySelector('footer')){
     const b=document.createElement('button');b.type='button';b.textContent=label;
-    b.onclick=()=>{if(!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
-    parent.append(b);
+    b.onclick=()=>{if(!b.disabled&&!finished&&current===i&&s===owner&&panel.isConnected&&b.isConnected)action()};
+    parent.append(b);return b;
    }
    button('⌂ トップへ',()=>{finished=true;stopStoryVoice611();home()},panel.querySelector('nav'));
    button('‹ もくじ',()=>{finished=true;stopStoryVoice611();hmChapters()},panel.querySelector('nav'));
    const speak=()=>{stopStoryVoice611();hmSpeakLines1015([[who,text]])};
-   if(i)button('‹ もどる',()=>draw(i-1));
+   voiceControls(panel,speak);
+   button('‹ もどる',()=>draw(i-1)).disabled=i===0;
    button('よみあげ',speak);
    if(i+1<story.lines.length)button('つぎへ ›',()=>draw(i+1));
    else button('精霊を 助けにいく ›',()=>{finished=true;stopStoryVoice611();begin()});

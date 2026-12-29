@@ -14,7 +14,7 @@
  speak=function(text,who){return play(who,text)};
  readStory611=function(){const r=hmRun,l=r?.owner===s?HMCore.episodes.find(e=>e.id===r.id)?.lines[r.line]:null;if(l){if(s.voiceEnabled1107===false){stopStoryVoice611();return false}return play(l[0],l[1])}};hmRead=readStory611;
  const configs=[['.story707','.hmDialog','.story285Frame','.cgScene749,.hmCG259,.hmScene'],['.intro740','.introDialog740',null,':scope > img'],['.replay759','.replayDialog759',null,'.replayArt759'],['.hmPanel','.outingContent924','.outing924','.outingArt924'],['.friendScene716','.sceneControls715','.sceneBody715','.sceneView715'],['.branch780','.branchBox780',null,'.branchStage780']];
- const choiceSelector='button[onclick^="hmChoose"],button[onclick^="hmFriendPick"],button[onclick^="friendshipPick510"],button[onclick^="hmAdventureChoose"],.friendChoices716 button,.story285Choices button,.storySaveRetry976,.cgRetry960,[data-friend-save963],.friendSave865';
+ const choiceSelector='button[onclick^="hmChoose"],button[onclick^="hmFriendPick"],button[onclick^="friendshipPick510"],button[onclick^="hmAdventureChoose"],.friendChoices716 button,.story285Choices button,.quiz1309,.part1309 [role=status] button,.storySaveRetry976,.cgRetry960,[data-friend-save963],.friendSave865';
  function blocked(frame){return !!frame.querySelector(choiceSelector)|| (frame.matches('.branch780')&&!Array.from(frame.querySelectorAll('.branchControls780 button')).some(b=>b.textContent==='よみあげ'));}
  function maybeRead1161(p,d,frame){
   if(!p.matches('.intro740,.replay759'))return;

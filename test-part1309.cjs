@@ -2,20 +2,43 @@ const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'
 const read=p=>fs.readFileSync(p,'utf8');
 let fail=false,stored,scene,next,draws=0;
 class Node {
- constructor(){this.children=[];this.style={};this.isConnected=true}
+ constructor(){this.nodes={};this.classList={add:(...keys)=>keys.forEach(k=>this.classes.add(k)),remove:k=>this.classes.delete(k)};this.classes=new Set();this.children=[];this.style={};this.isConnected=true}
+ closest(){return this.host??=new Node()}
+ replaceChildren(...xs){this.children=xs}
+ setAttribute(k,v){this[k]=v}
+ getAttribute(k){return this[k]}
+ addEventListener(){}
  append(...xs){this.children.push(...xs)}
  set innerHTML(html){
   if(this.nodes)for(const n of Object.values(this.nodes))for(const child of n.children)if(typeof child==='object')child.isConnected=false;
   this.html=html;const art=html.match(/src="(assets\/[^"]+)"/)?.[1];if(art)a(fs.existsSync(art),art);
   this.nodes={};draws++;
  }
- querySelector(k){return this.nodes[k]??=new Node()}
+ querySelector(k){
+  if(k==='.dialogName759,strong')return scene.querySelector('strong');
+  if(k==='.voiceRow611 button')return this.children.at(-1).children[0];
+  return this.nodes[k]??=new Node()
+ }
 }
 const n={completed:['c1e1','c1e2']};
 const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,hmPage(){scene=new Node()},
  home(){next='home'},hmStart:id=>next=id,hmChapters(){next='menu'},stopStoryVoice611(){},hmSpeakLines1015(){},hmMityExpression271:()=> 'mity',
  HMArt254:{mity:['mity'],aquaCasual:['aqua']},app:{querySelector:()=>scene},document:{createElement:()=>new Node()},
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
+for(const [file,prefix] of [['dev707','function storyPortrait707'],['dev707','function compactStoryVoice707'],['renew507','function storyVoiceRow611'],['dev763','function dialogue(']]){
+ const line=read('engine/'+file+'.js').split('\n').find(l=>l.trimStart().startsWith(prefix));
+ vm.runInContext(line,c);
+}
+c.HMStudyLayout763={dialogue:c.dialogue};
+c.document.createTextNode=text=>({textContent:text});
+for(const name of ['ruby332','ruby419'])vm.runInContext(read('engine/'+name+'.js'),c);
+const renderText=c.storyText419;
+c.storyText419=(node,text)=>{
+ renderText(node,text);
+ // Compare the original text independently of ruby annotations.
+ node.textContent=node.children.map(n=>n.children?.[0]?.textContent??n.textContent).join('');
+ a.equal(node.textContent,text);
+};
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
 const voices={...JSON.parse(read("docs/dev1381/voice.json")),...JSON.parse(read("docs/dev1380/voice.json")),...JSON.parse(read("docs/dev1379/voice.json")),...JSON.parse(read("docs/dev1376/voice.json")),...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
@@ -34,6 +57,22 @@ a.equal(part.resumeExtra(n).line,4);
 c.s.part1309.positions['p1-library']=0;
 c.s.hmStoryResume971={id:'c1e3',line:2};a(!part.pending('c1e3',n));delete c.s.hmStoryResume971;
 const buttons=()=>scene.querySelector('footer').children;
+function checkStoryUI(quiz=false){
+ for(const k of ['story285','story707','story719'])a(scene.host.classes.has(k),k);
+ a.match(scene.html,/class="storyHead707"/);
+ a.match(scene.html,/class="hmScene( portrait707)?"/);
+ if(scene.html.includes('alt="リボン"'))a(scene.html.includes('class="hmScene portrait707"'));
+ if(scene.html.includes('alt="ミティ"'))a(!scene.html.includes('portrait707'));
+ a.match(scene.html,/class="hmDialog/);
+ a.match(scene.html,/class="story285Controls dialogControls759"/);
+ a(scene.querySelector('article').classes.has('dialog759'));
+ a(scene.querySelector('strong').classes.has('dialogName759'));
+ if(!quiz){
+  a.equal(buttons()[0].textContent,'‹ もどる');
+  a.equal(buttons()[1].textContent,'よみあげ');
+  a.match(scene.querySelector('.storyHead707').children.at(-1).children[0].textContent,/じどう音声/);
+ }
+}
 const click=()=>buttons().at(-1).onclick();
 {
  const before=c.s,completed=n.completed;
@@ -273,6 +312,26 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
  const extras=part.rows.filter(r=>r.extra);
  c.s={part1309:{read:extras.map(r=>r.id),positions:{}}};
  const snapshot=JSON.stringify(c.s);
+ const indexHtml=read('index.html');
+ for(const file of ['dev707.js','dev763.js','renew507.js','ruby419.js','dev1107.js','ui775.css','ui1107.css']){
+  const pos=indexHtml.indexOf('engine/'+file);
+  a(pos>=0&&pos<indexHtml.indexOf('engine/part1309.js'),file);
+ }
+ a.match(read('engine/ui775.css'),/dialog-frame775\.webp/);
+ a(!read('engine/part1309.css').includes('.part1309>img'));
+ for(const {id} of extras){
+  const story=part.stories[id],ask=story.ask??5;
+  for(const i of [0,Math.floor(story.lines.length/2),ask,story.lines.length]){
+   c.s={storyAutoVoice611:false,part1309:{next1380:true,nest1375:true,lesson1370:true,read:extras.map(r=>r.id).filter(k=>k!==id),positions:{[id]:i}}};
+   const before=draws;
+   part.open(id);
+   a.equal(draws,before+1,id);
+   checkStoryUI(i===ask);
+   if(i!==ask)a.equal(scene.querySelector('p').textContent,story.lines[i>ask?i-1:i][1],id);
+  }
+ }
+ c.s=JSON.parse(snapshot);
+ console.log('PASS 20 openings, midpoints, quiz resumes and final lines');
  let visited=0;
  for(const base of episodes){
   const group=part.group(base.id);
@@ -284,11 +343,16 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
    a.deepEqual(scene.querySelector('nav').children.map(b=>b.textContent),['⌂ トップへ','‹ もくじ']);
    a.equal(scene.querySelector('h2').children.at(-1),'第'+row.number+'話　'+row.title);
    const ask=part.stories[row.id].ask??5;
-   for(let j=0;j<ask;j++)click();
+   for(let j=0;j<ask;j++){
+    checkStoryUI();a.equal(buttons()[0].disabled===true,j===0);
+    click();
+   }
+   checkStoryUI(true);
    const quiz=buttons().slice(ask?1:0),before=draws;
    for(const answer of quiz){answer.onclick();if(draws!==before)break}
    a.notEqual(draws,before);
    for(let j=ask+1;j<=part.stories[row.id].lines.length;j++){
+    checkStoryUI();
     if(row.id==='p1-next'&&j>=17){
      a.match(scene.style.backgroundImage,/ribbon-room/);
      a.equal(scene.html.includes('ch-mother-letter.png'),[17,19,21,23].includes(j));
@@ -300,6 +364,7 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
   }
   a.equal(next,part.rows[group.at(-1).number].id);
  }
+ console.log('PASS shared story UI and quiz controls across '+visited+' extra episodes');
  a.equal(visited,20);a.equal(JSON.stringify(c.s),snapshot);
  n.completed=completed;
  c.s=previous;c.window=oldWindow;
@@ -640,7 +705,7 @@ for(const id of ['pond','lantern','tree']){
  click();buttons()[0].onclick();a.equal(scene.querySelector('p').textContent,story.lines[0][1]);
  let revealed=false;
  for(const [who,line] of story.lines){
-  a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who);
+  a.equal(scene.querySelector('strong').textContent,revealed&&who==='謎の女'?'ロゼリア':who==='リボン'?'ハートミネラルリボンちゃん':who);
   const casting=who==='謎の女'&&/もっときつく|あなた自身の手で|隣のランタン/.test(line);
   if(casting){
    click();a(!scene.html.includes('ch-roselia-cast.png'));
