@@ -482,42 +482,81 @@ const HMPart1309=(()=>{
  },
  "p1-next": {
   "bg": "bg-star-after",
-  "ask": 3,
+  "ask": 11,
   "lines": [
-   [
-    "ミティ",
-    "ハンカチ、よし。楽譜、よし。リボン、さっきから同じかばんを三回も開けてるよ。"
-   ],
-   [
-    "リボン",
-    "忘れ物がある気がするの。……ううん。言い忘れたこと。"
-   ],
-   [
-    "セレナイト",
-    "よかった。ぼくも一つ、忘れてた。"
-   ],
-   [
-    "セレナイト",
-    "次のお祭りの、一曲目を予約してもいいですか？"
-   ],
-   [
-    "リボン",
-    "……今度は、わたしの足を踏まない自信、ある？"
-   ],
-   [
-    "セレナイト",
-    "ないよ。だから、次のお祭りまでに、何度も練習につきあってほしい。"
-   ],
-   [
-    "リボン",
-    "それ、何回会うつもりなのよ。……ねえ、向こうの窓が見える？　あそこまで行ったら、返事するね。"
-   ],
-   [
-    "ナレーション",
-    "虹の橋を渡りきったリボンが、窓の前で二度、手を振った。橋の向こうで、月の光が二度またたいた。"
-   ]
-  ]
- },
+    [
+      "リボン",
+      "はい、たまごサンド。どう？　ちゃんと食堂まで案内できたでしょ？"
+    ],
+    [
+      "セレナイト",
+      "うん。途中で屋根の上からの景色まで見せてもらったし。"
+    ],
+    [
+      "リボン",
+      "……あの階段、昨日まで右だったのに。もう、笑いすぎ！"
+    ],
+    [
+      "セレナイト",
+      "ごめん。きみと二人でお昼を食べてるのが、なんだかうれしくて。"
+    ],
+    [
+      "リボン",
+      "……わたしも。ねえ、半分こしない？　そっちのいちごサンドも、ちょっと気になってて。"
+    ],
+    [
+      "セレナイト",
+      "どうぞ。……あれ、ぼくのほう、いちごが一つもないよ。"
+    ],
+    [
+      "リボン",
+      "えっ、ほんとだ！　じゃあ、大きいのひとつ返すね。……また食べに来ようね、二人で。"
+    ],
+    [
+      "セレナイト",
+      "うん。次はぼくが道を覚えておくよ。屋根のほうも。"
+    ],
+    [
+      "ミティ",
+      "ハンカチはぼくが持ってるよ。楽譜はかばんの中。……リボン、そのかばん開けるの、もう三回目だよ。"
+    ],
+    [
+      "リボン",
+      "忘れ物がある気がするの。……ううん。言い忘れたこと。"
+    ],
+    [
+      "セレナイト",
+      "よかった。ぼくも一つ、忘れてた。"
+    ],
+    [
+      "セレナイト",
+      "次のお祭りの、一曲目を予約してもいいですか？"
+    ],
+    [
+      "リボン",
+      "……今度は、わたしの足を踏まない自信、ある？"
+    ],
+    [
+      "セレナイト",
+      "ないよ。だから、次のお祭りまでに、何度も練習につきあってほしい。"
+    ],
+    [
+      "リボン",
+      "それ、何回会うつもりなのよ。……ねえ、向こうの窓が見える？　あそこまで行ったら、返事するね。"
+    ],
+    [
+      "ナレーション",
+      "虹の橋を渡りきったリボンが、窓の前で二度、手を振った。橋の向こうで、月の光が二度またたいた。"
+    ]
+  ],
+  "opening": "虹の橋がかかった日の昼。魔法学校に戻った二人は、約束どおり食堂に寄り、庭のベンチに並んで座った。",
+  "notes": {
+    "2": "食堂に行くはずが、二人は一度、屋根の上に出てしまった。",
+    "5": "二人はサンドイッチを半分ずつ取り替えた。切り口を見たセレナイトが、ふと手を止めた。",
+    "8": "その夜、虹の橋のたもとで。ミティが帰りの荷物を確かめる間、セレナイトは少し離れて待っていた。",
+    "10": "リボンが振り返ると、セレナイトが舞踏会の夜と同じように、片手を差し出した。"
+  }
+},
  "p1-library": {
   "opening": "庭の噴水が止まった理由を調べに、二人は魔法学校の図書室へ。本棚の前では、司書が机に顔を伏せて、すやすやと寝息を立てていた。",
   "bg": "magic-library",
@@ -1327,7 +1366,7 @@ const HMPart1309=(()=>{
  function saveStep(id,line,done,following){
   const previous=s.part1309;
   const marks=read();
-  const state={read:marks,nest1375:previous?.nest1375||id==='p1-nest',positions:{...previous?.positions},lesson1370:previous?.lesson1370||id==='p1-lesson'||following?.id==='p1-lesson'&&!previous?.positions?.['p1-lesson']};
+  const state={read:marks,next1380:previous?.next1380||id==='p1-next',nest1375:previous?.nest1375||id==='p1-nest',positions:{...previous?.positions},lesson1370:previous?.lesson1370||id==='p1-lesson'||following?.id==='p1-lesson'&&!previous?.positions?.['p1-lesson']};
   // Keep the most recently visited position last without changing the save schema.
   delete state.positions[id];
   if(done){
@@ -1377,7 +1416,7 @@ const HMPart1309=(()=>{
   'p1-name':['リボンが一度呼ぶと、こだまが二度返った。最初の声も入れて、名前は何回聞こえた？',['2回','3回','4回'],1,'呼んだ声が1回。そこに、返ってきた声を足そう。'],
   'p1-letter':['ネージュに手渡す封筒を探そう。表に書いてある宛名はどれ？',['ネージュさまへ','ルーナさまへ','エクリプスさまへ'],0,'手紙を受け取る人の名前を探そう。'],
   'p1-reply':['こちらが歌う、向こうの返事を待つ、こちらが歌う。交互に続けるなら、次は？',['もう一度歌う','全員で歌う','返事を待つ'],2,'一つおきに、同じ役目がくるよ。'],
-  'p1-next':['かばんに入れたのは楽譜とハンカチ。ミティが先に確かめたのは？',['楽譜','ハンカチ','招待状'],1,'窓から飛びこんだ夜にリボンが貸してくれたものだよ。'],
+  'p1-next':['楽譜はかばんの中。ミティが持っているのは？',['楽譜','ハンカチ','招待状'],1,'窓から飛びこんだ夜にリボンが貸してくれたものだよ。'],
   'p1-echo':['ステラが手を一度たたいたのは、時計が2秒を指したとき。こだまが返ったのは3秒のとき。音が返るまで何秒？',['3秒','2秒','1秒'],2,'2秒から 3秒まで、何秒 進んだかな？'],
   'p1-watch':['砂浜に上着が何枚か落ちている。船長の子に返すのは、そでにどの印がある上着？',['小さな船','白い星','赤いバラ'],0,'港に 帰ってきた 乗り物だよ。'],
   'p1-sleep':['リボンたち 4人と ミティに 毛布を 1枚ずつ。全部で 何枚？',['4枚','5枚','6枚'],1,'4人の分に ミティの 1枚を 足そう。'],
@@ -1411,6 +1450,7 @@ const HMPart1309=(()=>{
   const replay=read().includes(id);
   const following=sequence?rows[rows.indexOf(row)+1]:null;
   let cursor=s.part1309?.positions?.[id];
+  if(id==='p1-next'&&!s.part1309?.next1380&&Number.isInteger(cursor)&&cursor>0&&cursor<=8)cursor+=8;
   if(id==='p1-nest'&&!s.part1309?.nest1375&&Number.isInteger(cursor)&&cursor>=9&&cursor<=18)cursor+=8;
   if(id==='p1-lesson'&&!s.part1309?.lesson1370&&Number.isInteger(cursor)&&cursor>0&&cursor<=8)cursor+=8;
   let i=!replay&&Number.isInteger(cursor)&&cursor>=0&&cursor<=story.lines.length?cursor:0;
@@ -1425,6 +1465,7 @@ const HMPart1309=(()=>{
    if(!live())return;
    stopStoryVoice611();
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
+   if(id==='p1-next')panel.style.backgroundImage='url("assets/'+(at<8?'royal-garden':story.bg)+'.webp")';
    const mill=id==='p1-nest'&&at>=8&&at<16;
    const inClass=id==='p1-name'&&at>=8||id==='p1-nest'&&at>=16;
    if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage=mill?'url("assets/bg-watermill.png")':'url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
@@ -1455,7 +1496,7 @@ const HMPart1309=(()=>{
    if(who==='お母さんの手紙')src='assets/ch-mother-letter.png';
    if(knight)src='assets/ch-selenite-mask.webp';
    if(mill&&who==='リボン')src='assets/ribbon-casual-'+({9:'sleepy',11:'surprise',13:'smile',15:'joy'}[at]||'smile')+'.webp';
-   if(id==='p1-next'&&who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':at===4?'wink':'shy')+'.webp';
+   if(id==='p1-next'&&who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':({0:'joy',2:'surprise',4:'shy',6:'smile',12:'wink'}[at]||'shy'))+'.webp';
    if(id==='p1-name'&&who==='リボン')src='assets/ribbon-casual-'+(at===0?'surprise':at===4?'worried':'shy')+'.webp';
    if(story.faces){
     if(who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':story.faces[at])+'.webp';

@@ -1,0 +1,65 @@
+{
+  "[\"リボン\",\"はい、たまごサンド。どう？　ちゃんと食堂まで案内できたでしょ？\"]": {
+    "old": null,
+    "file": "assets/voice1107/2e9db2187759aa6872e4483e91c938307dd87c1c46a3a0275e4c026a92462448.wav",
+    "sha256": "2e9db2187759aa6872e4483e91c938307dd87c1c46a3a0275e4c026a92462448",
+    "reading": "はい、たまごサンド。どう？　ちゃんと食堂まで案内できたでしょ？",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"うん。途中で屋根の上からの景色まで見せてもらったし。\"]": {
+    "old": null,
+    "file": "assets/voice1107/0f22c3bfef2cf56fd1fb02a08755c59e170108faa4b9cc66309b9c26440c8005.wav",
+    "sha256": "0f22c3bfef2cf56fd1fb02a08755c59e170108faa4b9cc66309b9c26440c8005",
+    "reading": "うん。途中で屋根の上からの景色まで見せてもらったし。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"……あの階段、昨日まで右だったのに。もう、笑いすぎ！\"]": {
+    "old": null,
+    "file": "assets/voice1107/7dc171cd35396ac65a9dc71b535c212a7f1cf5fd50259faa4cbb24ec95b16231.wav",
+    "sha256": "7dc171cd35396ac65a9dc71b535c212a7f1cf5fd50259faa4cbb24ec95b16231",
+    "reading": "……あの階段、昨日まで右だったのに。もう、笑いすぎ！",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"ごめん。きみと二人でお昼を食べてるのが、なんだかうれしくて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/aa033b2b51a863682d2a90fd5820c92918a6225734f421a79b01bbe4e103c1be.wav",
+    "sha256": "aa033b2b51a863682d2a90fd5820c92918a6225734f421a79b01bbe4e103c1be",
+    "reading": "ごめん。きみとふたりでお昼を食べてるのが、なんだかうれしくて。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"……わたしも。ねえ、半分こしない？　そっちのいちごサンドも、ちょっと気になってて。\"]": {
+    "old": null,
+    "file": "assets/voice1107/95d434e4c55b183af04f79d4c56439c7a8ca41dcdb2384f3952e7eba1511d9d9.wav",
+    "sha256": "95d434e4c55b183af04f79d4c56439c7a8ca41dcdb2384f3952e7eba1511d9d9",
+    "reading": "……わたしも。ねえ、半分こしない？　そっちのいちごサンドも、ちょっと気になってて。",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"どうぞ。……あれ、ぼくのほう、いちごが一つもないよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/a3093a2be87ab0de2cf09ae3a91c5308c10ce77c3e17145e62611c4bdb0b48f9.wav",
+    "sha256": "a3093a2be87ab0de2cf09ae3a91c5308c10ce77c3e17145e62611c4bdb0b48f9",
+    "reading": "どうぞ。……あれ、ぼくのほう、いちごが一つもないよ。",
+    "speakerId": 11
+  },
+  "[\"リボン\",\"えっ、ほんとだ！　じゃあ、大きいのひとつ返すね。……また食べに来ようね、二人で。\"]": {
+    "old": null,
+    "file": "assets/voice1107/3fdd19052a2b28bd3ff3df61a6f803a83796292a577fa8317609610d5292cda4.wav",
+    "sha256": "3fdd19052a2b28bd3ff3df61a6f803a83796292a577fa8317609610d5292cda4",
+    "reading": "えっ、ほんとだ！　じゃあ、大きいのひとつ返すね。……また食べに来ようね、ふたりで。",
+    "speakerId": 8
+  },
+  "[\"セレナイト\",\"うん。次はぼくが道を覚えておくよ。屋根のほうも。\"]": {
+    "old": null,
+    "file": "assets/voice1107/e84ea0aedab59e070333d3e120adec336fbc8d5e28c6457cee8a28b0b3e11f03.wav",
+    "sha256": "e84ea0aedab59e070333d3e120adec336fbc8d5e28c6457cee8a28b0b3e11f03",
+    "reading": "うん。次はぼくが道を覚えておくよ。屋根のほうも。",
+    "speakerId": 11
+  },
+  "[\"ミティ\",\"ハンカチはぼくが持ってるよ。楽譜はかばんの中。……リボン、そのかばん開けるの、もう三回目だよ。\"]": {
+    "old": null,
+    "file": "assets/voice1107/7302f8ce7b3e56c32b3ea9ed0dc924b05900bad500573e0cba61b8e245e6f177.wav",
+    "sha256": "7302f8ce7b3e56c32b3ea9ed0dc924b05900bad500573e0cba61b8e245e6f177",
+    "reading": "ハンカチはぼくが持ってるよ。楽譜はかばんの中。……リボン、そのかばん開けるの、もう三回目だよ。",
+    "speakerId": 43
+  }
+}
