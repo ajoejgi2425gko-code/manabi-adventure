@@ -1498,7 +1498,7 @@ const HMPart1309=(()=>{
   const [prompt,options,correct,hint]=quizzes[id];
   const lines=story.lines.slice();
   lines.splice(at,0,['一緒に考えよう',prompt]);
-  return {id,title,number,lines,scene:'room',choices:[['','おはなしを おもいでに のこそう。']],quiz:{at,options,correct,hint},
+  return {id,title,number,lines,scene:'room',choices:[['','おはなしを おもいでに のこそう。']],quiz:{at,options,correct,hint,hideChoiceReading:id==='p1-gate'},
    illustration:(i,album)=>illustration(id,Math.min(i,lines.length-1),album)};
  });
  HMCore.installStory(book);

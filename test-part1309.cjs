@@ -85,6 +85,19 @@ exec(quizUI.split('\n').find(l=>l.startsWith('const finish298=')));
 exec(read('engine/ui341.js'));exec(read('engine/dev856.js'));
 exec(segment(resume,'/* dev972','/* dev973'));
 exec(read('engine/dev1215.js'));
+// Install the actual ruby renderer after the mock story renderer.
+ui.document.createTextNode=text=>({textContent:text});
+exec(read('engine/ruby332.js'));
+exec(read('engine/ruby419.js'));
+const rubyParts=exec('HMQuizRuby1392');
+function verifyReading(el,text){
+ const parts=rubyParts(text);
+ a.equal(parts.map(x=>x[0]).join(''),text);
+ a(!parts.some(([base,rt])=>!rt&&/[一-龯々]/u.test(base)),text);
+ a.equal(el.children.map(n=>n.children?.[0].textContent??n.textContent).join(''),text);
+ a.equal(el.children.map(n=>n.children?.[1].textContent??'').join(''),parts.map(x=>x[1]).join(''));
+}
+a.equal(rubyParts('3歩6歩何歩55分3杯1個6個').map(x=>x[1]).join(''),'さんぽろっぽなんぽごじゅうごふんさんばいいっころっこ');
 const episodes=exec('HMCore.episodes'),adventures=exec('HMAdventureData');
 ui.s={hmCampaign:{completed:[],garden:true,battle:true,life:{rescued:episodes.filter(e=>e.quest==='expedition').map(e=>e.id)},adventure:{cleared:[]}}};
 for(const [i,ep] of episodes.entries()){
@@ -108,6 +121,13 @@ for(const [i,ep] of episodes.entries()){
   for(let j=0;j<ep.quiz.at;j++)ui.hmNext(1);
   const wrong=controls.children[1+(ep.quiz.correct+1)%3],right=controls.children[1+ep.quiz.correct];
   wrong.onclick();a.equal(status.textContent,ep.quiz.hint);
+  verifyReading(page.querySelector(':scope > p'),ep.lines[ep.quiz.at][1]);
+  verifyReading(status,ep.quiz.hint);
+  ep.quiz.options.forEach((text,index)=>{
+   const b=controls.children[index+1];
+   if(ep.id==='p1-gate'){a(b.classes.has('kanjiAnswer1392'));a.equal(b.children.length,0);a.equal(b.textContent,text)}
+   else verifyReading(b,text);
+  });
   ui.hmNext(1);a.equal(ui.hmRun.line,ep.quiz.at);
   ui.s=JSON.parse(stored);ui.hmRun=null;ui.hmStart(ep.id);a.equal(ui.hmRun.line,ep.quiz.at);
   right.onclick();a.equal(ui.hmRun.line,ep.quiz.at);

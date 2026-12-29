@@ -64,14 +64,20 @@
   const {at,options,correct,hint}=ep.quiz;
   const live=()=>hmRun===run&&run.owner===s&&run.line===at&&controls.isConnected;
   dialog.classList.add('quiz1309');
+  const read=(el,text)=>{if(el&&typeof HMQuizRuby1392==='function')storyText419(el,text,HMQuizRuby1392)};
+  read(dialog.querySelector(':scope > p'),ep.lines[at][1]);
   const status=make('p','quizHint1390');status.setAttribute('role','status');
   const back=button('‹ もどる',()=>{if(live())hmNext(-1)});back.disabled=!at;
   controls.replaceChildren(back);
-  options.forEach((label,i)=>controls.append(button(label,()=>{
+  options.forEach((label,i)=>{const choice=button(label,()=>{
    if(!live())return;
-   if(i!==correct){status.textContent=hint;return}
+   if(i!==correct){status.textContent=hint;read(status,hint);return}
    run.answered=true;hmNext(1);
-  })));
+  });
+   if(ep.quiz.hideChoiceReading)choice.classList.add('kanjiAnswer1392');
+   else read(choice,label);
+   controls.append(choice);
+  });
   controls.before(status);
   if(at){
    const review=make('details');review.append(make('summary','','ここまでの おはなしを 見返す'));

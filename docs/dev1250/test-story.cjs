@@ -43,6 +43,31 @@ assert(!f.quest());opts.fail=false;f.c.hmWater(true);
 assert(f.quest());assert.equal(f.save(),2);
 assert.match(f.stage.style.v['background-image'],/garden-partial/);
 f.c.hmRender();assert.match(f.stage.style.v['background-image'],/garden-partial/);
+// Exercise the real campaign writer through the garden action, including thrown storage errors.
+for(const initial of [undefined,{garden:false,completed:['c1e1']}]){
+ const g=fixture('c1e2',0,'1',{help:true}),ctx=g.c;
+ if(initial)ctx.s.hmCampaign=initial;
+ ctx.document.getElementById=()=>null;
+ ctx.hmState=()=>structuredClone(ctx.s.hmCampaign||{});
+ const sourceUI=fs.readFileSync('engine/hm-ui.js','utf8');
+ vm.runInContext(sourceUI.split('\n').find(line=>line.startsWith('function hmCommit865(')),ctx);
+ for(const failure of [()=>false,()=>{throw Error('quota')}]){
+  ctx.save=failure;
+  assert.equal(ctx.hmWater(true),false);
+  assert.equal(Object.hasOwn(ctx.s,'hmCampaign'),!!initial);
+  assert.equal(ctx.s.hmCampaign,initial);
+  ctx.hmRender();assert.match(g.stage.style.v['background-image'],/garden-before/);
+ }
+ let stored;
+ ctx.save=()=>{stored=JSON.stringify(ctx.s);return true};
+ ctx.hmWater(true);assert.equal(JSON.parse(stored).hmCampaign.garden,true);
+ assert.match(g.stage.style.v['background-image'],/garden-partial/);
+ ctx.s.hmCampaign=JSON.parse(stored).hmCampaign;
+ for(const line of [0,1,0,1]){
+  g.r.line=line;ctx.hmRender();
+  assert.match(g.stage.style.v['background-image'],line?/garden-partial/:/garden-before/);
+ }
+}
 const album=fs.readFileSync('engine/dev759.js','utf8');
 for(const api of ['modern','legacy','resize']){
  let callbacks=[],renders=0,active=false,visible=true;
