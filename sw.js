@@ -1,5 +1,5 @@
 const scope = self.registration.scope;
-const C = 'manabi-network-first-dev1401:' + scope;
+const C = 'manabi-network-first-dev1402:' + scope;
 const index = new URL('index.html', scope).href;
 // Image bytes are versioned; reuse only SHA-256-verified images from the newest prior release of this game.
 function priorReleaseCache(keys) {
@@ -49,6 +49,12 @@ async function sameReleasePage(response){
   return !!title && title[1].trim()==='ハートミネラル ～七色の魔法石～ '+version &&
     /<\/html>\s*$/i.test(html);
 }
+function validCode1402(url,response){
+  if(!/\.(js|css)$/.test(url))return true;
+  if(!response||response.status!==200||response.redirected||response.headers.get('content-length')==='0')return false;
+  const type=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+  return url.endsWith('.css')?type==='text/css':/^(application|text)\/(x-)?(java|ecma)script$/.test(type);
+}
 async function installRelease() {
   const c = await caches.open(C);
   let prior;
@@ -58,7 +64,13 @@ async function installRelease() {
   } catch (_) { /* A damaged prior cache must not block a fresh install. */ }
   try {
     // Always fetch the new executable code and document. Limit concurrent transfers.
-    for (let i=0;i<corePaths.length;i+=12) await c.addAll(corePaths.slice(i,i+12).map(requestFor));
+    for (let i=0;i<corePaths.length;i+=12) {
+      const batch=corePaths.slice(i,i+12).map(requestFor);
+      await c.addAll(batch);
+      await Promise.all(batch.filter(req=>/\.(js|css)$/.test(req.url)).map(async req=>{
+        if(!validCode1402(req.url,await c.match(req)))throw Error('Release code mismatch: '+req.url);
+      }));
+    }
     if(!await sameReleasePage(await c.match(requestFor('index.html'))))throw Error('Release document mismatch');
     const paths=Object.keys(assetHashes).filter(path=>!path.endsWith('.wav')||legacyVoicePaths1151.has(path));
     for (let i=0;i<paths.length;i+=6) {
@@ -143,7 +155,7 @@ self.addEventListener('fetch', e => {
     const cached=async()=>{
       if(!key||!cache)return;
       const hit=await cache.match(key).catch(()=>undefined);
-      if(!hit)return;
+      if(!hit||!validCode1402(key,hit))return;
       // A stale document must never bootstrap the current release's scripts.
       if(key===index&&!await sameReleasePage(hit))return;
       return hit;
@@ -152,7 +164,7 @@ self.addEventListener('fetch', e => {
     if(key){const stable=await cached();if(stable)return stable;}
     try {
       const response = await fetch(r, {cache:'no-cache'});
-      if(key===index&&!await sameReleasePage(response)){
+      if((key===index&&!await sameReleasePage(response))||(key&&!validCode1402(key,response))){
         return (await cached()) || new Response('更新の途中です。少し待ってから開いてください。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
       }
       if (key && cache && response.ok && response.type === 'basic' && !response.redirected) {

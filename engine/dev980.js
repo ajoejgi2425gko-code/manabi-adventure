@@ -104,7 +104,20 @@
   if(unique.length<2)return q;
   return {...q,opts:shuffle([q.c,...rankedChoices(q.c,unique,score)])};
  }
- const old=question;question=function(k){return map[k]?map[k]():improveStructured1234(k,improveLegacy1233(k,old(k)))};
+ function practiceGuide1402(k,q){
+  if(!q||!['clock46','weight46','length980','areaunit980'].includes(k))return q;
+  const [a,b]=q.t.match(/\d+/g)?.map(Number)||[];
+  let detail;
+  if(k==='clock46'&&/^\d+時\d+分の20分後は？$/.test(q.t)){
+   detail=b+20<60?b+' ＋ 20 で、分の ところを もとめよう。':
+    (a+1)+'時まで '+(60-b)+'分。'+(b===40?'ちょうど 20分で、分の ところは 0だよ。':'のこりの '+(b+20-60)+'分だけ すすもう。');
+  }
+  if(k==='weight46'&&/^\d+kg \d+g は何g？$/.test(q.t))detail='kgを gに なおそう。'+a+' × 1000 に '+b+' を たそう。';
+  if(k==='length980')detail='kmを mに なおそう。'+a+' × 1000 に '+b+' を たそう。';
+  if(k==='areaunit980')detail='1m²は 100cm × 100cm で 10000cm²。'+a+' × 10000 を 計算しよう。';
+  return detail?{...q,detail}:q;
+ }
+ const old=question;question=function(k){return practiceGuide1402(k,map[k]?map[k]():improveStructured1234(k,improveLegacy1233(k,old(k))))};
  // Existing costume-specific art: use a same-costume reaction when the exact hint/practice pose is absent.
  const portrait=learningPortrait292;learningPortrait292=function(i,mode){if([2,3,4].includes(i)){if(mode==='hint')mode='ready';if(mode==='practice')mode='success'}return portrait(i,mode)};
  window.HMDev980={numericChoices,rankedChoices,improveStructured1234,structuredKeys1234,improveLegacy1233,legacyKeys1233:Object.keys(legacySteps1233),entries:Object.fromEntries(Object.entries(entries).map(([g,a])=>[g,a.map(x=>x[0])]))};

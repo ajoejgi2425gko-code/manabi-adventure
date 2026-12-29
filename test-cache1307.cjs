@@ -68,5 +68,29 @@ function invoke(name,request){
  online=false;assert.equal((await invoke('fetch',req)).status,200);
  online=true;quota=true;data.clear();activated=false;await invoke('install');
  assert(activated);assert.equal(data.size,1);
+ // A static host can return an HTML error page with status 200 for missing JS or CSS.
+ for(const [path,mime] of [['engine/dev980.js','text/javascript'],['engine/part1309.css','text/css']]){
+  const url=scope+path,request=new Request(url),content=fs.readFileSync(path,'utf8');
+  const response=type=>new Response(content,{headers:{'Content-Type':type+'; charset=utf-8'}});
+  let hit,network;
+  const cache={...target,async addAll(){},async match(req){
+   return (req.url||req)===url?hit:target.match(req)
+  }};
+  const local={...ctx,subset:{},caches:{...ctx.caches,open:async()=>cache,keys:async()=>[]},
+   fetch:async()=>network};
+  vm.runInNewContext(minimal.replace('["index.html"]',JSON.stringify(['index.html',path])),local);
+  activated=false;
+  for(const type of ['text/html',mime==='text/css'?'application/javascript':'text/css']){
+   hit=network=new Response('<html>missing</html>',{headers:{'Content-Type':type}});
+   await assert.rejects(invoke('install'),/Release code mismatch/);
+   assert(!activated);assert.equal((await invoke('fetch',request)).status,503);
+  }
+  network=response(mime);
+  assert.equal(await (await invoke('fetch',request)).text(),content);
+  hit=response(mime);network=undefined;
+  await invoke('install');assert(activated);
+  assert.equal(await (await invoke('fetch',request)).text(),content);
+ }
+ console.log('PASS reject HTML and wrong JS/CSS types during install and offline load');
  console.log('PASS update, voice reuse, quota, offline repair and scope isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});

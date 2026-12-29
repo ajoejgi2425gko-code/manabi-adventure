@@ -43,3 +43,32 @@ buttons[0].onclick();stale();assert.equal(nodes.letterTarget.textContent,'●');
 nodes.choice0.onclick();buttons[1].onclick();nodes.choice0.onclick();
 assert.equal(score,3);assert.equal(miss,3);
 console.log('PASS clock drag, stale events, retry, undo, duplicate letters and shape matching');
+// Exercise the same numeric generators and choice filters as ordinary practice.
+{
+ const fs=require('node:fs'),vm=require('node:vm'),check=require('node:assert/strict');
+ const read=n=>fs.readFileSync('engine/'+n+'.js','utf8');
+ let values=[];
+ const c=vm.createContext({window:{},units:{},grades45:{3:[],4:[],5:[],6:[]},learningPortrait292(){},
+  question(){},shuffle:x=>x,r:(lo,hi)=>values.shift()??lo});
+ const run=s=>vm.runInContext(s,c);
+ run(read('part-00').split('\n').find(l=>l.startsWith('function make(')));
+ const code=read('part-20');
+ run(code.slice(code.indexOf('function spec46('),code.indexOf('// Original vocabulary')));
+ run(read('dev980'));
+ function verify(key,input,answer,step){
+  values=input;const q=c.question(key);
+  check.equal(q.c,answer);check.equal(new Set(q.opts).size,3);check(q.opts.includes(answer));
+  check(q.detail.includes(step),q.t+' '+q.detail);
+ }
+ for(let h=1;h<=10;h++)for(let m=10;m<=50;m+=10){
+  const t=h*60+m+20;
+  verify('clock46',[2,2,2,2,h,m/10],Math.floor(t/60)+'時'+t%60+'分',m<40?m+' ＋ 20':(h+1)+'時まで '+(60-m)+'分');
+ }
+ for(let kg=2;kg<=9;kg++)for(let g=200;g<=900;g+=100)
+  verify('weight46',[kg,g/100],kg*1000+g,kg+' × 1000 に '+g);
+ for(let n=1;n<=9;n++){
+  for(const m of [1,500,999])verify('length980',[n,m],n*1000+m,n+' × 1000 に '+m);
+  verify('areaunit980',[n],n*10000,n+' × 10000');
+ }
+ console.log('PASS 150 practice cases: time, mass, distance and area');
+}
