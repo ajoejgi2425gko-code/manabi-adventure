@@ -51,3 +51,36 @@ for(const key of keys){
  a.deepEqual(restored,{hmRoomCoord638:key,score:36});
 }
 console.log('PASS 27 outfits, stale image, timeout, retry, ownership, rollback, persisted selection');
+// Use the real star dress, selection handler and parts wardrobe reset.
+{
+ let off,writes=0,mode=true,stored;
+ const make=()=>({dataset:{},isConnected:true,append(){},after(b){if('off866' in b.dataset)off=b}});
+ const rail={querySelector:q=>q.includes('data-tab761')?make():null};
+ const panel={querySelector:q=>q==='.closetTabs761'?rail:null,querySelectorAll:()=>[]};
+ const x=vm.createContext({s:{outfit240:1,hmRoomCoord638:'pbp',hmDressActive644:'old',stars:31},
+  window:{},app:{querySelector:()=>panel},document:{createElement:make,getElementById:()=>null},
+  MutationObserver:class{observe(){}},$:()=>null,playRoom(){},shopCommit808(){},dressOwned314:()=>false,
+  save(){writes++;if(mode==='throw')throw Error('quota');if(!mode)return false;stored=JSON.stringify(x.s);return true}});
+ const run=src=>vm.runInContext(src,x);
+ run(read('part-20').split('\n').filter(l=>/^(const (sprites240|names240)=|function (choose240|outfit240)\()/.test(l)).join('\n'));
+ run(read('ui314').split('\n').find(l=>l.startsWith('outfit240=function')));
+ run(parts.slice(parts.indexOf('function wardrobeCommit815'),parts.indexOf('function roomCoordReset638')));
+ run(read('dev705').split('\n').filter(l=>l.includes('const clearCustom=')||l.includes('const choose=choose240;')).join('\n'));
+ run(read('dev866'));
+ const defaults=run('HMCloset866.defaults');
+ x.s.hmCloset866={parts:defaults,active:true};
+ x.choose240(2);x.s=JSON.parse(stored);
+ a.equal(x.s.hmCloset866.active,false);a(!x.s.hmDressActive644&&!x.s.hmRoomCoord638);
+ const star=()=>run('sprites240[outfit240()]');
+ a.equal(star(),'assets/ribbon1217-star-base.webp');a(fs.existsSync(star()));a.equal(run('names240[outfit240()]'),'星の ドレス');
+ x.s.hmCloset866.active=true;x.playRoom();a(off);
+ const profile=x.s,n=writes;
+ x.s=structuredClone(profile);off.onclick();a.equal(writes,n);a(x.s.hmCloset866.active);
+ x.s=profile;off.isConnected=false;off.onclick();a.equal(writes,n);
+ off.isConnected=true;
+ for(mode of [false,'throw']){off.onclick();a(x.s.hmCloset866.active);a.match(off.textContent,/もういちど/)}
+ mode=true;off.onclick();off.onclick();a.equal(writes,n+3);
+ x.s=JSON.parse(stored);a.equal(x.s.hmCloset866.active,false);a.equal(x.s.stars,31);
+ a.equal(star(),'assets/ribbon1217-star-base.webp');
+ console.log('PASS star dress selection, profile guard, detached button, retry and reload');
+}

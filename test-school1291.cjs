@@ -401,7 +401,8 @@ console.log('PASS persistent write failure, confirmation, profile, time limit an
   const handlers={},timers=[],app=new El('app');
   let now=1000000,stored,limits=0;
   function on(k,fn){handlers[k]=fn}
-  const ctx=vm.createContext({app,window:{addEventListener:on},document:{hidden:false,addEventListener:on,createElement:t=>new El(t)},
+  const media={matches:true,addEventListener:on};
+  const ctx=vm.createContext({app,matchMedia:()=>media,window:{addEventListener:on},document:{hidden:false,addEventListener:on,createElement:t=>new El(t)},
    Date:{now:()=>now},s:{logs:[],units:{},stars:0,xp:0,due:{},limit:1},session:null,
    setInterval(fn){timers.push(fn)},clearInterval(){},today:()=>1,day:()=>1,
    save(){stored=JSON.stringify(ctx.s);return true},studyLimitScreen709(){limits++},
@@ -413,14 +414,14 @@ console.log('PASS persistent write failure, confirmation, profile, time limit an
   run('const baseNext=v2_next;');
   for(const name of ['answer','finishPartial','next'])run(p1.split('\n').find(l=>l.startsWith('function '+name+'(')));
   run(lifecycle);
-  return {ctx,run,app,handlers,limits:()=>limits,read:()=>JSON.parse(stored),
+  return {ctx,run,app,handlers,rotate(wide){media.matches=wide;handlers.change()},limits:()=>limits,read:()=>JSON.parse(stored),
    advance(ms){now+=ms;timers.forEach(fn=>fn())},
    hidden(value){ctx.document.hidden=value;handlers.visibilitychange()}};
  }
  const f=fixture(),c=f.ctx;
  c.v2_start('add');c.session.count610=1;const original=c.session;
- f.advance(4000);f.hidden(true);f.advance(120000);f.handlers.pagehide({persisted:true});
- f.advance(60000);f.handlers.pageshow();f.hidden(false);f.advance(3000);
+ f.advance(4000);f.rotate(false);f.advance(120000);f.hidden(true);f.advance(120000);f.handlers.pagehide({persisted:true});
+ f.advance(60000);f.handlers.pageshow();f.hidden(false);f.advance(90000);f.rotate(true);f.advance(3000);
  assert.equal(c.session,original);assert.equal(f.limits(),0);assert.equal(c.elapsed(),0);
  c.answer(0);c.answer(0);assert.equal(f.read().logs[0].seconds,7);
  f.handlers.pagehide({persisted:true});f.advance(120000);f.handlers.pageshow();f.advance(2000);
@@ -433,7 +434,7 @@ console.log('PASS persistent write failure, confirmation, profile, time limit an
   const h=fixture();h.run(source);
   const find=x=>h.app.querySelector('.'+x);
   assert(h.ctx.window.HMAssessment998.open('1','math','compare',challenge));
-  h.advance(5000);h.hidden(true);h.advance(90000);h.hidden(false);h.advance(4000);
+  h.advance(5000);h.hidden(true);h.rotate(false);h.advance(90000);h.hidden(false);h.advance(75000);h.rotate(true);h.advance(4000);
   for(let i=0;i<5;i++){
    const right=String(solve('compare',find('assessmentQuestion1022').textContent));
    find('lessonChoices996').children.find(b=>b.textContent===right).onclick();
@@ -442,5 +443,12 @@ console.log('PASS persistent write failure, confirmation, profile, time limit an
   const row=h.read().assessment998[0];assert.equal(row.seconds,9);
   assert.equal(challenge?row.challengeCorrect:row.correct,5);
  }
+ const mission=fixture(),p={};
+ mission.run(read('ui298').split('\n').find(l=>l.startsWith('function missionTick488(')));
+ mission.app.querySelector=()=>true;
+ mission.ctx.missionTick488(p);mission.advance(2000);mission.rotate(false);
+ mission.advance(180000);mission.ctx.missionTick488(p);assert.equal(p.elapsed488,2000);
+ mission.rotate(true);mission.advance(3000);mission.ctx.missionTick488(p);assert.equal(p.elapsed488,5000);
+ console.log('PASS rotation pauses practice, mission, test and challenge timers');
  console.log('PASS background time, history restore, single reward, exit logs, daily limit and both assessment modes');
 }

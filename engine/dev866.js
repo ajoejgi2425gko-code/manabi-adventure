@@ -49,7 +49,7 @@ const HMCloset866=(()=>{
     H.compose(document.createElement('canvas'),saved()).then(c=>{if(owner!==s||!scene.isConnected||!active()||H.key(saved())!==key)return;c.className='wardrobeCanvas1005';c.setAttribute('role','img');c.setAttribute('aria-label','いまの パーツコーデ');Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',pointerEvents:'none'});im.parentElement.append(c);stage.dataset.partsWardrobe1005=key;if(caption)caption.querySelector('span').textContent='おちゃかいでは すわれる ふだんぎになるよ。'}).catch(()=>{if(owner!==s||!scene.isConnected)return;im.style.visibility='';stage.dataset.partsWardrobe1005='failed';if(caption)caption.querySelector('span').textContent='よみこめなかったよ。いつもの ふくを ひょうじしているよ。'});
    }
    for(const card of scene.querySelectorAll('.dressGrid284 button[aria-pressed=true]')){card.setAttribute('aria-pressed','false');const small=card.querySelector('small');if(small)small.textContent='しちゃく';}
-   const off=button('いつもの服に もどす',()=>{if(commit({...s[field],active:false}))playRoom();else off.textContent='ほぞん失敗・もういちど'});off.dataset.off866='';entry.after(off)}return result};
+   const off=button('いつもの服に もどす',()=>{if(s!==owner||!off.isConnected||!active()||H.key(saved())!==key)return;if(commit({...s[field],active:false}))playRoom();else off.textContent='ほぞん失敗・もういちど'});off.dataset.off866='';entry.after(off)}return result};
  // Show the saved look in Ribbon's actual room, without altering old art, inventory or story poses.
  // Save only item IDs; room uses direct canvas, not an image export. Legacy fallback remains until all layers load.
  const jobs=new WeakMap();let memo=null;

@@ -19,12 +19,17 @@ function start(k){finishPartial();baseStart(k)}
 function next(){let z=session;if(z&&z.locked&&z.i===(z.count610||5)-1&&!z.preview){if(z.quizN>=3&&!z.mix691){let d=s.due[z.k]||{stage:0,at:0};if(z.first/z.quizN<0.8){d={stage:0,at:Date.now()+86400000,last:today()}}else if(d.last!==today()&&(!d.last||d.at<=Date.now())){d.stage=d.last?Math.min(3,d.stage+1):0;d.at=Date.now()+[1,3,7,14][d.stage]*86400000;d.last=today()}s.due[z.k]=d;}if(z.k===missionKey())s.missionDate=today();s.petGrowth=(s.petGrowth||0)+1;save()}if(z&&z.locked){s.logs.push({date:today(),k:z.k,n:0,c:0,seconds:Math.max(0,Math.round((studyNow1403()-z.begin)/1000))});save()}baseNext()}
 // Count foreground time only. A history-cached page keeps its live question and handlers.
 globalThis.studyNow1403=(()=>{
- let parked=false,paused=document.hidden?Date.now():null,excluded=0;
+ const landscape=globalThis.matchMedia?.('(orientation: landscape)');
+ let parked=false,paused=null,excluded=0;
  function sync(){
   const now=Date.now();
-  if(parked||document.hidden){paused??=now;return}
+  if(parked||document.hidden||landscape?.matches===false){paused??=now;return}
   if(paused!==null){excluded+=Math.max(0,now-paused);paused=null}
  }
+ if(landscape?.addEventListener)landscape.addEventListener('change',sync);
+ else landscape?.addListener?.(sync);
+ window.addEventListener('resize',sync,{passive:true});
+ sync();
  document.addEventListener('visibilitychange',sync);
  window.addEventListener('pagehide',event=>{
   parked=true;sync();
