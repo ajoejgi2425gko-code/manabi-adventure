@@ -15,7 +15,20 @@
  hmTreasure505=hmTreasure310=hmTreasure311=hmKeepsakeBox=openTreasure;
  hmGiftDisplay505=function(f){const n=HMDisplay.toggle(hmState(),f);if(n&&!hmCommit865(n))return;openTreasure()};
  hmKeepsakeCollect=function(f){const n=HMKeepsakes.collect(hmState(),f);if(n&&!hmCommit865(n))return;openTreasure()};
- hmDisplayToggle311=function(id){const a=HMDisplay311.toggle(s.hmDisplay311,HMRewards310.owned(hmState()),id);if(a===null)return;const old=s.hmDisplay311;s.hmDisplay311=a;if(save()===false){s.hmDisplay311=old;return}openTreasure()};
+ hmDisplayToggle311=function(id){
+  const a=HMDisplay311.toggle(s.hmDisplay311,HMRewards310.owned(hmState()),id);
+  if(a===null)return;
+  const list=app.querySelector('.treasureList1004');
+  if(!list)return;
+  if(commitFields1399({hmDisplay311:a})){openTreasure();return}
+  list.querySelector('.failure1399')?.remove();
+  const msg=document.createElement('p');
+  msg.className='failure1399';
+  msg.setAttribute('role','alert');
+  msg.textContent='ほぞん できなかったよ。もういちど ためしてね。';
+  const button=list.querySelector('button[onclick="hmDisplayToggle311(\''+id+'\')"]');
+  if(button)button.after(msg);else list.prepend(msg);
+ };
  const page=hmPage;hmPage=function(title,...a){const ret=page.call(this,title,...a);if(title==='おへやに よぼう'){const p=app.querySelector('.hmPanel');if(p){const f=app.dataset.lastFriend1004;shell(p,title,()=>friend(f),'ribbon-room.webp');}}return ret};
  const club=hmFriendClub;hmFriendClub=function(...a){const ret=club.apply(this,a);const refresh=()=>{const f=app.querySelector('[data-friend734][aria-pressed="true"]')?.dataset.friend734;const img=app.querySelector('.portrait734 img');if(f&&img&&Object.hasOwn(friendLooks552,f)&&HMLife.available(hmState(),f))img.src='assets/'+friendLook552(f)};for(const b of app.querySelectorAll('[data-friend734]'))b.addEventListener('click',()=>{app.dataset.lastFriend1004=b.dataset.friend734;refresh()});refresh();return ret};
  // Long outings used a separate compact legacy shell even after short conversations were migrated.
