@@ -547,6 +547,34 @@ const HMPart1309=(()=>{
     [
       "ナレーション",
       "虹の橋を渡りきったリボンが、窓の前で二度、手を振った。橋の向こうで、月の光が二度またたいた。"
+    ],
+    [
+      "お母さん",
+      "リボン……？　玄関の明かりを消さないで、よかった。"
+    ],
+    [
+      "リボン",
+      "ただいま、お母さん。……心配かけて、ごめんなさい。"
+    ],
+    [
+      "お母さん",
+      "おかえり。……ちょっと、このままでいさせて。ずっと、こうして抱きしめたかったの。"
+    ],
+    [
+      "リボン",
+      "お母さん、これ。水車の町で描いたの。覚えてる？　帽子をかぶった岩。"
+    ],
+    [
+      "お母さん",
+      "まあ……あの岩、まだあるのね。水車の横で手を振ってるのは、だあれ？"
+    ],
+    [
+      "リボン",
+      "ミント。パン屋さんの子だよ。わたしにね、お母さんの町の朝日を見せてくれたの。"
+    ],
+    [
+      "お母さん",
+      "今度はあなたが、私にあの町の絵を描いてくれたのね。……ありがとう、リボン。"
     ]
   ],
   "opening": "虹の橋がかかった日の昼。魔法学校に戻った二人は、約束どおり食堂に寄り、庭のベンチに並んで座った。",
@@ -554,7 +582,10 @@ const HMPart1309=(()=>{
     "2": "食堂に行くはずが、二人は一度、屋根の上に出てしまった。",
     "5": "二人はサンドイッチを半分ずつ取り替えた。切り口を見たセレナイトが、ふと手を止めた。",
     "8": "その夜、虹の橋のたもとで。ミティが帰りの荷物を確かめる間、セレナイトは少し離れて待っていた。",
-    "10": "リボンが振り返ると、セレナイトが舞踏会の夜と同じように、片手を差し出した。"
+    "10": "リボンが振り返ると、セレナイトが舞踏会の夜と同じように、片手を差し出した。",
+    "16": "窓から離れると、廊下を駆けてくる足音がした。部屋の扉が開いた。",
+    "19": "ようやく母の腕の中から顔を上げると、リボンは手紙に挟んでいた絵を取り出した。",
+    "22": "母は絵の折り目をそっと伸ばした。幼いリボンに、何度も描いてくれた川の景色だった。"
   }
 },
  "p1-library": {
@@ -1465,7 +1496,7 @@ const HMPart1309=(()=>{
    if(!live())return;
    stopStoryVoice611();
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
-   if(id==='p1-next')panel.style.backgroundImage='url("assets/'+(at<8?'royal-garden':story.bg)+'.webp")';
+   if(id==='p1-next')panel.style.backgroundImage='url("assets/'+(at<8?'royal-garden':at>=16?'ribbon-room':story.bg)+'.webp")';
    const mill=id==='p1-nest'&&at>=8&&at<16;
    const inClass=id==='p1-name'&&at>=8||id==='p1-nest'&&at>=16;
    if(id==='p1-name'||id==='p1-nest')panel.style.backgroundImage=mill?'url("assets/bg-watermill.png")':'url("assets/'+(inClass?'classroom778':story.bg)+'.webp")';
@@ -1493,10 +1524,10 @@ const HMPart1309=(()=>{
    if(who==='ネージュ')src='assets/ch-neige.webp';
    if(who==='ステラ')src='assets/ch-stella-casual.webp';
    const knight=who==='ナレーション'&&id==='p1-watch'&&at>=5;
-   if(who==='お母さんの手紙')src='assets/ch-mother-letter.png';
+   if(who==='お母さんの手紙'||who==='お母さん')src='assets/ch-mother-letter.png';
    if(knight)src='assets/ch-selenite-mask.webp';
    if(mill&&who==='リボン')src='assets/ribbon-casual-'+({9:'sleepy',11:'surprise',13:'smile',15:'joy'}[at]||'smile')+'.webp';
-   if(id==='p1-next'&&who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':({0:'joy',2:'surprise',4:'shy',6:'smile',12:'wink'}[at]||'shy'))+'.webp';
+   if(id==='p1-next'&&who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':({0:'joy',2:'surprise',4:'shy',6:'smile',12:'wink',17:'sad',19:'smile',21:'joy'}[at]||'shy'))+'.webp';
    if(id==='p1-name'&&who==='リボン')src='assets/ribbon-casual-'+(at===0?'surprise':at===4?'worried':'shy')+'.webp';
    if(story.faces){
     if(who==='リボン')src='assets/ribbon-casual-'+(quiz?'think':story.faces[at])+'.webp';

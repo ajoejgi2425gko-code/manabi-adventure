@@ -18,11 +18,11 @@ const c=vm.createContext({s:{storyAutoVoice611:false},hmState:()=>n,hmRun:null,h
  save(){if(fail==='throw')throw Error();if(fail)return false;stored=JSON.stringify(c.s);return true}});
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...JSON.parse(read("docs/dev1380/voice.json")),...JSON.parse(read("docs/dev1379/voice.json")),...JSON.parse(read("docs/dev1376/voice.json")),...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read("docs/dev1381/voice.json")),...JSON.parse(read("docs/dev1380/voice.json")),...JSON.parse(read("docs/dev1379/voice.json")),...JSON.parse(read("docs/dev1376/voice.json")),...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const [storyId,story] of Object.entries(part.stories)){
- a.equal(story.lines.length,({'p1-dress':24,'p1-lesson':16,'p1-nest':26,'p1-watch':13,'p1-name':13,'p1-next':16}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
+ a.equal(story.lines.length,({'p1-dress':24,'p1-lesson':16,'p1-nest':26,'p1-watch':13,'p1-name':13,'p1-next':23}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
 a.equal(part.progress(n),'2 / 55');
@@ -289,6 +289,10 @@ a.equal(route('c1e4',{completed:n.completed.slice(0,4)},true).title,'アクア�
    for(const answer of quiz){answer.onclick();if(draws!==before)break}
    a.notEqual(draws,before);
    for(let j=ask+1;j<=part.stories[row.id].lines.length;j++){
+    if(row.id==='p1-next'&&j>=17){
+     a.match(scene.style.backgroundImage,/ribbon-room/);
+     a.equal(scene.html.includes('ch-mother-letter.png'),[17,19,21,23].includes(j));
+    }
     if(row.id==='p1-letter')a.equal(scene.html.includes('ch-eclipse-regret.png'),j===5||j===7);
     click();
    }
@@ -599,7 +603,12 @@ a.match(missions.c7e5.intro,/ハンカチ.*ふたつの 星.*お城/);
   part.open(id);for(let i=0;i<ask;i++)click();buttons()[1+correct].onclick();
   for(let i=ask+1;i<=part.stories[id].lines.length;i++)click();a.equal(next,'menu');
  }
- a.equal(keys.size,45);
+ a.equal(keys.size,52);
+ const home=part.stories['p1-next'];
+ a.match(home.lines[15][1],/虹の橋/);
+ a.match(home.lines[16][1],/玄関の明かり/);
+ a.match(home.lines[21][1],/ミント.*朝日/);
+ a.match(home.lines[22][1],/町の絵/);
  const nameStory=part.stories['p1-name'];
  a.match(nameStory.opening,/光.*地図/);
  a.match(nameStory.lines[4][1],/港.*あのときはまだ/);
