@@ -1426,7 +1426,7 @@ const HMPart1309=(()=>{
   head.append(storyVoiceRow611(speak));
   compactStoryVoice707(head);
  }
- function illustration(id,i,album=false){
+ function illustration(id,i){
    const story=stories[id];
    let background=id==='p1-bread'?'url("assets/bg-watermill.png")':'url("assets/'+story.bg+'.webp")';
    const ask=story.ask??5,quiz=i===ask,at=i>ask?i-1:i;
@@ -1477,10 +1477,6 @@ const HMPart1309=(()=>{
     if(who==='リボン')src='assets/'+(quiz?'ribbon828-ball-think':/息って|盾を|あのときから|インクが|あの町で|手紙が送れたら/.test(text)?'ribbon828-ball-worried':'ribbon827-ball-joy')+'.webp';
     if(who==='フレア')src='assets/ch-flare-casual'+(/ごめん/.test(text)?'-worried':'-joy')+'.webp';
     if(who==='月光の騎士')src='assets/'+(at===3?'ch-selenite-mask':'selenite951-smile')+'.webp';
-    if(!album&&id==='p1-dance'&&typeof HMMusic!=='undefined'){
-     const theme=quiz?'acoustic32':at<2?'ethnic19':HMMusic.trial1304?.()?'piano21':'piano39';
-     HMMusic.start(theme,{id,line:i});
-    }
    }
    const singer=id==='p1-echo'&&!quiz&&at===story.lines.length-1;
    const portrait=singer?'<img class="singer1350" alt="防波堤の歌い手" src="assets/ch-viola-nocturne.png">':src?'<img alt="'+(knight?'月光の騎士':who)+'" src="'+src+'">':'<div aria-hidden="true"></div>';
@@ -1500,7 +1496,7 @@ const HMPart1309=(()=>{
   const positions=sourceLines.map((_,i)=>i).filter(i=>sourceLines[i][0]!=='ナレーション'||sourceLines[i][1].startsWith('「'));
   const lines=positions.map(i=>sourceLines[i]),at=positions.indexOf(ask);
   return {id,title,number,lines,scene:'room',choices:[],quiz:{at,options,correct,hint,hideChoiceReading:id==='p1-gate'},
-   illustration:(i,album)=>illustration(id,positions[Math.min(i,lines.length-1)],album)};
+   illustration:i=>illustration(id,positions[Math.min(i,lines.length-1)])};
  });
  HMCore.installStory(book);
  function progress(n,chapter=book){

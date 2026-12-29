@@ -9,13 +9,14 @@
  // Offer them after the awakening. Record a discovery only after the full image loads.
  const bonusAfter=new Map();
  for(const [chapter,files] of [
-  ['c1e4',['cg-aqua749.webp']],
+  ['c1e4',['cg-aqua749.webp','cg-aqua-transform1396.png']],
   ['c2e4',['cg745-c2e1.webp','cg745-c2e2.webp','cg745-c2e3.webp','cg834-lantern.webp','cg807-lantern.webp']],
   ['c3e4',['cg834-flora.webp','cg808-clock.webp','cg757-c3e3.webp']],
   ['c4e1',['cg757-c4e1.webp']],
   ['c5e1',['cg760-c5e1.webp']]
  ])for(const file of files)bonusAfter.set(file,chapter);
- const availableArt=(file,unlocked,completed)=>unlocked.includes(file)||completed.includes(bonusAfter.get(file));
+ const availableArt=(file,unlocked,completed,cleared=[])=>unlocked.includes(file)||
+  (file==='cg-ribbon-heart1396.png'?cleared.includes('pond'):completed.includes(bonusAfter.get(file)));
  const valid=()=>owner===s;
  function context(){if(valid()&&app.querySelector('.album759,.intro740,.replay759'))return;owner=s;tab='all';page=0;pageSize=0;pageAnchor=0;const selected=app.querySelector('[data-friend734][aria-pressed="true"]')?.dataset.friend734;const memory=app.querySelector('.memory1004')?.dataset.memoryFriend1005;const teaFriend=app.querySelector('.sceneTea714')?teaRun357?.friend:null;back=app.querySelector('.activity242.screen734')?()=>album242():teaFriend?()=>{hmFriendClub();app.querySelector(`[data-friend734="${teaFriend}"]`)?.click()}:memory?()=>friendshipBook510(memory):app.querySelector('.sceneHome714')?()=>home():app.querySelector('.friends734,.roster734')?()=>{hmFriendClub();if(selected)app.querySelector(`[data-friend734="${selected}"]`)?.click()}:app.querySelector('.life734')?()=>hmRoomMenu301():()=>hmChapters()}
  function exit(){stopStoryVoice611();if(valid())back();else home();owner=null}
@@ -26,9 +27,9 @@
  function gallery(){if(!valid())context();stopStoryVoice611();const unlocked=seen(),all=Object.keys(HMCG710),p=frame('albumList759');const head=node('header','albumHead759');head.append(btn('‹ もどる',exit),node('h2','','おもいで アルバム'),node('span','albumCount759',`${unlocked.length} / ${all.length} まい`));p.append(head);const tabs=node('nav','albumTabs759');for(const [id,label] of [['all','えを みる'],['story','おはなしを よむ']]){const b=btn(label,()=>{tab=id;page=0;pageAnchor=0;gallery()});b.setAttribute('aria-pressed',String(tab===id));tabs.append(b)}p.append(tabs);
  const items=[];
  if(tab==='all'){
-  const completed=hmState().completed;
+  const {completed,adventure}=hmState();
   for(const f of all){
-   const available=availableArt(f,unlocked,completed);
+   const available=availableArt(f,unlocked,completed,adventure?.cleared);
    items.push(()=>card((available&&!unlocked.includes(f)?'おまけ · ':'')+HMCG710[f][0],available?f:null,()=>view(f),!available));
   }
  }else{
@@ -37,7 +38,7 @@
  for(const e of HMCore.episodes.filter(e=>completed.includes(e.id)))items.push(()=>card(e.title,episodeFiles(e).find(f=>unlocked.includes(f)),()=>replay(e,0)));
  }
  const size=matchMedia('(orientation:landscape) and (min-width:560px)').matches?3:6,max=Math.max(0,Math.ceil(items.length/size)-1);if(pageSize&&pageSize!==size)page=Math.floor(pageAnchor/size);pageSize=size;page=Math.max(0,Math.min(page,max));pageAnchor=Math.min(pageAnchor,Math.max(0,items.length-1));const grid=node('div','albumGrid759');grid.dataset.pageSize=String(size);for(const make of items.slice(page*size,(page+1)*size))grid.append(make());if(!items.length)grid.append(node('p','albumEmpty759','おはなしを すすむと、ここで また よめるよ。'));p.append(grid);const foot=node('footer','albumFoot759'),prev=btn('‹ まえ',()=>{page--;pageAnchor=page*size;gallery()}),next=btn('つぎ ›',()=>{page++;pageAnchor=page*size;gallery()});prev.disabled=page===0;next.disabled=page===max;foot.append(prev,node('span','',`${page+1} / ${max+1}`),next);p.append(foot)}
- function view(file){if(!valid())context();const unlocked=seen(),completed=hmState().completed,list=Object.keys(HMCG710).filter(f=>availableArt(f,unlocked,completed)),i=list.indexOf(file);if(i<0)return;const p=frame('albumView759 albumView860'),im=image(file,HMCG710[file][0]);im.className='albumFull759';im.dataset.cg=file;
+ function view(file){if(!valid())context();const unlocked=seen(),{completed,adventure}=hmState(),list=Object.keys(HMCG710).filter(f=>availableArt(f,unlocked,completed,adventure?.cleared)),i=list.indexOf(file);if(i<0)return;const p=frame('albumView759 albumView860'),im=image(file,HMCG710[file][0]);im.className='albumFull759';im.dataset.cg=file;
  const head=node('header','albumHead759 albumViewHead860');head.append(btn('‹ もどる',()=>{if(tab==='all'){const size=matchMedia('(orientation:landscape) and (min-width:560px)').matches?3:6;pageAnchor=Object.keys(HMCG710).indexOf(file);page=Math.floor(pageAnchor/size);pageSize=size;}gallery()}),node('h2','albumName860',HMCG710[file][0]),node('span','albumCount759',`${i+1} / ${list.length} まい`));p.append(head);
  const body=node('div','albumViewBody860'),picture=node('div','albumPicture860');picture.append(im);body.append(picture);
  for(const [d,txt,cls] of [[-1,'‹','albumPrev860'],[1,'›','albumNext860']]){const b=btn(txt,()=>view(list[i+d]),cls);b.disabled=!list[i+d];b.setAttribute('aria-label',d<0?'まえの え':'つぎの え');body.append(b)}p.append(body);

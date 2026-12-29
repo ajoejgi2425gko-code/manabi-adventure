@@ -23,10 +23,18 @@ assert.match(ep('c3e1').lines[5][1],/剣を抜かず/);
 assert.match(ep('c2e1').lines[7][1],/わたし、フレア/);
 const album=read('dev759');
 const canView=vm.runInNewContext(album.slice(album.indexOf('const bonusAfter='),album.indexOf('const valid='))+';availableArt');
-for(const [file,gate] of [['cg-aqua749.webp','c1e4'],['cg807-lantern.webp','c2e4'],['cg808-clock.webp','c3e4']]){
+for(const [file,gate] of [['cg-aqua749.webp','c1e4'],['cg-aqua-transform1396.png','c1e4'],['cg807-lantern.webp','c2e4'],['cg808-clock.webp','c3e4']]){
  assert.equal(canView(file,[],[]),false);
  assert.ok(canView(file,[],[gate]));
  assert.ok(canView(file,[file],[]));
+}
+const heart='cg-ribbon-heart1396.png';
+assert.equal(canView(heart,[],['c1e3'],[]),false);
+assert.equal(canView(heart,[],[],['pond']),true);
+assert.equal(canView(heart,[heart],[],[]),true);
+for(const file of [heart,'cg-aqua-transform1396.png']){
+ assert.ok(read('dev710').includes("'"+file+"':"));
+ assert.ok(fs.existsSync('assets/'+file));
 }
 assert.match(ep('c4e1').lines[8][1],/二回/);
 assert.match(ep('c5e5').lines[9][1],/二回目/);

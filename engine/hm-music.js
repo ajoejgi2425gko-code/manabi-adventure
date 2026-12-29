@@ -91,6 +91,13 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!app.query
   c7e3:[[0,'fantasy15'],[2,'ethnic19'],[5,'fantasy15']]
  };
  M.storyCue1258=(id,i)=>{
+  // The invitation and reply precede the waltz. Count dialogue, not the inserted question.
+  if(id==='p1-dance'){
+   const ask=HMCore.episodes.find(e=>e.id===id)?.quiz?.at;
+   if(i===ask)return 'acoustic32';
+   const line=i>ask?i-1:i;
+   return line<2?'ethnic19':trial?'piano21':'piano39';
+  }
   if(trial){
    const line=typeof HMCore==='undefined'?null:HMCore.episodes.find(e=>e.id===id)?.lines?.[i];
    if(line?.[1]?.includes('プリズムチェンジ'))return 'prism';
