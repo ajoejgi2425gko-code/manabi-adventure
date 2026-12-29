@@ -65,7 +65,7 @@
   job.timer=setTimeout(()=>stop(job),duration);
   preload(spec.pose).then(()=>{job.ready=true;update()},()=>stop(job));
  }
- const cutIn='assets/cg-rainbow-heart1394.png';
+ const cutIn='assets/ch-ribbon-magic.webp';
  let victoryArt;
  const render=hmAdventureRender;
  hmAdventureRender=function(...args){
@@ -85,11 +85,11 @@
   if(!panel||panel.querySelector('.finish1367'))return;
   const scene=document.createElement('dialog');
   scene.className='finish1367';
-  scene.setAttribute('aria-label','レインボー・ハート！');
-  const sparks=Array.from({length:14},(_,i)=>'<i style="--angle:'+i*137.5+'deg;--delay:'+(800+i%5*85)+'ms;--tone:'+i*51+'deg"></i>').join('');
-  scene.innerHTML='<img class="caster" alt="リボンが杖から虹の光を放つ">'+
-   '<div class="prism1394" aria-hidden="true"><span></span>'+sparks+'</div>'+
-   '<div class="triumph1394"><strong>レインボー・ハート！</strong><small>'+ (rescue[id]||'やったね！')+'</small></div><button type="button">つぎへ ›</button>';
+  scene.setAttribute('aria-label','ハートの光！');
+  const sparks=Array.from({length:14},(_,i)=>'<i style="--angle:'+i*137.5+'deg;--delay:'+(800+i%5*85)+'ms;--tone:'+(328+i%5*7)+'deg"></i>').join('');
+  scene.innerHTML='<img class="caster" alt="リボンがピンクのハートの光を放つ">'+
+   '<div class="heart1395" aria-hidden="true"></div><div class="prism1394" aria-hidden="true"><span></span>'+sparks+'</div>'+
+   '<div class="triumph1394"><strong>ハートの<ruby>光<rt>ひかり</rt></ruby>！</strong><small>'+ (rescue[id]||'やったね！')+'</small></div><button type="button">つぎへ ›</button>';
   const art=scene.querySelector('.caster');
   art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';art.src='assets/ribbon-magic-resolve.webp'};
   art.src=cutIn;
@@ -109,7 +109,7 @@
   stop();
   const ret=old.apply(this,args);
   if(ret!==false&&s===owner&&a?.owner===owner&&a===hmAdventureRun&&a.simple338?.hp<hp&&!document.hidden&&s.storyAutoVoice611!==false){
-   const line=a.simple338.hp===0?'レインボー・ハート！':'せいかい！';
+   const line=a.simple338.hp===0?'ハートの ひかり':'せいかい！';
    speak(line,'リボン');
   }
   if(ret!==false&&owner===s&&a?.owner===owner&&a===hmAdventureRun&&hp>0&&a.simple338.hp===0&&a.run.phase==='done'&&!document.hidden)finish1367(a.run.id);

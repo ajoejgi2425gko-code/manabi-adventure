@@ -66,12 +66,12 @@ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveT
 #app dialog.finish1367[open]{
  position:fixed;inset:0;margin:auto;padding:0;border:0;overflow:hidden;
  width:100vw;height:100dvh;max-width:none;max-height:none;
- background:radial-gradient(ellipse at 75% 45%,#fff3a4,#f680c8 28%,#7031a1 62%,#271454);
+ background:radial-gradient(ellipse at 70% 41%,#fff2bd,#fc88c0 32%,#b53179 62%,#482051);
 }
-.finish1367 .caster{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:42% 38%;pointer-events:none}
-.finish1367 .caster.fallback1394{object-fit:contain;object-position:10% 50%}
+#app .finish1367 .caster{position:absolute;inset:2% auto auto 0;width:56%;height:142%;max-width:none;max-height:none;object-fit:contain;object-position:center top;pointer-events:none;filter:drop-shadow(0 0 13px #fff5ef)}
+.finish1367 .heart1395{position:absolute;inset:2% 2% 17% 42%;background:url("../assets/fx-heart.webp") center/contain no-repeat;pointer-events:none}
 .finish1367 .prism1394{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.prism1394 span,.prism1394 i{position:absolute;left:60%;top:35%;opacity:0;pointer-events:none}
+.prism1394 span,.prism1394 i{position:absolute;left:70%;top:42%;opacity:0;pointer-events:none}
 .prism1394 span{width:44vmin;aspect-ratio:1;border-radius:50%;border:1vmin double #fff7c9;box-shadow:0 0 4vmin #fff,inset 0 0 6vmin #ffd3b3;background:radial-gradient(white,transparent 65%);animation:halo1394 1.6s .36s ease-out both}
 .prism1394 i{width:2.4vmin;height:5.2vmin;background:linear-gradient(115deg,#fff 38%,hsl(var(--tone) 100% 75%) 40% 62%,white 64%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:gem1394 2s var(--delay) ease-out both}
 .finish1367 .triumph1394{position:absolute;inset:auto 0 0;padding:10vh 17vw 5vh 4vw;text-align:center;color:white;background:linear-gradient(transparent,#270d4dc9 58%,#190d3d);pointer-events:none}
@@ -82,5 +82,29 @@ body:has(#app .storyEnd1215) #saveToast971,body:has(#app .gardenHelp1241) #saveT
 @keyframes halo1394{0%{transform:translate(-50%,-50%) scale(.08);opacity:0}28%{opacity:.95}100%{transform:translate(-50%,-50%) scale(3.6);opacity:0}}
 @keyframes gem1394{0%{transform:rotate(var(--angle)) translateY(0);opacity:0}24%{opacity:1}100%{transform:rotate(var(--angle)) translateY(-56vmin) rotate(175deg);opacity:0}}
 @keyframes spell1394{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
-@media(orientation:portrait){.finish1367 .caster{object-fit:contain;object-position:center 35%}.finish1367 .triumph1394{padding:10vh 1vw 17vh}.triumph1394 strong{font-size:8vw}}
+@media(orientation:portrait){#app .finish1367 .caster{width:80%;height:95%;top:10%;left:-9%}.finish1367 .heart1395{inset:14% 0 26% 42%}.finish1367 .triumph1394{padding:10vh 1vw 17vh}.triumph1394 strong{font-size:8vw}}
 @media(prefers-reduced-motion:reduce){.finish1367 .prism1394{display:none}.finish1367 .triumph1394 *{animation:none}}
+
+/* The same water-light stage is used for the live awakening and album replay. */
+#app .hmScene.aquaLight1395::before{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 49%,#f1ffff 0%,#a5f1ffbb 25%,transparent 60%),
+  radial-gradient(ellipse at center,transparent 48%,#affbff99 49%,#fff 49.4%,transparent 50%),
+  linear-gradient(130deg,#7664d92b,#54d7ff38 65%,#e7aeee5c),
+  url("../assets/bg-pond-after.webp") center/cover no-repeat;
+}
+#app .hmScene.aquaLight1395::after,#app .finish1367::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ --glint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='white'/%3E%3Cstop offset='1' stop-color='%23ffefbc' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Cpath fill='white' d='M32 0Q34 30 54 32Q34 34 32 64Q30 34 10 32Q30 30 32 0'/%3E%3C/svg%3E");
+ background:var(--glint) 5% 36%/7vmin,var(--glint) 14% 62%/12vmin,var(--glint) 20% 17%/9vmin,
+  var(--glint) 29% 38%/5vmin,var(--glint) 35% 70%/8vmin,var(--glint) 63% 9%/6vmin,
+  var(--glint) 68% 29%/11vmin,var(--glint) 78% 57%/7vmin,var(--glint) 88% 19%/10vmin,
+  var(--glint) 96% 66%/9vmin,var(--glint) 83% 73%/5vmin;
+ background-repeat:no-repeat;
+}
+#app .hmScene.aquaLight1395::after{z-index:4}
+@media(prefers-reduced-motion:no-preference){
+ #app .hmScene.aquaLight1395::after,#app .finish1367::before{animation:glint1395 1.6s ease-in-out 3 alternate}
+ .finish1367 .heart1395{animation:spell1394 .55s ease-out both}
+}
+@keyframes glint1395{from{opacity:.46}to{opacity:1}}

@@ -30,10 +30,13 @@ for(mode of ['fail','throw']){
  assert.deepEqual(events.splice(0),['save']);
 }
 mode='ok';c.answer338();assert.equal(saved.coins,10);assert.equal(saved.hmAdventure685.run.phase,'done');
-assert.deepEqual(events,['save','water','victory','レインボー・ハート！']);assert.equal(shown,1);
+assert.deepEqual(events,['save','water','victory','ハートの ひかり']);assert.equal(shown,1);
 c.answer338();assert.equal(s.coins,10);assert.equal(shown,1);assert.equal(events.length,4);
 console.log('PASS pond victory rollback, retry and single reward');
 
+const voice={window:{}};
+vm.runInNewContext(read('engine/voice1107'),voice);
+assert(fs.existsSync(voice.window.HMVoice1107[JSON.stringify(['リボン','ハートの ひかり'])]));
 const expected={pond:'いずみ',lantern:'ランタン',tree:'はなどけい',dream:'ルル',star:'ほしの'};
 for(const {id} of run('HMAdventureData')){
  const art={},button={};let removed=0,timeout,opened=0;
@@ -47,7 +50,8 @@ for(const {id} of run('HMAdventureData')){
  context.answer338();assert.equal(opened,0);
  context.answer338();assert.equal(opened,1);
  assert(dialog.innerHTML.includes(expected[id]),id);
- assert.equal(art.src,'assets/cg-rainbow-heart1394.png');assert(fs.existsSync(art.src));
+ assert.match(dialog.innerHTML,/heart1395/);assert.doesNotMatch(dialog.innerHTML,/レインボー|虹の光/);
+ assert.equal(art.src,'assets/ch-ribbon-magic.webp');assert(fs.existsSync(art.src));
  art.onerror();assert.equal(art.src,'assets/ribbon-magic-resolve.webp');
  button.onclick();timeout();assert.equal(removed,1);
  context.answer338();assert.equal(opened,1);

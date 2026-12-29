@@ -12,6 +12,6 @@ const c={s,hmAdventureRender(){},hmAdventureRun:a,hmAdventureFriendKey(){},addEv
  speak:t=>voice.push(t),answer338(){if(a.simple338.hp>0&&!--a.simple338.hp)a.run.phase='done'}};
 vm.runInNewContext(fs.readFileSync('engine/dev888.js','utf8'),c);
 c.answer338();assert.equal(shown,0);
-c.answer338();assert.equal(shown,1);assert.equal(voice.at(-1),'レインボー・ハート！');
+c.answer338();assert.equal(shown,1);assert.equal(voice.at(-1),'ハートの ひかり');
 dialog.oncancel();assert.equal(closed,1);c.answer338();assert.equal(shown,1);
 console.log('PASS mission readings and final-hit cut-in');
