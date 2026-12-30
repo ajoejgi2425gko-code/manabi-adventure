@@ -15,3 +15,46 @@
 #app .careGame722 .careFaceTap722{position:absolute;inset:3% 20%;width:60%!important;height:94%;background:transparent!important;border:0!important;box-shadow:none!important;outline:2px dashed #e4b65b;border-radius:30%!important}#app .careGame722 .careFaceTap722:disabled{visibility:hidden}
 #app .careGame722 .careToken722.play{background:radial-gradient(circle at 35% 25%,white,#ffeaa2 55%,#eeb550)!important;color:#ab7015!important}
 @media (orientation:portrait){#app .careGame722 .carePlay722{min-height:100px}#app .careGame722 .careToken722{width:44px;height:44px}}
+/* Mity's sky game occupies the existing landscape room, including its control column. */
+#app .mityScene715 .sky1411{
+ position:absolute;inset:0;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ background:linear-gradient(#25143e80,#45257044),url('../assets/bg-castle-night.webp') center/cover;
+ padding: max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ color:#fff8ec;gap:5px;isolation:isolate;user-select:none;
+}
+#app .sky1411[data-sky=moon] .skyField1411{background:radial-gradient(circle at 50% 20%,#fff7c8 0 6vh,#fff2c655 6.2vh,transparent 19vh),#20358a66}
+#app .sky1411[data-sky=dawn] .skyField1411{background:linear-gradient(#74389966,#ff89ab99,#ffda8faa)}
+#app .sky1411 [hidden]{display:none!important}
+#app .sky1411 .skyTop1411,#app .sky1411 .skyFoot1411,#app .sky1411 .skyActions1411{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#app .sky1411 .skyTop1411,#app .sky1411 .skyFoot1411{border:1px solid #ffe3a9;border-radius:16px;padding:3px 8px;background:#361b50e8;font-size:clamp(14px,2.4vw,21px);line-height:1.25}
+#app .sky1411 button{margin:0!important;min-height:44px!important;width:auto!important;border:2px solid #ffda8e!important;border-radius:15px!important;background:linear-gradient(#fffdf5,#ffdeed)!important;color:#632955!important;font-weight:800;font-size:clamp(13px,2.1vw,18px)!important;padding:4px 12px!important;white-space:nowrap;touch-action:manipulation}
+#app .sky1411 button:focus-visible{outline:3px solid #8cfaff!important;outline-offset:-4px}
+#app .sky1411 .skyActions1411 button:first-child{background:linear-gradient(#c95493,#902c73)!important;color:white!important}
+#app .sky1411 .skyMeter1411{color:#dfcfe7;font-size:clamp(18px,4vw,32px);line-height:1;white-space:nowrap}
+#app .sky1411 .lit1411{color:#ffe692;text-shadow:0 0 10px #ffb647}
+#app .sky1411 .skyField1411{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;isolation:isolate;touch-action:none;border-radius:20px;border:1px solid #ffdfa5b8;background:#200d4855}
+#app .sky1411.aurora1411 .skyField1411:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(114deg,transparent 5%,#67ffda99 27%,#65bfff77 35%,transparent 42%,#ffa3e782 60%,#99faef77 79%,transparent);filter:blur(8px)}
+#app .sky1411 .skyField1411 .skyLane1411{position:relative;box-sizing:border-box;width:100%!important;height:100%!important;max-width:none!important;background:transparent!important;box-shadow:none!important;border:none!important;border-right:1px dashed #fff6d594!important;border-radius:0!important;opacity:1!important;touch-action:none;transform:none!important}
+#app .sky1411 .skyField1411 .skyLane1411[aria-pressed=true]{background:linear-gradient(transparent 30%,#ffcef535 70%,#fff9cf77)!important}
+#app .sky1411 .skyLane1411 .skyDrop1411{position:absolute;top:var(--fall1411,12%);left:50%;transform:translate(-50%,-50%);font:900 clamp(30px,10vh,72px)/1 system-ui;color:#ffda50;text-shadow:0 0 3px white,0 2px 5px #4a244e,0 0 18px currentColor;pointer-events:none}
+#app .sky1411 .skyDrop1411[data-mark="1"]{color:#ff80bb}
+#app .sky1411 .skyDrop1411[data-mark="2"]{color:#fff3c1}
+#app .sky1411 .skyDrop1411[data-mark="3"]{color:#80f3ff}
+#app .sky1411 .skyField1411 .skyMity1411{position:absolute!important;bottom:2%!important;top:auto!important;width:30%!important;height:37%!important;object-fit:contain!important;pointer-events:none;transform:translateX(-50%)!important;filter:drop-shadow(0 2px 8px #ffe8fa);transition:left .13s ease-out;z-index:2}
+#app .sky1411 .skyCard1411{position:absolute;inset:5% 5% auto;display:grid;justify-items:center;gap:5px;padding:clamp(6px,2vh,20px);border-radius:22px;border:2px solid #f6d18b;background:#3b2255e8;color:#fff6e5;text-align:center;line-height:1.35;font-size:clamp(14px,2.65vw,24px)}
+#app .sky1411 .skyCard1411 strong{color:#ffdf93;font-size:1.22em}
+#app .sky1411:not([data-phase]) .skyLane1411,#app .sky1411[data-phase=finish] .skyLane1411{visibility:hidden}
+#app .sky1411:not([data-phase]) .skyField1411 .skyMity1411,#app .sky1411[data-phase=finish] .skyField1411 .skyMity1411{height:53%!important;left:50%!important}
+#app .sky1411[data-phase=reaction] .hit1411 .skyDrop1411{top:34%;font-size:clamp(44px,16vh,110px)}
+#app .sky1411[data-phase=reaction] .skyLane1411:not(.hit1411) .skyDrop1411{opacity:.15}
+#app .sky1411[data-result=hit][data-phase=reaction] .hit1411 .skyDrop1411{animation:starBurst1411 .75s ease-out both}
+@keyframes starBurst1411{from{top:70%;opacity:.3}55%{opacity:1}to{top:16%;opacity:0}}
+@media(max-width:720px){
+ #app .sky1411 .skyActions1411{gap:3px}
+ #app .sky1411 button{padding:3px 6px!important}
+ #app .sky1411 .skyWish1411{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .sky1411 .skyField1411 .skyMity1411{transition:none}
+ #app .sky1411 .skyField1411 .skyDrop1411{animation:none!important}
+}
