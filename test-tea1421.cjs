@@ -89,4 +89,56 @@ function press(t){const b=find(t);assert.ok(b&&!b.disabled,t);b.click()}
  const memory=env.teaMemory361;memory.saved=false;env.s=JSON.parse(saved);const before=JSON.stringify(env.s);tea.finish(env.teaRun357,memory);assert.equal(JSON.stringify(env.s),before);
  start('aqua');env.s.hmCampaign.life.bonds.aqua=19;render();press('cookie');press('fruit');press('cake');assert.equal(env.s.hmCampaign.life.bonds.aqua,20);
  console.log('PASS tea: 6 guests, 12 conversations, 5 specials, table, mixing, decorating, serving, PNG request, save retry, reload, bond cap and idempotence');
+ // Real kitchen and album handlers. Simulate two different render rates and a portrait pause.
+ const frames=[],symbols=[];ctx.fillText=t=>symbols.push(t);ctx.isPointInPath=()=>true;
+ let landscape=true;
+ env.matchMedia=q=>({matches:q.includes('landscape')&&landscape});
+ env.requestAnimationFrame=fn=>frames.push(fn);
+ let now=1;
+ function runFrames(n=55){
+  for(let i=0;i<n&&frames.length;i++){now+=64;frames.shift()(now)}
+ }
+ env.s.teaVisits1422={};start('luna');render();await tick();
+ const party=env.teaMemory361.party;
+ assert.equal(party.wish,1);
+ press('つくる');find('クッキー').parent.click();press('ほし');press('かたを ぬく');
+ panel.querySelector('canvas').onpointerdown({clientX:270,clientY:224,pointerId:2});
+ failure=true;press('テーブルへ はこぶ');assert.equal(env.teaRun357.served.length,0);
+ failure=false;press('♡ のこす');press('テーブルへ はこぶ');await tick();
+ assert.equal(party.plates.cookie.shape,1);assert.equal(party.plates.cookie.marks.length,1);
+ assert.ok(party.thanked);assert.equal(tea.book().stars.length,1);
+ landscape=false;runFrames(5);assert.equal(symbols.includes('もぐもぐ…'),false);
+ landscape=true;runFrames();assert.ok(symbols.includes('もぐもぐ…'));assert.ok(symbols.includes('おいしい！'));
+ press('つくる');find('パフェ').parent.click();press('いちご');press('チョコ');press('バニラ');press('テーブルへ はこぶ');await tick();runFrames();
+ assert.equal(party.plates.fruit.type,2);assert.equal(party.plates.fruit.layers.length,3);
+ press('つくる');find('アイス').parent.click();press('ぶどう');press('ミント');press('テーブルへ はこぶ');await tick();runFrames();
+ assert.equal(party.plates.fruit.type,3);assert.equal(env.teaRun357.served.length,2);
+ for(const title of ['こうちゃ','ジュース']){
+  press('つくる');find(title).parent.click();
+  for(let i=0;i<3;i++)press('くるくる まぜる');
+  press('カップに そそぐ');await tick();runFrames();
+ }
+ assert.ok(symbols.includes('とくとく…')&&symbols.includes('ごくっ！'));
+ assert.equal(tea.book().latest.length,6);
+ assert.match(tea.reply(env.teaRun357,env.teaMemory361,'fruit'),/おつきさま/);
+ const snapshot=JSON.stringify(party.plates.cookie);
+ env.s=JSON.parse(saved);start('luna');render();press('ずかん');find('♡ クッキー').parent.click();press('これを もういちど だす');await tick();runFrames();
+ assert.equal(JSON.stringify(env.teaMemory361.party.plates.cookie),snapshot);
+ assert.equal(tea.book().likes.luna&2,2);
+ assert.equal(tea.validArt({...tea.blank(0),marks:[[1,9000,1]]}),false);
+ for(const id of friends){
+  const seen=new Set();
+  for(let i=0;i<3;i++){env.s.teaVisits1422[id]=i;seen.add(tea.request(id))}
+  assert.equal(seen.size,3);
+ }
+ env.s.teaVisits1422.aqua=0;start('aqua');render();press('かざる');press('カップ・さくら ›');assert.ok(env.teaMemory361.party.thanked);
+ for(let i=0;i<17;i++)assert.ok(tea.remember({...tea.blank(0),marks:[[1,i,0]]},null,true));
+ assert.equal(tea.book().stars.length,18);assert.equal(tea.remember(tea.blank(0),null,true),false);
+ assert.equal(tea.book().stars.length,18);
+ const invite=tea.nextInvitation();let called;
+ env.teaStart357=f=>called=f;panel.append(invite);invite.click();
+ assert.ok(friends.includes(called));assert.notEqual(called,env.s.hmTeaMemory361[0].friend);
+ called=null;env.s=JSON.parse(saved);invite.click();assert.equal(called,null);
+ console.log('PASS 6 recipes, cookie cutout, layers, 18 wishes, retry, favorite cap, exact recreation, eating and pouring frames, portrait pause');
+
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -25,3 +25,13 @@
 @keyframes teaSpark1421{0%{opacity:0}32%{opacity:1}100%{opacity:0;transform:translateY(-19vh) rotate(50deg)}}
 @media(prefers-reduced-motion:reduce){#app .spark1421{animation:none}}
 @media(max-width:720px){#app .party1421 nav button{font-size:12px!important;padding:3px 4px!important}#app .party1421 nav{gap:2px}#app .party1421 .note1421{padding:4px}#app .party1421 .side1421{padding:3px}}
+
+#app .teaPick1019 button.invite1422,#app .friends734 .friendDetail734 button.invite1422{background:linear-gradient(#fffbec,#ffe4ed)!important;border:2px solid #e6b16b!important;color:#862951!important;white-space:normal;height:auto!important;flex:none}
+#app .invite1422 small{display:block;font-size:13px;line-height:1.4;padding:4px}
+#app .party1421 .shelf1422{width:100%;height:100%;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;box-sizing:border-box;align-content:start;grid-auto-rows:max-content}
+#app .party1421 .tile1422{display:grid;justify-items:center;align-content:start;background:radial-gradient(#fff,#fff3dc 64%,#ffdfe8)!important}
+#app .party1421 .tile1422 canvas{width:100%;height:auto;max-height:24vh}
+#app .party1421 .wish1422{grid-column:1/-1;text-align:left;padding:6px!important;background:#fff1d6!important}
+#app .party1421 .thanks1422{grid-column:1/-1;padding:6px;border-radius:12px;background:#ffdeed;color:#952952}
+#app .teaPick1019 button.invite1422{width:100%;padding:8px 12px!important;border-radius:15px}
+@media(max-width:740px){#app .party1421 nav button{padding:3px!important;font-size:12px!important}}
