@@ -195,3 +195,85 @@ assert.equal(panel.lastElementChild.dataset.game,'race');
 panel.lastElementChild.firstElementChild.lastElementChild.click();
 assert.equal(frame,null);
 console.log('PASS switch games after a single settlement');
+
+// Play all three daily routines using the production room bindings.
+const baseSelector=panel.querySelector;
+const daily={feed:new Element(),wash:new Element(),sleep:new Element()};
+controls.append(...Object.values(daily));
+panel.querySelector=q=>Object.entries(daily).find(([key])=>q.includes("careAct512('"+key+"')"))?.[1]||baseSelector(q);
+let careLayer,tray,actor,scene;
+function careOpen(k){
+ env.hmMityLife();daily[k].click();careLayer=panel.lastElementChild;
+ assert.equal(careLayer.dataset.care,k);assert.ok(controls.inert);
+ [scene,tray]=careLayer.children[1].children;
+ actor=scene.lastElementChild;
+ actor.getBoundingClientRect=()=>({left:0,top:0,width:200,height:200});
+ assert.ok(fs.existsSync(actor.firstElementChild.src));
+}
+const pointer=(x,y,t=0)=>({clientX:x,clientY:y,timeStamp:t,pointerId:7,isPrimary:true});
+function settle(k){
+ assert.equal(careLayer.dataset.step,'done');assert.equal(env.s.care512,undefined);
+ assert.ok(fs.existsSync(actor.firstElementChild.src));
+ assert.ok(careLayer.firstElementChild.lastElementChild.hidden);
+ const end=tray.lastElementChild;
+ fail=true;end.click();assert.equal(env.s.care512,undefined);fail=false;
+ const retry=panel.lastElementChild;assert.equal(retry.dataset.step,'done');
+ const saveButton=retry.children[1].lastElementChild.firstElementChild;
+ saveButton.click();saveButton.click();end.click();
+ assert.equal(env.s.care512.counts[k],1);
+ assert.equal(env.s.careNeed513[k],100);
+ assert.deepEqual(env.s.hmEconomy,{jewels:42});assert.equal(env.s.mityBond1413,8);
+ assert.equal(controls.inert,false);
+}
+function resetCare(){env.s={hmEconomy:{jewels:42},mityBond1413:8}}
+for(const form of [false,true]){
+ grown=form;
+ for(const k of Object.keys(daily)){
+  resetCare();careOpen(k);tray.firstElementChild.click();
+  careLayer.firstElementChild.lastElementChild.click();assert.equal(env.s.care512,undefined);assert.equal(controls.inert,false);
+  env.s.careNeed513={[k]:100};env.hmMityLife();daily[k].click();assert.equal(panel.lastElementChild,controls);
+ }
+ let favorites=0;
+ for(let i=0;i<4;i++){
+  resetCare();careOpen('feed');
+  assert.equal(tray.children.length,4);tray.children[i].click();
+  tray.lastElementChild.click();assert.equal(careLayer.dataset.step,'menu');
+  tray.children[i].click();favorites+=Number(careLayer.dataset.favorite==='true');
+  const plate=tray.firstElementChild;
+  plate.events.pointerdown(pointer(350,50));plate.events.pointermove(pointer(250,250));plate.events.pointerup(pointer(250,250));
+  assert.equal(tray.children.length,2);
+  plate.events.pointerdown(pointer(350,50));plate.events.pointermove(pointer(100,90));plate.events.pointerup(pointer(100,90));
+  plate.onclick({detail:1});
+  assert.equal(plate.firstElementChild.style['--bite'],'22%');
+  actor.click();plate.click();assert.equal(careLayer.dataset.step,'eat');actor.click();
+  settle('feed');
+ }
+ assert.equal(favorites,1);
+ resetCare();careOpen('wash');
+ actor.events.pointerdown(pointer(50,65));actor.events.pointermove(pointer(140,65,180));actor.events.pointerup(pointer(140,65,200));
+ const foam=()=>actor.children.filter(e=>e.className==='bubble1415'&&!e.hidden).length;
+ assert.equal(foam(),3);
+ wide.matches=false;wide.events.change();actor.click();assert.equal(foam(),3);
+ wide.matches=true;wide.events.change();
+ for(let i=0;i<5;i++)actor.click();assert.equal(foam(),18);
+ assert.equal(careLayer.dataset.step,'rinse');
+ for(let i=0;i<6;i++)tray.firstElementChild.click();assert.equal(foam(),0);
+ for(const phase of ['towel','dry']){
+  assert.equal(careLayer.dataset.step,phase);
+  for(let i=0;i<4;i++)actor.click();
+ }
+ settle('wash');
+ for(let i=0;i<3;i++){
+  resetCare();careOpen('sleep');
+  tray.children[i].click();assert.equal(careLayer.dataset.step,'quilt');
+  tray.children[(i+1)%3].click();assert.equal(careLayer.dataset.step,'tuck');
+  actor.click();assert.equal(careLayer.dataset.step,'stroke');
+  for(let j=0;j<6;j++)actor.click();
+  assert.equal(careLayer.dataset.step,'lamp');tray.firstElementChild.click();
+  assert.equal(scene.lastElementChild.className,'dream1415');
+  assert.match(actor.firstElementChild.src,form?/917qa2-sleep/:/mity-sleep/);settle('sleep');
+ }
+}
+resetCare();careOpen('feed');tray.firstElementChild.click();for(let i=0;i<4;i++)actor.click();
+env.s={};tray.lastElementChild.click();assert.equal(env.s.care512,undefined);
+console.log('PASS daily care: four dishes, drag, wash, bedding, both forms, retry, cancellation and profile isolation');

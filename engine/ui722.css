@@ -152,3 +152,87 @@
 #app .sky1411[data-phase=finish] .skyFoot1411{flex-wrap:wrap;justify-content:space-evenly}
 #app .sky1411[data-phase=finish] .skyActions1411{flex-shrink:0}
 #app .sky1411[data-phase=find] .parcel1414{box-shadow:0 0 12px #ffda91,inset 0 0 8px white}
+
+/* Landscape care. The portrait stays anchored while the hand or dish follows the finger. */
+#app .mityScene715 .touch1415{--pink:#e96399;--edge:#ffe09e;--light:#ffe5ec;--dark:#c24882;background:linear-gradient(115deg,#63305555,#57164299),url('../assets/bg-tea-623.webp') center/cover;touch-action:none}
+#app .mityScene715 .touch1415[data-care=wash]{background:linear-gradient(#3c6d9c66,#19559366),url('../assets/bg-pond-after.webp') center/cover}
+#app .mityScene715 .touch1415[data-care=sleep]{background:linear-gradient(#41185455,#30103688),url('../assets/bg-dream-after.webp') center/cover}
+#app .touch1415 .room1415{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;gap:1vw}
+#app .touch1415 .scene1415{position:relative;display:grid;grid-template:100%/100%;place-items:center;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse,#ffecf4c9,transparent 70%)}
+#app .touch1415 .tray1415{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);padding:clamp(5px,1.4vh,14px);gap:1.2vh;border:2px solid var(--edge);border-radius:20px;background:linear-gradient(145deg,#fff6efed,#ffdfefee);box-shadow:inset 0 0 0 3px #edb5bc;align-items:center;color:#763e64;text-align:center}
+#app .touch1415 .skyFoot1411{justify-content:center;min-height:clamp(36px,10vh,54px);text-align:center}
+#app .touch1415 .meter1415{color:#ffdf97}
+#app .touch1415 .action1415{display:flex;gap:1vw;align-items:center;justify-content:center;min-width:0;max-width:none!important;width:100%!important;height:100%;max-height:22vh;white-space:normal;line-height:1.15;font-size:clamp(14px,2.7vw,26px)!important;box-shadow:inset 0 0 0 2px white,0 2px 4px #72305533}
+#app .touch1415 .action1415:active{filter:brightness(1.12)}
+#app .touch1415 .scene1415 button.pet1415{position:relative;display:block;touch-action:none;aspect-ratio:1;width:auto!important;height:90%!important;max-width:96%!important;max-height:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;overflow:visible;isolation:isolate}
+#app .touch1415 .pet1415>*{pointer-events:none}
+#app .touch1415 .pet1415 .face1415{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;filter:drop-shadow(0 0 8px #fff6c9);scale:var(--fluff,1);transition:scale .28s}
+#app .touch1415 .shine1415{position:absolute;top:14%;left:0;width:100%;text-align:center;color:#fff7b6;font-size:clamp(23px,8vh,62px);opacity:0;text-shadow:0 0 6px #eb418a,0 0 10px white}
+#app .touch1415[data-pulse=a] .shine1415{animation:sparkA1415 .8s both}
+#app .touch1415[data-pulse=b] .shine1415{animation:sparkB1415 .8s both}
+@keyframes sparkA1415{0%{opacity:0;transform:translateY(60%)}45%{opacity:1}100%{opacity:0;transform:translateY(-70%)}}
+@keyframes sparkB1415{0%{opacity:0;transform:translateY(60%)}45%{opacity:1}100%{opacity:0;transform:translateY(-70%)}}
+#app .touch1415[data-step=menu] .tray1415{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .touch1415[data-step=eat] .tray1415:has(button+button){grid-template-rows:minmax(0,1fr) minmax(44px,19%)}
+#app .touch1415 .tray1415 button.food1415{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;grid-template-columns:minmax(0,1fr);gap:0;max-height:none;touch-action:none;cursor:grab;font-size:clamp(12px,2.2vw,22px)!important}
+#app .touch1415 .dish1415{display:grid;place-items:center;width:100%;height:100%;grid-template:100%/100%;clip-path:inset(var(--bite,0%) 0 0);transition:clip-path .2s}
+#app .touch1415 .dish1415 img{height:96%!important;width:96%!important;object-fit:contain;pointer-events:none}
+#app .touch1415 .egg1415{display:grid;place-items:center;width:86%;height:74%;font:bold 4vh/1 system-ui;color:#d22f42;background:radial-gradient(ellipse at 40% 36%,#fff79a,#ffd143 58%,#de7f2f);border-radius:60% 60% 45% 45%;box-shadow:inset 0 -4px 0 #bf6838,0 2px 0 3px white,0 3px 0 5px #d4a356;transform:rotate(-9deg)}
+#app .touch1415 .heart1415{position:absolute;top:2%;right:6%;font-size:5vh;color:#ee4286;text-shadow:0 0 4px white}
+#app .touch1415 .ghost1415,#app .touch1415 .tool1415{position:absolute;z-index:8;pointer-events:none;transform:translate(-50%,-50%);width:19vh;height:19vh}
+#app .touch1415 .morsel1415{position:absolute;width:29%;height:29%;top:36%;left:35%;animation:bite1415 .48s ease-in forwards}
+#app .touch1415[data-grown=true] .morsel1415{top:21%}
+@keyframes bite1415{from{transform:translate(84%,95%)}to{transform:scale(.1);opacity:0}}
+#app .touch1415[data-care=feed][data-beat=a] .face1415{animation:chewA1415 .6s}
+#app .touch1415[data-care=feed][data-beat=b] .face1415{animation:chewB1415 .6s}
+@keyframes chewA1415{25%,75%{translate:0 3%}50%{translate:0 -2%}}
+@keyframes chewB1415{25%,75%{translate:0 3%}50%{translate:0 -2%}}
+#app .touch1415[data-favorite=true][data-step=done] .shine1415{animation:sparkA1415 1.7s infinite}
+#app .touch1415[data-favorite=true] .pet1415:after{content:'✦　　 ✦';font-size:5vh;color:#fff4a3;text-shadow:0 0 4px #f48330;position:absolute;top:32%;left:0;width:100%;animation:glint1413 1.2s infinite}
+#app .touch1415[data-care=wash] .tray1415:has(.wash1415){grid-template-rows:minmax(0,1fr) auto}
+#app .touch1415 .tray1415 small{font-size:clamp(12px,2.4vw,22px)}
+#app .touch1415 .tray1415 .wash1415{max-height:none;flex-direction:column}
+#app .touch1415 .icon1415{display:grid;place-items:center;font:normal 13vh/1 'Segoe UI Emoji',system-ui;width:15vh;height:15vh}
+#app .touch1415 .icon1415.towel:before{content:'♡';color:white;font-size:6vh;width:100%;height:70%;background:linear-gradient(#ffbad5 70%,#fff 71% 75%,#ee80ad 76%);border-radius:12px;display:grid;place-items:center;box-shadow:0 4px 0 #c4568f;transform:rotate(-14deg)}
+#app .touch1415 .icon1415.dry:before{content:'≋';display:block;text-align:left;color:#68c8ed;width:100%;height:100%;font-size:7vh;line-height:1.5;background:radial-gradient(circle at 72% 30%,#ffe9f1 0 12%,#e2679c 13% 27%,transparent 28%),linear-gradient(90deg,transparent 31%,#ff9abf 32% 69%,transparent 70%) 0 19%/100% 35% no-repeat,linear-gradient(90deg,transparent 66%,#b04082 67% 83%,transparent 84%)}
+#app .touch1415 .bubble1415{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 27% 24%,white 5%,#efffff80 15%,#aee7ffb3 48%,#ffd7f6 76%,#fff);border:2px solid white;box-shadow:0 0 6px #a0e9ff}
+#app .touch1415 .bead1415{position:absolute;width:7%;aspect-ratio:1;border-radius:0 70% 70%;background:radial-gradient(#fff,#6be0ff 70%);transform:rotate(45deg)}
+#app .touch1415[data-step=rinse] .tool1415:after{content:'';position:absolute;top:62%;left:14%;width:60%;height:72%;background:repeating-linear-gradient(90deg,transparent 0 11%,#abf1ff 12% 17%);transform:skew(-20deg)}
+#app .touch1415[data-step=dry] .face1415{animation:chewA1415 1s infinite}
+
+#app .touch1415 [data-color=moon]{--light:#e5dcff;--dark:#885fcf}
+#app .touch1415 [data-color=mint]{--light:#d7fff8;--dark:#329998}
+#app .touch1415 .tray1415 .pattern1415{background:linear-gradient(white,var(--light))!important;color:var(--dark)!important}
+#app .touch1415 .pattern1415 span{font-size:5vh}
+#app .touch1415[data-care=sleep] .scene1415>img{position:absolute;bottom:-12%;width:92%;height:110%;object-fit:contain;z-index:-1}
+#app .touch1415[data-care=sleep] .scene1415 .pet1415{height:78%!important}
+#app .touch1415 .shirt1415,#app .touch1415 .quilt1415{position:absolute;display:grid;place-items:center;color:white;font-size:5vh;background:radial-gradient(circle,#fff9 0 9%,transparent 10%) 0 0/3vh 3vh,linear-gradient(var(--light),var(--dark));border:3px solid #fff4e1;text-shadow:0 1px 4px var(--dark);box-shadow:0 3px 7px #78366855}
+#app .touch1415 .shirt1415{left:22%;width:56%;height:31%;top:58%;clip-path:polygon(0 32%,30% 0,50% 18%,70% 0,100% 32%,86% 64%,75% 52%,82% 100%,18% 100%,25% 52%,14% 64%)}
+#app .touch1415[data-grown=true] .shirt1415{top:44%;height:40%;left:26%;width:48%}
+#app .touch1415 .quilt1415{top:84%;width:130%;left:-15%;height:46%;border-radius:22% 22% 38% 38%;border-top:1.5vh solid #fff6ee;transition:top .6s ease}
+#app .touch1415:is([data-step=stroke],[data-step=lamp],[data-step=done]) .quilt1415{top:59%}
+#app .touch1415[data-grown=true][data-drowsy=true] .shirt1415{visibility:hidden}
+#app .touch1415[data-care=sleep][data-step=done]{background:linear-gradient(#20134255,#21144499),url('../assets/bg-castle-night.webp') center/cover}
+#app .touch1415 .night1415{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at bottom,#935dbe,#1d174a)}
+#app .touch1415 .night1415:before{content:'✦　 ✧　　 ⋆　　 ✧　　 ✦　 ⋆　 ✧　　 ✦　　 ⋆　　 ✧　　 ✦　　 ✧　　 ⋆　　 ✧　　 ✦　　 ✧　　 ⋆　　 ✧　　 ✦';position:absolute;inset:0;font-size:5vh;line-height:1.9;color:#fff7b2;text-shadow:0 0 9px #fff;animation:glint1413 4s infinite}
+#app .touch1415[data-care=sleep][data-step=done] .pet1415 .face1415{animation:breathe1415 2.5s ease-in-out infinite}
+@keyframes breathe1415{45%{transform:translateY(-2%) scale(1.025)}}
+#app .touch1415 .dream1415{position:absolute;top:5%;right:5%;width:22%;height:27%;border-radius:50%;background:#fff9fa;box-shadow:0 0 8px #ffbeeb;padding:1vh;pointer-events:none}
+#app .touch1415 .dream1415:after{content:'';position:absolute;bottom:-9%;left:2%;width:20%;aspect-ratio:1;border-radius:50%;background:white}
+@media(max-height:345px){
+ #app .touch1415 .skyFoot1411{min-height:28px;padding:1px 4px}
+ #app .touch1415 .tray1415{padding:3px;gap:2px}
+ #app .touch1415 .skyTop1411{padding:1px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .touch1415 *,#app .touch1415 *:before,#app .touch1415 *:after{animation:none!important;transition:none!important}
+ #app .touch1415 .morsel1415{display:none}
+}
+
+#app .touch1415 .thanks1415{color:#913c74;font-size:clamp(16px,3vw,32px);align-self:end;padding-bottom:2vh}
+#app .touch1415[data-step=done] .tray1415:has(.thanks1415) button{align-self:start;max-height:clamp(44px,14vh,74px)}
+#app .touch1415[data-step=done] .skyTop1411{min-height:44px}
+#app .touch1415[data-drowsy=true] .face1415{translate:0 4%}
+#app .touch1415[data-grown=true][data-drowsy=true] .quilt1415{top:67%}
+#app .touch1415 .tray1415 .action1415{touch-action:manipulation}
+#app .touch1415 .tray1415 .meal1415.action1415{touch-action:none}
