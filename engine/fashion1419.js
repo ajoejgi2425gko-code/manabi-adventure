@@ -7,7 +7,7 @@ const HMFashion1419=(()=>{
   ['ステラ','おしろの ダンス','すきな ドレスで おどりましょう！','bg-ball','ch-stella-casual',1]
  ];
  const seasons=['ふゆ','はる','なつ','あき'],names=['ふだんぎ','ハートの ふく','ほしの ドレス','つきの ドレス','おはなの ドレス'];
- const special=['おはなの ワンピース','あおい おでかけふく','むらさきの ドレス','ほしの パジャマ','ピンクの おちゃかいふく','しろと きんの ドレス'];
+ const special=['おはなの ワンピース','あおい おでかけふく','むらさきの ドレス','ほしの パジャマ','ピンクの おちゃかいふく','しろと きんの ドレス','みつあみの ふだんぎ'];
  const colors={pink:'ピンク',blue:'みずいろ',purple:'むらさき',green:'みどり',p:'ピンク',b:'みずいろ',l:'むらさき'};
  const marks={pond:'しずく',dream:'つき',tree:'おはな',star:'ほし',lantern:'ほのお'};
  const pending=new WeakMap(),last=new WeakMap(),limit=24;
@@ -40,17 +40,88 @@ const HMFashion1419=(()=>{
   const item=d.detail||d.title;
   return [item+'、みずに うつって きらきら！',item+'、とっても にあうよ！',item+'、ほしあかりに はえるね。',item+'、ダンスに ぴったりね！'][i];
  }
+ // Use the same ownership and art tables as the wardrobe and shop.
+ function catalog(){
+  const owned=HMDress644.read(s.hmDressOwned644);
+  return [
+   ...sprites240.slice(0,5).map((src,i)=>({key:'base'+i,base:i,src,title:names[i],owned:i<4||dressOwned314(),price:i===4?HMDress314.price:null})),
+   ...HMDress644.items.map(({id,art,price})=>({key:'dress'+id,id,src:art,title:special[id-1],price,owned:owned.includes(id)}))
+  ];
+ }
+ function acquire(item){
+  if(!item.owned)return item.id?dressRoom644(item.id):hmDressShop314();
+  if(!item.id)return choose240(item.base);
+  if(wardrobeCommit815(['hmDressActive644','hmRoomCoord638'],()=>{s.hmDressActive644=item.id;delete s.hmRoomCoord638}))playRoom();
+ }
+ function hint(item){
+  if(item.price===null)return 'はじめから つかえるよ';
+  if(item.price===0)return 'おみせの プレゼント';
+  return 'おみせ・'+item.price+' ジュエル';
+ }
+ // The shop has already committed both the purchase and the outfit before presenting the receipt.
+ function reveal(stage,controls,leave){
+  const owner=s,art=stage.querySelector('img');
+  if(!art||stage.querySelector('.chest1420'))return;
+  const chest=el('div','chest1420');chest.setAttribute('aria-hidden','true');
+  chest.append(el('i'),el('b','','♥'));
+  stage.classList.add('reveal1420');stage.append(chest);
+  for(let i=0;i<10;i++){
+   const star=el('span','ray1420',i%2?'✧':'✦');star.style.setProperty('--a',i*36+'deg');
+   star.setAttribute('aria-hidden','true');stage.append(star);
+  }
+  const tryOn=button('いますぐ きてみる',()=>{if(owner===s&&stage.isConnected)leave()});
+  tryOn.className='main783';
+  controls.prepend(tryOn);
+ }
+ const themes=[
+  ['ふだんぎ','base0',0,1,1],['まほう','base1',1,2,2],
+  ['おさんぽ','dress2',2,1,1],['パジャマ','dress4',3,2,3],
+  ['おひめさま','dress3',4,3,2],['おちゃかい','dress5',7,0,1]
+ ];
+ function pairInfo(pair){
+  if(!pair||!Number.isInteger(pair.theme)||!themes[pair.theme]||typeof pair.who!=='string'||!Object.hasOwn(friendLooks552,pair.who))return null;
+  const [title,key,slot,bg,frame]=themes[pair.theme],who=pair.who;
+  // Flora follows the original wardrobe order. Stella has extra outfits appended later.
+  const file=(slot<2||who==='flora')?friendLooks552[who][slot]:friendOutfits703[who]?.find(row=>row[2]===slot-1)?.[0];
+  const index=friendLooks552[who].indexOf(file),item=catalog().find(d=>d.key===key);
+  if(!file||index<0||!item)return null;
+  return {title,item,index,bg,frame,src:'assets/'+file,name:HMKingdomData.friends[who].name};
+ }
+ function paired(who,theme){
+  const pair={who,theme},info=pairInfo(pair);
+  if(!info?.item.owned||!friendAllowed552(who))return null;
+  const card=current(null),item=info.item;
+  card.pair=pair;card.bg=info.bg;card.frame=info.frame;
+  // A posed photo never changes either wardrobe until the player chooses to wear it.
+  if(item.id)card.look.hmLookCustom1220[0]={kind:'dress',id:item.id};
+  else{
+   card.look.hmLookCustom1220[0]=null;
+   card.look.hmLooks355[0].outfit=item.base;
+   card.look.hmLookLayout520[0]=snapshotLayout1419(item.base);
+  }
+  return card;
+ }
+ function validPair(card){
+  if(card.pair===undefined)return true;
+  const info=pairInfo(card.pair);
+  return card.event===null&&info?.item.owned&&describe(card)?.src===info.item.src;
+ }
  function current(i,date=new Date()){
   return {look:captureLook1419({},0),event:i,bg:i??1,frame:events[i]?.[5]??1,season:Math.floor((date.getMonth()+1)%12/3)};
  }
- const valid=c=>c&&[null,0,1,2,3].includes(c.event)&&[0,1,2,3].includes(c.bg)&&[0,1,2,3].includes(c.frame)&&[0,1,2,3].includes(c.season)&&!!describe(c);
+ const valid=c=>c&&[null,0,1,2,3].includes(c.event)&&[0,1,2,3].includes(c.bg)&&[0,1,2,3].includes(c.frame)&&[0,1,2,3].includes(c.season)&&!!describe(c)&&validPair(c);
  function album(){return Array.isArray(s.hmAlbum1419)?s.hmAlbum1419.filter(valid).slice(0,limit):[]}
  function store(cards){return cards.length<=limit&&cards.every(valid)&&wardrobeCommit815(['hmAlbum1419'],()=>{s.hmAlbum1419=cards})}
- function wear(card){return valid(card)&&applyLook1419(card.look,0,describe(card).a)}
+ function wear(card){
+  if(!valid(card))return false;
+  const match=card.pair&&pairInfo(card.pair);
+  if(match&&!friendAllowed552(card.pair.who))return false;
+  return applyLook1419(card.look,0,describe(card).a,match?{who:card.pair.who,index:match.index}:null);
+ }
  function paint(canvas,card){
-  const d=describe(card),ev=events[card.event],key=Symbol();canvas.job=key;
+  const d=describe(card),match=card.pair&&pairInfo(card.pair),ev=match||events[card.event],key=Symbol();canvas.job=key;
   const paths=['assets/'+events[card.bg][3]+'.webp',d.src,...d.layers.map(l=>l.file)];
-  if(ev)paths.push('assets/'+ev[4]+'.webp');
+  if(ev)paths.push(match?match.src:'assets/'+ev[4]+'.webp');
   return Promise.all(paths.map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>im)})).then(images=>{
    if(key!==canvas.job||!canvas.isConnected)return false;
    const [bg,body]=images,w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d');
@@ -86,14 +157,52 @@ const HMFashion1419=(()=>{
    const close=()=>{box.remove();for(const n of rest)n.inert=false;trigger?.focus()};
    const live=()=>s===owner&&box.isConnected;
    const btn=(label,fn)=>button(label,()=>{if(live())fn()});
-   const tabs=[['invite','おさそい'],['photo','さつえい'],['album','アルバム']];
+   let who;
+   const tabs=[['invite','おさそい'],['catalog','ずかん'],['pair','おそろい'],['photo','さつえい'],['album','アルバム']];
    box.setAttribute('role','dialog');box.setAttribute('aria-label','おしゃれ');note.setAttribute('role','status');
    box.onkeydown=e=>{if(e.key==='Escape')close()};
    head.append(btn('‹ もどる',close),...tabs.map(([key,label])=>btn(label,()=>show(key))));
    box.append(head,main,note);rest.forEach(n=>n.inert=true);panel.append(box);
-   function show(page){
+   function show(page,duo=null){
     main.replaceChildren();main.scrollTop=0;note.textContent='';main.className='book1419 '+page;
     tabs.forEach(([key],i)=>head.children[i+1].setAttribute('aria-pressed',String(page===key)));
+    if(page==='catalog'){
+     const list=catalog(),count=list.filter(d=>d.owned).length;
+     note.textContent='リボンの ふく　'+count+' / '+list.length+' ちゃく　'+(count===list.length?'ぜんぶ そろったよ！':'かげを タッチすると おみせへ いけるよ。');
+     for(const item of list){
+      const b=btn('',()=>acquire(item)),im=el('img');
+      b.className='outfit1420'+(item.owned?'':' shadow1420');im.src=item.src;im.alt='';
+      b.append(im,el('strong','',item.title),el('small','',hint(item)),el('span','',item.owned?'♡ きてみる':'おみせへ ›'));
+      main.append(b);
+     }
+     return;
+    }
+    if(page==='pair'){
+     const friends=Object.keys(friendLooks552).filter(friendAllowed552);
+     if(!friends.length){
+      main.className='book1419 empty1420';
+      note.textContent='ものがたりで なかまに あったら いっしょに とれるよ！';
+      main.append(btn('ひとりで さつえい',()=>show('photo')));return;
+     }
+     if(!friends.includes(who))who=friends[0];
+     const choose=el('div','friends1420'),grid=el('div','themes1420');
+     for(const f of friends){
+      const b=btn(HMKingdomData.friends[f].name,()=>{who=f;show('pair')});
+      b.setAttribute('aria-pressed',String(f===who));choose.append(b);
+     }
+     themes.forEach((_,i)=>{
+      const info=pairInfo({who,theme:i});if(!info)return;
+      const b=btn('',()=>{
+       if(!info.item.owned)return acquire(info.item);
+       const photo=paired(who,i);if(photo)show('photo',photo);
+      });
+      const im=el('img'),friend=el('img');im.src=info.item.src;friend.src=info.src;im.alt=friend.alt='';
+      if(!info.item.owned)im.className='locked1420';
+      b.append(im,friend,el('strong','',info.title),el('small','',info.item.owned?'いっしょに とる ›':hint(info.item)));
+      grid.append(b);
+     });
+     main.append(choose,grid);note.textContent='ふたりで きたい ふくを えらんでね。かげの ふくは おみせへ。';return;
+    }
     if(page==='invite'){
      note.textContent='すきな ふくを えらんで、いっしょに しゃしんを とろう！';
      events.forEach(([who,title,line,,face],i)=>{
@@ -111,13 +220,14 @@ const HMFashion1419=(()=>{
        if(erase.dataset.ask!=='yes'){erase.dataset.ask='yes';erase.textContent='ほんとうに けす？';return}
        if(store(cards.filter((_,j)=>j!==i)))show('album');else note.textContent='けせなかったよ。もういちど ためしてね。';
       });
-      cv.width=384;cv.height=240;item.append(cv,el('strong','',seasons[card.season]+'・'+(events[card.event]?.[1]||describe(card).title)),btn('この ふくを きる',()=>{
+      const match=card.pair&&pairInfo(card.pair);
+      cv.width=384;cv.height=240;item.append(cv,el('strong','',seasons[card.season]+'・'+(match?match.name+'と '+match.title:events[card.event]?.[1]||describe(card).title)),btn(match?'ふたりで きる':'この ふくを きる',()=>{
        if(wear(card)){close();playRoom()}else note.textContent='きがえられなかったよ。もういちど ためしてね。';
       }),erase);main.append(item);
       paint(cv,card).catch(()=>{if(item.isConnected)cv.replaceWith(btn('えを よみなおす',()=>show('album')))});
      });return;
     }
-    const card=current(pending.get(owner)??null),ev=events[card.event],cv=el('canvas'),tools=el('div','tools1419');
+    const card=duo||current(pending.get(owner)??null),match=duo&&pairInfo(card.pair),ev=events[card.event],cv=el('canvas'),tools=el('div','tools1419');
     cv.width=960;cv.height=600;
     const save=btn('アルバムに のこす',()=>{
      if(save.disabled)return;
@@ -128,11 +238,14 @@ const HMFashion1419=(()=>{
     function panelSaved(){const stage=app.querySelector('.wardrobe774 .dressStage284');if(stage)sparkle(stage,'アルバムに のこしたよ！')}
     function draw(){
      save.disabled=true;
-     note.textContent=ev?ev[0]+'「'+praise(describe(card),card.event)+'」':'すきな ばしょと わくを えらぼう！';
+     note.textContent=match?match.name+'「おそろいの '+match.title+'、うれしいね！」':ev?ev[0]+'「'+praise(describe(card),card.event)+'」':'すきな ばしょと わくを えらぼう！';
      paint(cv,card).then(ok=>{if(ok)save.disabled=false}).catch(()=>{if(cv.isConnected)note.textContent='えを よめなかったよ。ばしょを えらびなおしてね。'});
     }
     const cycle=(key,list)=>{const b=btn('',()=>{card[key]=(card[key]+1)%list.length;b.textContent=list[card[key]]+' ›';draw()});b.textContent=list[card[key]]+' ›';return b};
-    tools.append(el('strong','',ev?.[1]||'きょうの コーデ'),cycle('bg',['いずみ','もり','よぞら','おしろ']),cycle('frame',['わくなし','ハート','ほし','ゆき']),save);
+    tools.append(el('strong','',match?match.name+'と '+match.title:ev?.[1]||'きょうの コーデ'),cycle('bg',['いずみ','もり','よぞら','おしろ']),cycle('frame',['わくなし','ハート','ほし','ゆき']),save);
+    if(match)tools.append(btn('ふたりで きる',()=>{
+     if(wear(card)){close();playRoom()}else note.textContent='きがえられなかったよ。もういちど ためしてね。';
+    }),btn('えらびなおす',()=>show('pair')));
     if(ev)tools.append(btn('ひとりで とる',()=>{pending.delete(owner);show('photo')}));
     main.append(cv,tools);draw();
    }
@@ -146,7 +259,8 @@ const HMFashion1419=(()=>{
   const entry=button(i===undefined?'♡ おさそい':events[i][0]+'と さつえい',()=>open(i===undefined?'invite':'photo'));
   entry.className='invite1419';rail.prepend(entry);
   if(i===undefined)rail.append(button('さつえい',()=>open('photo')));
+  rail.append(button('ずかん',()=>open('catalog')),button('おそろい',()=>open('pair')));
   rail.append(button('アルバム',()=>open('album')));
  }
- return {mount,describe,wear,store,current,album,events,praise,paint};
+ return {mount,catalog,reveal,paired,pairInfo,describe,wear,store,current,album,events,praise,paint};
 })();

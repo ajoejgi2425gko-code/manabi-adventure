@@ -74,4 +74,80 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  delete c.s.hmDressActive644;c.playRoom();press('アルバム');await tick();press('この ふくを きる');assert.equal(c.s.hmDressActive644,5);
  press('アルバム');press('けす');press('ほんとうに けす？');assert.equal(game.album().length,0);
  console.log('PASS invite, change, frame, background, photo, album wear and confirmed removal');
+press('‹ もどる');
+// Verify the same wardrobe tables, shop entries and unlock gates as the player.
+c.HMDress314=require('./engine/dress314');
+const pick=(file,token)=>read(file).split('\n').find(l=>l.includes(token));
+run(pick('part-20','const sprites240=').replace('const sprites240','sprites240'));
+run(pick('ui314','sprites240.push').split(';')[0]);
+run(pick('dev729','const art=k=>')+'\n'+pick('dev729','HMDress644.items.push'));
+run(['const friendLooks552=','friendLooks552.flora.push','function friendAllowed552('].map(k=>pick('renew507',k)).join('\n'));
+run(pick('dev703','const friendOutfits703=')+'\n'+pick('dev703','friendLooks552[f].push')+'\n'+pick('dev1004','friendLooks552.stella.includes'));
+c.HMKingdomData={friends:{aqua:{name:'アクア'},luna:{name:'ルーナ'},flora:{name:'フローラ'},flare:{name:'フレア'},stella:{name:'ステラ'}}};
+c.HMLife={available:()=>true};c.dressOwned314=()=>!!c.s.hmDress314;
+c.s.hmDressOwned644=[];delete c.s.hmDressActive644;delete c.s.hmRoomCoord638;
+const all=game.catalog();
+assert.equal(all.length,12);assert.equal(all.filter(x=>x.owned).length,4);
+all.forEach(x=>{assert.ok(x.title);check(x.src)});
+assert.equal(all.find(x=>x.id===7).price,0);
+assert.equal(game.paired('aqua',3),null);
+let route;
+c.dressRoom644=id=>route=id;c.hmDressShop314=()=>route='ball';
+c.playRoom();press('ずかん');find('みつあみの ふだんぎ').parent.onclick();assert.equal(route,7);
+find('おはなの ドレス').parent.onclick();assert.equal(route,'ball');
+press('‹ もどる');
+const stageBox=new Element('div'),art=new Element('img'),controls=new Element('div');
+stageBox.append(art);panel.append(stageBox,controls);
+stageBox.querySelector=k=>k==='img'?art:stageBox.all().find(n=>'.'+n.className===k);
+stageBox.classList={add:k=>stageBox.className=k};
+let tries=0;
+game.reveal(stageBox,controls,()=>tries++);game.reveal(stageBox,controls,()=>tries++);
+assert.equal(controls.children.length,1);press('いますぐ きてみる');assert.equal(tries,1);
+stageBox.remove();controls.remove();
+c.s.hmDressOwned644=[1,2,3,4,5,6,7];c.s.hmDress314=true;
+assert.ok(game.catalog().every(x=>x.owned));
+for(const who of Object.keys(c.HMKingdomData.friends)){
+ for(let theme=0;theme<6;theme++){
+  const before=JSON.stringify(c.s);
+  const pair=game.paired(who,theme);assert.ok(pair,who+' '+theme);
+  const info=game.pairInfo(pair.pair);check(info.src);
+  assert.equal(JSON.stringify(c.s),before);
+  assert.equal(game.describe(pair).src,info.item.src);
+  assert.ok(game.wear(pair));assert.equal(c.s.friendLooks552[who],info.index);
+ }
+}
+c.HMLife.available=()=>false;assert.equal(game.paired('luna',0),null);
+c.HMLife.available=()=>true;c.playRoom();press('おそろい');press('ルーナ');
+const before=JSON.stringify(c.s);
+find('パジャマ').parent.onclick();await tick();
+assert.equal(JSON.stringify(c.s),before);
+assert.ok(draws.includes('assets/art703-3102-02.webp'));
+press('アルバムに のこす');
+run('s=JSON.parse(JSON.stringify(s))');
+c.playRoom();assert.equal(game.album()[0].pair.who,'luna');
+press('アルバム');await tick();
+for(c.fail of [true,'throw']){
+ const backup=JSON.stringify(c.s);press('ふたりで きる');assert.equal(JSON.stringify(c.s),backup);
+}
+c.fail=false;press('ふたりで きる');assert.equal(c.s.hmDressActive644,4);assert.equal(c.s.friendLooks552.luna,3);
+assert.equal(game.wear({...game.album()[0],pair:{who:'luna',theme:0}}),false);
+console.log('PASS 12 clothes, gift and shop routes, chest, 30 pairs, photo preview, album reload, two-person rollback and retry');
+
+// Drive the public shop's ownership checks with the production commit/rollback functions.
+const shop=read('dev783');
+const routeCode=shop.slice(shop.indexOf(' const magicBuy='),shop.indexOf(' buy349=function(id)'));
+run(pick('dev808','function commitFields1399(')+'\n'+pick('dev808','function shopCommit808('));
+run(pick('ui314','function hmDressBuy314(')+'\n'+pick('parts626','function dressBuy644('));
+run(`var receipts=[],flow={owner:s},inShop=()=>true,shopFailure808=()=>false,hmWallet295=()=>s.hmEconomy,
+ hmJewelBuy295=()=>{},buy349=()=>{},purchase360=()=>{},receipt=kind=>receipts.push(kind),
+ current=()=>({querySelector:()=>null}),names240=['','','','','ドレス'];
+ s.hmDress314=false;s.hmDressOwned644=[];s.hmEconomy={jewels:500};`+routeCode);
+for(const [buy,kind,cost] of [['dressBuy644(3)','dress',150],['dressBuy644(7)','dress',0],['hmDressBuy314()','magic',120]]){
+ const start=c.s.hmEconomy.jewels,len=c.receipts.length;
+ c.fail='throw';run(buy);assert.equal(c.receipts.length,len);assert.equal(c.s.hmEconomy.jewels,start);
+ c.fail=false;run(buy);run(buy);
+ assert.equal(c.receipts.length,len+1);assert.equal(c.receipts.at(-1),kind);assert.equal(c.s.hmEconomy.jewels,start-cost);
+}
+console.log('PASS purchase receipt gates, free gift, failures, retries and no double spend');
+
 })().catch(e=>{console.error(e);process.exitCode=1});

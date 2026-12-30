@@ -33,3 +33,35 @@
  #app .closet761.closet854 .closetTabs761.rail1419 button{min-height:44px!important;font-size:12px!important;white-space:normal;line-height:1.15!important}
  #app .closet761.closet854 .closetTabs761.rail1419 button .wardrobeIcon770{height:23px;width:23px}
 }
+
+/* The drawer and the photo studio share one landscape dialog. */
+#app .fashion1419 header{flex-wrap:wrap;gap:3px}
+#app .fashion1419 header button{padding:4px clamp(4px,1vw,14px)!important;white-space:nowrap}
+#app .book1419.catalog{grid-template-columns:repeat(auto-fit,minmax(clamp(116px,16vw,186px),1fr));grid-auto-rows:max-content}
+#app .fashion1419 button.outfit1420{display:grid;justify-items:center;gap:3px;align-content:start;padding:6px!important;background:radial-gradient(ellipse at top,#fff,#fff9e8 56%,#fddfed)!important}
+#app .book1419.catalog img,#app .themes1420 img{width:100%;height:clamp(80px,30vh,230px);object-fit:contain;vertical-align:middle;filter:drop-shadow(0 3px 3px #80335544)}
+#app .book1419.catalog .shadow1420 img,#app .themes1420 .locked1420{filter:brightness(0) saturate(100%) invert(26%) sepia(17%) saturate(1290%) hue-rotate(248deg)}
+#app .book1419.catalog span{font-weight:bold;color:#aa2864}
+#app .book1419 small{font-size:max(12px,.88em)}
+#app .book1419.pair{grid-template-columns:clamp(90px,15vw,184px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#app .friends1420,#app .themes1420{overflow:auto;display:grid;align-content:start;gap:6px;grid-auto-rows:max-content;padding:2px}
+#app .themes1420{grid-template-columns:repeat(auto-fit,minmax(clamp(130px,22vw,240px),1fr))}
+#app .themes1420 img{width:49%;height:clamp(85px,32vh,280px)}
+#app .themes1420 strong,#app .themes1420 small{display:block}
+#app .previewView783 .reveal1420{position:relative;isolation:isolate;overflow:hidden}
+#app .previewView783 .reveal1420>img{animation:unbox1420 1.25s both}
+#app .chest1420{position:absolute;z-index:2;left:50%;top:60%;width:min(54%,32vh);aspect-ratio:1.8;transform:translate(-50%,-50%);border:4px solid #ffd772;border-radius:8% 8% 16% 16%;background:linear-gradient(90deg,#922651,#f572ad 14%,#ffb8c9 18%,#cf4281 24%,#aa2461 75%,#ffb8c9 82%,#b82767 89%,#8e265e);box-shadow:inset 0 0 0 3px #9e5e29,0 7px 14px #52254577;animation:fadeBox1420 1.35s both;pointer-events:none}
+#app .chest1420 i{position:absolute;inset:-57% -3% 83%;border-radius:50% 50% 12% 12%;background:radial-gradient(ellipse at top,#fff8db,#ff7abb 37%,#af2863 87%);border:4px solid #ffe295;box-shadow:0 3px 4px #ab5928;transform-origin:center 100%;animation:lid1420 .62s .22s both}
+#app .chest1420 b{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%);color:#ed177e;font:bold 9vh/1 serif;-webkit-text-stroke:2px #ffe393;text-shadow:0 0 7px #fff}
+#app .ray1420{position:absolute;top:50%;left:48%;font:bold 7vh/1 serif;color:#ffdb63;text-shadow:0 0 8px white,0 0 16px #ff76b8;pointer-events:none;animation:burst1420 1s .48s both}
+#app .book1419.empty1420{display:flex;align-items:center;justify-content:center}
+@keyframes burst1420{from{opacity:0;transform:rotate(var(--a)) translateY(-3vh) scale(.3)}30%{opacity:1}to{transform:rotate(var(--a)) translateY(-26vh);opacity:0}}
+@keyframes fadeBox1420{0%,55%{opacity:1}100%{opacity:0;visibility:hidden;top:79%}}
+@keyframes lid1420{from{transform:perspective(400px) rotateX(0)}to{transform:perspective(400px) rotateX(-112deg);box-shadow:0 0 5vh 3vh #fff1ad}}
+@keyframes unbox1420{0%,40%{opacity:0;transform:translateY(18%) scale(.3)}68%{opacity:1;filter:brightness(1.75)}100%{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#app .chest1420,#app .ray1420{display:none}#app .previewView783 .reveal1420>img{animation:none}}
+@media(orientation:landscape) and (max-height:540px){
+ #app .closet761.closet854 .closetTabs761.rail1419{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(44px,1fr);align-content:start}
+ #app .closet761.closet854 .sceneControls715:has(.rail1419){grid-template-columns:clamp(104px,14vw,144px) minmax(0,1fr)}
+ #app .closet761.closet854 .rail1419 button.invite1419{grid-column:1/-1}
+}
