@@ -1951,5 +1951,57 @@
     "sha256_verified": true,
     "source": "exec-35cb671c-87e7-44a5-b74d-7f6b02c141f7.png",
     "integration": "dev1416"
+  },
+  {
+    "id": "room1417-nap",
+    "path": "assets/room1417-nap.png",
+    "role": "おへや・リボンのおひるね",
+    "status": "制作済み",
+    "width": 1672,
+    "height": 941,
+    "sha256": "3f179a1811f84927fc2eaf1d9e1f624712e56cb5627f6917e703d42e8723e1de",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-a6e7992a-8c84-4084-b2ae-57542d72b97d.png",
+    "integration": "dev1417"
+  },
+  {
+    "id": "room1417-piano",
+    "path": "assets/room1417-piano.png",
+    "role": "おへや・お姫さまピアノの演奏",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "9fff6071aab88cd9e6938b5d080f52306a67bf94a6ef768e5e218960f86a49a7",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-d9d71c74-cb99-4069-97c8-28c8532be227.png",
+    "integration": "dev1417"
+  },
+  {
+    "id": "room1417-tank",
+    "path": "assets/room1417-tank.png",
+    "role": "おへや・真珠の水槽",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "37ec2acb72e88c9aadf3af373418d2456ad26ef7aee83f3fe5420fdb40fb668d",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-7ac6e4c5-09de-4aa1-9abf-cc2bc4dbbbea.png",
+    "integration": "dev1417"
+  },
+  {
+    "id": "room1417-box",
+    "path": "assets/room1417-box.png",
+    "role": "おへや・ばらのオルゴール",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "c9d8b1d477e157b56a3049d7b3499d7474a54f816a48af46ac1441c4fd1c3e09",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-392b4546-9614-447b-9ba9-05540b4928b7.png",
+    "integration": "dev1417"
   }
 ]
