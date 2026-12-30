@@ -10,6 +10,6 @@
  for(const [label,fn] of more){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;body.append(b)}
  dock.remove();p.querySelector(':scope > .nav301')?.remove();const nav=document.createElement('nav');nav.className='homeNav728';nav.setAttribute('aria-label','あそびを えらぶ');
  for(const [key,label,art,fn] of destinations){const b=document.createElement('button');b.type='button';b.dataset.home728=key;const img=document.createElement('img');img.src='assets/'+art;img.alt='';const text=document.createElement('span');text.textContent=label;b.append(img,text);b.onclick=fn;nav.append(b)}
- p.append(nav,extra);
+ p.append(nav,extra);if(typeof HMFriends1423!=='undefined')HMFriends1423.invite(p);
  };
 })();

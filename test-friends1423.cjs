@@ -59,6 +59,71 @@ s.hmCampaign.life.day++;api.door(nav,()=>true);assert.equal(nav.children.length,
 for(let i=2;i<42;i++){s.hmCampaign.life.day=i;assert.ok(api.reply('aqua','day'+i,0))}
 assert.equal(api.mail('aqua').length,32);assert.equal(api.reply('aqua','day41',1),false);
 console.log('PASS dev1423 friendship, 5 games, visits, letters, gifts, rollback, cap and badge');
-assert.ok(api.complete('flora','talk',0));assert.equal(s.friends1423.flora.topic,0);
-s.hmCampaign.life.day++;assert.ok(api.complete('flora','talk',0));assert.equal(s.friends1423.flora.topic,2);
-for(const data of Object.values(api.chats)){assert.equal(data.length,3);for(const q of data)assert.equal(q.length,7)}
+assert.ok(api.complete('flora','talk',0));const previousTopic=s.friends1423.flora.topic;
+s.hmCampaign.life.day++;assert.ok(api.complete('flora','talk',0));assert.notEqual(s.friends1423.flora.topic,previousTopic);
+for(const data of Object.values(api.chats)){assert.equal(data.length,30);for(const q of data)assert.equal(q.length,7)}
+
+
+// Run the same profile writer as the game, with isolated in-memory storage.
+Object.assign(ctx,{family:{active:'a',profiles:[{id:'a',record:structuredClone(s)},{id:'b',record:{}}]},
+ copyRecord:structuredClone,writeFamily971:()=>ok,saveToast971(){},$:()=>({}),save:()=>true});
+vm.runInContext(read('engine/part-07.js').split('\n').find(l=>l.startsWith('const save12=save;')),ctx);
+const questions=new Set();
+for(const f of Object.keys(api.cast)){
+ s.friends1423[f]={};
+ for(const [kind,count] of [['talk',20],['advice',10]]){
+  const sequence=new Set();
+  for(let i=0;i<count*3;i++){
+   const index=api.topic(f,kind),q=api.chats[f][index];
+   sequence.add(index);questions.add(q[0]);assert.ok(q.every(x=>x&&!/\p{Script=Han}/u.test(x)));
+   assert.equal(new Set([q[1],q[3],q[5]]).size,3);
+   assert.ok(api.complete(f,kind,Math.floor(i/count)));
+   assert.equal(s.friends1423[f].topic,index);assert.equal(s.friends1423[f].last,Math.floor(i/count));
+  }
+  assert.equal(sequence.size,count);
+ }
+ assert.equal(api.storyLine(f),'');
+ assert.ok(fs.statSync('assets/friend1424-'+f+'.png').size>100000);
+}
+assert.equal(questions.size,150);
+s.hmCampaign.completed.push('c7e4');assert.ok(api.storyLine('luna'));
+s.hmCampaign.life.bonds.aqua=14;s.hmDressOwned644=[3];s.hmDressActive644=3;s.friendLooks552={aqua:1};assert.ok(ctx.save());
+ok=false;assert.equal(api.complete('aqua','game'),false);assert.equal(s.bestDays1424,undefined);
+ok=true;assert.ok(api.complete('aqua','game'));const mark=s.hmCampaign.life.day;
+assert.equal(s.bestDays1424.aqua.day,mark);assert.equal(ctx.family.profiles[1].record.bestDays1424,undefined);
+s.hmCampaign.life.day++;s.hmCampaign.kingdom.items.shell=1;
+const give=vm.runInContext("HMKingdom.gift(hmState(),'aqua','shell').state",ctx);
+ctx.app.querySelector=()=>null;assert.ok(api.sendGift('aqua','shell',give));assert.ok(api.reply('aqua','gift1',1));
+assert.equal(s.bestDays1424.aqua.day,mark);assert.equal(api.memories('aqua')[0][2],mark);
+assert.equal(api.memories('aqua')[1][2],s.hmCampaign.life.day);
+assert.equal(api.memories('aqua')[2][2],mark);
+assert.ok(api.complete('aqua','game'));assert.ok(api.complete('aqua','forever'));
+assert.ok(api.memories('aqua').every(m=>m[1]&&m[2]));
+assert.equal(api.complete('aqua','forever'),false);
+assert.equal(s.bestDays1424.aqua.look.dress,3);assert.equal(s.friends1423.aqua.playLook.friend,1);s.hmDressActive644=0;assert.equal(s.friends1423.aqua.exchangeLook.dress,3);
+const stored=JSON.parse(JSON.stringify(ctx.family.profiles[0].record));
+assert.equal(stored.friends1423.aqua.firstPromise,s.hmCampaign.life.day);
+assert.equal(stored.bestDays1424.aqua.day,mark);
+N.prototype.querySelector=function(q){return this.children.find(x=>x.isConnected&&'.'+x.className===q)};
+const root=new N();ctx.app.querySelector=()=>root;
+function tap(label){
+ const side=root.querySelector('.buddy1423').children[2],b=side.children[1].children.find(el=>el.textContent.includes(label));
+ assert.ok(b&&!b.disabled,label);b.onclick();
+}
+api.invite(root);api.invite(root);assert.equal(root.children.length,1);
+root.children[0].onclick();ok=false;tap('また こんど');assert.equal(s.inviteDay1424,undefined);
+ok=true;tap('また こんど');assert.equal(s.inviteDay1424,s.hmCampaign.life.day);api.invite(root);assert.ok(!root.querySelector('.invite1424'));
+s.hmCampaign.life.day++;api.invite(root);root.querySelector('.invite1424').onclick();tap('おしゃべり');
+const modal=()=>root.querySelector('.buddy1423');
+const close=()=>modal().children[0].children.at(-1).onclick();
+close();
+for(const f of Object.keys(api.cast)){
+ api.open(f,'forever');tap('みせて');
+ assert.equal(modal().children[1].children[0].src,'assets/friend1424-'+f+'.png');
+ tap('えを おおきく');modal().children.at(-1).children[1].onclick();
+ tap('つぎへ');tap('つぎへ');
+ if(f!=='aqua'){ok=false;tap('ずっと しんゆうだよ');assert.ok(!s.friends1423[f].badge);ok=true;tap('ほぞんする');assert.ok(s.friends1423[f].badge)}
+ tap('アルバム');tap('ずっと しんゆうの やくそく');
+ const snapshot=JSON.stringify(s);tap('やくそくを もういちど');tap('みせて');tap('つぎへ');tap('つぎへ');tap('アルバム');assert.equal(JSON.stringify(s),snapshot);close();
+}
+console.log('PASS dev1424: 150 questions, 450 choices, profile save and dates, invitations, five promise events and album replay');

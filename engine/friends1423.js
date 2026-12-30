@@ -29,12 +29,218 @@ const HMFriends1423=(()=>{
  const tomorrow={
 aqua:['いりえに ふねを うかべよう。なにで つくる？','おおきな はっぱ','しずくの おきゃくさんが のったよ！','かいがら','ちいさな カニに ぴったり！','こおり','とける まえに しゅっぱつ！'],
 flare:['おどりの さいごの ポーズ、どうする？','てで ハート','ふたりで おおきな ハートに しよう！','ウインク','せえのっ！ あれ、りょうめ とじちゃった！','くるっと おじぎ','スカートが おはなみたいに ひらいたよ！'],
-flora:['おはなの みち、どこまで つくる？','いずみまで','アクアを よびに いこう！','おしろまで','まいごに なっても かえれるね。','まあるく ひとまわり','おにわが はなかんむりに なったね！'],
+flora:['おはなの みち、どこまで つくる？','いずみまで','アクアを よびに いこう！','おしろまで','まいごに なっても かえられるね。','まあるく ひとまわり','おにわが はなかんむりに なったね！'],
 luna:['つきの ふねに のったら どこへ いこう？','くもの うえ','まくらは いらないね。','ほしの うみ','きらきらの さかなが はねたよ。','リボンの おへや','そっと まどを あけておいてね。'],
 stella:['あたらしい せいざに なまえを つけましょう。','ミティざ','ほら、みみが ぴょこんと みえるわ！','リボンざ','まんなかの ほしは ピンクね。','しんゆうざ','いちばん ちかい ふたつの ほしが わたしたちね。']
  };
  for(const f of Object.keys(chats))chats[f].push(tomorrow[f]);
- const dailyTopic=()=>day()%2?0:2;
+ chats.aqua.push(
+  ["いずみに ゆびを つけたら？","くすぐったい","おさかなの キスだ！","ひんやり","ほっぺにも つけよう。","ぽかぽか","おひさまの あたった ところだね。"],
+  ["うみの いろを ぬるなら？","あお","おひるの うみだね！","ピンク","ゆうやけが うつったね。","むらさき","よぞらが とけてる！"],
+  ["かいがらから なにが きこえる？","なみ","ざざあん、もう いちど！","うた","にんぎょかな？","ないしょばなし","そっと みみに あててね。"],
+  ["しずくに なまえを つけよう！","ぽちゃん","いずみに とびこんだ！","きらり","ひかりに かざしてみよう。","まる","ころころ はしってるよ。"],
+  ["いけに うかぶ はっぱ、だれの ベッド？","かえる","いびきが ケロケロ！","とんぼ","はねは ぬらさないでね。","ようせい","おはなの おふとんを どうぞ。"],
+  ["すなで なにを つくる？","おしろ","わたしが おほりを ほるね。","トンネル","むこうで てを つなごう。","ケーキ","かいがらを かざろう！"],
+  ["イルカと なにして あそぶ？","ジャンプ","しぶきが にじに なった！","おにごっこ","はやいよ、まって！","うたう","きゅっ、きゅって おへんじした！"],
+  ["おみずに なにを いれる？","レモン","すっぱい かおが おそろい！","ミント","すうっと するね。","こおり","からんって いい おと。"],
+  ["すいそうの かざりは？","たからばこ","さかなが のぞいてる！","みずくさ","かくれんぼが できるね。","しろい いし","つきみたいだね。"],
+  ["あわの なかに なにが みえる？","わたしたち","さかさまに わらってる！","くも","ふわふわが ふたつ！","にじ","さわると きえちゃいそう。"],
+  ["みずべで おべんとう、どこに すわる？","きのした","すずしいね。","いわの うえ","あしだけ ちゃぷん！","おはなの そば","ちょうちょも きたよ。"],
+  ["みずの がっき、どんな おとに する？","ぽろん","しずくの ハープだね。","しゃらら","あめの ベルだよ。","どどん","たきの たいこだ！"],
+  ["あめあがり、なにを さがす？","かたつむり","ゆっくり ついていこう。","にじ","はしっこは どこかな？","しずく","はっぱの うらにも あるよ。"],
+  ["おふろで あわを つくったよ。なにに みえる？","ひつじ","もこもこ ふえたよ！","くも","あめが ふりそう。","ひげ","えへへ、おじいさんだ！"],
+  ["うみの たからものは？","しんじゅ","つきの しずくみたい。","ガラスの かけら","まるく なったのを みせて！","おもいで","きょうの ことも いれようね。"],
+  ["こおりの かたち、どれに する？","ほし","ソーダの よぞらだね。","ハート","ピンクの ジュースに ぴったり！","さかな","コップで およぐよ！"],
+  ["かわの むこうに なにが あるかな？","はなばたけ","はなびらが ながれてきた！","みずぐるま","ごとごと きこえるよ。","ひみつきち","あいことばを きめよう。"],
+  ["いずみに うつった つき、どうやって つかまえる？","てで すくう","てのひらが ひかった！","コップに いれる","ひとくちの おつきさま！","えに かく","それなら ずっと のこるね。"],
+  ["かいがらが ひとつしか ないの。","こうたいで もとう","きょうは きみの ばん！","ふたりの はこに いれよう","いつでも あえるね。","もうひとつ さがそう","わたしも いくよ！"],
+  ["あめで ピクニックが できないよ。","おへやで しよう","ゆかに シートを ひこう！","あしたに しよう","おやつを つくって おくね。","あめの うたを うたおう","すこし たのしく なった！"],
+  ["さかなが かくれて でてこないの。","しずかに まとう","ひれが みえたよ。","すこし はなれよう","こわかったんだね。","あした また こよう","きょうは おやすみだね。"],
+  ["おともだちに みずを かけちゃった。","ごめんねって いおう","すぐに いってくるね。","タオルを わたそう","ふわふわのが あるよ。","だいじょうぶか きこう","いっしょに きてくれる？"],
+  ["たきの おとが こわいって いわれたの。","とおくから みよう","ここなら しずかだね。","べつの みちに しよう","いずみを とおろう。","そばに いよう","ひとりに しないよ。"],
+  ["ふねが ながれちゃったよ。","おとなを よぼう","ひとりで おわないよ。","ここで みおくろう","いってらっしゃい！","また つくろう","こんどは ひもを つけるね。"],
+  ["うたを さかなに とどけたいな。","ちいさく うたおう","そっと みみを すませてね。","みずで リズムを つくろう","ぽちゃんと おへんじ！","えに して みせよう","おんぷを かくね。"],
+  ["すきな いしを なくしちゃった。","いっしょに さがそう","あしもとから みるね。","さいごに みたのは？","あっ、ポケットだ！","さみしいね","きいてくれて ありがとう。"],
+  ["あめの ひの おむかえ、なにを もっていこう？","おおきな かさ","ふたりで はいれるね。","かわいた タオル","ぬれても あんしん！","ながぐつ","みずたまりも へっちゃら！"]
+ );
+ chats.flare.push(
+  ["ダンスの はじまりは？","てびょうし","パンパン！","あしぶみ","ドンドン！","かけごえ","せえのっ！"],
+  ["ぶたいの いろは？","あか","ほのおが ゆれるよ！","きん","みんな まぶしいね！","ピンク","リボンの いろだ！"],
+  ["どの どうぶつの まねを する？","うさぎ","ぴょんと とぶよ！","ねこ","しなやかに のびよう！","くま","のっしのっし！"],
+  ["ランタンに どんな もようを つける？","ほし","かべが よぞらだ！","ハート","あったかいね！","はな","ひかりの おにわだ！"],
+  ["おまつりで たべたいのは？","りんごあめ","ほっぺと おなじ いろ！","わたあめ","くもを ぱくっ！","やきいも","はんぶんこ しよう！"],
+  ["おそろいの かみかざりは？","リボン","ながく たらそう！","ピン","おどっても へいき！","はな","いい におい！"],
+  ["あさ おきたら なにを する？","のびる","てんじょうまで とどけ！","うたう","ことりと いっしょ！","みずを のむ","しゃきっと した！"],
+  ["くつの うらに なにを かく？","にこにこ","あしあとが わらうよ！","おんぷ","あるくと うたに なるね！","ほのお","はやく はしれそう！"],
+  ["くるっと まわると なにが みえた？","きみ","めが あったね！","そら","くもも まわった！","ひかり","きんいろの わっかだ！"],
+  ["おうえんの ことばは？","いけいけ！","ちからが わく！","だいじょうぶ！","ほっと するよ。","たのしもう！","えがおで いくよ！"],
+  ["たいこの かわりに なにを ならす？","ひざ","ぽんぽん！","てのひら","ぱちぱち！","あきばこ","ぽこぽこ！"],
+  ["やすみじかんは なにを しよう？","おにごっこ","つかまえて！","かけっこ","あの きまでね！","ひなたぼっこ","ならんで ごろん！"],
+  ["おやつを やくなら？","パン","ふっくら ふくらめ！","クッキー","ほしの かたに しよう。","パイ","りんごを いれよう！"],
+  ["ふたりの チームの なまえは？","きらきら","ひかりの ダンスだ！","ぽかぽか","てを つなごう！","どきどき","むねが なるね！"],
+  ["ゆうやけに にているのは？","オレンジ","まるくて おいしそう！","ほっぺ","わたしの？ てれるなあ。","ほのお","わたしの まほうみたい！"],
+  ["まほうで あたためたいのは？","てぶくろ","ゆびまで ぽかぽか！","スープ","ふうふう してね。","もうふ","おひさまの においだ！"],
+  ["ダンスの あいずは？","ウインク","みのがさないでね！","ゆびを さす","そらに むけてね！","ベル","ちりんと なったら とぶよ！"],
+  ["きょうの いちばんは？","ジャンプ","くもに とどいた？","ターン","スカートが ひらいた！","えがお","きみも まんてん！"],
+  ["ふたりの あしが そろわないよ。","ゆっくり やろう","いち、に。","てを つなごう","うごきが わかるね！","こえを あわせよう","せえの！"],
+  ["まけて ないちゃった こが いるよ。","そばに いよう","おちつくまで まつね。","きもちを きこう","くやしかったよね。","タオルを わたそう","やわらかいのが あるよ。"],
+  ["おおごえで おどろかせちゃった。","あやまろう","ごめんねって いうよ。","こえを ちいさく","これくらいかな？","ようすを きこう","びっくりしたよね。"],
+  ["おどりを わすれそう。","えに かこう","やじるしも つけよう！","わたしを みて","まねするね！","すこしずつ やろう","はじめの ところから！"],
+  ["リボンが ほどけちゃうよ。","むすびなおそう","かたく むすべた！","みじかく しよう","ふまなくて すむね。","ピンで とめよう","ぴたっと したよ！"],
+  ["だれが さいしょに おどる？","じゃんけん","ぽん！","ふたりで","ならんで でよう！","やりたい ひとから","みんなに きくね。"],
+  ["れんしゅうで つかれたよ。","すわろう","あしを のばすね。","おみずを のもう","ごくごく！","きょうは おしまい","また あしたね！"],
+  ["ともだちと けんかしちゃった。","きもちを きこう","さいごまで きくよ。","すこし まとう","ふかく いきを するね。","てがみを かこう","なかなおり したいって かくよ。"],
+  ["はずかしがりやの こも おどれるかな？","みてても いいよ","おさそいだけ するね。","すわって おどろう","てだけでも いいね！","ふたりずつに しよう","ちいさな ぶたいだね。"]
+ );
+ chats.flora.push(
+  ["はなかんむりは なにいろ？","しろ","くもみたいね。","きいろ","おひさまみたい！","ピンク","ほっぺと おそろい！"],
+  ["おにわに だれが きたのかな？","うさぎ","ちいさな あしあと！","ちょうちょ","はねが きれい。","はち","みつを どうぞ。"],
+  ["たねを まくとき なんて いう？","おはよう","めを さますかな。","おおきく なあれ","わたしも いうね！","また あした","まいにち あえるね。"],
+  ["はっぱで なにを つくろう？","かさ","かえるに ぴったり！","おさら","きのみを のせよう。","てがみ","えだで かいてみるね。"],
+  ["すきな かおりは？","ばら","おひめさまの きぶん！","ミント","かぜが さわやかね。","ラベンダー","ねむく なっちゃった。"],
+  ["おはなの とけい、なんじかな？","あさ","つぼみが ひらいたよ。","おひる","おひさまを みあげてる！","よる","はなびらを とじたね。"],
+  ["おはなやさんの かんばんは？","じょうろ","みずを そそぐ えね。","ブーケ","リボンを むすぼう。","たね","ちいさな めも かこう。"],
+  ["きのしたで なにを しよう？","ほんを よむ","しおりは はっぱね。","おひるね","ひざを かすよ。","うたう","ことりも いっしょ！"],
+  ["たんぽぽの わたげ、どこへ いくの？","おしろ","おにわに さくかな？","やま","くもに ちかいね。","おうち","まどを あけて おこう！"],
+  ["あさつゆを あつめて なにに する？","ネックレス","きらきらね！","かがみ","ちいさな かおが みえる！","しずくの ベル","りんって なったよ。"],
+  ["おしばなの しおりを つくろう。どの はな？","すみれ","むらさきが すてき。","さくら","はるを はさもう。","わすれなぐさ","ずっと おぼえてるよ。"],
+  ["もりの おんがくは？","はっぱの おと","さらさら。","ことりの うた","ぴちち！","きつつき","こんこん！"],
+  ["ちいさな はちに えを かこう！","みずたま","あめも よろこぶね。","しましま","はちさんと おそろい！","えがお","みずやりが たのしみ！"],
+  ["はなびらが まってるね。どうする？","おいかける","こっちよ！","てを ひらく","ひとつ のったよ。","みあげる","そらが ピンクね。"],
+  ["おにわの いりぐちに なにを おく？","ベンチ","おしゃべり しましょう。","アーチ","つるばらを そわせよう。","ベル","おきゃくさんが わかるね。"],
+  ["ちょうちょが とまったのは？","かみ","かみかざりみたい！","ゆび","くすぐったいね。","くつ","いっしょに おさんぽね。"],
+  ["どんな くだものの ジャムが すき？","いちご","パンに ぬろう！","ブルーベリー","ヨーグルトに のせよう。","きいちご","あまずっぱいね！"],
+  ["ひまわりと せいくらべ、どうだった？","まけた","たかいねえ！","おなじ","ならんで しゃしんを とろう。","かった","らいねんも くらべよう！"],
+  ["つぼみが なかなか ひらかないの。","まってみよう","その この はやさが あるね。","きろくしよう","きのうより ふっくら！","せんせいに きこう","いっしょに きてね。"],
+  ["おはなを つまずに おくりたいな。","えに しよう","いろを まぜてみるね。","みに きてもらおう","しょうたいじょうを かくね！","しゃしんを とろう","きれいに とれたよ！"],
+  ["ちいさな めを ふみそうだよ。","しるしを おこう","はたを たてたよ。","みちを かえよう","まわりみちね。","みんなに つたえよう","ここに いるよってね。"],
+  ["ことりが おみずを のみたそう。","あさい おさらを おこう","きれいな おみずね。","はなれて みよう","おりてきたよ。","せんせいに そうだん","おせわを おしえてもらおう。"],
+  ["かぜが つよくて はなが ゆれるの。","ささえを つけよう","やさしく むすぶね。","はちを うつそう","かべの そばね。","てつだって もらおう","おもいから たすかるわ。"],
+  ["ブーケを わたすのが はずかしいの。","いっしょに いこう","ゆうきが でたよ。","カードを そえよう","ありがとうって かくね。","れんしゅうしよう","うけとって くれる？"],
+  ["みずやりを わすれそう。","カレンダーに かこう","はなの しるしね。","あさに みよう","おはようの ときね。","ふたりで みよう","かわいたら おしえてね。"],
+  ["おはなの なまえが わからないの。","ずかんを みよう","いろから さがそう。","えを かこう","はっぱも かくね。","おにわの ひとに きこう","しゃしんを みせよう！"],
+  ["はなびらが ちって さみしいな。","たねを さがそう","つぎの はるが たのしみ。","おもいでを はなそう","あの かおりが すきだったな。","いっしょに いよう","てを つないでね。"]
+ );
+ chats.luna.push(
+  ["ゆめの とびらは どんな かたち？","まる","つきの まどね。","さんかく","テントみたい。","ハート","きみの ゆめに つながるね。"],
+  ["まくらの したに なにを おく？","てがみ","ゆめで おへんじするね。","しゃしん","また あえるね。","えほん","おはなしの なかに はいれそう。"],
+  ["よるの おともは？","ココア","あたたかいね。","えほん","こうたいで よもう。","こねこ","もう ねちゃった。"],
+  ["つきに すんでいるのは？","うさぎ","ながい みみが みえたよ。","ようせい","はねが ひかってる！","わたしたち","ゆめの おうちね。"],
+  ["カーテンに ししゅうを するなら？","ほし","あさまで きらきら。","ねこ","しっぽも つけよう。","くも","ふわふわに しよう。"],
+  ["よるの おにわの かおりは？","あまい","つきの はなが さいたよ。","すずしい","ミントの かぜね。","あめの におい","つゆが おりたのね。"],
+  ["ゆめで とべたら どこへ いく？","うみ","なみを とびこえよう。","もり","ことりに あいさつね。","つき","おみやげは ほしくずよ。"],
+  ["ねむそうな くもに なにを かける？","もうふ","あったかいね。","ことば","おやすみなさい。","まほう","いい ゆめを。"],
+  ["えほんの しゅじんこうは？","こぐま","はちみつを さがすのね。","まじょ","ほうきで おでかけね。","リボン","わたしも でたいな。"],
+  ["つきの かたちで すきなのは？","まんまる","おさらみたいね。","はんぶん","はんぶんこね。","ほそい つき","にっこりの くちだね。"],
+  ["よるの おとを きいてみて。","すずむし","りんりん。","かぜ","こずえが ゆれるよ。","ねいき","ミティが ねてるね。"],
+  ["ひみつの ノートに なにを はる？","シール","ひかるのが あるよ。","はなびら","かおりも のこるね。","きって","たびの おもいでね。"],
+  ["ねるまえの あいさつは？","また あした","あしたが たのしみ。","いい ゆめを","きみもね。","だいすき","わたしも だよ。"],
+  ["つきの おかしは？","プリン","ぷるぷるね。","おもち","うさぎが ついたの？","クッキー","ひとくちで みかづき！"],
+  ["よぞらの えのぐは？","こんいろ","しずかな よるね。","むらさき","わたしの いろね。","ぎんいろ","つきが でたよ。"],
+  ["ゆめの かぎは どこ？","ポケット","あっ、あった！","まくらもと","ねるまで まとう。","こころ","めを とじてみるね。"],
+  ["おひるねは どこで する？","ソファ","つめて すわろう。","しばふ","くさの かおりね。","ベッド","まくらを ふたつね。"],
+  ["あさに のこしたい ゆめは？","そらの さんぽ","ちずを かこう。","おちゃかい","こんど ほんとうに しよう。","ふたりの ゆめ","ノートに かくね。"],
+  ["こわい ゆめを みたの。","てを つなごう","もう だいじょうぶ。","おはなし きくよ","きいてくれるの？","あかりを つけよう","おへやが みえたよ。"],
+  ["ほんを よむのが おそいの。","ゆっくりで いいよ","えも たのしめるね。","こうたいで よもう","つぎは わたしね。","いっしょに よもう","こえが かさなったよ。"],
+  ["おはなしの おわりが きまらないの。","さいかい する","また あえたね。","たびに でる","つづきが できそう。","ゆめから さめる","まくらに はなが のこるのね。"],
+  ["しおりを なくしたの。","ページを めくろう","あいだに あった！","かわりに おりがみ","いっしょに おってね。","かばんを みよう","そこまで さがすね。"],
+  ["ともだちが さみしそう。","となりに すわろう","そっと いくね。","あそびに さそおう","カードを もっていくね。","きもちを きこう","はなせるまで まつね。"],
+  ["ひみつを うちあけられたの。","たいせつに しよう","いいふらさないよ。","こまったら おとなに そうだん","いっしょに いくね。","どうしたいか きこう","そうだね、きいてみる。"],
+  ["くらい みちが こわいな。","おとなと いこう","むかえを たのむね。","あかるい みちに しよう","みせの まえね。","あさに しよう","きょうは おうちね。"],
+  ["ゆめを すぐ わすれちゃう。","おきたら かこう","まくらもとに ノートね。","えに しよう","いろだけでも いいね。","わたしに はなして","ひとつ おもいだしたよ。"],
+  ["あさが にがてなの。","はやく ねよう","ほんは あしたね。","カーテンを あけよう","あさひが きもちいいね。","あさの やくそくを しよう","きみに あえるなら おきられそう。"]
+ );
+ chats.stella.push(
+  ["ほしに おねがいするなら？","また あいたい","あしたも あいましょう！","そらを とびたい","ほしまで ひとっとびね。","みんなの えがお","すてきな ねがいね。"],
+  ["せいざに したい どうぶつは？","ねこ","しっぽを ながくね。","とり","つばさを ひろげて！","いるか","そらを およぐのね。"],
+  ["ほしの かけらは なにいろ？","きん","おひさまの こどもね。","あお","いずみの いろね。","ピンク","リボンの ほしね！"],
+  ["よぞらの おみやげは？","ひかり","びんに つめましょう。","ちず","しるしを つけましょう。","うた","みんなに きかせたいわ。"],
+  ["ながれぼしを みたら？","ゆびを さす","あっちね！","めを とじる","ねがいごとね。","おいかける","めで おいましょう！"],
+  ["ほしの かぞえかたは？","ひとつずつ","いちばんぼしからね。","ふたつずつ","ペアを つくるのね。","まとまりで","せいざごとね！"],
+  ["ほしの おかへ なにを もっていく？","ぼうえんきょう","つきも みましょう。","もうふ","ふたりで くるまろうね。","おやつ","ほしの クッキーね！"],
+  ["うちゅうの たび、どこへ いく？","つき","あしあとを のこしましょう。","わの ある ほし","わを くぐりたいわ。","あおい ほし","うみが あるかしら？"],
+  ["ほしの ふねの なまえは？","きらり","まぶしい ふねね。","つばさ","とおくへ いけそう！","ハート","やさしい なまえね。"],
+  ["あさの ほしは どこかな？","そら","ひるも そこに いるのね。","ゆめ","あしたの よるに あえるわ。","ひとみ","きみの めも きらきら！"],
+  ["おしろの まどから なにが みたい？","ひので","はやおき しましょう。","まちの あかり","ちじょうの ほしね。","はなび","とくとうせきね！"],
+  ["ほしの ベルは どんな おと？","ちりん","すんだ おとね。","しゃらん","ながれぼしね！","りりん","ふたごの ほしね。"],
+  ["よぞらの ドレスに なにを つける？","ほしの ボタン","まえに ならべよう！","つきの ベルト","きんいろね。","くもの フリル","ふわふわね！"],
+  ["ほしを つないで なにを かく？","おうかん","てっぺんに ほうせきね。","はし","そらを わたれそう！","てがみ","きみに とどけるわ。"],
+  ["ほしの あめは どんな あじ？","ソーダ","ぱちぱち はじける！","レモン","めが さめるわ！","はちみつ","あまく とけるわね。"],
+  ["いちばんぼしを みせたいのは？","ミティ","だっこして あげよう。","ルーナ","つきを さがしてくれそう。","ステラ","わたし？ うれしいわ！"],
+  ["よぞらに つづく かいだんは？","ガラス","したも みえるわ！","くも","はずみそうね。","ひかり","ふむと ひかるのね。"],
+  ["ほしに おてがみを かくなら？","こんにちは","おへんじ くるかな。","ありがとう","いつも てらしてくれるね。","また あした","またたいて こたえたわ！"],
+  ["くもで ほしが みえないわ。","すこし まとう","すきまが できたわ！","ちずを みよう","おへやでも たのしめるね。","また こんど","つぎが たのしみね。"],
+  ["ちずを さかさに もっていたわ。","まわそう","ぴったり あったわ。","しるしを つけよう","うえに ほしを かくね。","いっしょに みよう","たすかるわ。"],
+  ["ほしを かぞえていたら わからなく なったの。","しるしを つけよう","これで まよわないね。","はんぶんずつ しよう","みぎを まかせるね。","すこし やすもう","めを とじるわ。"],
+  ["ねがいごとが ひとつに きまらないわ。","かきだそう","ノートを ひらくね。","いちばん うれしいのは？","みんなに あえること！","あせらなくて いいよ","ゆっくり かんがえるわ。"],
+  ["みんなに せいざを おしえたいの。","えを かこう","せんで つなぐね。","おはなしに しよう","ほしの ぼうけんね！","クイズに しよう","ヒントも つくるわ。"],
+  ["ぼうえんきょうが ひとつだけなの。","ならぼう","ひとりずつね。","じかんを きめよう","すなどけいを つかうわ。","まつ あいだ えを かこう","みんなで ちずが できるね。"],
+  ["ほしの なまえを まちがえたわ。","いいなおそう","いま つたえるね。","いっしょに しらべよう","ずかんを ひらくわ。","わたしも あるよ","ほっと したわ。"],
+  ["ちずに あなが あいちゃった。","うらから はろう","じょうぶに なったわ。","ほしの シールを はろう","きれいに なおったね！","うつしなおそう","ふたりで かこうね。"],
+  ["おかで みんなが さむそうよ。","おうちへ もどろう","まどから みましょう。","もうふを くばろう","おおきいのが あるわ。","あたたかい おちゃに しよう","ひとやすみね。"]
+ );
+ // The first three indices remain stable for answers saved in dev1423.
+ const topics={talk:[0,2,...Array.from({length:18},(_,i)=>i+3)],advice:[1,...Array.from({length:9},(_,i)=>i+21)]};
+ function topic(f,kind){
+  const a=topics[kind],last=data(f)[kind+'Cursor'];
+  if(!last)return a[(day()-1)%a.length];
+  const ahead=Math.max(0,day()-number(last.day));
+  return a[(number(last.at)+1+Math.max(0,ahead-1))%a.length];
+ }
+ const promises={
+  aqua:['かいがらの こえ','この かいがら、ひろった ときは からっぽだったの。','でもね、みみに あてると、ふたりで わらった こえが するんだよ。','かなしい ときも きいてみて。こんどは わたしが きみに あいに いくから。'],
+  flare:['ふたりの ステップ','ぶたいに でる とき、いつも そっと きみを さがすんだ！','この リボンを むすぶね。ほら、うごくたびに ちいさな ほのおが おどるよ！','こんど きみが どきどきしたら、わたしが いちばん まえで おうえんするよ！'],
+  flora:['かれない はな','この おにわで いちばん すきな はなを、きみに みせたいの。','あのね、いつまでも さいていて ほしくて、ブローチに したの。','きみの えがおを みるたび、わたしの むねにも ひとつずつ はなが さくのよ。'],
+  luna:['つづきの ページ','わたしの ノート、きょうは きみに みせたいの。','この しおりの さきは、まだ まっしろ。どうしてだと おもう？','これからは ふたりで かきたいの。あしたの ページも、その つぎも。'],
+  stella:['よぞらの ティアラ','おかの うえから みせたい ものが あるの。あの ふたつの ほしよ。','ほしを つないで みて。ほら、よぞらに ティアラが できたわ！','どこに いても あの ほしを みたら、おなじ ときに おたがいを おもいだそうね。']
+ };
+ const journeys={
+  aqua:'みずの せいに また あいに いこうよ。',flare:'アクアにも ふたりの おどりを みせたいな！',flora:'フレアの えがおに にた おはなが さいたの。',luna:'フローラと はなばたけを あるく ゆめを みたよ。',stella:'ルーナと みた つきの となりに、ほしを みつけたわ。'
+ };
+ function storyLine(f){
+  const done=hmState().completed;
+  if(done.includes('c7e4'))return 'みんなで ちからを あわせたね。'+journeys[f];
+  return done.includes({aqua:'c2e4',flare:'c3e4',flora:'c4e4',luna:'c5e4',stella:'c6e4'}[f])?journeys[f]:'';
+ }
+ function outfit(record,f){
+  const id=record.hmDressActive644;
+  return {dress:!record.hmCloset866?.active&&Array.isArray(record.hmDressOwned644)&&record.hmDressOwned644.includes(id)?id:0,friend:record.friendLooks552?.[f]===1?1:0};
+ }
+ function portraits(f,key){
+  const p=data(f),look=key==='best'?s.bestDays1424?.[f]?.look:key==='exchange'?p.exchangeLook:p.playLook;
+  const dress=typeof HMDress644!=='undefined'&&HMDress644.items.find(d=>d.id===look?.dress);
+  const friend=typeof friendLooks552!=='undefined'&&friendLooks552[f][look?.friend===1?1:0];
+  const host=img('ch-ribbon-casual');if(dress)host.src=dress.art;
+  const guest=img(key==='game'?cast[f][2]:'ch-'+f+'-casual');
+  if(friend&&(look?.friend===1||key!=='game'))guest.src='assets/'+friend;
+  return [host,guest];
+ }
+ function memories(f){
+  const p=data(f);
+  return [
+   ['はじめての '+cast[f][3],p.wins>0,p.firstPlay,'game'],
+   ['はじめての プレゼントこうかん',!!p.returned,p.firstExchange,'exchange'],
+   ['しんゆうに なった ひ',bond(f)>=15,s.bestDays1424?.[f]?.day,'best'],
+   ['ずっと しんゆうの やくそく',!!p.badge,p.firstPromise,'forever']
+  ];
+ }
+ // Prepare dates on the pending profile copy only. Saves from tea, gifts and stories share this path.
+ function track(record,previous){
+  const state=record.hmCampaign,old=previous?.hmCampaign;
+  if(!state?.life?.bonds||!old?.life)return;
+  for(const f of Object.keys(cast)){
+   if(state.life.bonds[f]>=15&&(old.life.bonds?.[f]||0)<15&&!record.bestDays1424?.[f])
+    record.bestDays1424={...record.bestDays1424,[f]:{day:state.life.day,look:outfit(record,f)}};
+  }
+ }
+ function invite(root){
+  const ids=Object.keys(cast).filter(available),owner=s,d=day();
+  if(!ids.length||owner.inviteDay1424===d||root.querySelector('.invite1424'))return;
+  const f=ids[(d-1)%ids.length],b=button('',()=>{
+   if(s===owner&&day()===d&&owner.inviteDay1424!==d)open(f,'invite',b);
+  });
+  b.className='invite1424';b.append(img(friendLook552(f).replace(/\.webp$/,'')),E('span','',name(f)+'「'+cast[f][0]+'へ いこう！」'));root.append(b);
+ }
  const gifts={shell:'ひかる かいがら',seed:'にじの たね',page:'ほしの がくふ',amber:'きんいろの いし',ribbon:'つきの リボン'};
  const ranksAt=n=>Math.max(0,Math.min(4,Math.floor(n/5)));
  const available=f=>Object.hasOwn(cast,f)&&HMLife.available(hmState(),f);
@@ -58,7 +264,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   if(!available(f)||!Object.hasOwn(gifts,item))return s.friends1423;
   const n=number(data(f).sent)+1;
   const letter=stamp('gift'+n,gifts[item]+'を ありがとう！ '+(HMKingdomData.friends[f].gift===item?'だいすきな ものを おぼえていて くれたのね！':'たいせつに するね。'));
-  letter.present=!data(f).returned;
+  letter.present=!data(f).returned;letter.item=item;
   return changes(f,{sent:n,lastGift:item,mail:[letter,...mail(f)].slice(0,32)});
  }
  function sendGift(f,item,next){
@@ -86,23 +292,24 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   if(!letter||letter.answer!==undefined||![0,1].includes(i))return false;
   const surprise=id==='play'&&!data(f).surprise;
   const present=letter.present&&!data(f).returned,item=surprise?HMKingdomData.friends[f].gift:present?cast[f][12]:null;
-  return commit(f,{mail:letters.map(x=>x===letter?{...x,answer:i,got:item}:x),surprise:surprise||!!data(f).surprise,returned:present||!!data(f).returned},0,item);
+  return commit(f,{...(present?{firstExchange:day(),firstGift:letter.item,exchangeLook:outfit(s,f)}:{}),mail:letters.map(x=>x===letter?{...x,answer:i,got:item}:x),surprise:surprise||!!data(f).surprise,returned:present||!!data(f).returned},0,item);
  }
  function complete(f,kind,choice){
   const row=cast[f],p=data(f),letters=mail(f),points=kind==='game'?2:1;
   const fields={};
   if(kind==='forever'){
    if(bond(f)<20||p.badge)return false;
-   fields.badge=true;letters.unshift(stamp('forever',row[9]));
+   fields.badge=true;fields.firstPromise=day();letters.unshift(stamp('forever',row[9]));
   }else if(kind==='game'){
-   fields.wins=number(p.wins)+1;
+   fields.wins=number(p.wins)+1;if(!p.wins){fields.firstPlay=day();fields.playLook=outfit(s,f)}
    if(!p.wins)letters.unshift(stamp('play',row[3]+'、いっしょに あそべて うれしかったよ！'));
   }else{
    if(!['talk','advice'].includes(kind)||![0,1,2].includes(choice))return false;
    fields.turn=number(p.turn)+1;fields.last=choice;
-   fields.topic=kind==='advice'?1:dailyTopic();
-   if(fields.topic&&!p.advised)fields.advised=true;
-   if(fields.advised)letters.unshift(stamp('talk','そうだんに のってくれて ありがとう！ '+chats[f][1][choice*2+2]));
+   fields.topic=topic(f,kind);
+   fields[kind+'Cursor']={day:day(),at:topics[kind].indexOf(fields.topic)};
+   if(kind==='advice'&&!p.advised)fields.advised=true;
+   if(fields.advised)letters.unshift(stamp('talk','そうだんに のってくれて ありがとう！ '+chats[f][fields.topic][choice*2+2]));
   }
   fields.mail=letters.slice(0,32);
   return commit(f,fields,kind==='forever'?0:points);
@@ -136,7 +343,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   b.className='knock1423';nav.prepend(b);
  }
  function open(f,page='home',knock=null){
-  const panel=app.querySelector('.hmPanel'),owner=s;
+  const panel=app.querySelector(page==='invite'?'.home719':'.hmPanel'),owner=s;
   if(!panel||!available(f)||panel.querySelector('.buddy1423'))return;
   const row=cast[f],box=E('section','buddy1423'),top=E('div','top1423'),title=E('strong'),stage=E('div','stage1423'),side=E('div','side1423'),line=E('div','line1423'),actions=E('div','actions1423');
   const rest=[...panel.children].filter(x=>!x.inert),origin=document.activeElement;
@@ -154,7 +361,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const say=t=>{line.textContent=t;if(s.storyAutoVoice611!==false)speak(t,name(f))};
   const warn=()=>line.textContent='ほぞん できなかったよ。もういちど おしてね。';
   const go=fn=>{close(false);fn()};
-  const back=btn('‹ もどる',()=>page==='home'||page==='door'?close():show('home'));
+  const back=btn('‹ もどる',()=>page==='home'||page==='door'||page==='invite'?close():show(page==='photo'?'album':'home'));
   top.append(back,title,btn('よみあげ',()=>speak(line.textContent,name(f))),btn('とじる',()=>close()));
   box.setAttribute('role','dialog');box.setAttribute('aria-label',name(f)+'と ふたりの じかん');
   box.onkeydown=e=>{if(e.key==='Escape')close()};
@@ -179,7 +386,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     const increase=bond(f)-before;
     if(increase)actions.append(E('strong','gain1423','♡ なかよし ＋'+increase));
     if(ranksAt(before)!==ranksAt(bond(f)))actions.append(E('strong','gain1423','✦ '+ranks[ranksAt(bond(f))]+'に なったよ！'));
-    if(kind==='forever')badge();
+    if(kind==='forever'){picture('friend1424-'+f+'.png',row[4]);sparkle();actions.append(E('strong','gain1423','♡ '+row[4]));}
+    if(kind==='game'||kind==='forever'||(before<15&&bond(f)>=15))add('アルバムを みる',()=>show('album'));
     if(kind==='game')add('もういちど あそぶ',()=>show('game'));
     if(bond(f)===20&&!data(f).badge)add('ずっと しんゆうの あかし',()=>show('forever'));
     add('ふたりの じかんへ',()=>show('home'));add('おてがみ',()=>show('mail'));
@@ -187,7 +395,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    saveResult();
   }
   function badge(){
-   const pin=E('div','badge1423');pin.append(img('accessory-'+row[5]),E('strong','',row[4]));stage.append(pin);
+   actions.append(E('strong','gain1423','♡ '+row[4]));
   }
   function letter(id){
    const item=mail(f).find(x=>x.id===id);if(!item)return show('mail');
@@ -202,13 +410,74 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     });
    }else{
     actions.append(E('p','answer1423','リボン「'+choices[item.answer]+'」'));
+    if(item.got&&item.id.startsWith('gift'))add('こうかんの しゃしん',()=>show('album'));
     if(item.got&&Object.hasOwn(gifts,item.got))actions.append(E('strong','gain1423','♡ '+gifts[item.got]+'を もらったよ！'));
    }
    add('ほかの おてがみ',()=>show('mail'));
   }
+  function picture(file,label){
+   const art=Object.assign(E('img','photo1424'),{src:'assets/'+file,alt:label});
+   stage.replaceChildren(art);stage.classList.add('frame1424');
+   const zoom=btn('えを おおきく みる',()=>{
+    const full=E('div','full1424'),view=E('img'),exit=btn('とじる',()=>{full.remove();zoom.focus()});
+    view.src=art.src;view.alt=label;full.append(view,exit);box.append(full);exit.focus();
+    full.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();exit.click()}};
+   });actions.append(zoom);
+  }
+  function sparkle(){
+   for(let i=0;i<20;i++){
+    const star=E('span','spark1424',i%3?'✦':'♥'),a=i*Math.PI/10;
+    star.style.setProperty('--x',Math.cos(a)*25+'vw');star.style.setProperty('--y',Math.sin(a)*34+'vh');
+    star.style.animationDelay=(i%4)*.13+'s';star.setAttribute('aria-hidden','true');stage.append(star);
+   }
+  }
+  function promise(step){
+   page='forever';const lines=promises[f];
+   begin(lines[0],true);say(step===3?row[9]:lines[step+1]);
+   if(step<3)add(step?'つぎへ':'みせて！',()=>promise(step+1));
+   else if(data(f).badge){badge();add('アルバムへ',()=>show('album'))}
+   else add('ずっと しんゆうだよ！',()=>reward('forever',null,'やくそくの しるしに、'+row[4]+'を うけとってね。'));
+   if(step){picture('friend1424-'+f+'.png',lines[0]);if(step===1)sparkle()}
+  }
+  function album(){
+   const items=memories(f),p=data(f),n=hmState(),count=items.filter(x=>x[1]).length;
+   begin('アルバム '+count+' / 4',true);
+   say(count?'ふたりの おもいで、どれを みようか？':'いっしょに あそんで、さいしょの しゃしんを とろう！');
+   for(const [label,ready,date,key] of items){
+    const caption=label+(date?'　'+date+'にちめ':'');
+    const tile=add((ready?'♥ ':'♡ ')+caption,()=>{
+     if(!ready)return;
+     page='photo';begin(label,true);
+     if(key==='forever'){
+      say(row[9]);add('やくそくを もういちど',()=>promise(0));picture('friend1424-'+f+'.png',label);
+     }else{
+      const print=E('div','print1424'),pair=E('div','pair1424');
+      const icon=key==='game'?{aqua:'🐚',flare:'♫',flora:'💐',luna:'☾',stella:'★'}[f]:key==='exchange'?'🎁':'♡';
+      pair.append(...portraits(f,key));
+      print.classList.add(key);print.append(pair,E('strong','',icon+' '+caption+' ✦'));stage.replaceChildren(print);sparkle();
+      say(key==='game'?row[3]+'、また ふたりで やりたいな！':key==='exchange'?(gifts[p.firstGift]||'おくりもの')+'を ありがとう。おかえし、よろこんで くれたかな？':row[8]);
+     }
+     add('アルバムへ',()=>show('album'));
+    });
+    tile.disabled=!ready;
+   }
+   if(n.kingdom.events.includes(f)||(typeof friendshipRead510==='function'&&friendshipRead510(n.friendship510)[f].length>friendCG538[f].i))
+    add('おでかけの え',()=>{page='photo';begin('おでかけ');say('この ひの こと、おぼえてる？');picture('cg-friend-'+f+'.webp','おでかけ');add('アルバムへ',()=>show('album'))});
+  }
+  function invitation(){
+   begin('おさそい',true);say('リボンちゃん！ '+row[0]+'へ いかない？ '+(bond(f)>=15?row[8]:row[6]));
+   const answer=next=>{
+    if(owner.inviteDay1424===day())return close();
+    if(!commitFields1399({inviteDay1424:day()}))return warn();
+    knock?.remove();if(next)show(next);else close();
+   };
+   add(row[3]+'を しよう！',()=>answer('game'));add('おしゃべり しよう',()=>answer('talk'));add('また こんど',()=>answer(null));
+  }
   function show(next){
    page=next;const p=data(f),level=ranksAt(bond(f));
    begin(ranks[level]);
+   if(page==='invite')return invitation();
+   if(page==='album')return album();
    if(page==='door'){
     say('リボン、あそびに きたよ！ '+(level>=3?row[8]:row[6]));
     const visit=fn=>{if(!commit(f,{visit:day()})){warn();return}knock?.remove();fn()};
@@ -227,8 +496,9 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     add('ゆうじょうの おてがみへ',()=>go(()=>hmLetterBox(f)));return;
    }
    if(page==='talk'||page==='advice'){
-    const i=page==='advice'?1:dailyTopic(),q=chats[f][i];
-    say(q[0]);for(let j=0;j<3;j++)add(q[1+j*2],()=>reward(page,j,q[2+j*2]));return;
+    const i=topic(f,page),q=chats[f][i];
+    const greeting=['','リボンちゃん、','ねえ、ふたりで かんがえよう。','しんゆうの きみに きいてほしいな。','リボンちゃんと はなすと ほっとするよ。'][level];
+    say(greeting+q[0]);for(let j=0;j<3;j++)add(q[1+j*2],()=>reward(page,j,q[2+j*2]));return;
    }
    if(page==='game'){
     stage.classList.add('play1423');
@@ -245,13 +515,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     add('ふたりで おちゃかい',()=>go(()=>teaStart357(f)));
     add('また こんど',()=>show('home'));return;
    }
-   if(page==='forever'&&level===4){
-    begin('ずっと しんゆう',true);stage.classList.add('duo1423');
-    const ribbon=img('ch-ribbon-casual');ribbon.className='host1423';stage.prepend(ribbon);
-    say(row[9]);if(p.badge){badge();add('ふたりの じかんへ',()=>show('home'))}
-    else add('ずっと しんゆうだよ！',()=>reward('forever',null,'やくそくの しるしに、'+row[4]+'を うけとってね。'));return;
-   }
+   if(page==='forever'&&level===4)return promise(0);
    page='home';say(hello(f));
+   add('ゆうじょう アルバム',()=>show('album'));
+   if(storyLine(f))add('ぼうけんの おはなし',()=>say(storyLine(f)));
    if(level===4)add('ずっと しんゆうの あかし',()=>show('forever'));
    if(level>=3)add(row[0]+'へ おでかけ',()=>show('outing'));
    if(level>=2)add('ふたりの ひみつ',()=>show('secret'));
@@ -400,5 +667,5 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }
   const stars=points.map(([x,y],j)=>point(String(j+1),x,y,()=>{if(i%2===0)link(j)}));
  }
- return {entry,door,open,sendGift,ranksAt,mail,reply,complete,game,cast,chats,hello};
+ return {track,invite,topic,topics,memories,storyLine,entry,door,open,sendGift,ranksAt,mail,reply,complete,game,cast,chats,hello};
 })();
