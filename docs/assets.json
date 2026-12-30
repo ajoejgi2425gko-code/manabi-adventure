@@ -1912,5 +1912,44 @@
     "offset": "",
     "mode": "",
     "previous_record": ""
+  },
+  {
+    "id": "mity1416-feed",
+    "path": "assets/mity1416-feed.png",
+    "role": "ミティのお世話・ごはん",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "e061669134970e0c61f3e5ca3d36e6cc5b7b58df55c99b51800f0dd567ba122d",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-dedd5a5d-bf3e-4722-ae33-1d4bbd32162e.png",
+    "integration": "dev1416"
+  },
+  {
+    "id": "mity1416-wash",
+    "path": "assets/mity1416-wash.png",
+    "role": "ミティのお世話・おふろ",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "47933bd40a17c001b369673ba167ac3e7d07404c72580165e196be8f895d7b1c",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-cc59120e-0184-43bb-88f8-e649386e0288.png",
+    "integration": "dev1416"
+  },
+  {
+    "id": "mity1416-sleep",
+    "path": "assets/mity1416-sleep.png",
+    "role": "ミティのお世話・ねんね",
+    "status": "制作済み",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "82429b764f48842f9e17a7d0581f62926f10e61e96a340092a719736a2c7f3bf",
+    "runtime_reference": true,
+    "sha256_verified": true,
+    "source": "exec-35cb671c-87e7-44a5-b74d-7f6b02c141f7.png",
+    "integration": "dev1416"
   }
 ]

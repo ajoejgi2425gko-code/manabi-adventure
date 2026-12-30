@@ -357,6 +357,7 @@
   if(active||!p.isConnected||careState513(s.careNeed513)[k]>=100)return;
   const owner=s,wide=matchMedia('(orientation: landscape)');
   const grown=typeof HMMityGrowth913!=='undefined'&&HMMityGrowth913.stage(careRead512(owner.care512))===2;
+  const bond=mityBond1413(owner),surprise=!retry&&Math.random()<1/3;
   const layer=el('section','sky1411 touch1415'),head=el('div','skyTop1411');
   const body=el('div','room1415'),scene=el('div','scene1415'),tray=el('div','tray1415');
   const foot=el('div','skyFoot1411'),hint=el('strong',''),meter=el('span','meter1415');
@@ -383,7 +384,11 @@
   }
   function look(name){
    const id=grown?(name==='normal'||(k==='sleep'&&name!=='sleep')?'mity913-fairy':'mity917qa2-'+k):'mity-'+name;
-   face.src='assets/'+id+'.webp';
+   const art=!grown&&((k==='feed'&&name!=='happy')||
+    (k==='wash'&&step<2)||(k==='sleep'&&name==='sleep'));
+   face.src=art?'assets/mity1416-'+k+'.png':'assets/'+id+'.webp';
+   layer.dataset.art=art?k:'';
+
   }
   function say(text){hint.textContent=text}
   function phaseIs(name,label,count=0){
@@ -398,10 +403,21 @@
    layer.dataset.pulse=layer.dataset.pulse==='a'?'b':'a';
    if(k!=='sleep'&&typeof HMAudio!=='undefined')HMAudio.play(k==='wash'&&step===1?'water':'heart');
   }
+  function affection(){
+   if(!ready()||phase!=='done')return;
+   const hug=bond>=40;
+   layer.dataset.close=hug?'hug':'pet';
+   if(!grown)face.src=hug?'assets/mity-happy.webp':'assets/mity-wink.webp';
+   say(hug?'ぎゅーっ！ リボン、だいすき！':'えへへ、もっと なでてほしいな。');
+   sparkle();
+  }
   function finish(text){
    phaseIs('done',text);head.lastElementChild.hidden=true;
    actor.setAttribute('aria-disabled','true');
-   if(!retry)tray.append(el('strong','thanks1415',k==='feed'?'♡ ごちそうさま':k==='wash'?'✦ ぴかぴか！':'☾ いい ゆめを'));
+   if(!retry&&k!=='sleep'&&bond>=20){
+    const ribbon=picture('ch-ribbon-casual.webp','リボン');ribbon.className='ribbon1416';scene.append(ribbon);
+    action(bond>=40?'♡ ぎゅっと する':'♡ なでる',affection,'cuddle1416');
+   }else if(!retry)tray.append(el('strong','thanks1415',k==='feed'?'♡ ごちそうさま':k==='wash'?'✦ ぴかぴか！':'☾ いい ゆめを'));
    const done=action('おへやへ',()=>{
     if(phase!=='done')return;
     dispose();
@@ -411,8 +427,7 @@
    });
    done.focus({preventScroll:true});sparkle();
   }
-  const foods=[['ケーキ','tea-627-cake.png'],['パン','study723-bread.webp'],['オムライス',''],['くだもの','tea-627-fruit.png']];
-  const today=new Date(),favorite=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%foods.length;
+  const foods=dishes1416,favorite=favorite1416();
   function dish(i){
    const bowl=el('span','dish1415');
    bowl.append(foods[i][1]?picture(foods[i][1]):el('span','egg1415','♥'));return bowl;
@@ -468,6 +483,11 @@
    plate.style.setProperty('--bite',(n*22)+'%');
    ghost.firstElementChild.style.setProperty('--bite',(n*22)+'%');
    look(n===4?'happy':n%2?'excited':'wink');
+   if(n===4&&food===0&&surprise){
+    phaseIs('cream','ほっぺに クリーム！ ふいてくれる？');
+    const dab=el('span','cream1416');actor.append(dab);
+    action('ふいて あげる',tap);sparkle();return;
+   }
    if(n===4){finish(food===favorite?'だいすきな '+foods[food][0]+'！ しあわせ〜♡':'ごちそうさま！ おいしかったよ！');return}
    say(n===3?'あと ひとくち！':food===favorite?'わあ、だいすき！ もぐもぐ♡':'もぐもぐ…… おいしい！');
    sparkle();
@@ -492,13 +512,22 @@
    if(tool.hidden){tool.hidden=false;tool.style.left='41%';tool.style.top='59%'}
    if(step===0)bubbles.slice((n-1)*3,n*3).forEach(a=>a.hidden=false);
    if(step===1){
+    if(n===1&&layer.dataset.crown==='yes'){actor.lastElementChild.remove();layer.dataset.crown=''}
     bubbles.slice((n-1)*3,n*3).forEach(a=>a.hidden=true);
     if(n<=4)beads[n-1].hidden=false;
    }
    if(step===2)beads[n-1].hidden=true;
    if(step===3)face.style.setProperty('--fluff',String(1+n*.025));
    if(n!==goal)return;
-   if(++step<steps.length){sparkle();wash();return}
+   if(++step<steps.length){
+    sparkle();wash();
+    if(step===1&&surprise){
+     const crown=el('span','crown1416','♛');
+     crown.setAttribute('aria-hidden','true');actor.append(crown);layer.dataset.crown='yes';
+     say('あわの おうかん！ おひめさま みたい？');
+    }
+    return;
+   }
    look('excited');finish('ふわっふわ！ いい かおり〜♡');
   }
   const night=el('span','night1415'),shirt=el('span','shirt1415'),quilt=el('span','quilt1415');
@@ -554,11 +583,16 @@
   }
   function lightsOut(){
    night.hidden=false;look('sleep');sleepyBreath();
-   const dream=el('span','dream1415');dream.append(dish(favorite));scene.append(dream);
-   finish('すぅ…… すぅ…… おやすみ、ミティ。');
+   const dream=el('span','dream1415');
+   if(surprise){
+    dream.append(picture('ch-ribbon-casual.webp','リボンの ゆめ'));layer.dataset.dream='ribbon';
+   }else dream.append(dish(favorite));
+   scene.append(dream);
+   finish(surprise?'むにゃ…… リボン、いっしょに とぼう……':bond>=20?'リボンの そば、あったかい…… すぅ……':'すぅ…… すぅ…… おやすみ、ミティ。');
   }
   function tap(){
    if(!ready()||phase==='done')return;
+   if(phase==='cream'){actor.lastElementChild.remove();look('wink');finish('とれた？ ありがとう、リボン！');return}
    if(phase==='tuck'){tuck();return}
    if(!goal||n>=goal)return;
    n++;progress();layer.dataset.beat=n%2?'a':'b';
@@ -583,7 +617,7 @@
    if(!drag||e.pointerId!==drag.id)return;
    const single=!drag.moved&&onPet(e);clearDrag();if(single)tap();
   });
-  actor.onclick=e=>{if(!e?.detail||phase==='eat'||phase==='tuck')tap()};
+  actor.onclick=e=>{if(!e?.detail||phase==='eat'||phase==='tuck'||phase==='cream')tap()};
   for(const event of ['pointercancel','lostpointercapture'])actor.addEventListener(event,clearDrag);
   active=state;
   layer.dataset.care=k;layer.dataset.grown=String(grown);

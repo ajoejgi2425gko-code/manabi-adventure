@@ -38,6 +38,7 @@ const wrappers=source.split(/\r?\n/).filter(x=>/^(const (careAct585|act615|careA
 wrappers.push('function revealCare690(){}',read('dev690').match(/const actionBase=careAct512.*?(?=const talkBase)/)[0]);
 wrappers.push(read('dev700').split(/\r?\n/).find(x=>x.includes('const care=careAct512')));
 vm.runInContext(wrappers.join('\n'),env);
+vm.runInContext(source.slice(source.indexOf('const dishes1416='),source.indexOf('const care623=')),env);
 vm.runInContext(read('dev722'),env);
 const tx=read('dev936').split('/* dev974:')[1].split(' const care=careAct512;')[1].split('/* dev977:')[0];
 vm.runInContext('(()=>{const care=careAct512;'+tx,env);
@@ -226,6 +227,7 @@ function settle(k){
  assert.equal(controls.inert,false);
 }
 function resetCare(){env.s={hmEconomy:{jewels:42},mityBond1413:8}}
+run('Math.random=()=>0.9');
 for(const form of [false,true]){
  grown=form;
  for(const k of Object.keys(daily)){
@@ -271,9 +273,46 @@ for(const form of [false,true]){
   for(let j=0;j<6;j++)actor.click();
   assert.equal(careLayer.dataset.step,'lamp');tray.firstElementChild.click();
   assert.equal(scene.lastElementChild.className,'dream1415');
-  assert.match(actor.firstElementChild.src,form?/917qa2-sleep/:/mity-sleep/);settle('sleep');
+  assert.match(actor.firstElementChild.src,form?/917qa2-sleep/:/mity1416-sleep/);settle('sleep');
  }
 }
 resetCare();careOpen('feed');tray.firstElementChild.click();for(let i=0;i<4;i++)actor.click();
 env.s={};tray.lastElementChild.click();assert.equal(env.s.care512,undefined);
 console.log('PASS daily care: four dishes, drag, wash, bedding, both forms, retry, cancellation and profile isolation');
+
+resetCare();grown=false;run('Math.random=()=>0');
+env.s.careNeed513={feed:15,wash:100,sleep:100,play:100};
+assert.ok(run('invite1416(s).includes(dishes1416[favorite1416()][0])'));
+assert.match(run('invite1416(s)'),/かくれんぼ/);
+for(const form of [false,true]){
+ grown=form;resetCare();env.s.mityBond1413=40;
+ careOpen('feed');tray.firstElementChild.click();for(let j=0;j<4;j++)actor.click();
+ assert.equal(careLayer.dataset.step,'cream');actor.onclick({detail:1});
+ assert.equal(careLayer.dataset.step,'done');tray.firstElementChild.click();
+ assert.equal(careLayer.dataset.close,'hug');assert.equal(env.s.care512,undefined);
+ tray.lastElementChild.click();assert.equal(env.s.care512.counts.feed,1);
+ resetCare();env.s.mityBond1413=20;careOpen('wash');
+ for(let j=0;j<6;j++)actor.click();
+ assert.equal(careLayer.dataset.crown,'yes');actor.click();assert.equal(careLayer.dataset.crown,'');
+ for(let j=0;j<13;j++)actor.click();
+ tray.firstElementChild.click();assert.equal(careLayer.dataset.close,'pet');tray.lastElementChild.click();
+ resetCare();careOpen('sleep');tray.firstElementChild.click();tray.firstElementChild.click();actor.click();
+ for(let j=0;j<6;j++)actor.click();tray.firstElementChild.click();
+ assert.equal(careLayer.dataset.dream,'ribbon');tray.lastElementChild.click();
+ assert.equal(env.s.care512.counts.sleep,1);
+}
+console.log('PASS invitations, bond reactions, cream, foam crown and Ribbon dream');
+
+const talkBody=read('dev917').split(' const act=careAct512,talk=careTalk518;')[1].split(' careAct512=function')[0];
+const message=new Element(),portrait=new Element();
+env.app.querySelector=q=>q.endsWith('Dialogue p')?message:q.endsWith('hmScene img')?portrait:null;
+env.careTalk518=()=>{};env.grownCheck=()=>grown;
+run('(()=>{const grown=window.grownCheck,talk=careTalk518;'+talkBody+'})();');
+for(const form of [true,false]){
+ grown=form;
+ for(const [bond,answer] of [[0,form?/とべる/:/ありがとう/],[20,/なでて/],[40,/ぎゅっ/]]){
+  env.s={storyAutoVoice611:false,mityBond1413:bond};
+  env.careTalk518();assert.match(message.textContent,answer);
+ }
+}
+console.log('PASS both forms and bond dialogue tiers');

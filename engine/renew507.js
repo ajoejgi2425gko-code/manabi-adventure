@@ -331,7 +331,35 @@ teaMenu357=function(){stopStoryVoice611();teaRun357=null;teaSpoken622='';hmPage(
 teaRender357=function(){const r=teaRun357;if(!r)return teaMenu357();const name=teaName357(r.friend),last=r.served.at(-1),msg=last?HMTea358.reply(r.friend,last,false):'どのおやつに しようかな？';const line=r.finished?msg+' '+HMTea358.reply(r.friend,last,true):msg;const guest=r.friend==='aqua'&&r.served.length===1&&teaGuest650(r.friend,true)==='assets/ch-aqua-casual.webp'?'assets/ch-aqua-casual-surprise683.webp':teaGuest650(r.friend,true);hmPage('おちゃかい',`<section class="tea622"><div class="teaStage622" style="background-image:url('assets/bg-tea-623.webp')"><img src="${teaRibbon650()}" alt="リボン"><img class="${r.friend==='mity'?'fairy622':''}" src="${guest}" alt="${name}"><div class="teaTable622">${teaFood622('cup')}${teaFood622('pot')}${r.served.map(teaFood622).join('')}${teaFood622('cup')}</div></div><div class="teaSpeech622" role="status"><strong>${name}</strong><button class="teaReplay628" aria-label="もういちど きく" onclick="speak(this.nextElementSibling.textContent,teaName357(teaRun357.friend))">🔊</button><p>${line}</p></div>${r.finished?'<p class="teaProgress669" role="status">3 / 3 ♡ ごちそうさま！</p><button onclick="teaMenu357()">また おちゃかいを する</button>':`<p class="teaPrompt622">${name}に おやつを えらんでね</p><p class="teaProgress669" role="status">${r.served.length} / 3 おやつ ${HMTea357.foods.map(f=>r.served.includes(f)?"♥":"♡").join(" ")}</p><div class="teaFood622">${HMTea357.foods.map(k=>`<button ${r.served.includes(k)?'disabled':''} onclick="teaServe357('${k}')">${teaFood622(k)}<span>${teaFoods357[k][1]}</span></button>`).join('')}</div>`}<button class="secondary" onclick="hmPersonalRoom()">おへやへ もどる</button></section>`);const m=teaMemory361;if(r.finished&&m?.owner===s&&!m.saved){s.hmTeaMemory361=HMMemory361.add(s.hmTeaMemory361,{friend:r.friend,outfit:m.outfit,baked:m.baked});m.saved=true;save()}if(s.storyAutoVoice611!==false&&teaSpoken622!==r.served.length+":"+line){teaSpoken622=r.served.length+":"+line;speak(line,name)}};
 
 // dev623: keep care conversation and controls together; retain care state.
-const care623=hmMityLife;hmMityLife=function(){care623();const panel=app.querySelector('.care512'),dialog=app.querySelector('.mity287Dialogue');if(!panel||!dialog)return;const replay=Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent.includes('こえ'));if(replay)replay.remove();const msg=document.createElement('p');msg.className='careMessage513';msg.hidden=true;panel.append(msg);panel.querySelectorAll('.careNeeds513 label').forEach((label,i)=>{const bar=label.querySelector('progress');if(bar)bar.title=String(bar.value)+'%'});if(s.storyAutoVoice611!==false&&!careAction648)speak(storySpeech612(dialog.querySelector('p').innerHTML),'ミティ')};
+// The room greeting and meal menu share the same local calendar day.
+const dishes1416=[['ケーキ','tea-627-cake.png'],['パン','study723-bread.webp'],['オムライス',''],['くだもの','tea-627-fruit.png']];
+function favorite1416(date=new Date()){
+ return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)%dishes1416.length;
+}
+const greetings1416=new WeakMap();
+function invite1416(owner){
+ const needs=careState513(owner.careNeed513),bond=mityBond1413(owner);
+ const offers=[
+  ['feed','リボン、きょうは '+dishes1416[favorite1416()][0]+' が たべたいな！'],
+  ['wash','もこもこの あわで、いっしょに あそぼう！'],
+  ['sleep','ふわぁ…… リボン、ねるまで そばに いてね。'],
+  ['play','リボン、いっしょに かくれんぼ しようよ！'],
+  ['play','おどりを かんがえたよ！ まねっこ できる？']
+ ];
+ if(bond>=20)offers.push(['play','リボンの おひざ、ちょっと かりても いい？']);
+ if(bond>=40)offers.push(['play','あっ、リボンだ！ ぎゅーって しても いい？']);
+ const available=offers.filter(([key])=>key==='play'||needs[key]<100);
+ const previous=greetings1416.get(owner);
+ const choices=available.filter(([,line])=>line!==previous);
+ const urgent=choices.filter(([key])=>needs[key]<=35);
+ const pool=urgent.length?urgent:choices;
+ const line=pool[Math.floor(Math.random()*pool.length)][1];
+ greetings1416.set(owner,line);return line;
+}
+const care623=hmMityLife;hmMityLife=function(){care623();const panel=app.querySelector('.care512'),dialog=app.querySelector('.mity287Dialogue');if(!panel||!dialog)return;const replay=Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent.includes('こえ'));if(replay)replay.remove();const msg=document.createElement('p');msg.className='careMessage513';msg.hidden=true;panel.append(msg);panel.querySelectorAll('.careNeeds513 label').forEach((label,i)=>{const bar=label.querySelector('progress');if(bar)bar.title=String(bar.value)+'%'});if(!careAction648){
+ const line=dialog.querySelector('p');
+ if(line){line.textContent=invite1416(s);if(s.storyAutoVoice611!==false)speak(storySpeech612(line.innerHTML),'ミティ')}
+}};
 const talk623=careTalk518;careTalk518=function(){return talk623()};
 
 // dev624: individual dialogue uses named bubbles and the existing voice preference.

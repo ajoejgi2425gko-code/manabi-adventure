@@ -7,9 +7,20 @@
  careTalk518=function(...a){
   const r=talk.apply(this,a),p=app.querySelector('.mityScene715 .mity287Dialogue p');
   if(!p)return r;
-  if(!grown()){if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;}
   if(owner!==s){owner=s;next=0}
-  p.textContent=lines[next++%lines.length];if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;
+  const bond=mityBond1413(s);
+  const replies=grown()?[...lines]:['いっしょに いてくれて ありがとう！','リボンの こえを きくと、うれしくなるよ！'];
+  if(bond>=20)replies.unshift('もうちょっと なでてほしいな。リボンの て、あったかいね！');
+  if(bond>=40)replies.unshift('ぎゅっ！ リボン、だいすき！');
+  const i=next++%replies.length;
+  p.textContent=replies[i];
+  const portrait=app.querySelector('.mityScene715 .mity287Stage .hmScene img');
+  if(portrait&&bond>=20){
+   if(!grown())portrait.src=i%2?'assets/mity-wink.webp':'assets/mity-excited.webp';
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)portrait.animate?.(
+    [{scale:1},{scale:bond>=40?1.12:1.05,rotate:'-4deg'},{scale:1}],{duration:700});
+  }
+  if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;
  };
  careAct512=function(...a){
   const before=grown(),profile=s,r=act.apply(this,a);

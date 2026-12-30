@@ -236,3 +236,26 @@
 #app .touch1415[data-grown=true][data-drowsy=true] .quilt1415{top:67%}
 #app .touch1415 .tray1415 .action1415{touch-action:manipulation}
 #app .touch1415 .tray1415 .meal1415.action1415{touch-action:none}
+
+/* Room interactions share the original care stage and never obscure its controls. */
+#app .touch1415 .ribbon1416{display:none}
+#app .touch1415[data-close=hug] .ribbon1416{display:block;position:absolute;left:7%;bottom:0;width:58%;height:98%;object-fit:contain;filter:drop-shadow(0 0 7px #fff8d6);pointer-events:none}
+#app .touch1415[data-close=hug] .scene1415 .pet1415{height:56%!important;translate:25% 9%;z-index:2}
+#app .touch1415[data-close=pet] .face1415{rotate:-7deg}
+#app .touch1415 .tray1415 .cuddle1416{color:#9d2d63!important;border-color:#dfa057!important}
+/* The selected pajama emblem stays on the lace nightcap after Mity dozes off. */
+#app .touch1415[data-art=sleep] .shirt1415{clip-path:none;visibility:visible;top:16%;left:63%;width:14%;height:14%;border-radius:50%;border:1px solid #ffe09e;background:linear-gradient(var(--light),var(--dark));font-size:4vh;color:white}
+#app .touch1415[data-art=sleep] .quilt1415{top:70%}
+#app .touch1415[data-art=feed] .morsel1415{left:40%;top:33%}
+#app .touch1415 .cream1416{position:absolute;top:45%;left:56%;width:6%;aspect-ratio:1;background:#fffdf4;border-radius:70% 20% 60% 50%;transform:rotate(-20deg);box-shadow:0 2px 2px #a95467,0 0 6px #f894ae,inset 0 -3px #ffe9cc}
+#app .touch1415[data-grown=true] .cream1416{left:54%;top:33%}
+#app .touch1415 .crown1416{position:absolute;left:32%;top:0;width:36%;height:25%;display:grid;place-items:center;background:radial-gradient(ellipse,#fff 32%,#cbf9ffb5 67%,transparent 70%);color:#edaa32;font:normal 12vh/.9 Georgia,serif;text-shadow:0 1px #fff,0 0 8px white;rotate:-9deg}
+#app .touch1415 .crown1416:before,#app .touch1415 .crown1416:after{content:'';position:absolute;bottom:0;width:38%;aspect-ratio:1;border:2px solid white;border-radius:50%;background:radial-gradient(circle at 27% 24%,white 5%,#efffff80 15%,#aee7ffb3 48%,#ffd7f6 76%,#fff)}
+#app .touch1415 .crown1416:before{left:-13%}
+#app .touch1415 .crown1416:after{right:-13%}
+#app .touch1415[data-dream=ribbon] .dream1415{width:25%;height:38%;top:2%;right:2%;background:radial-gradient(white,#ffdfeb 80%);border:2px solid #ffe19e}
+#app .touch1415 .dream1415>img{width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ #app .touch1415 .scene1415 .pet1415{transition:height .45s,translate .45s}
+ #app .touch1415[data-close] .shine1415{animation:sparkA1415 1.7s infinite}
+}
