@@ -38,7 +38,7 @@
    if(f==='mity'||!HMLife.available(n,f))return;
    const order=[/おはなし/,/^おへや$/,/きせかえ/,/^おちゃかい$/, /おくる/,/とくべつな/,/おへやに よぶ/];
    const rank=b=>{const i=order.findIndex(r=>r.test(b.textContent.trim()));return i<0?99:i};
-   buttons.sort((a,b)=>rank(a)-rank(b));detail.append(...buttons);detail.scrollTop=0;
+   buttons.sort((a,b)=>rank(a)-rank(b));detail.append(...buttons);HMFriends1423.entry(detail,f);detail.scrollTop=0;
   }
   for(const b of cards)b.addEventListener('click',refresh);
   refresh();return ret;

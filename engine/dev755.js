@@ -65,7 +65,7 @@ if(typeof app!=='undefined')(()=>{
      if(['wall','floor'].includes(slot)){writeFailed=false;HMRoom753.finish(a,slot,id);redraw()}
      else window.roomShopPlace845(f,id);
     }});
-   window.scrollTo(0,0);return;}
+   if(ribbon&&typeof HMFriends1423!=='undefined')HMFriends1423.door(nav,live);window.scrollTo(0,0);return;}
   const controls=el('section','roomControls755');const tabs=el('div','roomTabs755 '+(ribbon?'roomTabs720':'friendTabs741'));const shelf=el('div','roomShelf755'),items=el('div','roomItems755 roomChoices499');const actions=el('div','roomActions755');
   HMRoom754.tabs(tabs,p.category,key=>{if(!live())return;p.category=key;p.scroll=0;p.scrollY=0;redraw()},HMRoom754.categories,(b,key,label)=>{b.className='roomTab755';if(ribbon)b.dataset.category720=key;b.append(makeImage(icons[key],''));b.prepend(b.lastChild);b.setAttribute('aria-label',label)});
   if(['wall','floor'].includes(p.category)){HMRoom754.finishCards(items,p.category,HMCatalog349.read(s.hmCatalog349).owned,v.finish,id=>{if(live()){p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;writeFailed=false;HMRoom753.finish(a,p.category,id);redraw()}})}else{

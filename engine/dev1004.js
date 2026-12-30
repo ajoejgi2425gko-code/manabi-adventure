@@ -87,7 +87,7 @@
    if(received.includes(k)){content.append(el('p','',HMLetters.messages[k]),el('small','','♡ よんだ お手紙'))}
    else if(HMLetters.available(n,k))content.append(btn('お手紙を ひらく',()=>hmLetterCollect(k)));
    else content.append(el('p','','なかよし度 '+(n.life.bonds[k]||0)+' / 3'));
-   card.dataset.letterFriend1010=k;card.append(img,content);list.append(card);
+   if(HMLife.available(n,k))content.append(btn('おてがみと おへんじ',()=>HMFriends1423.open(k,'mail')));card.dataset.letterFriend1010=k;card.append(img,content);list.append(card);
   }
   if(!keys.length)list.append(el('p','','まだ お手紙は ないよ。ものがたりを すすめよう！'));
   list.append(btn('なかまへ もどる',back));body.append(list);p.classList.add('screen734');p.style.setProperty('--bg734',"url('assets/ribbon-room.webp')");p.replaceChildren(top,body);
