@@ -7,7 +7,7 @@ function boot(){
  const panel={isConnected:true,prepend(){},querySelector(){return null},insertAdjacentHTML(){}};
  const c=vm.createContext({localStorage:storage,s:structuredClone(initial),initial,window:{},app:{querySelector:k=>k.startsWith('button')&&!button?null:panel},document:{getElementById:()=>null,createElement:()=>({setAttribute(){}})},$:()=>({}),hmRun:null,save(){},hmScene(){},hmPage(){},hmRender(){},hmTitle293(){},hmChapters(){}});
  const run=s=>vm.runInContext(s,c);
- run(lines('part-07',1,23));run(fs.readFileSync(root+'/data/campaign.js','utf8'));
+ run(file('part-07').split('function switchProfile(')[0]);run(fs.readFileSync(root+'/data/campaign.js','utf8'));
  for(const n of ['hm-life','hm-core','economy295',401,402,403,404,405,406,407,408])run(file(typeof n==='number'?'story'+n:n));
  run(lines('hm-ui',23,24)+'\n'+file('hm-ui').split('\n').find(l=>l.startsWith('function hmFinish(')));run(lines('ui295',1,2));
  const mission=file('ui298'),start=mission.indexOf('const HMStoryMission298='),end=mission.indexOf('function missionTick488(');

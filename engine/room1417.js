@@ -134,6 +134,20 @@ const HMRoom1417=(()=>{
    ctx.strokeStyle='white';ctx.strokeText(symbol,x*w,y*h);ctx.fillStyle=symbol==='★'?'#e7a332':'#d64586';ctx.fillText(symbol,x*w,y*h);
   }
  }
+ // Redraw the live figure and its jewelry in the same coordinate system.
+ function dressed(ctx,node,area,x,y,w,h){
+  const root=node.querySelector('.roomFigureArt755')||node;
+  const [left,top,width,height]=area(root);
+  if(!width||!height)throw Error('empty portrait');
+  const k=Math.min(w/width,h/height);
+  for(const im of root.querySelectorAll('img,canvas')){
+   const [a,b,c,d]=area(im),css=getComputedStyle(im);
+   if(!c||!d||css.visibility==='hidden'||css.display==='none'||css.opacity==='0')continue;
+   if(im.tagName==='IMG'&&!im.naturalWidth)throw Error('image');
+   ctx.save();ctx.filter=css.filter;ctx.globalAlpha=Number(css.opacity);
+   fit(ctx,im,x+(w-width*k)/2+(a-left)*k,y+h-height*k+(b-top)*k,c*k,d*k,css.objectFit==='fill');ctx.restore();
+  }
+ }
  function mount({panel,stage,nav,f,live,catalog,edit,invite}){
   const ribbon=f==='ribbon';
   const guest=()=>stage.querySelector('[data-role755="guest"]')?.dataset.roomResident755;
@@ -149,6 +163,7 @@ const HMRoom1417=(()=>{
    const preview=el('div','preview1417');preview.append(canvas);
    const rest=[...panel.children].filter(n=>!n.inert);
    const valid=()=>live()&&box.isConnected&&guest()===g;
+   let keep=true;
    let action=piece?kind(piece.dataset.roomItem):'normal',pose='',style=0,stamps=[],stamp='',ticket=0,done=false,tab='',choice=0;
    function close(){
     ticket++;box.remove();for(const n of rest)n.inert=false;studio.focus({preventScroll:true});
@@ -173,14 +188,15 @@ const HMRoom1417=(()=>{
       return {slot,node,path};
      });
      const party=action==='party'||action==='tea',sleep=action==='party';
+     const liveTea=keep&&action==='tea',liveItem=keep&&['mirror','piano'].includes(action)&&ribbon;
      const extra=[];
-     const role=pose||({nap:'room1417-nap',sit:'ch-ribbon-casual-seat688',mirror:'ch-ribbon-casual-pose',piano:'room1417-piano',hug:'ribbon-casual-hug'})[action];
+     const role=liveItem?null:pose||({nap:'room1417-nap',sit:'ch-ribbon-casual-seat688',mirror:'ch-ribbon-casual-pose',piano:'room1417-piano',hug:'ribbon-casual-hug'})[action];
      if(role&&ribbon)extra.push(role);
      if(action==='mity')extra.push(HMMityGrowth913.stage(careRead512(s.care512))===2?'mity917qa2-sleep':'mity1416-sleep');
      if(party){
-      if(!sleep)extra.push('tea1004-ribbon-seat','tea-631-table',['tea-627-cake','tea-627-cookie','tea-627-fruit'][choice]);
+      if(!sleep)extra.push(...(liveTea?[]:['tea1004-ribbon-seat']),'tea-631-table',['tea-627-cake','tea-627-cookie','tea-627-fruit'][choice]);
       else extra.push('room1417-nap','study694-bear');
-      if(g)extra.push(sleep?'ch-'+g+'-casual':(g==='stella'?'tea1011-':'tea1004-')+g+'-seat');
+      if(g&&!liveTea)extra.push(sleep?'ch-'+g+'-casual':(g==='stella'?'tea1011-':'tea1004-')+g+'-seat');
      }
      const asset=id=>id==='mity1416-sleep'?'assets/mity1416-sleep.png':art(id);
      await Promise.all([...walls.map(o=>image(o.path)),...extra.map(id=>image(asset(id))),...[...stage.querySelectorAll('img')].filter(im=>im.src&&!im.complete).map(im=>im.decode())]);
@@ -193,8 +209,8 @@ const HMRoom1417=(()=>{
      walls.forEach(({slot,node},i)=>backdrop(ctx,surfaces[i],area(node),slot,stage.dataset['flat'+slot+'816']==='pattern'));
      const show=(id,...args)=>fit(ctx,sources[extra.indexOf(id)],...args);
      for(const {node} of layers){
-      if(node===piece&&action==='piano'&&ribbon)continue;
-      if((role&&ribbon||party)&&node.dataset.role755==='resident')continue;
+      if(node===piece&&action==='piano'&&ribbon&&!liveItem)continue;
+      if((liveItem||role&&ribbon||party)&&node.dataset.role755==='resident')continue;
       if(party&&node.dataset.role755==='guest'||action==='mity'&&node.classList.contains('mityGuest734'))continue;
       if(node.classList.contains('finishWall643')||node.classList.contains('finishFloor643'))continue;
       const imgs=node.matches('img,canvas')?[node]:[...node.querySelectorAll('img,canvas')];
@@ -220,11 +236,19 @@ const HMRoom1417=(()=>{
        ctx.font='bold '+h*.039+'px serif';ctx.fillText('♡      ✦      ♡      ✦      ♡',.61*w,.77*h);
        show('study694-bear',.49*w,.52*h,.14*w,.28*h);
       }else{
-       show('tea1004-ribbon-seat',.16*w,.13*h,.32*w,.72*h);
-       if(g)show(extra.at(-1),.52*w,.13*h,.32*w,.72*h);
+       if(liveTea){
+        dressed(ctx,stage.querySelector('[data-role755="resident"]'),area,.16*w,.07*h,.32*w,.79*h);
+        if(g)dressed(ctx,stage.querySelector('[data-role755="guest"]'),area,.52*w,.07*h,.32*w,.79*h);
+       }else show('tea1004-ribbon-seat',.16*w,.13*h,.32*w,.72*h);
+       if(g&&!liveTea)show(extra.at(-1),.52*w,.13*h,.32*w,.72*h);
        show('tea-631-table',.28*w,.52*h,.44*w,.44*h);
-       show(extra[2],.43*w,.43*h,.14*w,.17*h);
+       show(extra[liveTea?1:2],.43*w,.43*h,.14*w,.17*h);
       }
+     }else if(piece&&liveItem){
+      const [px,py,pw,ph]=area(piece),center=px+pw/2;
+      const height=Math.min(.82*h,Math.max(.44*h,ph*1.2)),width=height*.64;
+      const left=center>w/2?px-width*.88:px+pw-width*.12;
+      dressed(ctx,stage.querySelector('[data-role755="resident"]'),area,Math.max(0,Math.min(w-width,left)),Math.max(0,Math.min(h-height,py+ph-height)),width,height);
      }else if(piece&&(role&&ribbon||action==='mity')){
       const [x,y,bw,bh]=area(piece),cx=x+bw/2;
       const [width,height,foot,dx]=({nap:[1.06,.68,.85,0],sit:[.74,1.14,.92,0],piano:[1.12,1.15,1,0],mirror:[.95,1.26,1.1,.57],hug:[1,1.22,1,.58],mity:[.86,.8,.88,0]})[action];
@@ -281,6 +305,11 @@ const HMRoom1417=(()=>{
     tab=key;tools.replaceChildren();stamp='';
     Array.from(bar.children).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
     const add=(text,fn)=>tools.append(button(text,fn));
+    if(key==='items'||key==='friends'){
+     const mode=button('',()=>{keep=!keep;labelMode();draw()});
+     function labelMode(){mode.textContent=keep?'いまの ふく ✓':'ポーズの ふく';mode.setAttribute('aria-pressed',String(keep))}
+     labelMode();tools.append(mode);
+    }
     if(key==='items'){
      report('あそびたい かぐを えらんでね。');
      if(action==='piano')keys();
@@ -308,9 +337,9 @@ const HMRoom1417=(()=>{
      report('この えが しゃしんに なるよ。');
      add('PNG ほぞん',save);
      add('えだけ みる',()=>{box.classList.add('clean1417');canvas.focus()});
-     add('いつもの すがた',()=>{reset();draw()});
+     add('いまの ふく',()=>{keep=true;reset();draw();report('きがえた ふくで さつえい！')});
      if(ribbon)for(const [name,id] of [['にっこり','ribbon-casual-joy'],['ウインク','ribbon-casual-wink'],['ポーズ','ch-ribbon-casual-pose'],['ぎゅっ','ribbon-casual-hug']]){
-      add(name,()=>{reset();pose=id;draw()});
+      add('ふだんぎ・'+name,()=>{reset();pose=id;draw();report('ポーズの ときは ふだんぎだよ。')});
      }
      for(const [i,name] of ['なし','ハート','ほし','ゆき'].entries())add('わく・'+name,()=>{style=i;draw()});
      for(const sym of ['♥','★','✿'])add('スタンプ '+sym,()=>{stamp=sym;report('えを タッチして '+sym+' を おこう！')});
@@ -350,6 +379,6 @@ const HMRoom1417=(()=>{
    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(node)}});
   }
  }
- return {mount,period,themes,kind,comment,frame,fit,backdrop};
+ return {dressed,mount,period,themes,kind,comment,frame,fit,backdrop};
 })();
 if(typeof module!=='undefined')module.exports=HMRoom1417;

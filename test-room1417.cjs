@@ -50,7 +50,7 @@ stage.append(wall,floor);
 const ids=['bedrose','furn644-1','furn644-2','furn662-7','furn662-4','petbed','tank1417','box1417','teacake','window816-sea','curtainrose','lightmoon'];
 for(const id of ids){const item=new Node('span');item.dataset.roomItem=id;stage.append(item)}
 for(const role of ['resident','guest']){
- const n=new Node('div');n.dataset.role755=role;n.dataset.roomResident755=role==='guest'?'aqua':'ribbon';stage.append(n);
+ const n=new Node('div');n.dataset.role755=role;n.dataset.roomResident755=role==='guest'?'aqua':'ribbon';const im=new Node('img');im.src=role==='resident'?'assets/dress644-5.webp':'assets/ch-aqua-casual.webp';n.append(im);stage.append(n);
 }
 const e={module:{},document:{createElement:t=>new Node(t)},matchMedia:()=>({matches:true}),getComputedStyle:()=>({zIndex:'1',opacity:'1',objectFit:'contain'}),HMCatalog349:shop,s:{hmCatalog349:{owned:['bedrose']}},setInterval(){},setTimeout(){},URL:{createObjectURL:()=>'blob:fake'},HMMityGrowth913:{stage:()=>0},careRead512:()=>({}),roomFinishArt1201:null,friendShop556:null};
 vm.runInNewContext(read('dev816').split('\n').find(l=>l.includes('window.roomFinishArt1201=')).replace('window.',''),e);
@@ -69,7 +69,10 @@ const wait=()=>new Promise(resolve=>setImmediate(resolve));
  nav.children[1].click();panel.lastElementChild.children[2].lastElementChild.click();assert.equal(shopId,'box1417');
  stage.querySelectorAll('[data-room-item]')[3].click();
  const box=panel.lastElementChild,canvas=box.querySelector('canvas');await wait();
+ assert.ok(draws.includes('assets/dress644-5.webp'));assert.ok(!draws.includes('assets/room1417-piano.png'));
+ press(box,'いまの ふく ✓');await wait();
  assert.ok(draws.includes('assets/room1417-piano.png'),box.lastElementChild.textContent);
+ press(box,'ポーズの ふく');await wait();
  for(const id of ids){press(box,shop.items[id].name);await wait();assert.doesNotMatch(box.lastElementChild.textContent,/よみこめ/)}
  assert.ok(draws.includes('assets/room1417-nap.png'));
  for(const who of ['aqua','flora','flare','luna','stella']){
@@ -78,11 +81,11 @@ const wait=()=>new Promise(resolve=>setImmediate(resolve));
   const view=panel.lastElementChild;
   press(view,'おともだち');
   for(const name of ['おちゃかい・ケーキ','パジャマ・ばら','すきな かぐ']){
-   press(view,name);await wait();assert.doesNotMatch(view.lastElementChild.textContent,/よみこめ/);
+   draws.length=0;press(view,name);await wait();if(name.startsWith('おちゃかい')){assert.ok(draws.includes('assets/dress644-5.webp'));assert.ok(draws.includes('assets/ch-aqua-casual.webp'));assert.ok(!draws.includes('assets/tea1004-ribbon-seat.webp'))}assert.doesNotMatch(view.lastElementChild.textContent,/よみこめ/);
   }
  }
  const view=panel.lastElementChild;
- press(view,'しゃしん');press(view,'ウインク');await wait();press(view,'わく・ハート');await wait();
+ press(view,'しゃしん');press(view,'ふだんぎ・ウインク');await wait();press(view,'わく・ハート');await wait();
  press(view,'スタンプ ★');view.querySelector('canvas').click({clientX:300,clientY:200});await wait();
  assert.ok(text.includes('★')&&text.includes('♥'));press(view,'PNG ほぞん');assert.equal(clicks.length,1);
  current=false;press(view,'PNG ほぞん');assert.equal(clicks.length,1);
