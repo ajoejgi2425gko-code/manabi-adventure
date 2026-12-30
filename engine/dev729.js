@@ -10,5 +10,7 @@
  const friend=friendshipRender510;friendshipRender510=function(){friend();const r=friendshipRun510;if(!r||r.owner!==s||r.choice===null||!['aqua','flora','flare'].includes(r.f)||friendLookIndex681(r.f)!==0)return;const img=app.querySelector('.friendScene716 .hmScene img:nth-of-type(2)');if(img)img.src=art(({aqua:'aqua-shy',flora:'flora-wave',flare:'flare-joy'})[r.f]);};
  // A whole-body hair variation, not an interchangeable hair layer. Existing dress ownership rules.
  if(!HMDress644.items.some(p=>p.id===7))HMDress644.items.push({id:7,name:'みつあみの ふだんぎ',price:0,art:art('ribbon-braid')});
+ const catalog1425=HMDress644.items,uniform1425={id:8,name:'まほうがっこうの せいふく',art:'assets/school1425-dress.png',price:0};
+ Object.defineProperty(HMDress644,'items',{get(){return HMDress644.read(s.hmDressOwned644).includes(8)?[...catalog1425,uniform1425]:catalog1425}});
  const dress=dressRoom644;dressRoom644=function(...a){dress(...a);const b=app.querySelector('button[onclick="dressBuy644(7)"]');if(b)b.textContent='プレゼントを うけとる';for(const c of app.querySelectorAll('button[onclick="dressRoom644(7)"] small'))if(c.textContent==='0 ジュエル')c.textContent='プレゼント';};
 })();
