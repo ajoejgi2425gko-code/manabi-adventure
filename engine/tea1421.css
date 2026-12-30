@@ -1,0 +1,27 @@
+/* Landscape tea table: reserve the entire picture for the portrait and dessert. */
+#app .sceneTea714 .party1421{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(224px,35%,510px);grid-template-rows:auto minmax(0,1fr);gap:6px;padding:6px;background:radial-gradient(ellipse at top,#fff2ce,#ffcae1 53%,#b887cb);color:#702955;box-sizing:border-box}
+#app .party1421 nav{grid-column:1/-1;display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:thin;position:static;background:none;margin:0;padding:0}
+#app .party1421 button{position:static!important;transform:none;display:block;flex:1 1 auto;min-width:0;min-height:42px!important;margin:0!important;padding:5px 7px!important;border:1px solid #c99246!important;border-radius:15px!important;color:#782b54!important;font-weight:700;font-size:clamp(13px,2.7vh,19px)!important;line-height:1.25!important;background:linear-gradient(white,#fff1df)!important;box-shadow:inset 0 0 0 2px #fff8e4;white-space:normal}
+#app .party1421 nav button{width:auto!important;white-space:nowrap;min-width:max-content;padding:4px 7px!important}
+#app .party1421 button[aria-pressed=true],#app .party1421 button.main1421{background:linear-gradient(#d4639e,#983d78)!important;color:white!important;box-shadow:inset 0 0 0 2px #ffd58f}
+#app .party1421 button:disabled{opacity:.52}
+#app .party1421 button:focus-visible{outline:3px solid #643f86;outline-offset:-4px}
+#app .view1421,#app .side1421{min-height:0;min-width:0;position:relative;border:3px double #dcaa60;border-radius:18px;background:#fff7ee;overflow:hidden}
+#app .view1421{display:flex;align-items:center;justify-content:center;background:radial-gradient(#fff5d8,#fce0eb 65%,#d3addd)}
+#app .view1421 canvas{width:100%;height:100%;object-fit:contain;display:block}
+#app .view1421 canvas.kitchen1421{height:auto;width:auto;max-width:100%;max-height:100%;aspect-ratio:9/8;touch-action:none;cursor:crosshair}
+#app .side1421{display:flex;flex-direction:column;gap:6px;padding:6px}
+#app .note1421{background:linear-gradient(125deg,#fff2e4,#ffe6f1);padding:8px;border:1px solid #dfa555;border-radius:13px;font-weight:bold;line-height:1.45;font-size:clamp(14px,3vh,21px);overflow:auto;flex:none;max-height:36%;box-sizing:border-box}
+#app .party1421 .teaSpeech622{display:flex;align-items:center;flex-wrap:wrap;position:static;background:none!important;border:none;box-shadow:none;padding:0!important}
+#app .party1421 .teaSpeech622 p{font-size:inherit!important;line-height:1.4!important;flex:1 0 65%;color:#65234e}
+#app .party1421 .teaReplay628{width:38px!important;flex:none}
+#app .tools1421{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:6px;overflow:auto;overscroll-behavior:contain;min-height:0;align-content:start;padding-bottom:4px}
+#app .tools1421>:is(p,strong,div,section,.main1421),#app .tools1421>button:only-child{grid-column:1/-1;margin:0;text-align:center}
+#app .tools1421>.teaFood622{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0}
+#app .tools1421 .teaFood622 button{min-height:58px!important;width:100%;padding:2px!important;font-size:12px!important}
+#app .tools1421 .teaFood622 img{display:block;max-width:100%;height:33px!important;object-fit:contain;margin:auto}
+#app .face1421{position:absolute;right:3%;top:4%;height:26%;width:auto;aspect-ratio:1;object-fit:cover;object-position:50% 10%;border-radius:50%;background:#fff3de;border:3px solid #ffd273;box-shadow:0 0 13px white;pointer-events:none}
+#app .spark1421{position:absolute;top:32%;font: bold 5vh serif;color:#ffda51;text-shadow:0 0 6px white,0 1px 2px #c25b39;animation:teaSpark1421 1.8s ease-out both;pointer-events:none}
+@keyframes teaSpark1421{0%{opacity:0}32%{opacity:1}100%{opacity:0;transform:translateY(-19vh) rotate(50deg)}}
+@media(prefers-reduced-motion:reduce){#app .spark1421{animation:none}}
+@media(max-width:720px){#app .party1421 nav button{font-size:12px!important;padding:3px 4px!important}#app .party1421 nav{gap:2px}#app .party1421 .note1421{padding:4px}#app .party1421 .side1421{padding:3px}}
