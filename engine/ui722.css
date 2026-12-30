@@ -55,3 +55,38 @@
  #app .sky1411 .skyField1411 .skyMity1411{transition:none}
  #app .sky1411 .skyField1411 .skyDrop1411{animation:none!important}
 }
+
+/* Pink heart magic. Tiny background glints stay behind the single gold target. */
+#app .sky1411 .skyLights1413{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#app .sky1411 .skyLights1413 i{position:absolute;width:clamp(7px,1.6vh,16px);aspect-ratio:1;background:#fffbdd;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:glint1413 2.8s ease-in-out infinite}
+@keyframes glint1413{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:.9;transform:scale(1.15)}}
+#app .sky1411 .skyTop1411,#app .sky1411 .skyFoot1411,#app .sky1411 .skyCard1411{
+ background:linear-gradient(115deg,#55285eed,#733664ee 45%,#422357f5);
+ border:2px solid #ffe4a8;box-shadow:inset 0 0 0 2px #ab607e,inset 0 0 14px #ffb8df55,0 2px 8px #280c4266;
+ color:#fff7f0;text-shadow:0 1px 3px #391340
+}
+#app .sky1411 .skyTop1411 strong:before{content:'♡ ';color:#ffb6d8}
+#app .sky1411 .skyMeter1411{color:#ffeaa9}
+#app .sky1411 .skyField1411{border:2px solid #ffdda4;box-shadow:inset 0 0 18px #ffbfde55}
+#app .sky1411 .skyLane1411 .skyDrop1411{
+ font-size:clamp(32px,12vh,82px);color:#ffdb4a;-webkit-text-stroke:1px #fffacf;
+ filter:drop-shadow(0 2px 1px #b45a35) drop-shadow(0 0 7px #ffdc64);
+ text-shadow:0 0 4px white,0 0 12px #ffab41
+}
+#app .sky1411 .skyDrop1411:before{content:'';position:absolute;inset:-60% 20% 50%;background:linear-gradient(transparent,#fff9bc99);clip-path:polygon(48% 0,100% 100%,0 100%);z-index:-1}
+#app .sky1411 .skyDrop1411:after{content:'✦';position:absolute;top:4%;right:0;font-size:.38em;color:white;text-shadow:0 0 5px white}
+#app .sky1411 .skyBurst1413{position:absolute;left:50%;top:72%;pointer-events:none;display:none}
+#app .sky1411[data-phase=reaction] .hit1411 .skyBurst1413{display:block}
+#app .sky1411 .skyBurst1413 i{position:absolute;font:900 clamp(15px,5vh,33px)/1 system-ui;color:#ff82bc;text-shadow:0 0 3px white,0 0 7px #ffa4ce;animation:heartRain1413 .3s ease-out both}
+#app .sky1411 .skyBurst1413 i:nth-child(even){color:#fff2ae}
+@keyframes heartRain1413{
+ from{transform:translate(-50%,-50%) rotate(var(--ray)) translateY(-6vh) rotate(calc(-1 * var(--ray))) scale(.55)}
+ 65%{opacity:1}
+ to{transform:translate(-50%,-50%) rotate(var(--ray)) translateY(-18vh) rotate(calc(-1 * var(--ray)));opacity:0}
+}
+#app .sky1411[data-phase=finish] .skyCard1411{inset:4% 3% auto;font-size:clamp(13px,2.3vw,23px);padding:clamp(5px,1.6vh,15px);z-index:3}
+#app .sky1411[data-phase=finish] .skyCard1411 strong{color:#ffe6ac}
+@media(prefers-reduced-motion:reduce){
+ #app .sky1411 .skyLights1413 i{animation:none;opacity:.55}
+ #app .sky1411[data-phase=reaction] .hit1411 .skyBurst1413{display:none}
+}

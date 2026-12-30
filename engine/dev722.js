@@ -12,6 +12,7 @@
    const b=p.querySelector(`button[onclick="careAct512('${k}')"]`);
    if(!b)continue;
    if(k==='play'){
+    b.setAttribute('aria-label','あそぶ　なかよし '+mityBond1413(owner));
     b.disabled=false;
     b.removeAttribute('aria-disabled');
     b.onclick=()=>{if(s===owner&&p.isConnected&&!active)openPlay(p,owner)};
@@ -57,7 +58,7 @@
   }
   function next(){
    phase='fall';game.dataset.phase=phase;time=0;previous=null;
-   // A stationary player cannot farm jewels. Each star starts away from Mity.
+   // Each star starts away from Mity.
    const other=[0,1,2].filter(i=>i!==lane);
    target=other[Math.floor(Math.random()*2)];
    duration=Math.max(690,turn===0?2400:1500-turn*30);
@@ -92,15 +93,13 @@
    phase='finish';game.dataset.phase=phase;drag=null;exit.hidden=true;
    for(const b of lanes)b.disabled=true;
    card.hidden=false;face(score===30?'wink':score?'excited':'normal');
-   const wallet=HMEconomy.read(owner.hmEconomy);
-   const reward=HMEconomy.earn(wallet,score).jewels-wallet.jewels;
-   words.textContent='★ '+score+' / 30　ジュエル ＋'+reward;
+   const reward=skyReward1413(owner,score);
+   words.textContent='★ '+score+' / 30　'+(reward.joy?'ごきげん ＋'+reward.joy:'ごきげん まんたん')+'　♡ なかよし ＋'+reward.bond;
    note.textContent=retry?'ほぞん できなかったよ。もういちど おしてね。':
     score===30?'すごい！ ぜんぶ とれたね！':score>=20?'ふたりで こんなに とれたよ！':score?'いっしょに とべて うれしいな！':'つぎは いっしょに とろうね！';
-   wish.textContent=reward<score?'ジュエルが まんたんだよ！':'ほし １こで １ジュエル';
-   const claim=btn('',reward?'うけとる':'おへやへ',()=>{
+   wish.textContent='♡ なかよし　'+mityBond1413(owner)+' → '+reward.total;
+   const claim=btn('','おへやへ',()=>{
     if(!live()||phase!=='finish')return;
-    if(!score){home();return}
     phase='saving';dispose();
     if(careAct512('play',{caught:score})===false&&owner===s){
      const room=app.querySelector('.mityScene715');
@@ -136,7 +135,13 @@
   }
   for(let i=0;i<3;i++){
    const b=btn('skyLane1411','',()=>choose(i)),drop=el('span','skyDrop1411','★');
-   b.disabled=true;b.append(drop);lanes.push(b);drops.push(drop);sky.append(b);
+   const burst=el('span','skyBurst1413');
+   burst.setAttribute('aria-hidden','true');
+   for(let n=0;n<8;n++){
+    const spark=el('i','',n%2?'✦':'♥');
+    spark.style.setProperty('--ray',n*45+'deg');burst.append(spark);
+   }
+   b.disabled=true;b.append(drop,burst);lanes.push(b);drops.push(drop);sky.append(b);
   }
   sky.addEventListener('pointerdown',e=>{
    if(!live()||phase!=='fall'||!e.isPrimary)return;
@@ -156,9 +161,18 @@
   });
   for(const n of siblings)n.inert=true;
   top.append(title,meter,exit);card.append(words,note);sky.append(mity,card);
+  actions.append(el('strong','','♡ なかよし '+mityBond1413(owner)));
   foot.append(wish,actions);game.append(top,sky,foot);p.append(game);
   document.addEventListener('visibilitychange',sync);window.addEventListener('resize',sync);
   if(wide.addEventListener)wide.addEventListener('change',sync);else wide.addListener?.(sync);
+  const lights=el('div','skyLights1413');
+  lights.setAttribute('aria-hidden','true');
+  for(let i=0;i<18;i++){
+   const point=el('i','');
+   point.style.left=(3+i*37%94)+'%';point.style.top=(4+i*23%84)+'%';
+   point.style.animationDelay=-(i*.37)+'s';lights.append(point);
+  }
+  game.append(lights);
   move(1);showMeter();card.hidden=true;
   if(retryScore)finish(true);
   else{next();lanes[1].focus({preventScroll:true})}

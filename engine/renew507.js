@@ -44,7 +44,31 @@ friendshipRender510=function(){friendRender512();const r=friendshipRun510;if(!r|
 const careNeed513={feed:'おなか',wash:'きれい',play:'ごきげん',sleep:'げんき'};
 function careState513(raw){return Object.fromEntries(Object.keys(careNeed513).map(k=>[k,Number.isFinite(raw?.[k])?Math.max(0,Math.min(100,Math.round(raw[k]))):60]))}
 const careOld513=careAct512;
-careAct512=function(k){if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return;const v=careState513(s.careNeed513);if(v[k]>=100){const msg='いまは もう だいじょうぶだよ。';app.querySelector('.careMessage513').textContent=msg;const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent=msg;return}for(const j of Object.keys(v))v[j]=j===k?Math.min(100,v[j]+40):Math.max(20,v[j]-8);s.careNeed513=v;careOld513(k)};
+function mityBond1413(owner){return Number.isSafeInteger(owner.mityBond1413)&&owner.mityBond1413>=0?owner.mityBond1413:0}
+function skyReward1413(owner,score){
+ if(!Number.isInteger(score)||score<0||score>30)return null;
+ const tier=score===30?6:Math.max(0,Math.ceil(score/5)-1);
+ const joy=Math.min(100-careState513(owner.careNeed513).play,[5,10,15,20,30,40,50][tier]);
+ const bond=[1,2,3,4,5,6,10][tier];
+ return {joy,bond,total:Math.min(Number.MAX_SAFE_INTEGER,mityBond1413(owner)+bond)};
+}
+careAct512=function(k,round){
+ if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return;
+ const v=careState513(s.careNeed513);
+ const reward=k==='play'&&round?skyReward1413(s,round.caught):null;
+ if(reward){
+  s.mityBond1413=reward.total;
+  if(v.play===100){save();hmMityLife();return}
+ }
+ if(v[k]>=100){
+  const msg='いまは もう だいじょうぶだよ。';
+  app.querySelector('.careMessage513').textContent=msg;
+  const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent=msg;
+  return;
+ }
+ for(const j of Object.keys(v))v[j]=j===k?Math.min(100,v[j]+(reward?reward.joy:40)):Math.max(20,v[j]-8);
+ s.careNeed513=v;careOld513(k);
+};
 const careView513=hmMityLife;
 hmMityLife=function(){careView513();const c=careRead512(s.care512),v=careState513(s.careNeed513),panel=app.querySelector('.care512');if(!panel)return;panel.querySelector('h3').textContent=`おせわ レベル ${1+Math.floor(Math.sqrt(4*Math.min(...Object.values(c.counts))))}`;panel.querySelector('h3').insertAdjacentHTML('afterend',`<div class="careNeeds513">${Object.entries(careNeed513).map(([k,n])=>`<div><label>${n} <meter min="0" max="100" value="${v[k]}">${v[k]}</meter> ${v[k]}%</label></div>`).join('')}</div><p class="careMessage513" aria-live="polite">いろいろな おせわを してみよう。</p>`)};
 // Remember the actual selected reply, including in previously saved memories.
@@ -74,7 +98,7 @@ hmVisitMeet=function(id,f){if(HMRoutine.at(hmState(),id).includes(f))friendshipO
 const careView516=hmMityLife;
 hmMityLife=function(){careView516();const c=careRead512(s.care512),balanced=1+Math.floor(Math.sqrt(4*Math.min(...Object.values(c.counts)))),old=Number.isSafeInteger(s.careLevel516)?Math.max(1,Math.min(200,s.careLevel516)):1;const level=Math.max(old,balanced);if(level!==s.careLevel516){s.careLevel516=level;save()}const h=app.querySelector('.care512 h3');if(h)h.textContent=`おせわ レベル ${level}`};
 // dev518: one care screen, no daily checklist or shop-gated basic care.
-function careLevel518(){const c=careRead512(s.care512);return Math.max(1+Math.floor(Math.sqrt(4*Math.min(...Object.values(c.counts)))),Number.isSafeInteger(s.careLevel516)?Math.max(1,Math.min(200,s.careLevel516)):1,HMMity333.level(s.hmMityTreat330))}
+function careLevel518(){const c=careRead512(s.care512);return Math.max(Math.min(200,1+Math.floor(mityBond1413(s)/20)),1+Math.floor(Math.sqrt(4*Math.min(...Object.values(c.counts)))),Number.isSafeInteger(s.careLevel516)?Math.max(1,Math.min(200,s.careLevel516)):1,HMMity333.level(s.hmMityTreat330))}
 const careScreen518=hmMityLife;
 hmMityLife=function(){careScreen518();const panel=app.querySelector('.care512');if(!panel)return;const level=careLevel518();if(s.careLevel516!==level){s.careLevel516=level;save()}panel.querySelector('h3').textContent=`おせわ レベル ${level}`;const owned=HMCatalog349.read(s.hmCatalog349).owned;const desc={feed:'おなかが すいたら',wash:'きれいに しよう',play:owned.includes('pettoy')?'おもちゃで あそぼう':'いっしょに あそぼう',sleep:owned.includes('petbed')?'ベッドで おやすみ':'ゆっくり おやすみ'};for(const [k,t] of Object.entries(desc)){const b=panel.querySelector(`button[onclick="careAct512('${k}')"] small`);if(b)b.textContent=t}panel.insertAdjacentHTML('beforeend',`<p>${level>=3?'ぼうけんでも ミティが おてつだい！':'おせわ レベル3で ぼうけんも おてつだい！'}</p><button onclick="careTalk518()">ミティに はなしかける</button>`)};
 function careTalk518(){if(!app.querySelector('.care512'))return;const n=HMMityLife.act(hmState(),'talk');if(n)hmSave(n);const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent='いっしょに いてくれて ありがとう！'}
@@ -216,7 +240,7 @@ const answer584=answer;answer=function(i){const z=session,was=z?.locked,before=h
 
 // dev585: explain care results and the next useful action in the same screen.
 const careRender585=hmMityLife;hmMityLife=function(){careRender585();const panel=app.querySelector('.care512');if(!panel)return;const v=careState513(s.careNeed513),keys=Object.keys(v),next=keys.reduce((a,b)=>v[a]<=v[b]?a:b);const labels={feed:'おなか',wash:'きれい',play:'ごきげん',sleep:'げんき'};for(const k of keys){const b=panel.querySelector(`button[onclick="careAct512('${k}')"]`);if(!b)continue;const small=b.querySelector('small');small.textContent=v[k]>=100?'ばっちり！':`${labels[k]} ${v[k]<=60?'おせわ しよう':'げんき'}${k===next?' ★':''}`;}const h=panel.querySelector('h3');h.insertAdjacentHTML('afterend','<p class="careGuide585">ミティの きもちを みて、すきな おせわを えらんでね。★は おすすめだよ。</p>');};
-const careAct585=careAct512;careAct512=function(k){if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return;const before=careState513(s.careNeed513)[k],level=careLevel518();careAct585(k);const after=careState513(s.careNeed513)[k];if(after<=before)return;const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent+=` ${careNeed513[k]}が ${after===100?'ばっちり！':'アップ！'}${careLevel518()>level?' なかよし レベルアップ！':''}`;};
+const careAct585=careAct512;careAct512=function(k,...args){if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return;const before=careState513(s.careNeed513)[k],level=careLevel518();careAct585(k,...args);const after=careState513(s.careNeed513)[k];if(after<=before)return;const p=app.querySelector('.mity287Dialogue p');if(p)p.textContent+=` ${careNeed513[k]}が ${after===100?'ばっちり！':'アップ！'}${careLevel518()>level?' なかよし レベルアップ！':''}`;};
 
 // dev592: clarify that furniture is saved immediately, and identify selected item.
 function roomHint592(panel, id, selected, catalog){
@@ -272,7 +296,7 @@ const practice613=hmPractice295;hmPractice295=function(){practice613();const hos
 // dev615: retire independent garden routes, preserve legacy save fields and friend life.
 const care615=hmMityLife;hmMityLife=function(){care615();const panel=app.querySelector('.care512'),stage=app.querySelector('.mity287Stage');if(!panel||!stage)return;const talk=panel.querySelector('[onclick="careTalk518()"]');if(talk){talk.textContent='ミティと おはなし ♡';stage.querySelector('.mity287Dialogue').append(talk)}panel.querySelectorAll(':scope > p').forEach(e=>e.remove());panel.querySelector('h3')?.remove();const values=careState513(s.careNeed513);const keys=Object.keys(values);panel.querySelectorAll('.careNeeds513 label').forEach((el,i)=>{const meter=el.querySelector('meter');if(meter){const bar=document.createElement('progress');bar.max=100;bar.value=values[keys[i]];bar.setAttribute('aria-label',careNeed513[keys[i]]);meter.replaceWith(bar)}if(el.lastChild?.nodeType===3)el.lastChild.remove()});panel.querySelectorAll('.mity287Cards small').forEach(e=>e.remove());};
 const talk615=careTalk518;careTalk518=function(){talk615();app.querySelector('.mity287Dialogue p')?.scrollIntoView({block:'nearest',behavior:'instant'})};
-const act615=careAct512;careAct512=function(k){act615(k);app.querySelector('.mity287Dialogue p')?.scrollIntoView({block:'nearest',behavior:'instant'})};
+const act615=careAct512;careAct512=function(k,...args){act615(k,...args);app.querySelector('.mity287Dialogue p')?.scrollIntoView({block:'nearest',behavior:'instant'})};
 const render615=hmRender;hmRender=function(){render615();const frame=app.querySelector('.story285Frame');if(!frame)return;const scene=frame.querySelector('.hmScene');scene?.querySelectorAll('img').forEach(i=>{if(/ミティ|mity/i.test(i.alt+' '+i.getAttribute('src')))i.classList.add('mity615')});const success=frame.querySelector('#missionSuccess493');if(success&&scene){scene.replaceChildren(success);success.removeAttribute('style');success.classList.add('success615')}const msg=frame.querySelector('.story285Choices .reward295');if(msg&&msg.textContent.includes('おもいでを'))msg.textContent='魔法成功！ やったね！';};
 
 // dev620: use the existing illustrated academy for every study entry.
@@ -344,7 +368,7 @@ const render630=renderQ;renderQ=function(){render630();const z=session,p=app.que
 
 // dev648: speak the final care response once, and stop voice when leaving a screen.
 let careAction648=false;
-const careAct648=careAct512;careAct512=function(k){const before=careState513(s.careNeed513)[k];careAction648=true;try{careAct648(k)}finally{careAction648=false}const p=app.querySelector('.mity287Dialogue p');if(p&&careState513(s.careNeed513)[k]>before&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ')};
+const careAct648=careAct512;careAct512=function(k,...args){const before=careState513(s.careNeed513)[k];careAction648=true;try{careAct648(k,...args)}finally{careAction648=false}const p=app.querySelector('.mity287Dialogue p');if(p&&careState513(s.careNeed513)[k]>before&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ')};
 const home648=home;home=function(...args){stopStoryVoice611();return home648(...args)};
 const renderQ648=renderQ;renderQ=function(...args){stopStoryVoice611();return renderQ648(...args)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryVoice611()});

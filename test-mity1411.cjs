@@ -23,14 +23,21 @@ panel.querySelector=q=>q.includes("careAct512('play')")?play:q==='.mity287Stage'
 const wide=new Element(),doc=new Element();wide.matches=true;doc.createElement=()=>new Element();
 let fail=false,grown=false,frame=null,now=0,saves=0;
 const env=Object.assign(new Element(),{s:{},app:{querySelector:q=>['.care512','.mityScene715'].includes(q)?panel:null},document:doc,
- hmMityLife(){play.disabled=true;stage.replaceChildren();controls.inert=false},save(){saves++;return !fail},copyRecord:structuredClone,HMEconomy:require('./engine/economy295.js'),
+ hmMityLife(){play.disabled=true;stage.replaceChildren();controls.inert=false},save(){saves++;return !fail},copyRecord:structuredClone,HMMity333:{level:()=>1},
  hmAdventureRender(){},answer338(){},answer(){},renderQ(){},HMMityGrowth913:{stage:()=>grown?2:0},
  matchMedia:q=>q.includes('orientation')?wide:{matches:false},
  requestAnimationFrame(fn){assert.equal(frame,null);frame=fn;return 1},cancelAnimationFrame(){frame=null}});
 env.window=env;vm.createContext(env);
 const read=f=>fs.readFileSync('engine/'+f+'.js','utf8');
 const care=read('renew507').split(/\r?\n/).filter(x=>/^(const (care512Actions|careNeed513|careOld513)=|function (careRead512|careAct512|careState513)\(|careAct512=function\(k\))/.test(x));
-vm.runInContext(care.join('\n'),env);
+const source=read('renew507');
+const logic=source.match(/function mityBond1413[\s\S]*?\n};/)[0];
+vm.runInContext(care.join('\n')+'\n'+logic+'\n'+source.split(/\r?\n/).find(x=>x.startsWith('function careLevel518')),env);
+// Follow the shipped action wrappers so dropped round arguments fail the score test.
+const wrappers=source.split(/\r?\n/).filter(x=>/^(const (careAct585|act615|careAct648)=|let careAction648=)/.test(x));
+wrappers.push('function revealCare690(){}',read('dev690').match(/const actionBase=careAct512.*?(?=const talkBase)/)[0]);
+wrappers.push(read('dev700').split(/\r?\n/).find(x=>x.includes('const care=careAct512')));
+vm.runInContext(wrappers.join('\n'),env);
 vm.runInContext(read('dev722'),env);
 const tx=read('dev936').split('/* dev974:')[1].split(' const care=careAct512;')[1].split('/* dev977:')[0];
 vm.runInContext('(()=>{const care=careAct512;'+tx,env);
@@ -70,20 +77,33 @@ open();top.lastElementChild.click();assert.equal(saves,0);assert.ok(!controls.in
 open();doc.hidden=true;doc.events.visibilitychange();assert.equal(frame,null);
 doc.hidden=false;doc.events.visibilitychange();wide.matches=false;wide.events.change();assert.equal(frame,null);
 wide.matches=true;wide.events.change();top.lastElementChild.click();assert.equal(frame,null);
-round(0).click();assert.equal(saves,0);
-const claim=round(12);assert.equal(saves,0);claim.click();claim.click();
-assert.equal(saves,1);assert.equal(env.s.care512.counts.play,1);assert.equal(env.s.careNeed513.play,100);
-assert.equal(env.s.hmEconomy.jewels,12);env.s=JSON.parse(JSON.stringify(env.s));
-grown=true;const all=round(30);assert.match(sky.children[3].src,/917qa2-play/);all.click();
-assert.equal(env.s.hmEconomy.jewels,42);assert.equal(env.s.care512.counts.play,1);
+const run=src=>vm.runInContext(src,env);
+for(const [start,end,joy,bond] of [[0,5,5,1],[6,10,10,2],[11,15,15,3],[16,20,20,4],[21,25,30,5],[26,29,40,6],[30,30,50,10]]){
+ for(let i=start;i<=end;i++){
+  env.s={careNeed513:{play:20},hmEconomy:{jewels:42,xp:7}};
+  const claim=round(i);
+  assert.match(sky.lastElementChild.firstElementChild.textContent,new RegExp('ごきげん ＋'+joy+'　♡ なかよし ＋'+bond+'$'));
+  assert.equal(env.s.mityBond1413,undefined);
+  claim.click();claim.click();
+  assert.equal(env.s.mityBond1413,bond);assert.equal(env.s.careNeed513.play,20+joy);
+  assert.equal(env.s.care512.counts.play,1);assert.deepEqual(env.s.hmEconomy,{jewels:42,xp:7});
+ }
+}
+assert.equal(saves,31);
+env.s=JSON.parse(JSON.stringify(env.s));grown=true;
+const all=round(30);assert.match(sky.children[3].src,/917qa2-play/);all.click();
+assert.equal(env.s.mityBond1413,20);assert.equal(env.s.careNeed513.play,100);
+assert.equal(run('careLevel518()'),2);
+const before=JSON.stringify(env.s.careNeed513);
+round(30).click();round(30).click();
+assert.equal(env.s.mityBond1413,40);assert.equal(env.s.care512.counts.play,2);
+assert.equal(JSON.stringify(env.s.careNeed513),before);assert.equal(run('careLevel518()'),3);
 env.s={hmEconomy:{jewels:5,xp:7}};fail=true;round(8).click();
-assert.equal(env.s.hmEconomy.jewels,5);assert.equal(env.s.care512,undefined);
+assert.equal(env.s.mityBond1413,undefined);assert.equal(env.s.care512,undefined);
 assert.equal(panel.lastElementChild.dataset.phase,'finish');
-fail=false;panel.lastElementChild.lastElementChild.lastElementChild.firstElementChild.click();
-assert.equal(env.s.hmEconomy.jewels,13);assert.equal(env.s.hmEconomy.xp,7);
+fail=false;panel.lastElementChild.children[2].lastElementChild.firstElementChild.click();
+assert.equal(env.s.mityBond1413,2);assert.equal(env.s.careNeed513.play,70);
 assert.equal(env.s.care512.counts.play,1);
-env.s.hmEconomy.jewels=999998;const capped=round(10);
-assert.match(sky.lastElementChild.firstElementChild.textContent,/＋1$/);
-capped.click();assert.equal(env.s.hmEconomy.jewels,999999);
-const stale=round(7);env.s={};stale.click();assert.equal(env.s.hmEconomy,undefined);
-console.log('Mity: 30 stars, pause, scoring, full gauge, cap, duplicate claim, rollback, retry and profile isolation OK');
+env.careAct512('feed');assert.equal(env.s.careNeed513.feed,92);assert.equal(env.s.mityBond1413,2);
+const stale=round(7);env.s={};stale.click();assert.equal(env.s.mityBond1413,undefined);
+console.log('Mity: 0–30, no currency, care, bond, pause, cap, duplicate claim, rollback, retry and profile isolation OK');
