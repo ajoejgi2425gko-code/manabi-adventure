@@ -171,12 +171,19 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  const care=careAct512;
  careAct512=function(k,...args){
   const owner=s;if(!Object.hasOwn(careNeed513,k)||!app.querySelector('.care512'))return care.call(this,k,...args);
-  if(careState513(s.careNeed513)[k]>=100){const result=care.call(this,k,...args),p=app.querySelector('.mity287Dialogue p');if(p&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return result;}
+  // Commit the catch reward and care changes in the same profile save.
+  const caught=k==='play'&&Number.isInteger(args[0]?.caught)&&args[0].caught>=1&&args[0].caught<=30?args[0].caught:0;
+  const full=careState513(s.careNeed513)[k]>=100;
+  if(full&&!caught){const result=care.call(this,k,...args),p=app.querySelector('.mity287Dialogue p');if(p&&s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return result;}
   const before=copyRecord(owner),count=careRead512(owner.care512).counts[k],persist=save;let requested=false,result,error;
-  save=()=>{requested=true;return true};try{result=care.call(this,k,...args)}catch(e){error=e}finally{save=persist}
+  save=()=>{requested=true;return true};try{
+   if(caught)owner.hmEconomy=HMEconomy.earn(owner.hmEconomy,caught);
+   if(full){requested=true;hmMityLife()}
+   else result=care.call(this,k,...args);
+  }catch(e){error=e}finally{save=persist}
   let ok=!error;try{if(ok&&requested)ok=persist()!==false}catch(e){error=e;ok=false}
   if(!ok&&owner===s){for(const key of Object.keys(owner))delete owner[key];Object.assign(owner,before);hmMityLife();
-   const p=app.querySelector('.mity287Dialogue');if(p){const msg=make('p','careRetry974','ほぞん できなかったよ。もういちど おせわ しよう。');msg.setAttribute('role','alert');p.append(msg)}
+   const p=app.querySelector('.mity287Dialogue');if(p&&!caught){const msg=make('p','careRetry974','ほぞん できなかったよ。もういちど おせわ しよう。');msg.setAttribute('role','alert');p.append(msg)}
   }else if(ok&&requested&&owner===s&&careRead512(owner.care512).counts[k]>count){
    const p=app.querySelector('.mity287Dialogue');if(p){const names={feed:'ごはん',wash:'おふろ',play:'あそぶ',sleep:'ねんね'},msg=make('p','careDone974','♡ '+names[k]+' できたよ！');msg.setAttribute('role','status');p.append(msg)}
   }
