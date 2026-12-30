@@ -42,8 +42,12 @@ vm.runInContext(read('dev722'),env);
 const tx=read('dev936').split('/* dev974:')[1].split(' const care=careAct512;')[1].split('/* dev977:')[0];
 vm.runInContext('(()=>{const care=careAct512;'+tx,env);
 let game,top,sky,foot,lanes,wish,actions;
-function open(){
- env.hmMityLife();play.click();game=panel.lastElementChild;[top,sky,foot]=game.children;
+function open(mode='sky'){
+ env.hmMityLife();play.click();
+ const menu=panel.lastElementChild,buttons=menu.children[1].children;
+ assert.deepEqual(buttons.map(b=>b.dataset.game),['sky','hide','dance','snack','race']);
+ for(const b of buttons)assert.ok(fs.existsSync(b.firstElementChild.src));
+ buttons.find(b=>b.dataset.game===mode).click();game=panel.lastElementChild;[top,sky,foot]=game.children;
  lanes=sky.children.slice(0,3);[wish,actions]=foot.children;
  assert.ok(controls.inert);assert.ok(fs.existsSync(sky.children[3].src));
 }
@@ -73,7 +77,7 @@ function round(hits){
  assert.ok(sky.lastElementChild.firstElementChild.textContent.includes('★ '+hits+' / 30'));
  return actions.firstElementChild;
 }
-open();top.lastElementChild.click();assert.equal(saves,0);assert.ok(!controls.inert);
+open();top.lastElementChild.click();panel.lastElementChild.firstElementChild.lastElementChild.click();assert.equal(saves,0);assert.ok(!controls.inert);
 open();doc.hidden=true;doc.events.visibilitychange();assert.equal(frame,null);
 doc.hidden=false;doc.events.visibilitychange();wide.matches=false;wide.events.change();assert.equal(frame,null);
 wide.matches=true;wide.events.change();top.lastElementChild.click();assert.equal(frame,null);
@@ -107,3 +111,87 @@ assert.equal(env.s.care512.counts.play,1);
 env.careAct512('feed');assert.equal(env.s.careNeed513.feed,92);assert.equal(env.s.mityBond1413,2);
 const stale=round(7);env.s={};stale.click();assert.equal(env.s.mityBond1413,undefined);
 console.log('Mity: 0–30, no currency, care, bond, pause, cap, duplicate claim, rollback, retry and profile isolation OK');
+
+// Drive each activity through what the player sees, including the actual dance sequence.
+function stepFrame(){
+ const fn=frame;assert.equal(typeof fn,'function',game.dataset.game+' '+game.dataset.phase);
+ frame=null;fn(now+=100);
+}
+function playNew(mode,hits){
+ open(mode);
+ const phase=()=>game.dataset.phase;
+ const count={hide:6,dance:15,snack:10,race:15}[mode];
+ let queue=[],previousPose,box,turn=0,seen=false;
+ for(let i=0;i<1400&&phase()!=='finish';i++){
+  if(phase()==='peek')box=lanes.findIndex(b=>b['aria-pressed']==='true');
+  if(phase()==='demo'){
+   const pose=Number(game.dataset.pose);
+   if(previousPose!==pose)queue.push(pose);
+   previousPose=pose;
+  }
+  if(phase()==='ready')previousPose=null;
+  if(['find','copy','serve','fly'].includes(phase())){
+   if(!seen){
+    wide.matches=false;wide.events.change();assert.equal(frame,null);
+    const old=phase();lanes[0].click();assert.equal(phase(),old);
+    wide.matches=true;wide.events.change();seen=true;
+    if(mode==='dance'){
+     assert.equal(actions.firstElementChild.hidden,false);
+     actions.firstElementChild.click();assert.equal(phase(),'ready');queue=[];continue;
+    }
+   }
+   let correct;
+   if(mode==='hide'){
+    assert.equal(new Set(lanes.map(b=>Math.round(parseFloat(b.style.left)))).size,3);
+    correct=box;
+   }
+   if(mode==='dance')correct=queue.shift();
+   if(mode==='snack'){
+    const img=actions.firstElementChild;assert.ok(fs.existsSync(img.src));
+    correct=lanes.findIndex(b=>b.firstElementChild.firstElementChild.src===img.src);
+   }
+   if(mode==='race')correct=lanes.findIndex(b=>b.firstElementChild.hidden);
+   assert.ok(correct>=0&&correct<=2);
+   const win=turn<hits;
+   if(mode==='snack'&&!win)until('feedback');
+   else lanes[win?correct:(correct+1)%3].click();
+   if(mode==='race')until('feedback');
+   assert.equal(phase(),'feedback');assert.equal(game.dataset.result,win?'hit':'miss');
+   lanes[0].click();assert.equal(phase(),'feedback');
+   turn++;
+  }
+  stepFrame();
+ }
+ assert.equal(turn,count);assert.equal(phase(),'finish');assert.equal(frame,null);
+ assert.equal(top.children[1].textContent,'★ '+(30*hits/count)+' / 30');
+ return actions.firstElementChild;
+}
+for(const [mode,count] of Object.entries({hide:6,dance:15,snack:10,race:15})){
+ const fresh=()=>({careNeed513:{play:20},hmEconomy:{jewels:100}});
+ env.s=fresh();open(mode);stepFrame();top.lastElementChild.click();assert.equal(frame,null);
+ assert.equal(env.s.mityBond1413,undefined);
+ for(const hits of [0,Math.floor(count/2),count]){
+  env.s=fresh();grown=hits===count;
+  const claim=playNew(mode,hits);assert.equal(env.s.mityBond1413,undefined);
+  fail=hits===0;claim.click();claim.click();
+  if(fail){
+   assert.equal(env.s.mityBond1413,undefined);fail=false;
+   const retry=panel.lastElementChild;
+   assert.equal(retry.dataset.game,mode);assert.equal(retry.dataset.phase,'finish');
+   retry.children[2].lastElementChild.firstElementChild.click();
+  }
+  assert.equal(env.s.mityBond1413,hits===0?1:hits===count?10:3);
+  assert.equal(env.s.careNeed513.play,hits===0?25:hits===count?70:35);
+  assert.equal(env.s.care512.counts.play,1);assert.equal(env.s.hmEconomy.jewels,100);
+ }
+ console.log('PASS '+mode+' play, interruption, rotation, scores and save retry');
+}
+
+env.s={};playNew('hide',6);
+const again=actions.lastElementChild;again.click();again.click();
+assert.equal(env.s.mityBond1413,10);
+panel.lastElementChild.children[1].children[4].click();
+assert.equal(panel.lastElementChild.dataset.game,'race');
+panel.lastElementChild.firstElementChild.lastElementChild.click();
+assert.equal(frame,null);
+console.log('PASS switch games after a single settlement');

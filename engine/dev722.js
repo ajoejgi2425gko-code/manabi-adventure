@@ -19,20 +19,48 @@
    }else if(!b.disabled)b.onclick=()=>{if(s===owner)begin(k,p)};
   }
  };
- // Add a chooser here when a second distinct game is available.
- function openPlay(p,owner){skyCatch(p,owner)}
- function skyCatch(p,owner,retryScore=0){
+ const games1414=[
+  ['ほしぞらキャッチ','ほしを あつめる','sky','bg-castle-night','excited'],
+  ['かくれんぼ','はこを おいかける','hide','bg-forest','wink'],
+  ['まねっこダンス','おどりを おぼえる','dance','bg-ball','magic'],
+  ['おやつキャッチ','おやつを えらぶ','snack','bg-tea-623','happy'],
+  ['ふわふわレース','くもを よける','race','bg-dream-after','determined']
+ ];
+ function openPlay(p,owner){
+  const menu=el('section','sky1411 menu1414'),header=el('div','skyTop1411'),list=el('div','choices1414');
+  const siblings=[...p.children].filter(n=>!n.inert);
+  const state={owner,layer:menu,dispose};active=state;
+  function dispose(){for(const n of siblings)n.inert=false;menu.remove();if(active===state)active=null}
+  function start(mode){
+   if(active!==state||owner!==s||!p.isConnected||document.hidden||!matchMedia('(orientation: landscape)').matches)return;
+   dispose();if(mode)playRound(p,owner,mode);else hmMityLife();
+  }
+  menu.setAttribute('role','dialog');menu.setAttribute('aria-label','ミティと あそぶ');
+  header.append(el('strong','','ミティと あそぶ'),el('span','','♡ なかよし '+mityBond1413(owner)),btn('','おへやへ',()=>start(null)));
+  const grown=typeof HMMityGrowth913!=='undefined'&&HMMityGrowth913.stage(careRead512(owner.care512))===2;
+  for(const [label,hint,id,bg,expression] of games1414){
+   const b=btn('choice1414','',()=>start(id)),pic=el('img','');
+   b.dataset.game=id;b.style.setProperty('--scene','url("../assets/'+bg+'.webp")');
+   pic.alt='';pic.src='assets/'+(grown?'mity917qa2-play':'mity-'+expression)+'.webp';
+   b.append(pic,el('strong','',label),el('small','',hint));list.append(b);
+  }
+  for(const n of siblings)n.inert=true;
+  menu.append(header,list);p.append(menu);list.firstElementChild.focus({preventScroll:true});
+ }
+ function playRound(p,owner,mode,retryScore=null){
+  const [label,,id,bg]=games1414.find(g=>g[2]===mode);
   const game=el('section','sky1411'),wide=matchMedia('(orientation: landscape)');
   const grown=typeof HMMityGrowth913!=='undefined'&&HMMityGrowth913.stage(careRead512(owner.care512))===2;
   const state={owner,layer:game,dispose};active=state;
   const live=()=>active===state&&owner===s&&p.isConnected&&game.isConnected;
   const siblings=[...p.children].filter(n=>!n.inert);
-  const top=el('div','skyTop1411'),title=el('strong','','ほしぞらキャッチ');
+  game.dataset.game=id;game.style.setProperty('--scene','url("../assets/'+bg+'.webp")');
+  const top=el('div','skyTop1411'),title=el('strong','',label);
   const meter=el('div','skyMeter1411'),exit=btn('skyExit1411','やめる',home);
   const sky=el('div','skyField1411'),mity=el('img','skyMity1411');
   const foot=el('div','skyFoot1411'),wish=el('strong','skyWish1411'),actions=el('div','skyActions1411');
   const card=el('div','skyCard1411'),words=el('strong',''),note=el('span','');
-  let phase='ready',turn=retryScore?30:0,score=retryScore,streak=0,lane=1,target=-1;
+  let phase='ready',turn=0,score=retryScore??0,streak=0,lane=1,target=-1;
   let frame=null,previous=null,time=0,duration=0,drag=null;
   const lanes=[],drops=[];
   game.setAttribute('role','dialog');game.setAttribute('aria-label',title.textContent);
@@ -48,7 +76,7 @@
    for(const n of siblings)n.inert=false;
    game.remove();if(active===state)active=null;
   }
-  function home(){if(live()){dispose();hmMityLife()}}
+  function home(){if(live()){dispose();openPlay(p,owner)}}
   function showMeter(){
    meter.textContent='★ '+score+'　あと '+(30-turn)+'こ';
   }
@@ -89,29 +117,171 @@
    if(turn===10||turn===20)game.dataset.sky=turn===10?'moon':'dawn';
    showMeter();
   }
+  // All four activities use the same paused frame clock, three controls and care settlement.
+  const rand=n=>Math.floor(Math.random()*n);
+  const shuffle=()=>{const a=[0,1,2];for(let j=2;j>0;j--){const i=rand(j+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const foods=[['ケーキ','cake'],['クッキー','cookie'],['くだもの','fruit']];
+  const poses=['←','↑','→'],directions=['ひだり','ジャンプ','みぎ'];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total={hide:6,dance:15,snack:10,race:15,sky:30}[mode];
+  let route=[],beat=0,positions=[],swaps=0,pair=[],last=-1;
+  const sample=el('img','order1414');
+  const replay=btn('','もういちど みる',()=>{
+   if(!live()||phase!=='copy'||beat!==0||!wide.matches||document.hidden)return;
+   wish.textContent='もういちど みてね！';stage('ready',550);lanes[1].focus({preventScroll:true});
+  });
+  function stage(name,ms=0){
+   phase=name;game.dataset.phase=name;time=0;duration=ms;previous=null;
+   if(mode==='dance')replay.hidden=name!=='copy'||beat!==0;
+   lanes.forEach(b=>b.setAttribute('aria-disabled',String(!['find','copy','serve','fly'].includes(name))));
+   schedule();
+  }
+  function progress(){meter.textContent='★ '+score+'　あと '+(total-turn)+'かい'}
+  function initActivity(){
+   lanes.forEach((b,i)=>{
+    b.disabled=false;const d=drops[i];d.textContent='';
+    b.setAttribute('aria-pressed','false');
+    if(mode==='hide'){d.className='parcel1414';d.textContent='♥'}
+    if(mode==='dance'){d.className='pose1414';d.textContent=poses[i];b.setAttribute('aria-label',directions[i])}
+    if(mode==='snack'){
+     d.className='plate1414';const img=el('img','');img.src='assets/tea-627-'+foods[i][1]+'.png';img.alt=foods[i][0];d.append(img);
+     b.setAttribute('aria-label',foods[i][0]);
+    }
+    if(mode==='race'){
+     d.className='cloud1414';d.textContent='☁';b.setAttribute('aria-label',['うえ','まんなか','した'][i]);
+    }
+   });
+   if(mode==='snack'){sample.alt='';actions.replaceChildren(sample)}
+   if(mode==='dance')actions.replaceChildren(replay);
+   progress();startTurn();lanes[1].focus({preventScroll:true});
+  }
+  function startTurn(){
+   face('determined');game.dataset.result='';
+   for(const b of lanes)b.classList.remove('hit1411');
+   if(mode==='hide'){
+    positions=[0,1,2];target=rand(3);swaps=1+Math.floor(turn/2);
+    positions.forEach((pos,i)=>{lanes[i].style.left=(pos+.5)*100/3+'%';lanes[i].setAttribute('aria-label','はこ')});
+    move(target);face('wink');wish.textContent='この はこに かくれるよ！';stage('peek',turn?1250:2100);
+   }else if(mode==='dance'){
+    route=[];beat=0;
+    const count=turn<4?2:turn<7?3:4;
+    while(route.length<count)route.push(shuffle().find(n=>n!==route.at(-1)));
+    move(1);wish.textContent='ミティの おどりを みてね！';stage('ready',turn?800:1550);
+   }else if(mode==='snack'){
+    move(1);positions=shuffle();target=shuffle().find(n=>n!==last);last=target;
+    sample.src=drops[target].firstElementChild.src;
+    wish.textContent=foods[target][0]+' を タッチしてね！';
+    stage('serve',turn===0?5200:3800-turn*155);drawTurn();
+   }else{
+    target=turn?shuffle().find(n=>n!==lane):0;
+    drops.forEach((d,i)=>d.hidden=i===target);
+    wish.textContent='くもの ない みちを タッチ！';
+    stage('fly',turn?2200-turn*73:3400);fly(lane);drawTurn();
+   }
+  }
+  function hideSwap(){
+   if(!swaps){
+    lanes.forEach((b,i)=>b.setAttribute('aria-label',['ひだり','まんなか','みぎ'][positions[i]]+'の はこ'));
+    wish.textContent='ミティは どこかな？';stage('find');return;
+   }
+   pair=shuffle().slice(0,2);swaps--;stage('shuffle',1000-turn*62);
+  }
+  function pose(i){
+   move(i);game.dataset.pose=String(i);face(i===1?'excited':'happy');
+  }
+  function demo(){
+   pose(route[beat]);wish.textContent=(beat+1)+'　'+directions[route[beat]]+'！';stage('demo',740);
+  }
+  function fly(i){
+   lane=i;mity.style.setProperty('--flight',(i+.5)*100/3+'%');
+   lanes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  }
+  function drawTurn(){
+   const t=Math.min(1,time/duration);
+   if(phase==='shuffle'){
+    const [a,b]=pair,f=(1-Math.cos(Math.PI*t))/2;
+    for(const i of pair){
+     const dest=positions[i===a?b:a];
+     lanes[i].style.left=(.5+positions[i]*(1-f)+dest*f)*100/3+'%';
+     lanes[i].style.top=50+(i===a?-1:1)*22*Math.sin(Math.PI*t)+'%';
+    }
+   }
+   if(phase==='serve'){
+    sky.style.setProperty('--left1414',(100-t*100)+'%');
+    positions.forEach((pos,i)=>{
+     lanes[i].style.left=(pos+.5)*100/3+(reduced?0:4*Math.sin(t*6+turn))+'%';
+    });
+   }
+   if(phase==='fly')sky.style.setProperty('--cloud',(92-76*t)+'%');
+  }
+  function respond(i){
+   const right=mode==='dance'?route[beat]:target,hit=i===right;
+   turn++;score+=hit?30/total:0;streak=hit?streak+1:0;
+   if(mode==='hide')move(positions[target]);
+   if(mode==='dance')pose(right);
+   if(mode==='snack')mity.style.left=lanes[target].style.left;
+   lanes[right].classList.add('hit1411');
+   if(streak===3)game.classList.add('aurora1411');
+   game.dataset.result=hit?'hit':'miss';
+   face(hit?streak>=3?'wink':'happy':'surprised');
+   wish.textContent=hit?({hide:'みつかった！',dance:'ぴったり！',snack:'おいしい！',race:'すいすい！'})[mode]:
+    (mode==='dance'?directions[right]+' だよ！':mode==='hide'?'ここだよ！':'おしい！');
+   progress();stage('feedback',mode==='dance'?440:mode==='race'?460:980);
+   if(hit&&typeof HMAudio!=='undefined')HMAudio.play('heart');
+  }
+  function updateTurn(){
+   drawTurn();if(time<duration)return;
+   switch(phase){
+    case 'peek':lanes.forEach(b=>b.setAttribute('aria-pressed','false'));wish.textContent='はこを よく みてね！';stage('cover',500);break;
+    case 'cover':hideSwap();break;
+    case 'shuffle':{
+     const [a,b]=pair;[positions[a],positions[b]]=[positions[b],positions[a]];
+     hideSwap();break;
+    }
+    case 'ready':demo();break;
+    case 'demo':
+     if(++beat<route.length)demo();
+     else{beat=0;move(1);game.dataset.pose='';wish.textContent='おなじ じゅんに タッチ！ １ / '+route.length;stage('copy')}
+     break;
+    case 'serve':respond(-1);break;
+    case 'fly':respond(lane);break;
+    case 'feedback':
+     if(turn===total){finish();break}
+     if(mode==='dance'&&++beat<route.length){
+      for(const b of lanes)b.classList.remove('hit1411');
+      game.dataset.pose='';move(1);wish.textContent='つぎは？ '+(beat+1)+' / '+route.length;stage('copy');
+     }else startTurn();
+     break;
+   }
+  }
   function finish(retry=false){
    phase='finish';game.dataset.phase=phase;drag=null;exit.hidden=true;
+   game.dataset.pose='';meter.textContent='★ '+score+' / 30';
    for(const b of lanes)b.disabled=true;
    card.hidden=false;face(score===30?'wink':score?'excited':'normal');
    const reward=skyReward1413(owner,score);
    words.textContent='★ '+score+' / 30　'+(reward.joy?'ごきげん ＋'+reward.joy:'ごきげん まんたん')+'　♡ なかよし ＋'+reward.bond;
    note.textContent=retry?'ほぞん できなかったよ。もういちど おしてね。':
-    score===30?'すごい！ ぜんぶ とれたね！':score>=20?'ふたりで こんなに とれたよ！':score?'いっしょに とべて うれしいな！':'つぎは いっしょに とろうね！';
+    score===30?'すごい！ パーフェクト！':score>=20?'ふたりの いきが ぴったりだね！':score?'いっしょに あそべて うれしいな！':'また いっしょに あそぼうね！';
    wish.textContent='♡ なかよし　'+mityBond1413(owner)+' → '+reward.total;
-   const claim=btn('','おへやへ',()=>{
-    if(!live()||phase!=='finish')return;
+   function saveRound(again){
+    if(!live()||phase!=='finish'||!wide.matches||document.hidden)return;
     phase='saving';dispose();
-    if(careAct512('play',{caught:score})===false&&owner===s){
-     const room=app.querySelector('.mityScene715');
-     if(room)skyCatch(room,owner,score);
-    }
-   });
-   actions.replaceChildren(claim);claim.focus({preventScroll:true});
+    const saved=careAct512('play',{caught:score})!==false;
+    if(owner!==s)return;
+    const room=app.querySelector('.mityScene715');
+    if(!room)return;
+    if(!saved)playRound(room,owner,mode,score);
+    else if(again&&!room.querySelector('.growthReveal917'))openPlay(room,owner);
+   }
+   const claim=btn('','おへやへ',()=>saveRound(false));
+   actions.replaceChildren(claim,btn('','ほかの あそび',()=>saveRound(true)));claim.focus({preventScroll:true});
   }
   function tick(now){
    frame=null;if(!live()){dispose();return}
    if(document.hidden||!wide.matches){previous=null;return}
    time+=previous===null?0:Math.min(100,Math.max(0,now-previous));previous=now;
+   if(mode!=='sky'){updateTurn();schedule();return}
    if(phase==='fall'){paint();if(time>=duration)catchLight()}
    else if(phase==='reaction'&&time>=300){
     if(turn===30){finish();return}
@@ -120,7 +290,7 @@
    schedule();
   }
   function schedule(){
-   if(frame===null&&(phase==='reaction'||phase==='fall'))frame=requestAnimationFrame(tick);
+   if(frame===null&&['fall','reaction','peek','cover','shuffle','ready','demo','serve','fly','feedback'].includes(phase))frame=requestAnimationFrame(tick);
   }
   function sync(){
    if(!live()){dispose();return}
@@ -130,8 +300,10 @@
    }else schedule();
   }
   function choose(i){
-   if(!live()||phase!=='fall'||!wide.matches||document.hidden)return;
-   move(i);
+   if(!live()||!wide.matches||document.hidden)return;
+   if(phase==='fall')move(i);
+   else if(phase==='fly')fly(i);
+   else if(['find','copy','serve'].includes(phase))respond(i);
   }
   for(let i=0;i<3;i++){
    const b=btn('skyLane1411','',()=>choose(i)),drop=el('span','skyDrop1411','★');
@@ -155,9 +327,11 @@
   sky.addEventListener('pointermove',slide);
   for(const name of ['pointerup','pointercancel','lostpointercapture'])sky.addEventListener(name,()=>{drag=null});
   game.addEventListener('keydown',e=>{
-   if(!live()||phase!=='fall'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();const i=Math.max(0,Math.min(2,lane+(e.key==='ArrowLeft'?-1:1)));
-   lanes[i].focus();move(i);
+   if(!live()||!wide.matches||document.hidden)return;
+   const keys=phase==='fly'?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight'];
+   if(!keys.includes(e.key)||!['fly','fall'].includes(phase))return;
+   e.preventDefault();const i=Math.max(0,Math.min(2,lane+(e.key===keys[0]?-1:1)));
+   lanes[i].focus();choose(i);
   });
   for(const n of siblings)n.inert=true;
   top.append(title,meter,exit);card.append(words,note);sky.append(mity,card);
@@ -174,7 +348,8 @@
   }
   game.append(lights);
   move(1);showMeter();card.hidden=true;
-  if(retryScore)finish(true);
+  if(retryScore!==null)finish(true);
+  else if(mode!=='sky')initActivity();
   else{next();lanes[1].focus({preventScroll:true})}
  }
  function begin(k,p){if(active||!p.isConnected||careState513(s.careNeed513)[k]>=100)return;const stage=p.querySelector('.mity287Stage');if(!stage)return;const owner=s,plan=plans[k];const layer=el('section','careGame722');layer.setAttribute('aria-label',plan.title);const state={owner,k,layer,done:false};active=state;const header=el('div','careGameHead722');const title=el('strong','',plan.title);const cancel=btn('careCancel722','やめる',()=>{if(active===state&&s===owner)hmMityLife()});header.append(title,cancel);const play=el('div','carePlay722');const face=el('img','careFace722');const grown=typeof HMMityGrowth913!=='undefined'&&HMMityGrowth913.stage(careRead512(owner.care512))===2;const facePath=name=>grown?({feed:'assets/mity917qa2-feed.webp',wash:'assets/mity917qa2-wash.webp',sleep:'assets/mity917qa2-sleep.webp'}[k]||'assets/mity913-fairy.webp'):'assets/'+name;face.addEventListener('error',()=>{if(grown&&!face.src.endsWith('/mity913-fairy.webp'))face.src='assets/mity913-fairy.webp'});face.src=facePath(plan.face);face.alt=grown?'ようせいの ミティ':'ミティ';play.append(face);const hint=el('p','careHint722',plan.hint);hint.setAttribute('role','status');const footer=el('div','careFooter722');layer.append(header,play,hint,footer);stage.append(layer);const controls=p.querySelector('.sceneControls715');if(controls){controls.inert=true;controls.setAttribute('aria-hidden','true')}
