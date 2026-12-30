@@ -61,12 +61,15 @@
 #app .roomVisit756 .invite756 .inviteList734 button{min-height:44px!important}
 @media(orientation:landscape){#app .roomVisit756 .roomBody755>.invite756{left:8px!important;right:auto!important;width:min(440px,80%)!important}}
 
-/* dev1012: drag characters only in room editing mode; visit remains inspection-only. */
-#app .roomEditor755:not(.roomView755) .editing499 > .roomFigure755,#app .roomEditor755:not(.roomView755) .editing499 > .roomMity755{pointer-events:auto!important;touch-action:none;cursor:grab}
+/* Only the fitted art receives a drag. Empty margins pass through to furniture. */
+#app .roomEditor755:not(.roomView755) .editing499 > .roomFigure755{pointer-events:none!important}
+#app .roomEditor755:not(.roomView755) .editing499 > .roomFigure755 > .roomFigureArt755,
+#app .roomEditor755:not(.roomView755) .editing499 > .roomMity755{pointer-events:auto!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none}
+#app .roomEditor755 .editing499 .roomFigureArt755 img{-webkit-user-drag:none}
+#app .roomEditor755:not(.roomView755) .editing499 > [data-dragging1418]{z-index:125!important;filter:drop-shadow(0 0 6px #ffe283)!important}
+#app .roomEditor755 .editing499 > [data-dragging1418] .roomFigureArt755{cursor:grabbing}
 #app .roomEditor755 .roomActions755 [data-room-layer1012],#app .roomEditor755 .roomActions755 [data-room-copy1012]{min-height:36px!important}
-
-#app .roomEditor755.roomFigureEdit1012:not(.roomView755) .editing499 > :is(.roomFigure755,.roomMity755){z-index:115!important;filter:drop-shadow(0 0 4px #fff5c7)!important}
-#app .roomEditor755 .roomActions755 [data-room-figure-move1012]{min-height:36px!important}
+#app .roomEditor755 .roomActions755 [data-room-figure-move1012]{min-height:44px!important}
 
 /* dev1014 character selection */
 #app .roomFigureTools1014{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px;background:#fff8f1;border-radius:10px}#app .roomFigureChoices1014{display:flex;flex-wrap:wrap;gap:4px}#app .roomFigureTools1014 button{min-height:44px;padding:5px 9px;white-space:normal}#app .roomFigureTools1014 button[aria-pressed=true]{background:#784465;color:#fff}#app .roomFigureEdit1012 .editing499{touch-action:none}
@@ -84,9 +87,6 @@
 /* dev1061: persistent character stacking; edit mode keeps hidden characters selectable by name. */
 #app .roomFree499 > [data-figure-layer1061="front"]{z-index:120!important}
 #app .roomFree499 > [data-figure-layer1061="back"]{z-index:5!important}
-#app .roomEditor755.roomFigureEdit1012 .editing499 > [data-figure-layer1061="auto"]{z-index:115!important}
-#app .roomEditor755.roomFigureEdit1012 .editing499 > [data-figure-layer1061="front"]{z-index:120!important}
-#app .roomEditor755.roomFigureEdit1012 .editing499 > [data-figure-layer1061="back"]{z-index:5!important}
 .roomFigureLayers1061{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .roomFigureLayers1061 button{min-height:44px}
 .roomFigureLayers1061 button[aria-pressed="true"]{outline:2px solid #9b5487;outline-offset:-2px;background:#ffe4f4}

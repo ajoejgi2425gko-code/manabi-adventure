@@ -49,10 +49,10 @@ if(typeof app!=='undefined')(()=>{
  function render(f,selected='',pick='',visit=false,saveFailed=false){
   if(!HMRoom755.key(f)||!allowed(f))return;HMMusic.start('room');const owner=s,ribbon=f==='ribbon',a=roomAdapter753(f),v=a.read(),catalog=roomCatalog499(),p=pref(f);friendShop556=null;
   let writeFailed=false;const notice=document.getElementById('notice'),roomError='プロフィールを保存できません。保護者画面からバックアップしてください。';const write=a.write;a.write=value=>{const ok=write(value);writeFailed=ok===false;if(writeFailed&&notice?.textContent===roomError)notice.classList.add('roomSaveNotice811');if(!writeFailed&&notice?.classList.contains('roomSaveNotice811')&&notice.textContent===roomError){notice.textContent='';notice.classList.remove('roomSaveNotice811')}return ok};
-  if(!v.positions.some(x=>x.id===selected))selected='';if(!catalog.some(x=>x.id===pick&&x.owned))pick='';if(selected||pick||visit){p.figureMove1012=false;p.figureTap1014=false;}if(pick||selected){const item=catalog.find(x=>x.id===(pick||selected));if(item)p.category=HMRoom754.slot(item);}if(!HMRoom754.categories.some(([k])=>k===p.category))p.category='furniture';
+  if(!v.positions.some(x=>x.id===selected))selected='';if(!catalog.some(x=>x.id===pick&&x.owned))pick='';if(selected||pick||visit){p.figureTools1418=false;p.figureTap1014=false;}if(pick||selected){const item=catalog.find(x=>x.id===(pick||selected));if(item)p.category=HMRoom754.slot(item);}if(!HMRoom754.categories.some(([k])=>k===p.category))p.category='furniture';
   if(ribbon){roomMode348=!visit;roomPick499=pick||null;roomSelected499=v.positions.findIndex(x=>x.id===selected)}else roomMode348=false;
   const panel=el('section','panel hmPanel roomShell756 '+(visit?'roomVisit756':('roomEditor755 '+(ribbon?'room499':'roomFriend755'))));if(visit)panel.dataset.roomVisit756=f;else panel.dataset.roomEditor755=f;const live=()=>owner===s&&panel.isConnected&&allowed(f),redraw=(id='',next='')=>{if(!live())return;const old=panel.querySelector('.roomActions755');const keep=!!old&&id===selected&&next===pick&&!p.view;const y=keep?old.scrollTop:0;writeFailed?render(f,selected,pick,false,true):render(f,id,next);const current=app.querySelector('.roomEditor755 .roomActions755');if(current&&keep)current.scrollTop=y},btn=(label,fn,cls='secondary')=>{const b=el('button',cls,label);b.type='button';b.onclick=()=>{if(live())fn()};return b};
-  const clearMove=()=>{p.furnitureTap1016=null;p.figureTap1014=false;p.figureMove1012=false};const back=()=>{clearMove();return visit?(ribbon?hmRoomMenu301():friendClubReturn756(f)):render(f,'','',true)};const top=el('header','roomTop755');const title=el('h2','',roomName(f)+'の おへや');const view=visit?btn('もようがえ',()=>{p.view=false;redraw()}):btn(p.view?'かぐを えらぶ':'ひろく みる',()=>{p.view=!p.view;clearMove();redraw(selected,pick)});view.setAttribute('aria-expanded',String(!visit&&!p.view));
+  const clearMove=()=>{p.furnitureTap1016=null;p.figureTap1014=false;p.figureTools1418=false};const back=()=>{clearMove();return visit?(ribbon?hmRoomMenu301():friendClubReturn756(f)):render(f,'','',true)};const top=el('header','roomTop755');const title=el('h2','',roomName(f)+'の おへや');const view=visit?btn('もようがえ',()=>{p.view=false;redraw()}):btn(p.view?'かぐを えらぶ':'ひろく みる',()=>{p.view=!p.view;clearMove();redraw(selected,pick)});view.setAttribute('aria-expanded',String(!visit&&!p.view));
   // Capture the actual editor state for the contextual shop return; do not reset the category.
   panel.roomReturn838=()=>{if(owner===s&&allowed(f))render(f,selected,pick,visit);else home()};
   const shop=btn(visit?'おみせ':'お店',()=>{clearMove();friendShop556=ribbon?null:f;roomStyle349(HMRoom755.shopItem(p.category))},'roomShop555');const clothes=btn('きせかえ',()=>{clearMove();return ribbon?roomWardrobe682():friendDress552(f)});top.append(btn('‹ もどる',back),title,view,clothes,shop);
@@ -91,7 +91,7 @@ if(typeof app!=='undefined')(()=>{
    else app.querySelector('.roomEditor755 .roomTab755[aria-pressed="true"]')?.focus({preventScroll:true});
   }else if(writeFailed)showFailure()};undo.dataset.roomUndo892='';undo.disabled=!HMRoom753.count(a);undo.title=`あと ${HMRoom753.count(a)}かい もどせる`;for(const b of [small,big,remove])b.disabled=!selected; if(HMRoomWindow772.isCurtain(selected)){small.disabled=true;big.disabled=true;}
   const done=btn('できた！',back,'roomDone498');actions.dataset.roomAction926=pick?'place':selected?'selected':'browse';place.classList.add('roomPlace926');for(const b of [small,big,remove])b.classList.add('roomAdjust926');undo.classList.add('roomUndo926');actions.append(place,small,big,remove,undo,done);
-  if(!pick){const moveFigure=btn(p.figureMove1012?'かぐを うごかす':'キャラを うごかす',()=>{p.figureMove1012=!p.figureMove1012;p.figureTap1014=false;p.furnitureTap1016=null;redraw()});moveFigure.dataset.roomFigureMove1012='';moveFigure.setAttribute('aria-pressed',String(!!p.figureMove1012));actions.insertBefore(moveFigure,done)}panel.classList.toggle('roomFigureEdit1012',!!p.figureMove1012);if(p.figureMove1012&&!saveFailed)status.textContent='キャラクターを ひっぱって すきな ばしょに うごかそう！';
+  if(!pick){const moveFigure=btn(p.figureTools1418?'せっていを とじる':'キャラの せってい',()=>{p.figureTools1418=!p.figureTools1418;p.figureTap1014=false;p.furnitureTap1016=null;redraw()});moveFigure.dataset.roomFigureMove1012='';moveFigure.setAttribute('aria-expanded',String(!!p.figureTools1418));actions.insertBefore(moveFigure,done)}panel.classList.toggle('roomFigureEdit1012',!!p.figureTools1418);
   if(v.positions.length&&!p.view){
    const group=el('div','roomFigureLayers1061');group.setAttribute('role','group');group.setAttribute('aria-label','おいた かぐを えらぶ');
    const label=el('label','','おいた かぐ');const chooser=el('select','');chooser.dataset.roomPlaced1102='';chooser.setAttribute('aria-label','おいた かぐを えらぶ');chooser.style.cssText='min-height:44px;max-width:100%;font:inherit';
@@ -105,7 +105,7 @@ if(typeof app!=='undefined')(()=>{
    const before=btn('いちばん まえ',()=>layer(true)),behind=btn('いちばん うしろ',()=>layer(false));const current=v.positions.find(x=>x.id===selected);before.setAttribute('aria-pressed',String(current?.layer1012===109));behind.setAttribute('aria-pressed',String(current?.layer1012===6));before.dataset.roomLayer1012='front';behind.dataset.roomLayer1012='back';actions.insertBefore(before,done);actions.insertBefore(behind,done);
    const auto=btn('しぜんな かさなり',()=>{const list=a.read().positions;const item=list.find(x=>x.id===selected);if(!item||!Number.isFinite(item.layer1012))return;const next=list.map(x=>{if(x.id!==selected)return x;const copy={...x};delete copy.layer1012;return copy});savePositions(next);if(writeFailed){showFailure();return}redraw(selected)});auto.dataset.roomLayer1012='auto';auto.setAttribute('aria-pressed',String(!Number.isFinite(current?.layer1012)));actions.insertBefore(auto,done);
   }
-  if(!selected&&!pick&&!p.figureMove1012&&!status.classList.contains('roomSaveFailure811')&&!['wall','floor'].includes(p.category))status.textContent='かぐを えらんで おこう。おいた かぐは タッチして うごかせるよ！';
+  if(!selected&&!pick&&!p.figureTools1418&&!status.classList.contains('roomSaveFailure811')&&!['wall','floor'].includes(p.category))status.textContent='かぐも キャラも ひっぱって うごかせるよ！';
   // dev891: the same save/undo transaction as dragging; usable on a touch screen.
   if(selected&&!pick&&!HMRoomWindow772.isCurtain(selected)){
    const moveGroup=el('div','roomNudge891');moveGroup.setAttribute('role','group');moveGroup.setAttribute('aria-label','かぐの いちを すこし うごかす');
@@ -152,8 +152,9 @@ const id=pick||selected;if(HMRoom816.isWindow(id)&&pick){place.textContent='ま�
     group.append(preview,apply);actions.prepend(group);
    }
   }
+  if(!p.view)roomPointer1418(stage);
   // dev1016: explicitly move a chosen item even onto another item's hit box.
-  if(p.furnitureTap1016&&p.furnitureTap1016===selected&&!pick&&!p.view&&!p.figureMove1012&&roomLayerAllowed1012(selected)){
+  if(p.furnitureTap1016&&p.furnitureTap1016===selected&&!pick&&!p.view&&!p.figureTools1418&&roomLayerAllowed1012(selected)){
    if(!status.classList.contains('roomSaveFailure811'))status.textContent=(catalog.find(x=>x.id===selected)?.name||'かぐ')+'：おきたい ばしょを タッチしてね。';
    let start=null;const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
    stage.addEventListener('pointerdown',e=>{if(!live()||e.button!==0||start)return;stop(e);start={id:e.pointerId,x:e.clientX,y:e.clientY,travel:0};try{stage.setPointerCapture(e.pointerId)}catch{start=null}},true);
@@ -162,7 +163,7 @@ const id=pick||selected;if(HMRoom816.isWindow(id)&&pick){place.textContent='ま�
    stage.addEventListener('pointercancel',()=>{start=null},true);stage.addEventListener('lostpointercapture',()=>{start=null},true);
   }else p.furnitureTap1016=null;
   // dev1014: select any visible character by name, even when it is hidden behind furniture.
-  if(p.figureMove1012&&!pick&&!p.view){
+  if(p.figureTools1418&&!pick&&!p.view){
    const group=el('div','roomFigureTools1014');group.setAttribute('role','group');group.setAttribute('aria-label','キャラクターの ばしょ');
    const ids=[f];if(ribbon&&s.roomMity735===true)ids.push('mity');if(ribbon&&s.roomFriend736&&friendAllowed552(s.roomFriend736)&&HMRoomGuests.available(hmState(),s.roomFriend736))ids.push(s.roomFriend736);
    const names={ribbon:'リボン',mity:'ミティ',...hmFriendNames};
@@ -178,7 +179,7 @@ const id=pick||selected;if(HMRoom816.isWindow(id)&&pick){place.textContent='ま�
     b.dataset.figureLayerChoice1061=key;b.setAttribute('aria-pressed',String((v.figures[p.figureTarget1014]?.layer||'auto')===key));layers.append(b);
    }
    group.append(choices,tap,reset,layers);actions.prepend(group);
-   if(!saveFailed)status.textContent=p.figureTap1014?(names[p.figureTarget1014]||'キャラ')+'を おきたい ばしょを タッチしてね。':'キャラを えらんで うごかそう！';
+   if(!saveFailed)status.textContent=p.figureTap1014?(names[p.figureTarget1014]||'キャラ')+'を おきたい ばしょを タッチしてね。':'キャラを えらんで かさなりや ばしょを きめよう！';
    if(p.figureTap1014){
     let start=null;const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
     stage.addEventListener('pointerdown',e=>{if(!live()||e.button!==0||start)return;stop(e);start={id:e.pointerId,x:e.clientX,y:e.clientY,travel:0};try{stage.setPointerCapture(e.pointerId)}catch{start=null}},true);
@@ -191,8 +192,18 @@ const id=pick||selected;if(HMRoom816.isWindow(id)&&pick){place.textContent='ま�
   body.append(controls);panel.append(top,body);
   finishPartial();app.replaceChildren(panel);cast(stage,f);panel.classList.toggle('roomView755',p.view);controls.hidden=p.view;stage.classList.toggle('editing499',!p.view);if(p.view)for(const b of stage.querySelectorAll('button')){b.disabled=true;b.tabIndex=-1}
   items.addEventListener('scroll',()=>{if(live()){p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;syncArrows()}},{passive:true});const shelfObserver=new ResizeObserver(()=>{if(!live()){shelfObserver.disconnect();return}syncArrows()});shelfObserver.observe(items);requestAnimationFrame(()=>{if(live()){items.scrollLeft=p.scroll;items.scrollTop=p.scrollY||0;syncArrows();const active=tabs.querySelector('[aria-pressed=true]');if(active){const b=active.getBoundingClientRect(),r=tabs.getBoundingClientRect();if(b.left<r.left||b.right>r.right)tabs.scrollLeft+=b.left-r.left}}});
-  roomBindFigures1012(stage,a,()=>!!p.figureMove1012&&!p.view&&!pick&&live(),()=>redraw(selected,pick),showFailure);
-  if(!p.figureMove1012)bindRoom752(stage,{read:()=>a.read().positions,save:savePositions,pick:()=>pick,selected:()=>selected,render:redraw,buttons:[[small.id,-.25],[big.id,.25],[remove.id,0]]});stage.addEventListener('click',e=>{if(p.figureMove1012||e.detail!==0||e.pointerType||e.sourceCapabilities?.firesTouchEvents||performance.now()-(p.lastFurnitureTap1016??-1000)<500||p.view||!live())return;const b=e.target.closest('[data-piece],[data-fpiece]');if(b){const id=b.dataset.fpiece||a.read().positions[Number(b.dataset.piece)]?.id;redraw(id===selected?'':id);[...app.querySelectorAll('[data-room-item]')].find(x=>x.dataset.roomItem===id)?.focus({preventScroll:true})}});window.scrollTo(0,0);
+  // The panel only exposes names, layering and tap placement. Dragging needs no mode.
+  const canDragFigure=()=>live()&&!p.view&&!pick&&!p.figureTap1014&&!p.furnitureTap1016;
+  const selectFigure=id=>{
+   const close=p.figureTools1418&&p.figureTarget1014===id;
+   clearMove();p.figureTarget1014=id;p.figureTools1418=!close;redraw();
+  };
+  roomBindFigures1012(stage,a,canDragFigure,id=>{
+   if(id)p.figureTarget1014=id;
+   redraw(selected,pick);
+  },showFailure,selectFigure);
+  bindRoom752(stage,{read:()=>a.read().positions,save:savePositions,pick:()=>pick,selected:()=>selected,render:redraw,buttons:[[small.id,-.25],[big.id,.25],[remove.id,0]]});
+  stage.addEventListener('click',e=>{if(p.figureTap1014||e.detail!==0||e.pointerType||e.sourceCapabilities?.firesTouchEvents||performance.now()-(p.lastFurnitureTap1016??-1000)<500||p.view||!live())return;const b=e.target.closest('[data-piece],[data-fpiece]');if(b){const id=b.dataset.fpiece||a.read().positions[Number(b.dataset.piece)]?.id;redraw(id===selected?'':id);[...app.querySelectorAll('[data-room-item]')].find(x=>x.dataset.roomItem===id)?.focus({preventScroll:true})}});window.scrollTo(0,0);
  }
  // Replace the two independent editor entry paths. Leave legacy non-editor room61 route untouched for compatibility.
  roomOpen61=function(...args){if(!roomMode348)return hmPersonalRoom();return render('ribbon',roomPositions499()[roomSelected499]?.id,roomPick499)};

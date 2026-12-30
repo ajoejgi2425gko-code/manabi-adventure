@@ -40,28 +40,77 @@ function roomDisplayX1012(v,ratio=1672/941){
  };
 })();
 function roomFigureKey1012(node){return node.dataset.roomResident755||'mity'}
-function roomPositionFigure1012(stage,node,position){const r=stage.getBoundingClientRect(),b=node.getBoundingClientRect();const half=r.width?Math.min(50,b.width/r.width*50):8;const height=r.height?Math.min(100,b.height/r.height*100):42;node.style.setProperty('left',roomClamp1012(position.x,half,100-half)+'%','important');node.style.setProperty('bottom',(100-roomClamp1012(position.foot,height,100))+'%','important');}
+function roomPositionFigure1012(stage,node,position){const r=stage.getBoundingClientRect(),b=node.getBoundingClientRect();const half=r.width?Math.min(50,b.width/r.width*50):8;const height=r.height?Math.min(100,b.height/r.height*100):42;if(roomFigureKey1012(node)==='mity')node.style.setProperty('transform','translateX(-50%)','important');node.style.setProperty('left',roomClamp1012(position.x,half,100-half)+'%','important');node.style.setProperty('bottom',(100-roomClamp1012(position.foot,height,100))+'%','important');}
 function roomApplyFigures1012(stage,f){const v=roomAdapter753(f).read().figures;for(const node of stage.querySelectorAll(':scope > .roomFigure755,:scope > .roomMity755')){const id=roomFigureKey1012(node);if(v[id])roomPositionFigure1012(stage,node,v[id]);node.dataset.figureLayer1061=v[id]?.layer||"auto";}}
-function roomBindFigures1012(stage,a,valid,redraw,fail){let drag=null;const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
+// Both drag handlers listen in capture order. Reserve a single pointer across
+// furniture, people and tap-to-place, releasing it even if the OS cancels.
+function roomPointer1418(stage){
+ let active=null;
+ stage.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  if(e.isPrimary===false||(active!==null&&stage.hasPointerCapture?.(active))){
+   e.stopImmediatePropagation();e.preventDefault();return;
+  }
+  active=e.pointerId;
+ },true);
+ for(const name of ['pointerup','pointercancel','lostpointercapture']){
+  stage.addEventListener(name,e=>{if(active===e.pointerId)active=null},true);
+ }
+}
+function roomBindFigures1012(stage,a,valid,redraw,fail,select){
+ let drag=null;
+ const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
+ const release=()=>{
+  const d=drag;drag=null;
+  if(d)delete d.node.dataset.dragging1418;
+  return d;
+ };
  const move=e=>{
   if(!drag||drag.pointer!==e.pointerId)return;
-  stop(e);if(!valid())return;
+  stop(e);
+  if(!valid()){release();return}
   const r=stage.getBoundingClientRect();
-  if(r.width!==drag.width||r.height!==drag.height){drag=null;redraw();return}
+  if(['left','top','width','height'].some(k=>r[k]!==drag.bounds[k])){release();redraw();return}
   const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
-  if(Math.hypot(dx,dy)<4&&!drag.moved)return;
-  drag.moved=true;
-  // Rendered edges may be clamped; never write that correction to an untouched axis.
+  if(Math.hypot(dx,dy)<5&&!drag.moved)return;
+  drag.moved=true;drag.node.dataset.dragging1418='true';
+  // The renderer may clamp one axis. Keep the untouched stored coordinate.
   drag.position={
    x:Math.abs(dx)<0.5&&drag.saved?drag.saved.x:roomClamp1012(drag.x+dx/r.width*100,0,100),
    foot:Math.abs(dy)<0.5&&drag.saved?drag.saved.foot:roomClamp1012(drag.foot+dy/r.height*100,45,100)
   };
   roomPositionFigure1012(stage,drag.node,drag.position);
  };
- stage.addEventListener('pointerdown',e=>{const node=e.target.closest('.roomFigure755,.roomMity755');if(!node||e.button!==0||!valid()||drag)return;stop(e);const r=stage.getBoundingClientRect(),b=node.getBoundingClientRect();if(!r.width||!r.height)return;drag={node,width:r.width,height:r.height,saved:a.read().figures[roomFigureKey1012(node)],pointer:e.pointerId,startX:e.clientX,startY:e.clientY,x:(b.left+b.width/2-r.left)/r.width*100,foot:(b.bottom-r.top)/r.height*100,moved:false};try{stage.setPointerCapture(e.pointerId)}catch{drag=null}},true);
+ stage.addEventListener('pointerdown',e=>{
+  const node=e.target.closest('.roomFigure755,.roomMity755');
+  if(!node||e.button!==0||e.isPrimary===false||!valid()||drag)return;
+  stop(e);
+  const {left,top,width,height}=stage.getBoundingClientRect(),b=node.getBoundingClientRect();
+  if(!width||!height)return;
+  drag={node,bounds:{left,top,width,height},saved:a.read().figures[roomFigureKey1012(node)],
+   pointer:e.pointerId,startX:e.clientX,startY:e.clientY,x:(b.left+b.width/2-left)/width*100,
+   foot:(b.bottom-top)/height*100,moved:false};
+  try{stage.setPointerCapture(e.pointerId)}catch{release()}
+ },true);
  stage.addEventListener('pointermove',move,true);
- stage.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;move(e);if(!drag)return;const d=drag;drag=null;stop(e);if(!valid())return;if(d.moved&&d.position){const key=roomFigureKey1012(d.node),before=a.read(),next=a.normalize({...before,figures:{...before.figures,[key]:{...d.position,layer:before.figures[key]?.layer||"auto"}}});if(JSON.stringify(before)===JSON.stringify(next)){redraw();return}const ok=HMRoom753.change(a,()=>next);if(!ok){redraw();if(fail)fail();return}redraw()}},true);
- const cancel=e=>{if(!drag||drag.pointer!==e.pointerId)return;stop(e);drag=null;if(valid())redraw()};stage.addEventListener('pointercancel',cancel,true);stage.addEventListener('lostpointercapture',cancel,true);
+ stage.addEventListener('pointerup',e=>{
+  if(!drag||drag.pointer!==e.pointerId)return;
+  move(e);if(!drag)return;
+  const d=release(),key=roomFigureKey1012(d.node);
+  if(!d.moved){select?.(key);return}
+  if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<.5){redraw();return}
+  const before=a.read(),next=a.normalize({...before,figures:{...before.figures,
+   [key]:{...d.position,layer:before.figures[key]?.layer||'auto'}}});
+  if(JSON.stringify(before)===JSON.stringify(next)){redraw();return}
+  if(!HMRoom753.change(a,()=>next)){redraw();fail?.();return}
+  redraw(key);
+ },true);
+ const cancel=e=>{
+  if(!drag||drag.pointer!==e.pointerId)return;
+  stop(e);release();if(valid())redraw();
+ };
+ stage.addEventListener('pointercancel',cancel,true);
+ stage.addEventListener('lostpointercapture',cancel,true);
 }
 
 /* Voice samples in the ordinary sound menu, not just the parent menu. */

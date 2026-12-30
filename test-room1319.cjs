@@ -43,8 +43,61 @@ send('pointerdown',20,60);send('pointermove',75,80);rect.width=0;send('pointerup
 a.equal(writes,3);a.equal(redraws,3);
 rect.width=25;rect.height=35;c.roomPositionFigure1012(stage,node,state.figures.aqua);
 a.equal(css.left,'50%');a.equal(css.bottom,'0%');
-a(editor.includes('if(!p.figureMove1012)bindRoom752('));
-a(editor.includes('if(p.figureMove1012||e.detail!==0'));
+// Exercise the real registration order: a figure consumes its own gesture, then
+// furniture handles the next one without toggling the character options panel.
+{
+ const profile={},p={},events={},bounds={width:200,height:100,left:0,top:0};
+ let data={figures:{},positions:[{id:'chair',x:20,y:60}]},captured=null,failed=false,errors=0;
+ const board={dataset:{},isConnected:true,closest:()=>null,getBoundingClientRect:()=>bounds,
+  addEventListener(name,fn){(events[name]??=[]).push(fn)},
+  setPointerCapture(id){captured=id},hasPointerCapture(id){return captured===id}};
+ const adapter={owner:profile,key:'ribbon',read:()=>data,normalize:v=>v,write(v){if(failed)return false;data=v;return true}};
+ const chair={dataset:{piece:'0'},style:{},closest:q=>q.includes('data-piece')?chair:null};
+ const person=id=>({dataset:id==='mity'?{}:{roomResident755:id},style:{setProperty(k,v){this[k]=v}},
+  getBoundingClientRect:()=>({width:40,height:60,left:0,bottom:60}),closest(q){return q.includes('roomFigure755')?this:null}});
+ const figures=['ribbon','aqua','flare','flora','luna','stella','mity'].map(person);
+ const env={stage:board,a:adapter,p,app:{querySelector:()=>null},s:profile,roomOpen61(){},friendRoom551(){},
+  roomFit511:v=>v,roomDisplayX1012:v=>v.x,roomDepth565:()=>1,HMRoom816:{isWindow:()=>false},
+  roomBindFigures1012:c.roomBindFigures1012,roomPointer1418:c.roomPointer1418,
+  live:()=>board.isConnected&&env.s===profile,redraw(){},showFailure(){errors++},
+  clearMove(){p.figureTools1418=false;p.figureTap1014=false},pick:'',selected:'',small:{},big:{},remove:{},
+  savePositions:positions=>c.HMRoom753.change(adapter,z=>({...z,positions}))};
+ env.window=env;vm.createContext(env);vm.runInContext(read('dev752'),env);
+ const start=editor.indexOf('const canDragFigure=');
+ a(start>0);a(editor.includes('if(!p.view)roomPointer1418(stage)'));
+ vm.runInContext('roomPointer1418(stage);'+editor.slice(start,editor.indexOf("stage.addEventListener('click'",start)),env);
+ const send=(name,target,x,y,id=1)=>{
+  let stopped=false;
+  const e={pointerId:id,button:0,target,clientX:x,clientY:y,preventDefault(){},stopImmediatePropagation(){stopped=true}};
+  for(const fn of events[name]){fn(e);if(stopped)break}
+  if(name!=='pointerdown'&&name!=='pointermove'&&captured===id)captured=null;
+ };
+ const drop=(target,x=60)=>{send('pointerdown',target,20,60);send('pointerup',target,x,70)};
+ for(const figure of figures){
+  const id=figure.dataset.roomResident755||'mity';drop(figure);
+  a.equal(data.figures[id].x,30);a.equal(data.figures[id].foot,70);
+  a.equal(data.positions[0].x,20);a(c.HMRoom753.undo(adapter));a.equal(data.figures[id],undefined);
+ }
+ a.equal(figures.at(-1).style.transform,'translateX(-50%)');
+ const girl=figures[0];
+ send('pointerdown',girl,20,60);send('pointerup',girl,22,61);
+ a.equal(p.figureTarget1014,'ribbon');a.equal(p.figureTools1418,true);a.equal(c.HMRoom753.count(adapter),0);
+ send('pointerdown',chair,40,60);send('pointerdown',girl,20,60,2);send('pointerup',girl,90,80,2);send('pointerup',chair,60,60);
+ a.equal(data.positions[0].x,30);a.equal(data.figures.ribbon,undefined);
+ a(c.HMRoom753.undo(adapter));a.equal(data.positions[0].x,20);
+ send('pointerdown',girl,20,60);send('pointermove',girl,60,70);send('pointercancel',girl,60,70);
+ a.equal(girl.dataset.dragging1418,undefined);
+ send('pointerdown',girl,20,60);send('pointermove',girl,60,70);bounds.left=12;send('pointerup',girl,60,70);
+ send('pointerdown',girl,20,60);send('pointermove',girl,60,70);send('lostpointercapture',girl,60,70);
+ a.equal(c.HMRoom753.count(adapter),0);
+ failed=true;drop(girl);a.equal(errors,1);a.equal(data.figures.ribbon,undefined);failed=false;
+ env.selected='chair';drop(girl);a.equal(data.positions[0].x,20);a.equal(data.figures.ribbon.x,24);
+ a(c.HMRoom753.undo(adapter));env.selected='';
+ p.view=true;drop(girl);p.view=false;env.pick='chair';drop(girl);env.pick='';
+ send('pointerdown',girl,20,60);env.s={};send('pointerup',girl,90,80);
+ a.equal(data.figures.ribbon,undefined);a.equal(c.HMRoom753.count(adapter),0);
+ console.log('PASS direct resident, guest and Mity drag, furniture, tap, concurrent pointer, undo and save retry');
+}
 console.log('PASS room aspect ratios, scale anchor, layers, single-axis drag, cancel and undo');
 
 const reactions=read('reactions1253');
