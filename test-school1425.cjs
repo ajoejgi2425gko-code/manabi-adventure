@@ -38,6 +38,25 @@ for(let day=20000;day<20366;day++)for(let g=1;g<=6;g++)for(let stretch of [false
  }
 }
 run(line('part-01','function answer(i){let z=session;'));run(line('part-01','function hint(){'));
+// A second hint used to expose q.detail. Use real answers from both the
+// adventure and classroom paths, with the original hint handler.
+const heart=require('./engine/quest307.js');
+for(const [k,q] of [
+ ['read43',{t:'川に いく の「川」は どう よむ？',c:'かわ'}],
+ ['readings194',{t:'火山 の「山」は どう よむ？',c:'ざん'}],
+ ['kanji47_2',{t:'「【海】で遊ぶ」の【 】の読みは？',c:'うみ'}],
+ ...[0,1,2].map(i=>{const x=heart.question('heart',i);return ['', {t:x.text,c:x.answer}]})
+]){
+ ctx.session={k,q:{...q,hint:q.t,detail:'こたえ：'+q.c,audio:q.t}};
+ ctx.hint();ctx.hint();
+ assert.equal(nodes.feedback.textContent,A.clue('read'));
+ assert.equal(A.prompt(ctx.session),'かんじを よんで、ただしい よみかたを えらぼう。');
+ assert.equal(A.prompt({...ctx.session,locked:true}),'ただしい よみは、'+q.c+'。');
+}
+assert.equal(A.prompt({k:'add',q:{audio:'いち たす に',t:'1＋2'}}),'いち たす に');
+assert.equal(A.reading('reverse48_2','「うみ」と読む漢字は？'),'write');
+assert.match(read('ui298'),/kind\?'kanjiAnswer1392'/);
+for(const name of ['libraryRender55','signsRender202','reviewRender205'])assert.match(line('part-20','function '+name+'('),/kanjiAnswer1392/);
 run(read('dev858'));
 app.querySelector=()=>nodes.feedback;
 ctx.session={i:0,begin:0,first:0,k:'add',q:{t:'8 ＋ 5 は？',opts:[13,11],c:13}};
@@ -54,7 +73,16 @@ assert.ok(A.promote());assert.equal(ctx.roomCatalog499().find(x=>x.id==='desk142
 ctx.save=()=>false;assert.equal(A.promote(),false);assert.equal(s.school1425.rank,2);assert.equal(s.hmDressOwned644,undefined);
 ctx.save=()=>true;assert.ok(A.promote());assert.equal(run('HMDress644.items.at(-1).id'),8);assert.equal(run('HMDress644.buy([],9999,8)'),null);assert.equal(A.promote(),false);
 delete app.querySelector;
-const host=new Node1425();A.school(host,'1');host.children[0].children[1].onclick();
+const host=new Node1425(),dashboard=A.school(host,'1');
+assert.equal(dashboard.children.length,5);
+assert.equal(dashboard.children[0].className,'today1433');
+assert.deepEqual(dashboard.children.slice(1).map(n=>n.textContent),['きょうかを えらぶ','ふくしゅう','がくしゅうの きろく','おうちの かたへ']);
+let navigated='';
+dashboard.openSubjects=()=>navigated='subjects';
+ctx.parentGate=()=>navigated='gate';
+dashboard.children[1].onclick();assert.equal(navigated,'subjects');
+dashboard.children[4].onclick();assert.equal(navigated,'gate');
+dashboard.children[0].onclick();
 const modal=()=>app.children.filter(x=>x.isConnected).at(-1),side=()=>modal().children[1].children.at(-1);
 const choose=v=>side().children[1].children.find(x=>x.textContent===String(v)).onclick();
 let r=s.school1425.run;const x=A.question(r);

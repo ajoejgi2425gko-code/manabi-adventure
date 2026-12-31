@@ -19,8 +19,10 @@
    if(!p.isConnected)return;
    const k=nav.querySelector('[aria-pressed=true]')?.dataset.key||'quick';
    notice.textContent=guide[k]||guide.quick;
-   if(welcome){let name=welcome.querySelector('.dialogName759');if(!name)name=el('strong','dialogName759','レイディ先生');welcome.replaceChildren(name,document.createTextNode('リボンちゃん、'+(guide[k]||guide.quick)))}
+   const start=controls.hasAttribute('data-start1433');
+   if(welcome){let name=welcome.querySelector('.dialogName759');if(!name)name=el('strong','dialogName759','レイディ先生');welcome.replaceChildren(name,document.createTextNode(start?'いちばん うえの ボタンで、きょうの がくしゅうを みよう！':'リボンちゃん、'+(guide[k]||guide.quick)))}
   }
+  controls.querySelector('.back1433')?.addEventListener('click',refresh);
   // Preserve original tab, grade, settings and lesson handlers.
   for(const b of nav.querySelectorAll('button[data-key]')){
    b.textContent=labels[b.dataset.key]||b.textContent;

@@ -116,6 +116,17 @@ const HMStory1241=(()=>{
    const reward=box.querySelector('p.reward295');if(reward)reward.textContent=spec.finish;else box.prepend(make('p','reward295',spec.finish));
    box.prepend(milestone(spec,5));
    const note=make('p','missionEnding1241',spec.ending);box.querySelector('button[onclick="hmFinish()"]')?.before(note);
+   const readings=(r.questions484||[]).filter(q=>typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(q.key,q.text)==='read');
+   if(readings.length){
+    const answers=make('details','missionRead1433');
+    answers.append(make('summary','','かんじの よみを みる'));
+    for(const q of readings){
+     const b=make('button','kanjiAnswer1392',q.text+'　→　'+q.answer+'　🔊');
+     b.type='button';b.onclick=()=>{if(b.isConnected&&hmRun===r&&r.owner===s)speak(q.answer,'レイディ先生')};
+     answers.append(b);
+    }
+    note.after(answers);
+   }
    if(stage){stage.dataset.magicProgress1241='5';stage.append(make('div','magicLight1241'));
     if(r.id==='c1e2')stageGarden(panel,true);
     if(spec.next){const frame=stage.parentElement;frame.style.setProperty('--end-bg1215','url("'+spec.next+'")');stage.style.setProperty('background-image','url("'+spec.next+'")','important')}

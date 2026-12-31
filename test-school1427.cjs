@@ -29,6 +29,13 @@ for(const x of all){
  const oral=A.oral(x.k,x.prompt);
  if(/^(kanji$|kanji47_|read43$|readings194$)/.test(x.k))assert.equal(oral,'');
  else {assert.ok(oral&&!/[＋×÷−²³]|undefined|NaN/.test(oral),key);audible++}
+ const exercise={t:x.prompt,c:x.c,opts:x.opts,audio:'この おとは つかわない'};
+ if(X.reading(x.k,x.prompt)==='read'){
+  const z={k:x.k,q:exercise};
+  assert.equal(X.prompt(z),'かんじを よんで、ただしい よみかたを えらぼう。');
+  assert.equal(X.exerciseHelp(exercise,x.k).text,'かんじの ヒント');
+  assert.equal(X.prompt({...z,locked:true}),'ただしい よみは、'+x.c+'。');
+ }
  const plan=X.guide({t:x.prompt,c:x.c,opts:x.opts},x.k);
  for(const opt of x.opts.filter(o=>o!==x.c))assert.ok(X.correction({t:x.prompt,c:x.c},x.k,opt));
  for(const [text] of plan.steps)assert.ok(text.trim()&&!/undefined|NaN|Infinity/.test(text),key);

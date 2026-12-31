@@ -289,11 +289,25 @@
  const choices=p.querySelector('.practiceControls712 .choices');if(!choices||!choices.querySelector('button[id^="choice"]'))return;
  p.classList.add('practice1206');const feedback=p.querySelector('#feedback');if(feedback){feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite')}
  const hintButton=p.querySelector('button[onclick="hint()"]');if(hintButton){hintButton.classList.add('hint1206');hintButton.textContent='💡 ヒントを みる'}
- const voice=p.querySelector('.learningQuestion292 button');if(voice){voice.classList.add('voice1206');voice.setAttribute('aria-label','もんだいを よみあげる')}
+ const voice=p.querySelector('.learningQuestion292 button');if(voice){if(HMStudy1425.reading(z.k,z.q.t)){
+  const q=z.q;
+  voice.onclick=()=>{if(z===session&&q===z.q&&voice.isConnected)speak(HMStudy1425.prompt(z))};
+ }voice.classList.add('voice1206');voice.setAttribute('aria-label','もんだいを よみあげる')}
  };
  const refresh=()=>{const p=panel(),z=session;if(!p||!z)return;if(typeof HMStudy1425!=='undefined')HMStudy1425.practice(p,z);for(const b of p.querySelectorAll('.choices button[id^="choice"]')){const i=Number(b.id.slice(6));if(!Number.isInteger(i)||i>=z.q.opts.length)continue;delete b.dataset.answer1206;if(z.locked&&z.q.opts[i]===z.q.c)b.dataset.answer1206='correct';else if(b.disabled&&z.q.opts[i]!==z.q.c&&(b.classList.contains('wrong429')||!z.locked))b.dataset.answer1206='retry';}const f=p.querySelector('#feedback');if(f)f.dataset.state1206=f.querySelector('.retry858')?'save-error':z.locked?'correct':feedbackMode.get(z.q)||'ready';};
  const renderBase=renderQ;renderQ=function(...a){const r=renderBase.apply(this,a);decorate();refresh();return r};
- const answerBase=answer;answer=function(...a){const z=session,was=z?.locked,active=panel(),b=active?.querySelector('#choice'+a[0]);if(active&&(!Number.isInteger(a[0])||!b||b.disabled||was))return;const r=answerBase.apply(this,a);if(active&&z&&session===z&&!was&&!z.locked){if(!z.preview&&z.q.opts[a[0]]!==z.q.c)z.retry1427={q:z.q,pick:z.q.opts[a[0]]};feedbackMode.set(z.q,'retry')}if(z&&session===z){refresh();if(!was&&z.locked&&panel()){const nextButton=panel().querySelector('#next button');if(nextButton)nextButton.focus({preventScroll:true});}}return r};
+ const answerBase=answer;answer=function(...a){const z=session,was=z?.locked,active=panel(),b=active?.querySelector('#choice'+a[0]);if(active&&(!Number.isInteger(a[0])||!b||b.disabled||was))return;const r=answerBase.apply(this,a);if(active&&z&&session===z&&!was&&!z.locked){if(!z.preview&&z.q.opts[a[0]]!==z.q.c)z.retry1427={q:z.q,pick:z.q.opts[a[0]]};feedbackMode.set(z.q,'retry')}if(z&&session===z){refresh();if(!was&&z.locked&&panel()){
+ const q=z.q;
+ if(HMStudy1425.reading(z.k,q.t)==='read'){
+  const feedback=panel().querySelector('#feedback');
+  if(feedback&&!feedback.querySelector('.retry858')){
+   const line=document.createElement('span');line.textContent='　よみ：'+q.c;feedback.append(line);
+   const listen=panel().querySelector('.voice1206');
+   if(listen)listen.setAttribute('aria-label','ただしい よみを きく');
+   if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak(HMStudy1425.prompt(z));
+  }
+ }
+ const nextButton=panel().querySelector('#next button');if(nextButton)nextButton.focus({preventScroll:true});}}return r};
  const nextBase=next;next=function(...a){const r=nextBase.apply(this,a);refresh();return r};
  const hintBase=hint;hint=function(...a){const z=session,active=panel();if(active&&z?.locked)return;const r=hintBase.apply(this,a);if(active&&z&&session===z&&!z.locked)feedbackMode.set(z.q,'hint');refresh();return r};
 })();

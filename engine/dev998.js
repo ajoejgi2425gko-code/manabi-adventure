@@ -270,6 +270,11 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
  for(const v of qs[i].opts){const button=B(String(v),()=>{if(!live()||ended||locked||i!==current||stopIfLimit())return;locked=true;answers.push({prompt:qs[i].prompt,chosen:v,correct:qs[i].c,diagram:v!==qs[i].c?(()=>{const nodes=panel.querySelectorAll('svg,.assessmentTable1041,.assessmentVisual1028');if(!nodes.length)return null;const wrap=E('div');nodes.forEach(n=>wrap.append(n.cloneNode(true)));return wrap})():null});correct+=Number(v===qs[i].c);if(challenge){
   const isCorrect=v===qs[i].c;choices.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(qs[i].opts[j]===qs[i].c){b.dataset.assessmentResult1205='correct';b.setAttribute('aria-label',String(qs[i].opts[j])+'、せいかい')}else if(b===button){b.dataset.assessmentResult1205='retry';b.setAttribute('aria-label',String(v)+'、えらんだ こたえ')}});
   bar.value=i+1;feedback.hidden=false;feedback.dataset.result1205=isCorrect?'correct':'retry';feedback.textContent=isCorrect?'せいかい！ よくできたね。':'おしいね。せいかいは '+qs[i].c+' だよ。'+answerGuide(k,qs[i].prompt);
+  if(typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(k,qs[i].prompt)==='read'){
+   const value=String(qs[i].c);
+   feedback.textContent=(isCorrect?'せいかい！ ':'おしいね。')+'よみ：'+value;
+   feedback.append(B('よみを きく',()=>{if(live()&&locked&&i===current)speak(value,'レイディ先生')}));
+  }
   const nextButton=B(i===4?'結果を みる':'つぎの もんだい',()=>{if(!live()||ended||i!==current||stopIfLimit())return;i++;if(i===5)finish('complete');else{locked=false;draw()}});nextButton.className='assessmentNext1205';actions.append(nextButton);nextButton.focus();
  }else{i++;if(i===5)finish('complete');else{locked=false;draw()}}});choices.append(button)}
  const abort=B(challenge?'チャレンジを やめる':'テストを やめる',()=>{if(live()&&!ended&&!stopIfLimit())finish('abort')});abort.className='assessmentAbort1205';actions.append(abort);panel.append(choices,feedback,actions);
@@ -290,7 +295,8 @@ if(k==='protractor993'||k==='drawAngle994'){const svg=document.createElementNS('
    const missed=answers.filter(a=>a.chosen!==a.correct);
    if(missed.length){
     const review=E('details','assessmentReview1025');review.append(E('summary','','まちがえた もんだいを ふりかえる'));
-    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));const guide=answerGuide(k,a.prompt);if(guide)item.append(E('p',k==='ratio45'?'ratioGuide1384':['clock46','elapsed93','time44','time980'].includes(k)?'timeGuide1398':'unitGuide1401',guide));const original=qs.find(v=>v.prompt===a.prompt);if(original&&typeof HMStudy1425!=='undefined')HMStudy1425.retryExam(item,k,original,a.chosen);list.append(item)}review.append(list);panel.append(review);
+    const list=E('ol','');for(const a of missed){const item=E('li','');item.append(E('strong','',a.prompt));if(a.diagram)item.append(a.diagram);item.append(E('p','','えらんだ こたえ：'+a.chosen),E('p','','せいかい：'+a.correct));if(typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(k,a.prompt)==='read')item.append(B('よみを きく',()=>{if(item.isConnected&&s===owner)speak(String(a.correct),'レイディ先生')}));
+    const guide=answerGuide(k,a.prompt);if(guide)item.append(E('p',k==='ratio45'?'ratioGuide1384':['clock46','elapsed93','time44','time980'].includes(k)?'timeGuide1398':'unitGuide1401',guide));const original=qs.find(v=>v.prompt===a.prompt);if(original&&typeof HMStudy1425!=='undefined')HMStudy1425.retryExam(item,k,original,a.chosen);list.append(item)}review.append(list);panel.append(review);
    }else panel.append(E('p','assessmentReview1025','ぜんもん せいかい！'));
   }
 

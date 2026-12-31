@@ -124,7 +124,9 @@ function visual1031(k){
  else if(k==='book18'){svg.setAttribute('aria-label','同じ直角二等辺三角形2枚を斜辺で合わせると正方形');draw('polygon',{points:'65,12 165,12 165,112',fill:'#f3bcd1',stroke:'#674879','stroke-width':2});draw('polygon',{points:'65,12 65,112 165,112',fill:'#b9d9f0',stroke:'#674879','stroke-width':2});draw('line',{x1:65,y1:12,x2:165,y2:112,stroke:'#674879','stroke-width':2,'stroke-dasharray':'5 3'})}
  else return null;return svg;
 }
-function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).includes(k))return false;
+function open(g,t,k,practice){let l=lessons[k];if(!l||!HMCourse995.keys(g,t).includes(k))return false;
+ const check=typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(k,l[2]);
+ if(check)l=[l[0],check==='read'?'まえと うしろの ことばが ヒントだよ。':l[1].replaceAll(l[3][l[4]],'□'),...l.slice(2)];
  const course=app.querySelector('.course995');if(!course)return false;const owner=s;const panel=E('section','lesson996');panel.setAttribute('aria-label','先生の予習');
  const title=E('h3','','① まなぶ：'+units[k][1]);title.tabIndex=-1;const teacher=E('div','lessonTeacher996');const img=E('img');img.src='assets/npc737-teacher-guide.webp';img.alt='魔法学園の先生';teacher.append(img,annotate(E('p','',l[0]),l[0]));
  const example=annotate(E('div','lessonExample996',l[1]),l[1]);
@@ -137,11 +139,11 @@ function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).i
   art.addEventListener('error',()=>{if(art.parentNode===example){art.remove();example.classList.remove('lessonReading1199')}},{once:true});
   art.src='assets/exp1178/ribbon-d'+dressId+'-read.webp';
  }
- const question=E('p','',l[2]);const choices=E('div','lessonChoices996');const feedback=E('p','lessonFeedback996','');feedback.setAttribute('role','status');let starting1174=false;const go=B('② れんしゅうへ すすむ',()=>{if(s!==owner||!panel.isConnected||go.disabled||starting1174)return;starting1174=true;go.disabled=true;try{stopStoryVoice611();practice()}finally{if(panel.isConnected){starting1174=false;go.disabled=false}}});go.className='lessonGo996';go.disabled=true;
+ const question=E('p',check?'kanjiAnswer1392':'',l[2]);const choices=E('div',check?'lessonChoices996 kanjiAnswer1392':'lessonChoices996');const feedback=E('p','lessonFeedback996','');feedback.setAttribute('role','status');let starting1174=false;const go=B('② れんしゅうへ すすむ',()=>{if(s!==owner||!panel.isConnected||go.disabled||starting1174)return;starting1174=true;go.disabled=true;try{stopStoryVoice611();practice()}finally{if(panel.isConnected){starting1174=false;go.disabled=false}}});go.className='lessonGo996';go.disabled=true;
  const back=B('学習マップへ もどる',()=>{if(s!==owner||!panel.isConnected)return;stopStoryVoice611();panel.replaceWith(course);course.querySelector('.courseStart995')?.focus()});
  const order=[0,1,2];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  // dev1201: retain a clear, non-colour-only answer marker until the next attempt.
- order.forEach(i=>{const button=B(l[3][i],()=>{if(s!==owner||!panel.isConnected||button.disabled)return;for(const b of choices.children){delete b.dataset.lessonResult1201;b.removeAttribute('aria-label')}const correct=i===l[4];button.dataset.lessonResult1201=correct?'correct':'retry';button.setAttribute('aria-label',l[3][i]+'、'+(correct?'せいかい':'もういちど'));if(correct){feedback.textContent='せいかい！ れんしゅうへ すすもう。';go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent='もういちど 例を みて かんがえよう。';}});choices.append(button)});
+ order.forEach(i=>{const button=B(l[3][i],()=>{if(s!==owner||!panel.isConnected||button.disabled)return;for(const b of choices.children){delete b.dataset.lessonResult1201;b.removeAttribute('aria-label')}const correct=i===l[4];button.dataset.lessonResult1201=correct?'correct':'retry';button.setAttribute('aria-label',l[3][i]+'、'+(correct?'せいかい':'もういちど'));if(correct){feedback.textContent='せいかい！ れんしゅうへ すすもう。';if(check){feedback.textContent='せいかい！ '+l[3][i];feedback.append(B('こたえを きく',()=>{if(panel.isConnected&&s===owner)speak(l[3][i],'レイディ先生')}))}go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent=check?HMStudy1425.clue(check):'もういちど 例を みて かんがえよう。';}});choices.append(button)});
  const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>{if(s!==owner||!panel.isConnected)return;speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')}),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
 }
 // Only annotate reviewed lesson text. Never supply readings on assessed kanji.
