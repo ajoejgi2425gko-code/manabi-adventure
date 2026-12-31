@@ -114,3 +114,34 @@
  #app .shine1439 svg{animation:shine1438 .55s ease-out}
  #app .picked1439 svg{animation:turn1438 .24s ease-out}
 }
+/* Light tiles and dessert race stay inside the landscape stage. */
+#app .actions1423.games1440{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .games1440 small{grid-column:1/-1;text-align:center}
+#app .buddy1423 .games1440 button{font-size:clamp(13px,2.65vh,18px)!important;padding:5px!important;min-height:clamp(44px,14vh,74px)!important}
+#app .buddy1423 :is(.lights1439,.grab1439){
+ position:absolute;inset:2%;display:grid;gap:clamp(4px,1.3vh,10px);padding:clamp(6px,2vh,14px);
+ border:3px double #ffdc87;border-radius:18px;box-shadow:0 3px 12px #61386944
+}
+#app .lights1439{grid-template:repeat(var(--side),minmax(0,1fr))/repeat(var(--side),minmax(0,1fr));background:radial-gradient(ellipse at top,#82509fe6,#25184eed)}
+#app .buddy1423 button:is(.light1440,.sweet1440){
+ min-height:0!important;margin:0!important;width:100%!important;height:100%!important;box-sizing:border-box;
+ display:grid;place-items:center;grid-template:100% / 100%;padding:0!important;touch-action:manipulation;opacity:1!important;
+ border-radius:clamp(8px,2.2vh,22px)!important;box-shadow:inset 0 0 0 2px #fffd,0 3px 0 #531b573d
+}
+#app .buddy1423 button.light1440{background:radial-gradient(#734593,#372052)!important;color:#d2a5d9!important;font-size:clamp(22px,8vh,62px)!important;line-height:1!important}
+#app .buddy1423 button.lit1440{background:radial-gradient(#fffbe1,#f5ac3d)!important;color:#cc4b76!important;box-shadow:0 0 12px #ffe992}
+#app .buddy1423 button.found1440{background:linear-gradient(#ffb5d6,#c63485)!important;color:white!important}
+#app .grab1439{grid-template-rows:minmax(0,1fr) 6px minmax(0,2.5fr);background:linear-gradient(#fff9eafa,#ffd7e2ed)}
+#app .sample1440{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:#fff7f0;border:1px solid #dea862}
+#app .sample1440 svg{width:30%;height:100%}
+#app .time1440{border-radius:8px;background:linear-gradient(to right,#e44486,#f49a49 var(--left),#eac5d5 var(--left))}
+#app .sweets1440{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr));gap:clamp(4px,1.3vh,10px)}
+#app .buddy1423 button.sweet1440{background:radial-gradient(ellipse,#fffaf0 58%,#ffc7dc 60%,#fff9dc 65%,#f6acbc)!important;border:2px solid #e9b66c!important}
+#app .sweet1440 svg{width:84%;height:90%;filter:drop-shadow(0 2px 2px #6d285855)}
+#app .buddy1423 button.right1440{background:#fff686!important;box-shadow:inset 0 0 0 3px #db8c16,0 0 10px #ffbc48}
+#app .buddy1423 button.miss1440{background:#62385c!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){
+ #app .right1440 svg{animation:shine1438 .52s ease-out}
+ #app .found1440{animation:glow1440 .36s ease-out}
+ @keyframes glow1440{50%{transform:scale(.94);box-shadow:0 0 18px gold}}
+}

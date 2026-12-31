@@ -6,7 +6,7 @@ class N{
  prepend(...nodes){this.children.unshift(...nodes)}
  replaceChildren(...nodes){for(const old of this.children)old.isConnected=false;this.children=nodes}
  querySelector(q){return this.children.find(x=>'.'+x.className===q)}
- setAttribute(){} focus(){} remove(){this.isConnected=false}
+ setAttribute(k,v){this[k]=v} focus(){} remove(){this.isConnected=false}
  getContext(){return {beginPath(){},moveTo(){},lineTo(){},stroke(){}}}
 }
 const frames=[],s={},panel=new N();
@@ -326,3 +326,80 @@ for(let run=0;run<20&&!lost;run++){
 }
 assert.ok(lost);
 console.log('PASS 1000 playable gem boards, hints, invalid moves, cascades and defeat');
+
+
+// Drive the same frame queue as the production buttons. Advance all callbacks at one timestamp.
+let now1440=0;
+function advance1440(){now1440+=80;for(const fn of frames.splice(0))fn(now1440)}
+function until1440(condition){
+ for(let i=0;i<150&&!condition();i++)advance1440();
+ assert.ok(condition(),'expected phase not reached');
+}
+const games1440={lights:'ひかりの きおく',grab:'おかし はやどり'};
+function open1440(f,key,hard){
+ api.open(f,'game');tap(games1440[key]);tap(hard?'チャレンジ':'やさしい');
+ assert.ok(table(key));
+}
+function winLights(hard){
+ for(let n=0;n<(hard?5:4);n++){
+  const tiles=table('lights').children;
+  assert.equal(tiles.length,hard?16:9);
+  until1440(()=>tiles.some(b=>b.textContent==='★'));
+  const lights=tiles.filter(b=>b.textContent==='★');
+  assert.equal(lights.length,n+(hard?4:3));
+  assert.ok(tiles.every(b=>b.disabled));
+  until1440(()=>tiles.some(b=>!b.disabled));
+  if(n===0){
+   tap('もういちど みる');assert.ok(lights.every(b=>b.textContent==='★'));
+   until1440(()=>tiles.some(b=>!b.disabled));
+  }
+  for(const tile of lights.reverse()){tile.onclick();tile.onclick();assert.equal(tile.textContent,'♥')}
+ }
+ drain();
+}
+function grab1440(hard,win){
+ const board=table('grab'),[sample,bar,tray]=board.children;
+ assert.equal(tray.children.length,hard?6:4);
+ assert.ok(tray.children.every(b=>b.disabled));
+ tray.children[0].onclick();assert.equal(sample.children.length,1);
+ until1440(()=>!tray.children[0].disabled);
+ const target=sample.children[1].textContent;
+ assert.equal(tray.children.filter(b=>b['aria-label']===target).length,1);
+ ctx.document.hidden=true;const before=bar.style['--left'];
+ for(let i=0;i<50;i++)advance1440();
+ assert.equal(bar.style['--left'],before);ctx.document.hidden=false;
+ const plate=tray.children.find(b=>(b['aria-label']===target)===win);
+ plate.onclick();plate.onclick();assert.ok(tray.children.every(b=>b.disabled));
+ assert.equal(plate.className,win?'sweet1440 right1440':'sweet1440 miss1440');
+ until1440(()=>!table('grab')||sample.children.length===1);
+}
+for(const f of Object.keys(api.cast))for(const key of Object.keys(games1440)){
+ resetFriend(f);
+ for(const hard of [false,true]){
+  const snapshot=JSON.stringify(s);
+  open1440(f,key,hard);ok=false;
+  if(key==='lights')winLights(hard);
+  else for(let j=0;j<(hard?5:3);j++)grab1440(hard,true);
+  assert.equal(JSON.stringify(s),snapshot);
+  ok=true;tap('ほぞんする');
+  assert.equal(s.friends1423[f].tableWins1439[key],hard?2:1);
+  assert.equal(s.hmCampaign.life.bonds[f],hard?4:2);
+  const mail=api.mail(f).filter(x=>x.id==='play');
+  assert.equal(mail.length,1);assert.ok(mail[0].text.includes(games1440[key]));
+  assert.ok(api.memories(f)[0][0].includes(games1440[key]));
+  tap('もういちど あそぶ');assert.ok(table(key));back1438();back1438();close();drain();
+ }
+}
+const before1440=JSON.stringify(s);
+open1440('aqua','lights',false);
+const dark=table('lights').children.filter(b=>b.textContent!=='★');
+ctx.document.hidden=true;for(let i=0;i<60;i++)advance1440();ctx.document.hidden=false;
+assert.ok(dark.every(b=>b.disabled));drain();
+for(const tile of dark.slice(0,3))tile.onclick();
+drain();assert.match(modal().children[0].children[1].textContent,/おしい/);close();
+open1440('flare','grab',false);grab1440(false,false);drain();
+assert.match(modal().children[0].children[1].textContent,/フレアの かち/);close();
+open1440('luna','grab',true);until1440(()=>!table('grab').children[2].children[0].disabled);
+ctx.s={};drain();ctx.s=s;close();
+assert.equal(JSON.stringify(s),before1440);
+console.log('PASS lights and sweets: 20 scenarios, previews, pause, replay, failed saves, scoring, timeout and profile isolation');

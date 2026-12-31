@@ -392,7 +392,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const back=btn('‹ もどる',()=>{
    if(page==='memory6'||page==='memory8')return show('memory');
    if(Object.hasOwn(tableNames,page))return show('game');
-   if(/^(maid|gem)[01]$/.test(page))return show(page.slice(0,-1));
+   if(playing(page))return show(page.slice(0,-1));
    if(['memory','memoryResult','local'].includes(page))return show('game');
    if(page===originPage||['home','door','invite'].includes(page))return close();
    show(['photo','gifts'].includes(page)?'album':page==='letter'?'mail':'home');
@@ -402,6 +402,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   box.onkeydown=e=>{if(e.key==='Escape')close()};
   line.setAttribute('role','status');side.append(line,actions);box.append(top,stage,side);rest.forEach(x=>x.inert=true);panel.append(box);back.focus();
   function begin(label,joy=false){
+   actions.className='actions1423';
    serial++;stopStoryVoice611();actions.replaceChildren();actions.scrollTop=0;stage.replaceChildren();stage.className='stage1423';
    stage.style.backgroundImage='url("assets/'+row[1]+'.webp")';
    const art=joy?img(row[2]):img(friendLook552(f).replace(/\.webp$/,''));
@@ -590,31 +591,31 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     say(greeting+q[0]);for(let j=0;j<3;j++)add(q[1+j*2],()=>reward(page,j,q[2+j*2]));return;
    }
    if(page==='game'){
+    actions.className='actions1423 games1440';
     title.textContent=name(f)+'と あそぶ';
     say('どれで あそぶ？');
     add('✦ '+memoryName+(number(p.memoryWins1438)?'　★ '+p.memoryWins1438:''),()=>show('memory'));
     for(const [key,label] of Object.entries(tableNames)){
      const wins=number(p.tableWins1439?.[key]);
-     add((key==='maid'?'♡ ':'◆ ')+label+(wins?'　★ '+wins:''),()=>show(key));
+     add(tables[key][1]+' '+label+(wins?'　★ '+wins:''),()=>show(key));
     }
     add(row[3],()=>show('local'));
     if(number(p.memoryWins1438)||p.tableWins1439)actions.append(E('small','','★ は クリアした かず'));
     return;
    }
    if(Object.hasOwn(tableNames,page)){
-    const key=page,maid=key==='maid';
-    title.textContent=tableNames[key];
-    say(maid?'こうたいで １まい ひこう。ペアを すてて、さきに なくなったら かち！':'となりの ほうせきを いれかえて、３つ そろえよう。れんさも ねらってね！');
-    add(maid?'おてがる　９まい':'やさしい　20こ',()=>show(key+'0'));
-    add(maid?'じっくり　15まい':'チャレンジ　32こ',()=>show(key+'1'));
+    const key=page,[label,,instructions,easy,hard]=tables[key];
+    title.textContent=label;say(instructions);
+    add(easy,()=>show(key+'0'));
+    add(hard,()=>show(key+'1'));
     return;
    }
-   if(/^(maid|gem)[01]$/.test(page)){
+   if(playing(page)){
     const key=page.slice(0,-1),mode=page.slice(-1),ticket=serial;
     title.textContent=tableNames[key];
     tableGame(f,key,mode==='1',stage,actions,line,btn,live,()=>serial===ticket,(won,message)=>{
      if(won)return reward('game',{game:key,mode},message);
-     begin(key==='maid'?name(f)+'の かち':'おしい！',true);say(message);
+     begin(key==='maid'||key==='grab'?name(f)+'の かち':'おしい！',true);say(message);
      add('もういちど あそぶ',()=>show(key+mode));
      add('あそびを えらぶ',()=>show('game'));
     });
@@ -712,7 +713,14 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    svg('path',{d:'M31 30L34 40L44 43L34 46L31 56L28 46L18 43L28 40Z',fill:'white'}));
   return icon;
  }
- const tableNames={maid:'ババぬき',gem:'ほうせき えあわせ'};
+ const tables={
+  maid:['ババぬき','♡','こうたいで １まい ひこう。ペアを すてて、さきに なくなったら かち！','おてがる　９まい','じっくり　15まい',oldMaid],
+  gem:['ほうせき えあわせ','◆','となりの ほうせきを いれかえて、３つ そろえよう。れんさも ねらってね！','やさしい　20こ','チャレンジ　32こ',gemSwap],
+  lights:['ひかりの きおく','★','ひかった ほしの ばしょを おぼえよう。３かい まちがえたら おしまいだよ。','やさしい　９マス','チャレンジ　16マス',lights],
+  grab:['おかし はやどり','♬','おてほんと おなじ おかしを さきに とれるかな？','やさしい　３こ さきどり','チャレンジ　５こ さきどり',grab]
+ };
+ const tableNames=Object.fromEntries(Object.entries(tables).map(([key,row])=>[key,row[0]]));
+ const playing=page=>/[01]$/.test(page)&&Object.hasOwn(tables,page.slice(0,-1));
  function firstGame(f,p){
   return p.firstMemory1438?memoryName:Object.hasOwn(tableNames,p.firstGame1439)?tableNames[p.firstGame1439]:cast[f][3];
  }
@@ -721,13 +729,14 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const owner=s,wide=matchMedia('(orientation: landscape)');
   let ended=false;
   const active=()=>!ended&&current()&&field.isConnected&&live();
-  function later(ms,fn){
+  function later(ms,fn,progress){
    let elapsed=0,last=null;
    function tick(now){
     if(ended||owner!==s||!current()||!field.isConnected)return;
     if(document.hidden||!wide.matches){last=null;requestAnimationFrame(tick);return}
     if(last!==null)elapsed+=Math.min(100,now-last);
     last=now;
+    if(progress&&progress(Math.min(1,elapsed/ms))===false)return;
     if(elapsed<ms)requestAnimationFrame(tick);else if(active())fn();
    }
    requestAnimationFrame(tick);
@@ -744,7 +753,135 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const end=(win,text)=>{if(clock.active()){clock.stop();finish(win,text)}};
   const cheer=()=>{if(typeof HMAudio!=='undefined')HMAudio.play('heart')};
   const ui={field,actions,line,status,score,btn,clock,end,cheer};
-  if(key==='maid')oldMaid(f,hard,ui);else gemSwap(f,hard,ui);
+  tables[key][5](f,hard,ui);
+ }
+ function lights(f,hard,{field,actions,line,status,score,btn,clock,end,cheer}){
+  const side=hard?4:3,rounds=hard?5:4,tiles=[];
+  let round=0,lives=3,replays=hard?1:2,pattern,waiting=true;
+  const found=new Set(),missed=new Set();
+  field.style.setProperty('--side',side);
+  const replay=btn('',()=>{
+   if(!clock.active()||waiting||!replays)return;
+   replays--;reveal();
+  });
+  actions.append(replay,E('span','rule1438','ひかった ばしょを ぜんぶ タッチ！ じゅんばんは じゆうだよ。'));
+  function paint(show=false){
+   status.textContent=(round+1)+' / '+rounds+'　'+'♥'.repeat(lives)+'♡'.repeat(3-lives);
+   score.textContent=show?'ひかりを おぼえてね！':'あと '+(pattern.size-found.size)+'こ';
+   replay.textContent='もういちど みる　あと '+replays+'かい';replay.disabled=waiting||!replays;
+   tiles.forEach((b,i)=>{
+    const lit=show&&pattern.has(i),hit=found.has(i),wrong=missed.has(i);
+    b.disabled=waiting||hit||wrong;
+    b.className='light1440 '+(hit?'found1440':wrong?'miss1440':lit?'lit1440':'');
+    b.textContent=hit?'♥':wrong?'×':lit?'★':'✧';
+    b.setAttribute('aria-label',(Math.floor(i/side)+1)+'だんめ '+(i%side+1)+'ばん '+(hit?'みつけた':wrong?'はずれ':lit?'ひかり':''));
+   });
+  }
+  function reveal(){
+   waiting=true;paint(true);
+   line.textContent='ほしの ばしょを おぼえてね！';
+   clock.later((hard?1600:2400)-round*(hard?140:200),()=>{
+    waiting=false;paint();line.textContent='どこが ひかったかな？';
+   });
+  }
+  function next(){
+   found.clear();missed.clear();
+   pattern=new Set(shuffle(tiles.map((_,i)=>i)).slice(0,round+(hard?4:3)));
+   reveal();
+  }
+  function select(i){
+   if(!clock.active()||waiting||found.has(i)||missed.has(i))return;
+   if(pattern.has(i)){
+    found.add(i);cheer();line.textContent=memoryFriends[f][2];
+   }else{
+    missed.add(i);lives--;line.textContent='おしい！ ほかの ばしょを さがそう。';
+   }
+   if(!lives||found.size===pattern.size){
+    waiting=true;
+    const won=round+1===rounds;
+    paint(!lives);
+    if(!lives)score.textContent='★ が ひかった ばしょだよ';
+    else score.textContent='ぜんぶ みつけたね！';
+    clock.later(lives?950:1700,()=>{
+     if(!lives)return end(false,round+'かい クリア。'+memoryFriends[f][4]);
+     if(won)return end(true,'ひかりを ぜんぶ あつめたよ！ '+memoryFriends[f][3]);
+     round++;next();
+    });
+   }else paint();
+  }
+  for(let i=0;i<side*side;i++){const b=btn('',()=>select(i));tiles.push(b);field.append(b)}
+  next();
+ }
+ // Each candy has a distinct silhouette, so the game does not depend on color.
+ const sweets=[
+  ['キャンディ','#ed5c97','M6 25L32 42Q50 21 68 42L94 25L89 50L94 75L68 58Q50 79 32 58L6 75L11 50Z','M38 37L32 63M62 37L56 65M51 36L45 64'],
+  ['ドーナツ','#bb70c8','M50 10A40 40 0 1 1 49.9 10M50 36A14 14 0 1 0 50.1 36','M31 29L38 34M62 22L68 27M73 50L80 47M54 72L59 79M22 58L28 62'],
+  ['クッキー','#dc9136','M50 8Q63 6 68 19Q82 18 82 32Q98 44 87 57Q94 74 74 78Q65 95 50 87Q33 96 25 79Q6 77 13 58Q1 44 18 32Q17 20 32 19Q38 6 50 8Z','M32 36h3M59 29h3M47 51h3M67 61h3M30 65h3'],
+  ['アイス','#2ebfa7','M20 48Q14 13 50 10Q86 13 80 48L53 93H47Z','M22 48H78M36 55L55 76M64 55L48 72M31 32Q35 22 44 22'],
+  ['ケーキ','#eb5362','M12 42L45 27Q33 7 53 9Q71 11 63 30L89 42V82H12Z','M16 47H85M16 65H85M44 29H65'],
+  ['プリン','#e69f22','M14 77L29 21Q50 10 71 21L86 77Q50 96 14 77Z','M29 30Q48 40 71 30M34 46L29 67']
+ ];
+ function sweetArt(i){
+  const [,fill,d,detail]=sweets[i];
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');
+  for(const [path,color,edge,width] of [[d,fill,'#8a4361',3],[detail,'none',i===2||i===5?'#82412d':'#fff8cc',i===2?9:5]]){
+   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   for(const [k,v] of Object.entries({d:path,fill:color,stroke:edge,'stroke-width':width,'stroke-linecap':'round','fill-rule':'evenodd'}))p.setAttribute(k,v);
+   svg.append(p);
+  }
+  return svg;
+ }
+ function grab(f,hard,{field,actions,line,status,score,btn,clock,end,cheer}){
+  const count=hard?6:4,goal=hard?5:3,plates=[],points=[0,0];
+  const sample=E('div','sample1440'),tray=E('div','sweets1440'),bar=E('div','time1440');
+  sample.setAttribute('aria-live','polite');
+  tray.style.setProperty('--cols',count/2);
+  field.append(sample,bar,tray);
+  actions.append(E('span','rule1438','おてほんと おなじ おかしを さきに とろう。まちがえると あいての てんだよ！'));
+  let target,last=-1,open=false,turn=0,layout;
+  const speed={aqua:70,flare:-90,flora:150,luna:0,stella:-50}[f];
+  function update(){
+   score.textContent='リボン '+points[0]+'　たい　'+name(f)+' '+points[1];
+  }
+  function settle(i){
+   if(!open||!clock.active())return;
+   open=false;
+   const won=i===target;
+   points[won?0:1]++;update();
+   plates.forEach((b,j)=>{b.disabled=true;b.className='sweet1440 '+(j===target?'right1440':j===i?'miss1440':'')});
+   if(won)cheer();
+   status.textContent=(won?'あなた':name(f))+'が とった！';
+   line.textContent=won?memoryFriends[f][2]:i<0?'ひとあし おさきに！':'おしい！ '+sweets[layout[target]][0]+' だよ。';
+   clock.later(1050,()=>{
+    if(points.includes(goal))return end(won,points[0]+' たい '+points[1]+'。'+(won?'あなたの かち！ '+memoryFriends[f][3]:memoryFriends[f][4]));
+    ready();
+   });
+  }
+  function ready(){
+   const ticket=++turn;
+   status.textContent=goal+'こ さきに とろう';line.textContent='おてほんが でたら タッチ！';
+   sample.replaceChildren(E('strong','','ようい…'));bar.style.setProperty('--left','100%');
+   layout=shuffle(sweets.map((_,i)=>i)).slice(0,count);
+   target=shuffle(layout.map((_,i)=>i)).find(i=>layout[i]!==last);
+   last=layout[target];
+   plates.forEach((b,i)=>{
+    b.disabled=true;b.className='sweet1440';b.replaceChildren(sweetArt(layout[i]));
+    b.setAttribute('aria-label',sweets[layout[i]][0]);
+   });
+   clock.later(850+Math.random()*650,()=>{
+    sample.replaceChildren(sweetArt(last),E('strong','',sweets[last][0]));
+    status.textContent='いま！';line.textContent=sweets[last][0]+'を とろう！';open=true;
+    plates.forEach(b=>b.disabled=false);
+    const ms=(hard?1500:2500)+speed-(turn-1)*(hard?70:140)+Math.floor(Math.random()*200);
+    clock.later(ms,()=>settle(-1),fraction=>{
+     if(!open||ticket!==turn)return false;
+     bar.style.setProperty('--left',(100*(1-fraction))+'%');
+    });
+   });
+  }
+  for(let i=0;i<count;i++){const b=btn('',()=>settle(i));plates.push(b);tray.append(b)}
+  update();ready();
  }
  function oldMaid(f,hard,{field,actions,line,status,score,btn,clock,end,cheer}){
   const size=hard?7:4,faces=shuffle(jewels.map((_,i)=>i)).slice(0,size);
