@@ -126,13 +126,13 @@ function visual1031(k){
 }
 function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).includes(k))return false;
  const course=app.querySelector('.course995');if(!course)return false;const owner=s;const panel=E('section','lesson996');panel.setAttribute('aria-label','先生の予習');
- const title=E('h3','','① まなぶ：'+units[k][1]);title.tabIndex=-1;const teacher=E('div','lessonTeacher996');const img=E('img');img.src='assets/npc737-teacher-guide.webp';img.alt='魔法学園の先生';teacher.append(img,E('p','',l[0]));
- const example=E('div','lessonExample996',l[1]);
+ const title=E('h3','','① まなぶ：'+units[k][1]);title.tabIndex=-1;const teacher=E('div','lessonTeacher996');const img=E('img');img.src='assets/npc737-teacher-guide.webp';img.alt='魔法学園の先生';teacher.append(img,annotate(E('p','',l[0]),l[0]));
+ const example=annotate(E('div','lessonExample996',l[1]),l[1]);
  // dev1199: the already-owned dress remains unchanged during reading lessons.
  const readingUnit=t==='lang'&&(['read','read43','storylang','explainlang','readings194','read983_2','compare988'].includes(k)||/^kanji47_[2-6]$/.test(k));
  const dressId=s.hmDressActive644;
  if(readingUnit&&!s.hmCloset866?.active&&[2,3,4,5,6].includes(dressId)&&HMDress644.read(s.hmDressOwned644).includes(dressId)){
-  const art=E('img','lessonReadPortrait1199');art.alt='本を 読む リボン';const text=E('span','lessonReadText1199',l[1]);
+  const art=E('img','lessonReadPortrait1199');art.alt='本を 読む リボン';const text=annotate(E('span','lessonReadText1199',l[1]),l[1]);
   example.classList.add('lessonReading1199');example.replaceChildren(art,text);
   art.addEventListener('error',()=>{if(art.parentNode===example){art.remove();example.classList.remove('lessonReading1199')}},{once:true});
   art.src='assets/exp1178/ribbon-d'+dressId+'-read.webp';
@@ -144,5 +144,37 @@ function open(g,t,k,practice){const l=lessons[k];if(!l||!HMCourse995.keys(g,t).i
  order.forEach(i=>{const button=B(l[3][i],()=>{if(s!==owner||!panel.isConnected||button.disabled)return;for(const b of choices.children){delete b.dataset.lessonResult1201;b.removeAttribute('aria-label')}const correct=i===l[4];button.dataset.lessonResult1201=correct?'correct':'retry';button.setAttribute('aria-label',l[3][i]+'、'+(correct?'せいかい':'もういちど'));if(correct){feedback.textContent='せいかい！ れんしゅうへ すすもう。';go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent='もういちど 例を みて かんがえよう。';}});choices.append(button)});
  const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>{if(s!==owner||!panel.isConnected)return;speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')}),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
 }
-window.HMLesson996={open,keys:()=>Object.keys(lessons)};
+// Only annotate reviewed lesson text. Never supply readings on assessed kanji.
+const schoolWords=Object.fromEntries('一万:いちまん 一億:いちおく 万:まん 分母:ぶんぼ 違:ちが 分数:ぶんすう 通分:つうぶん 足:た 整数:せいすう 小数点以下:しょうすうてんいか 桁数:けたすう 合:あ 比:ひ 量:りょう 関係:かんけい 表:ひょう 同:おな 数:かず 両方:りょうほう 割:わ 変:か 円:えん 面積:めんせき 半径:はんけい 円周率:えんしゅうりつ 求:もと 算:ざん 分子:ぶんし 逆数:ぎゃくすう 角柱:かくちゅう 体積:たいせき 底面積:ていめんせき 高:たか 平方:へいほう 立方:りっぽう 大:おお 分:ぶん 等分:とうぶん 引:ひ 残:のこ 小数点:しょうすうてん 位:くらい 何倍:なんばい 考:かんが 小数:しょうすう 倍:ばい 計算:けいさん 答:こた 方法:ほうほう 気:き 三角形:さんかくけい 底辺:ていへん 全部:ぜんぶ 個数:こすう 個:こ 一方:いっぽう 比例:ひれい 速:はや 道:みち 時間:じかん 時速:じそく 百:ひゃく 十:じゅう 一:いち 本:ほん 束:たば 時刻:じこく 時計:とけい 示:しめ 時:じ 間:あいだ 長:なが 千:せん 長方形:ちょうほうけい 周:まわ 横:よこ 回:かい 半分:はんぶん 始:はじ 終:お 中心:ちゅうしん 円周:えんしゅう 通:とお 直径:ちょっけい 組:く 図形:ずけい 重:かさ 帯分数:たいぶんすう 真分数:しんぶんすう 直:なお 多角形:たかくけい 頂点:ちょうてん 角形:かくけい 五角形:ごかくけい 内角:ないかく 和:わ 形:かたち 対角線:たいかくせん 割合:わりあい 使:つか 全体:ぜんたい 人:ひと 底面:ていめん 最頻値:さいひんち 最:もっと 多:おお 現:あらわ 値:あたい 左:ひだり 赤:あか 青:あお 半:はん 数字:すうじ 合計:ごうけい 必要:ひつよう 行:ぎょう 公倍数:こうばいすう 倍数:ばいすう 小:ちい 正:せい 最小公倍数:さいしょうこうばいすう 公約数:こうやくすう 切:き 中:なか 最大:さいだい 探:さが 最大公約数:さいだいこうやくすう 反比例:はんぴれい 積:せき 一定:いってい 前:まえ 拡大図:かくだいず 対応:たいおう 辺:へん 倍率:ばいりつ 中央値:ちゅうおうち 順:じゅん 並:なら 真:ま 上着:うわぎ 種類:しゅるい 選:えら 百分:ひゃくぶん 概数:がいすう 見:み 以上:いじょう 上:あ 以下:いか 捨:す 直角:ちょっかく 鋭角:えいかく 平行四辺形:へいこうしへんけい 斜:なな 垂直:すいちょく 台形:だいけい 上底:じょうてい 下底:かてい 皿:さら 平均:へいきん 直方体:ちょくほうたい 円柱:えんちゅう 百分率:ひゃくぶんりつ 述語:じゅつご 何:なに 言葉:ことば 花:はな 咲:さ 指:さ 内容:ないよう 文:ぶん 読:よ 確:たし 買:か 修飾語:しゅうしょくご 説明:せつめい 白:しろ 鳥:とり 飛:と 慣用句:かんようく 決:き 意味:いみ 手:て 貸:か 助:たす 接続語:せつぞくご 晴:は 出:で 理由:りゆう 結果:けっか 要点:ようてん 文章:ぶんしょう 大切:たいせつ 細:こま 例:れい 省:はぶ 犬:いぬ 猫:ねこ 水:みず 動物:どうぶつ 構成:こうせい 話題:わだい 最初:さいしょ 次:つぎ 最後:さいご 直角二等辺三角形:ちょっかくにとうへんさんかくけい 正方形:せいほうけい 山:やま 川:かわ 音:おと 切手:きって 主語:しゅご 庭:にわ 走:はし 前後:ぜんご 反対:はんたい 雨:あめ 降:ふ 尊敬語:そんけいご 相手:あいて 行動:こうどう 謙譲語:けんじょうご 自分:じぶん 敬:うやま 先生:せんせい 覧:らん 拝見:はいけん 主張:しゅちょう 伝:つた 根拠:こんきょ 支:ささ 事実:じじつ 日:ひ 持:も 覚:おぼ 仲間:なかま 集:あつ 果物:くだもの 文字:もじ 入:い 助詞:じょし 公園:こうえん 遊:あそ 動作:どうさ 場所:ばしょ 自分側:じぶんがわ 言:い 私:わたし 申:もう 漢字:かんじ 渡:わた 書:か 登:のぼ 見分:みわ 紙:かみ 角:かく 開:ひら 方:かた 一直線:いっちょくせん 出来事:できごと 順序:じゅんじょ 種:たね 芽:め 注目:ちゅうもく 傘:かさ 意見:いけん 判断:はんだん 気温:きおん 度:ど 今日:きょう 快適:かいてき 人物:じんぶつ 話:はなし 友:とも 空:そら 順番:じゅんばん 朝起:あさお 顔:かお 洗:あら 朝:あさ 食:た 説明文:せつめいぶん 夏:なつ 黄色:きいろ 火山:かざん 棒:ぼう 数量:すうりょう 目盛:めも 単位:たんい 確認:かくにん 折:お 線:せん 度上:どあ 帯:おび 各部分:かくぶぶん 度数分布表:どすうぶんぷひょう 数値:すうち 範囲:はんい 各範囲:かくはんい 未満:みまん 熟語:じゅくご 海:うみ 湖:みずうみ 季節:きせつ 銅:どう 板:いた 宇宙:うちゅう 平行:へいこう 直線:ちょくせん 交:まじ 向:む 分度器:ぶんどき 作:つく 位置:いち 印:しるし 結:むす 段落:だんらく 一番伝:いちばんつた 毎日水:まいにちみず 日当:ひあ 育:そだ 世話:せわ 二:に 共通点:きょうつうてん 食事:しょくじ 運動:うんどう 筆者:ひっしゃ 減:へ 安全:あんぜん'.split(' ').map(v=>v.split(':')));
+function parts(text){
+ const out=[];
+ for(const m of text.matchAll(/\p{Script=Han}+|[^\p{Script=Han}]+/gu)){
+  const word=m[0],before=text.slice(0,m.index),after=text.slice(m.index+word.length);
+  let y=schoolWords[word];
+  if(word==='分'){
+   if(after.startsWith('け'))y='わ';
+   else if(!after.startsWith('の')&&/(?:[01])$/.test(before))y='ぷん';
+   else if(/5$|は $|を$/.test(before))y='ふん';
+  }
+  if(word==='表'&&after.startsWith('す'))y='あらわ';
+  if(word==='数'&&after.startsWith('え'))y='かぞ';
+  if(word==='比'&&after.startsWith('べ'))y='くら';
+  if(word==='人'&&/\d$/.test(before))y=before.endsWith('2')&&!/\d2$/.test(before)?'り':'にん';
+  if(word==='本'&&before.endsWith('3'))y='ぼん';
+  if(word==='角'&&before.endsWith('紙の'))y='かど';
+  if(word==='一'&&after.startsWith('つ'))y='ひと';
+  if(word==='入'&&/^ら|^る/.test(after))y='はい';
+  if(word==='時'&&before.endsWith('示す'))y='とき';
+  if(word==='何'&&after.startsWith('だ'))y='なん';
+
+  if(word==='人'&&y==='り'){const prev=out.at(-1);prev[0]=prev[0].slice(0,-1);out.push(['2人','ふたり']);continue}
+  out.push([word,y||'']);
+ }
+ return out;
+}
+function annotate(el,t){
+ if(typeof storyText419==='function')storyText419(el,t,parts);
+ return el;
+}
+window.HMLesson996={parts,open,example:k=>Object.hasOwn(lessons,k)?lessons[k].slice(0,2):null,keys:()=>Object.keys(lessons)};
 })();

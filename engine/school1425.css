@@ -45,3 +45,21 @@
 #app .class1425 button:nth-child(4){background:linear-gradient(#ffffeb,#ffe589)!important}
 #app .class1425 button:nth-child(5){background:linear-gradient(#eeffec,#bfeec7)!important}
 #app .class1425 button:nth-child(2){background:linear-gradient(#fff4ff,#e7c9ff)!important}
+#app .school1425{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .clock1426,#app .cake1426{position:relative;width:min(45vh,34vw);aspect-ratio:1;border-radius:50%;background:#fffbec;border:5px double #b17238;flex:none}
+#app .clock1426 b{position:absolute;transform:translate(-50%,-50%);font-size:clamp(11px,3vh,19px)}
+#app .clock1426 i{position:absolute;left:49%;bottom:50%;width:2%;height:25%;transform-origin:center bottom;border-radius:8px;background:#a1266a}
+#app .clock1426 .minute1426{height:36%;background:#16688b}
+@media(prefers-reduced-motion:no-preference){#app .clock1426 i{transition:transform .75s ease-out}}
+#app .coins1426,#app .shares1426{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#app .coins1426 b{display:grid;place-items:center;border-radius:50%;width:clamp(32px,7vh,55px);aspect-ratio:1;color:white;background:#ac5d36;border:4px double #ffd596}
+#app .shares1426 span{border-radius:14px;padding:4px;background:#ffe1f1;border:1px solid #cf8c5a;display:grid;justify-items:center;max-width:30%}
+#app .shares1426 img{height:10vh;width:9vh;object-fit:cover;object-position:50% 10%}
+#app .board1425 mark{background:#ffe381;color:#701555;border-bottom:3px solid #cc4c85}
+#app .summary1426{background:#fff5e8;border:2px solid #e4b568;border-radius:16px;padding:10px;line-height:1.6}
+#app .summary1426 h4{margin:8px 0}
+#app .graph1426{display:grid;grid-template-columns:7em 1fr minmax(9em,auto);align-items:center;gap:6px;padding:3px}
+#app .graph1426 progress{width:100%;accent-color:#b03982}
+#app .goal1426 input{width:6em;font-size:16px;padding:7px}
+#app .board1425>strong{line-height:1.65}
+#app .help1425{display:block}
