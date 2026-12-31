@@ -323,6 +323,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const r=ranksAt(bond(f)),row=cast[f];
   return ['リボン、こんにちは！ '+row[6],'リボンちゃん！ また あえて うれしいな。'+row[6],'リボンちゃん、ふたりだけの ひみつ、きいてくれる？','しんゆうの リボンへ。'+row[8],'ずっと しんゆうの リボン！ '+row[9]][r];
  }
+ function keepsake(f,n=hmState()){
+  if(HMLetters.read(n.letters).includes(f))return 'read';
+  return HMLetters.available(n,f)?'ready':'locked';
+ }
  function entry(detail,f){
   if(!available(f))return;
   detail.querySelector('.corner1423')?.remove();
@@ -331,7 +335,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const next=ranksAt(bond(f));
   box.append(E('strong','',ranks[next]+' ♡ '+(next===4?'20':('あと '+((next+1)*5-bond(f))+' で '+ranks[next+1]))),
    button('ふたりの じかん',jump('home')),button('あそぶ',jump('game')),
-   button('そうだん',jump('advice')),button('おてがみ '+mail(f).filter(x=>x.answer===undefined).length,jump('mail')));
+   button('そうだん',jump('advice')),button('おてがみ '+(mail(f).filter(x=>x.answer===undefined).length+Number(keepsake(f)==='ready')),jump('mail')));
   const meter=detail.querySelector('.bondPanel896');if(meter)meter.after(box);else detail.prepend(box);
  }
  function door(nav,live){
@@ -493,7 +497,18 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(page==='mail'){
     say('リボンに おてがみを かいたよ。');
     for(const item of mail(f))add((item.answer===undefined?'♡ ':'✓ ')+(item.id.startsWith('gift')?'おくりものの おれい':item.id.startsWith('day')?item.id.slice(3)+'にちめの おてがみ':item.id==='play'?'あそんだ きねん':item.id==='talk'?'そうだんの おれい':'しんゆうの やくそく'),()=>letter(item.id));
-    add('ゆうじょうの おてがみへ',()=>go(()=>hmLetterBox(f)));return;
+    const status=keepsake(f);
+    add(status==='locked'?'なかよし 3 で おてがみ':(status==='read'?'✓ ':'♡ ')+'ゆうじょうの おてがみ',()=>{
+     const n=hmState();
+     if(keepsake(f,n)==='locked'){say('なかよし 3 に なったら、おてがみを おくるね。');return}
+     const updated=HMLetters.collect(n,f);
+     if(updated){
+      if(!hmCommit865(updated)){warn();return}
+      changed=true;
+     }
+     begin('ゆうじょうの おてがみ',true);say(HMLetters.messages[f]);
+     add('おてがみに もどる',()=>show('mail'));
+    });return;
    }
    if(page==='talk'||page==='advice'){
     const i=topic(f,page),q=chats[f][i];

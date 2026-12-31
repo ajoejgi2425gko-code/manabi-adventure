@@ -93,12 +93,7 @@
   list.append(btn('なかまへ もどる',back));body.append(list);p.classList.add('screen734');p.style.setProperty('--bg734',"url('assets/ribbon-room.webp')");p.replaceChildren(top,body);
  };
  hmLetterCollect=function(f){const n=HMLetters.collect(hmState(),f);if(!n)return;if(!hmCommit865(n))return;hmLetterBox()};
- const prior=hmFriendClub;hmFriendClub=function(...a){const ret=prior.apply(this,a),detail=app.querySelector('.friendDetail734');if(!detail)return ret;
-  function refresh(){detail.querySelector('[data-letter1010]')?.remove();const f=app.querySelector('[data-friend734][aria-pressed="true"]')?.dataset.friend734,n=hmState();if(!Object.hasOwn(HMLetters.messages,f)||!HMLife.available(n,f))return;
-   const read=HMLetters.read(n.letters).includes(f),ready=HMLetters.available(n,f);const b=btn(read?'お手紙を よみかえす':ready?'💌 お手紙が とどいたよ':'お手紙ノート',()=>hmLetterBox(f));b.dataset.letter1010=f;detail.append(b);
-  }
-  for(const card of app.querySelectorAll('[data-friend734]'))card.addEventListener('click',refresh);refresh();return ret;
- };
+
 })();
 
 /* dev1019: keep Mity's earned fairy form in tea and modernize repeat guest selection. */

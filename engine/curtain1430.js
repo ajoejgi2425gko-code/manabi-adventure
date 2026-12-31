@@ -83,7 +83,7 @@ const HMCurtain1430=(()=>{
  function stop(){
   carry=null;if(!active)return;
   clearTimeout(active.timer);
-  active.toggle.textContent='▶ おまかせ';active.toggle.setAttribute('aria-pressed','false');active=null;
+  active.toggle.textContent='▶ AUTO';active.toggle.setAttribute('aria-pressed','false');active=null;
  }
  function ended(panel,who,text){
   const a=active;
@@ -96,13 +96,68 @@ const HMCurtain1430=(()=>{
    try{hmNext(1)}finally{carry=null}
   },a.pause);
  }
+ // An illustration is a pause on the current line, never a new checkpoint.
+ const lastArt=new WeakMap();
+ function firstView(run,src){
+  const before=lastArt.get(run);
+  lastArt.set(run,src);
+  return !!src&&src!==before;
+ }
+ function picture(ep,index,art){
+  const special=art.querySelector('.hmAwakeningCG1286');
+  if(special)return special.src;
+  const file=typeof storyCG775==='function'&&storyCG775(ep,index);
+  if(file&&file!=='cg-eclipse.webp'&&!art.querySelector('.success615'))return 'assets/'+file;
+  return art.matches('.hmCG259,.cgScene749')?art.querySelector('img')?.getAttribute('src'):null;
+ }
+ function preview(panel,run,src,auto){
+  const at=run.line,owner=s,box=document.createElement('dialog'),image=document.createElement('img');
+  const live=()=>box.isConnected&&hmRun===run&&run.line===at&&s===owner&&panel===app.firstElementChild;
+  let timer;
+  function finish(){
+   const resume=live();
+   clearTimeout(timer);
+   if(box.open)box.close();
+   box.remove();
+   if(resume&&s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)readStory611();
+  }
+  function schedule(){
+   clearTimeout(timer);
+   if(auto&&live()&&!document.hidden&&window.innerWidth>window.innerHeight&&image.naturalWidth)timer=setTimeout(finish,3200);
+  }
+  box.className='preview1432';
+  box.setAttribute('aria-label','えを タップして おはなしへ');
+  const tap=button('',finish);
+  image.alt='おはなしを つづける';
+  tap.append(image);box.append(tap);
+  box.oncancel=e=>{e.preventDefault();finish()};
+  const cancel=new AbortController(),options={signal:cancel.signal};
+  box.onclose=()=>{clearTimeout(timer);cancel.abort()};
+  document.addEventListener('visibilitychange',schedule,options);
+  window.addEventListener('resize',schedule,options);
+  const observer=new MutationObserver(()=>{
+   if(!live()){clearTimeout(timer);cancel.abort();observer.disconnect()}
+  });
+  observer.observe(app,{childList:true,subtree:true});
+  stopStoryVoice611();
+  panel.append(box);
+  image.onload=schedule;image.onerror=finish;
+  image.src=src;
+  if(typeof box.showModal==='function')box.showModal();else box.setAttribute('open','');
+ }
  function stage(panel,run,ep){
   const i=run.line,row=ep.lines[i],id=ep.id;
   const again=carry?.run===run&&carry.index===i&&carry.id===id;
   stop();
-  if(!panel||!row||ep.quiz?.at===i)return;
+  if(!panel||!row||ep.quiz?.at===i){lastArt.delete(run);return}
   const frame=panel.querySelector('.story285Frame'),art=frame?.querySelector('.hmScene,.hmCG259'),line=frame?.querySelector('.hmDialog>p');
   if(!line||!art)return;
+  const dialog=line.parentElement;
+  const tools=document.createElement('span');tools.className='storyTools1432';
+  dialog.prepend(tools);
+  const src=picture(ep,i,art);
+  if(src)tools.viewPicture=()=>{if(panel.isConnected&&hmRun===run&&run.line===i)preview(panel,run,src,false)};
+  if(firstView(run,src))preview(panel,run,src,again);
   const mood=moments[id]?.[i];
   const face=faces[id+':'+i],img=art.querySelector('img');
   if(img&&art.matches('.hmScene:not(.cgScene749)')){
@@ -122,19 +177,19 @@ const HMCurtain1430=(()=>{
   if(i>=ep.lines.length-1||s.voiceEnabled1107===false||s.storyAutoVoice611===false||Number(s.voiceVolume1107)===0)return;
   const valid=()=>panel.isConnected&&app.firstElementChild===panel&&!(line.scrollHeight>line.clientHeight+2)&&hmRun===run&&s===run.owner&&run.line===i&&!document.hidden&&!frame.classList.contains('artOnly1107')&&!line.closest('[hidden]')&&window.innerWidth>window.innerHeight;
   if(line.scrollHeight>line.clientHeight+2)return;
-  const toggle=button('▶ おまかせ',()=>{
+  const toggle=button('▶ AUTO',()=>{
    if(active){stop();return}
    if(!valid())return;
    begin();readStory611();
   });
   function begin(){
    active={toggle,panel,run,index:i,id,row,valid,pause:mood?1350:row[1].includes('……')?950:580};
-   toggle.textContent='Ⅱ とめる';toggle.setAttribute('aria-pressed','true');
+   toggle.textContent='Ⅱ AUTO';toggle.setAttribute('aria-pressed','true');
   }
-  toggle.className='flow1430';toggle.setAttribute('aria-pressed','false');frame.append(toggle);
-  panel.addEventListener('click',e=>{if(toggle!==e.target&&active?.panel===panel)stop()},true);
+  toggle.className='flow1430';toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','おはなしを じどうで すすめる');tools.append(toggle);
+  panel.addEventListener('click',e=>{if(toggle!==e.target&&!e.target.closest('.preview1432')&&active?.panel===panel)stop()},true);
   if(again)begin();
  }
  if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- return {stage,ended,complete,shelf,ready,award,cards,moments,stop};
+ return {firstView,picture,stage,ended,complete,shelf,ready,award,cards,moments,stop};
 })();

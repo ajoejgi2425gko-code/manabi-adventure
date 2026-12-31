@@ -48,11 +48,13 @@
  function adapt(){const p=app.firstElementChild;if((audio&&audio.__hmPanel1108!==p)||(queuePanel&&(queuePanel!==p||queueOwner!==s)))stopStoryVoice611();if(active&&active!==p)active=null;if(!p)return;
  if(p.matches('.friendScene716'))readFriendScene(p);
  const c=configs.find(x=>p.matches(x[0])&&p.querySelector(x[1]));if(!c)return;const d=p.querySelector(c[1]),frame=c[2]?p.querySelector(c[2]):p,art=c[3].split(',').map(q=>frame?.querySelector(q)).find(Boolean);if(!d||!art||!frame)return;
- let toggle=frame.querySelector(':scope > .viewToggle1107');
+ const tools=d.querySelector('.storyTools1432');
+ let toggle=frame.querySelector(':scope > .viewToggle1107')||tools?.querySelector('.viewToggle1107');
  frame.classList.add('viewFrame1107');d.classList.add('viewDialog1107');for(const old of frame.querySelectorAll('.viewArt1107'))if(old!==art)old.classList.remove('viewArt1107');art.classList.add('viewArt1107');
+ if(tools)tools.hidden=blocked(frame);
  if(blocked(frame)){if(toggle)toggle.remove();frame.classList.remove('artOnly1107');if(d.hidden)d.hidden=false;return}
- if(toggle){const hidden=frame.classList.contains('artOnly1107');if(d.hidden!==hidden)d.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));maybeRead1161(p,d,frame);return}
- toggle=button('えを ぜんぶ みる',()=>{if(!frame.isConnected||app.firstElementChild!==p||!frame.contains(toggle))return;const current=frame.querySelector(c[1]);if(!current||blocked(frame))return;const hidden=frame.classList.toggle('artOnly1107');current.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));if(hidden)stopStoryVoice611();toggle.focus({preventScroll:true})});toggle.className='viewToggle1107';toggle.setAttribute('aria-pressed','false');frame.append(toggle);active=p;
+ if(toggle){const hidden=frame.classList.contains('artOnly1107');if(tools&&toggle.parentElement!==(hidden?frame:tools))(hidden?frame:tools).append(toggle);if(d.hidden!==hidden)d.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));maybeRead1161(p,d,frame);return}
+ toggle=button('えを ぜんぶ みる',()=>{if(!frame.isConnected||app.firstElementChild!==p||!frame.contains(toggle))return;const current=frame.querySelector(c[1]);if(!current||blocked(frame))return;if(tools?.viewPicture)return tools.viewPicture();const hidden=frame.classList.toggle('artOnly1107');if(tools)(hidden?frame:tools).append(toggle);current.hidden=hidden;const label=hidden?'おはなしを もどす':'えを ぜんぶ みる';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(hidden));if(hidden)stopStoryVoice611();toggle.focus({preventScroll:true})});toggle.className='viewToggle1107';toggle.setAttribute('aria-pressed','false');(tools||frame).append(toggle);active=p;
  maybeRead1161(p,d,frame);
  }
 

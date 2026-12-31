@@ -7,4 +7,3 @@ const HMLetters=Object.freeze({
 });
 function hmLetterBox(){const n=hmState();hmPage('仲間からの お手紙','<p>仲良くなると お手紙が とどくよ。いつでも 読みかえせるよ。</p>'+Object.keys(HMLetters.messages).filter(f=>HMLetters.available(n,f)||HMLetters.read(n.letters).includes(f)).map(f=>`<div class="hmRoutine"><strong>${hmFriendNames[f]}</strong>${HMLetters.read(n.letters).includes(f)?`<p>${HMLetters.messages[f]}</p>`:`<button onclick="hmLetterCollect('${f}')">お手紙を ひらく</button>`}</div>`).join('')+(!Object.keys(HMLetters.messages).some(f=>HMLetters.available(n,f)||HMLetters.read(n.letters).includes(f))?'<p>まだ お手紙は ないよ。仲間と あそぼう！</p>':''))}
 function hmLetterCollect(f){const n=HMLetters.collect(hmState(),f);if(n)hmSave(n);hmLetterBox()}
-const hmLetterMap=hmMapVisit;hmMapVisit=function(id){hmLetterMap(id);if(id==='room'||id==='square')app.querySelector('.hmNav')?.insertAdjacentHTML('beforebegin','<button onclick="hmLetterBox()">💌 お手紙ノート</button>')};
