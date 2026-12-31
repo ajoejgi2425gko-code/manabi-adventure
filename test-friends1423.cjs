@@ -224,3 +224,105 @@ ctx.document.hidden=false;close();drain();
 assert.equal(JSON.stringify(s),unchanged);
 assert.equal(ctx.family.profiles[1].record.friends1423,undefined);
 console.log('PASS memory: five partners, two decks, remembered pairs, win/draw/loss, pause, retry, album and letters');
+
+
+// Use the shipped buttons, frame clock, profile writer and hidden-hand rules.
+const table=key=>modal().children[1].querySelector('.'+key+'1439');
+const startTable=(f,key,hard)=>{
+ api.open(f,'game');tap(key==='gem'?'ほうせき えあわせ':'ババぬき');
+ tap(key==='gem'?(hard?'32こ':'20こ'):(hard?'15まい':'９まい'));
+ assert.ok(table(key));
+};
+const resetFriend=f=>{s.friends1423[f]={};s.hmCampaign.life.bonds[f]=0};
+const fixed=()=>vm.runInContext('Math.random=()=>0.99999',ctx);
+function winTable(f,key,hard){
+ const before=JSON.stringify(s);
+ fixed();startTable(f,key,hard);
+ ok=false;
+ if(key==='maid'){
+  const hand=()=>table(key).children[0].children;
+  assert.equal(hand().length,hard?8:5);
+  for(let i=0;i<(hard?4:2);i++){
+   assert.ok(hand().every(b=>b.children[0].textContent==='✦'));
+   const b=hand()[0];b.onclick();b.onclick();assert.ok(hand().every(x=>x.disabled));
+   drain();
+  }
+ }else{
+  const cells=table(key).children;
+  assert.equal(cells.length,25);
+  tap('ヒント');
+  const marked=cells.filter(b=>b.classList.has('tip1439'));
+  assert.equal(marked.length,2);
+  marked[0].onclick();marked[1].onclick();
+  assert.ok(cells.every(b=>b.disabled));drain();
+ }
+ assert.equal(JSON.stringify(s),before);
+ ok=true;tap('ほぞんする');
+ assert.equal(s.friends1423[f].tableWins1439[key],hard?2:1);
+ assert.equal(s.hmCampaign.life.bonds[f],hard?4:2);
+ assert.equal(api.mail(f).filter(x=>x.id==='play').length,1);
+ const label=key==='gem'?'ほうせき えあわせ':'ババぬき';
+ assert.ok(api.memories(f)[0][0].includes(label));
+ assert.ok(api.mail(f).find(x=>x.id==='play').text.includes(label));
+ tap('もういちど');assert.ok(table(key));back1438();back1438();close();
+}
+const mockElement=ctx.document.createElement;
+ctx.document.createElement=tag=>{
+ const b=mockElement(tag);b.classList=new Set();
+ b.classList.remove=b.classList.delete;return b;
+};
+for(const f of Object.keys(api.cast))for(const key of ['maid','gem']){
+ resetFriend(f);
+ winTable(f,key,false);winTable(f,key,true);
+}
+const untouched=JSON.stringify(s);
+startTable('aqua','maid',false);
+const pull=i=>{table('maid').children[0].children[i].onclick();drain()};
+let calls=0;
+ctx.testRandom=()=>calls++===0?.99999:0;
+vm.runInContext('Math.random=testRandom',ctx);
+pull(4);pull(0);pull(0);
+assert.match(modal().children[0].children[1].textContent,/アクアの かち/);
+tap('もういちど');table('maid').children[0].children[0].onclick();close();drain();
+assert.equal(JSON.stringify(s),untouched);
+console.log('PASS five friends × two games × two levels, win, loss, retry, mail, album, cancellation');
+
+
+// Replay generated layouts. The hint must be legal and must not mutate the grid.
+const gameSource=read('engine/friends1423.js');
+const rules=vm.runInContext('(()=>{'+gameSource.slice(gameSource.indexOf(' function gemLines('),gameSource.indexOf(' function gemSwap('))+';return {gemLines,gemHint,gemBoard,swap}})()',ctx);
+let seed1439=123;
+ctx.random1439=()=>((seed1439=(Math.imul(seed1439,1664525)+1013904223)>>>0)/4294967296);
+vm.runInContext('Math.random=random1439',ctx);
+for(const colors of [[0,1,2,3],[0,1,2,3,4]])for(let n=0;n<500;n++){
+ const a=rules.gemBoard(colors),saved=a.join();
+ assert.equal(rules.gemLines(a).size,0);
+ const [i,j]=rules.gemHint(a);
+ assert.equal(a.join(),saved);
+ assert.equal(Math.abs(i%5-j%5)+Math.abs(Math.floor(i/5)-Math.floor(j/5)),1);
+ rules.swap(a,i,j);assert.ok(rules.gemLines(a).size>=3);
+}
+const playField=()=>table('gem').children;
+let lost=false;
+for(let run=0;run<20&&!lost;run++){
+ const previous=JSON.stringify(s);
+ startTable('aqua','gem',true);
+ for(let m=0;m<8&&table('gem');m++){
+  const tiles=playField(),a=tiles.map(b=>b.gem1439);
+  const moves=[];
+  for(let i=0;i<25;i++)for(const j of [i+1,i+5]){
+   if(j>=25||j===i+1&&i%5===4)continue;
+   rules.swap(a,i,j);const size=rules.gemLines(a).size;rules.swap(a,i,j);
+   moves.push({i,j,size});
+  }
+  const play=({i,j})=>{tiles[i].onclick();tiles[j].onclick()};
+  play(moves.find(x=>!x.size));assert.equal(frames.length,0);
+  assert.equal(tiles.map(b=>b.gem1439).join(),a.join());
+  play(moves.find(x=>x.size===3)||moves.find(x=>x.size));drain();
+ }
+ lost=modal().children[0].children[1].textContent.includes('おしい');
+ if(lost)assert.equal(JSON.stringify(s),previous);
+ close();
+}
+assert.ok(lost);
+console.log('PASS 1000 playable gem boards, hints, invalid moves, cascades and defeat');

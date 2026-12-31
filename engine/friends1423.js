@@ -218,7 +218,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
  function memories(f){
   const p=data(f);
   return [
-   ['はじめての '+(p.firstMemory1438?memoryName:cast[f][3]),p.wins>0,p.firstPlay,'game'],
+   ['はじめての '+firstGame(f,p),p.wins>0,p.firstPlay,'game'],
    ['はじめての プレゼントこうかん',!!p.returned,p.firstExchange,'exchange'],
    ['しんゆうに なった ひ',bond(f)>=15,s.bestDays1424?.[f]?.day,'best'],
    ['ずっと しんゆうの やくそく',!!p.badge,p.firstPromise,'forever']
@@ -302,9 +302,14 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    fields.badge=true;fields.firstPromise=day();letters.unshift(stamp('forever',row[9]));
   }else if(kind==='game'){
    const memory=choice===6||choice===8;
+   const key=choice?.game;
+   if(Object.hasOwn(tableNames,key)){
+    fields.tableWins1439={...p.tableWins1439,[key]:number(p.tableWins1439?.[key])+1};
+    if(!p.wins)fields.firstGame1439=key;
+   }
    if(memory)fields.memoryWins1438=number(p.memoryWins1438)+1;
    fields.wins=number(p.wins)+1;if(!p.wins){if(memory)fields.firstMemory1438=true;fields.firstPlay=day();fields.playLook=outfit(s,f)}
-   if(!p.wins)letters.unshift(stamp('play',(memory?memoryName:row[3])+'、いっしょに あそべて うれしかったよ！'));
+   if(!p.wins)letters.unshift(stamp('play',(memory?memoryName:tableNames[key]||row[3])+'、いっしょに あそべて うれしかったよ！'));
   }else{
    if(!['talk','advice'].includes(kind)||![0,1,2].includes(choice))return false;
    fields.turn=number(p.turn)+1;fields.last=choice;
@@ -386,6 +391,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const go=fn=>{close(false);fn()};
   const back=btn('‹ もどる',()=>{
    if(page==='memory6'||page==='memory8')return show('memory');
+   if(Object.hasOwn(tableNames,page))return show('game');
+   if(/^(maid|gem)[01]$/.test(page))return show(page.slice(0,-1));
    if(['memory','memoryResult','local'].includes(page))return show('game');
    if(page===originPage||['home','door','invite'].includes(page))return close();
    show(['photo','gifts'].includes(page)?'album':page==='letter'?'mail':'home');
@@ -417,7 +424,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     if(kind==='forever'){picture('friend1424-'+f+'.png',row[4]);sparkle();actions.append(E('strong','gain1423','♡ '+row[4]));}
     if(kind==='game'||kind==='forever'||(before<15&&bond(f)>=15))add('アルバムを みる',()=>show('album'));
     if(kind==='game'){
-     add('もういちど あそぶ',()=>show(choice?'memory'+choice:'local'));
+     add('もういちど あそぶ',()=>show(choice?.game?choice.game+choice.mode:choice?'memory'+choice:'local'));
      add('あそびを えらぶ',()=>show('game'));
     }
     if(bond(f)===20&&!data(f).badge)add('ずっと しんゆうの あかし',()=>show('forever'));
@@ -508,10 +515,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
       say(row[9]);add('やくそくを もういちど',()=>promise(0));picture('friend1424-'+f+'.png',label);
      }else{
       const print=E('div','print1424'),pair=E('div','pair1424');
-      const icon=key==='game'&&p.firstMemory1438?'✦':key==='game'?{aqua:'🐚',flare:'♫',flora:'💐',luna:'☾',stella:'★'}[f]:key==='exchange'?'🎁':'♡';
+      const icon=key==='game'&&(p.firstMemory1438||p.firstGame1439)?'✦':key==='game'?{aqua:'🐚',flare:'♫',flora:'💐',luna:'☾',stella:'★'}[f]:key==='exchange'?'🎁':'♡';
       pair.append(...portraits(f,key));
       print.classList.add(key);print.append(pair,E('strong','',icon+' '+caption+' ✦'));stage.replaceChildren(print);sparkle();
-      say(key==='game'?(p.firstMemory1438?memoryName:row[3])+'、また ふたりで やりたいな！':key==='exchange'?(gifts[p.firstGift]||'おくりもの')+'を ありがとう。おかえし、よろこんで くれたかな？':row[8]);
+      say(key==='game'?firstGame(f,p)+'、また ふたりで やりたいな！':key==='exchange'?(gifts[p.firstGift]||'おくりもの')+'を ありがとう。おかえし、よろこんで くれたかな？':row[8]);
      }
      add('アルバムへ',()=>show('album'));
     });
@@ -584,10 +591,33 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    }
    if(page==='game'){
     title.textContent=name(f)+'と あそぶ';
-    say('どっちで あそぶ？');
-    add('✦ '+memoryName,()=>show('memory'));
+    say('どれで あそぶ？');
+    add('✦ '+memoryName+(number(p.memoryWins1438)?'　★ '+p.memoryWins1438:''),()=>show('memory'));
+    for(const [key,label] of Object.entries(tableNames)){
+     const wins=number(p.tableWins1439?.[key]);
+     add((key==='maid'?'♡ ':'◆ ')+label+(wins?'　★ '+wins:''),()=>show(key));
+    }
     add(row[3],()=>show('local'));
-    if(number(p.memoryWins1438))actions.append(E('strong','gain1423','カードで かった かず　'+p.memoryWins1438+'かい'));
+    if(number(p.memoryWins1438)||p.tableWins1439)actions.append(E('small','','★ は クリアした かず'));
+    return;
+   }
+   if(Object.hasOwn(tableNames,page)){
+    const key=page,maid=key==='maid';
+    title.textContent=tableNames[key];
+    say(maid?'こうたいで １まい ひこう。ペアを すてて、さきに なくなったら かち！':'となりの ほうせきを いれかえて、３つ そろえよう。れんさも ねらってね！');
+    add(maid?'おてがる　９まい':'やさしい　20こ',()=>show(key+'0'));
+    add(maid?'じっくり　15まい':'チャレンジ　32こ',()=>show(key+'1'));
+    return;
+   }
+   if(/^(maid|gem)[01]$/.test(page)){
+    const key=page.slice(0,-1),mode=page.slice(-1),ticket=serial;
+    title.textContent=tableNames[key];
+    tableGame(f,key,mode==='1',stage,actions,line,btn,live,()=>serial===ticket,(won,message)=>{
+     if(won)return reward('game',{game:key,mode},message);
+     begin(key==='maid'?name(f)+'の かち':'おしい！',true);say(message);
+     add('もういちど あそぶ',()=>show(key+mode));
+     add('あそびを えらぶ',()=>show('game'));
+    });
     return;
    }
    if(page==='memory'){
@@ -682,14 +712,14 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    svg('path',{d:'M31 30L34 40L44 43L34 46L31 56L28 46L18 43L28 40Z',fill:'white'}));
   return icon;
  }
- function memoryGame(f,pairs,stage,actions,line,btn,live,current,finish){
-  const owner=s,wide=matchMedia('(orientation: landscape)'),[base,intro,cheer]=memoryFriends[f],limit=base+(pairs===8?4:0);
-  const faces=shuffle(jewels.map((_,i)=>i)).slice(0,pairs);
-  const deck=shuffle([...faces,...faces]),seen=new Map(),taken=new Set(),cards=[];
-  const field=E('div','cards1438'),score=E('strong','gain1423'),turn=E('strong','turn1438');
-  field.style.setProperty('--rows',pairs/2);
-  const points=[0,0];
-  let who=0,first=null,busy=false,ended=false;
+ const tableNames={maid:'ババぬき',gem:'ほうせき えあわせ'};
+ function firstGame(f,p){
+  return p.firstMemory1438?memoryName:Object.hasOwn(tableNames,p.firstGame1439)?tableNames[p.firstGame1439]:cast[f][3];
+ }
+ // Pause between reveals, including while the landscape screen is hidden.
+ function playClock(field,live,current){
+  const owner=s,wide=matchMedia('(orientation: landscape)');
+  let ended=false;
   const active=()=>!ended&&current()&&field.isConnected&&live();
   function later(ms,fn){
    let elapsed=0,last=null;
@@ -702,6 +732,173 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    }
    requestAnimationFrame(tick);
   }
+  return {active,later,stop(){ended=true}};
+ }
+ function tableGame(f,key,hard,stage,actions,line,btn,live,current,finish){
+  const field=E('div',key+'1439'),status=E('strong','turn1438'),score=E('strong','gain1423');
+  const player=E('div','player1438'),portrait=img(cast[f][2]);
+  portrait.alt=name(f);player.append(portrait,status);
+  status.setAttribute('role','status');
+  stage.replaceChildren(field);actions.append(player,score);
+  const clock=playClock(field,live,current);
+  const end=(win,text)=>{if(clock.active()){clock.stop();finish(win,text)}};
+  const cheer=()=>{if(typeof HMAudio!=='undefined')HMAudio.play('heart')};
+  const ui={field,actions,line,status,score,btn,clock,end,cheer};
+  if(key==='maid')oldMaid(f,hard,ui);else gemSwap(f,hard,ui);
+ }
+ function oldMaid(f,hard,{field,actions,line,status,score,btn,clock,end,cheer}){
+  const size=hard?7:4,faces=shuffle(jewels.map((_,i)=>i)).slice(0,size);
+  // After initial pairs are discarded, each remaining design occurs in both hands.
+  const hands=[faces.slice(),faces.slice()];
+  hands[Math.floor(Math.random()*2)].push(-1);
+  hands.forEach(shuffle);
+  const top=E('div','hand1439'),middle=E('strong','draw1439'),bottom=E('div','hand1439');
+  field.append(top,middle,bottom);
+  actions.append(E('span','rule1438','ペアは すてよう。ババが のこったら まけだよ。'));
+  let busy=false;
+  const face=id=>id===-1?E('span','joker1439','☾ ババ'):jewelArt(id);
+  function draw(){
+   top.replaceChildren();bottom.replaceChildren();
+   hands[1].forEach((_,i)=>{
+    const b=btn('',()=>{if(!busy&&clock.active())take(0,i)});
+    b.className='back1439';b.append(E('span','','✦'));b.disabled=busy;
+    b.setAttribute('aria-label',(i+1)+'ばんの ふだを ひく');top.append(b);
+   });
+   for(const id of hands[0]){
+    const card=E('div','palm1439');card.append(face(id));
+    card.setAttribute('aria-label',id===-1?'ババ':jewels[id][0]);bottom.append(card);
+   }
+   score.textContent='あなた '+hands[0].length+'まい　'+name(f)+' '+hands[1].length+'まい';
+  }
+  function take(who,index){
+   busy=true;
+   const from=hands[1-who],to=hands[who],id=from[index],match=to.indexOf(id);
+   const card=(who?bottom:top).children[index];
+   card.replaceChildren(face(id));card.className='palm1439 picked1439';
+   for(const b of top.children)b.disabled=true;
+   middle.textContent=id===-1?'ババが うつった！':jewels[id][0]+'の ペア！';
+   status.textContent=(who?name(f):'あなた')+'が ひいたよ';
+   line.textContent=id===-1?'どきどき！ ババは どこへ いくかな？':who?'そろったよ！':memoryFriends[f][2];
+   if(match>=0){
+    const twin=(who?top:bottom).children[match];
+    twin.replaceChildren(face(id));twin.className='palm1439 picked1439';cheer();
+   }
+   clock.later(930,()=>{
+    from.splice(index,1);
+    if(match>=0)to.splice(match,1);else to.splice(Math.floor(Math.random()*(to.length+1)),0,id);
+    if(!from.length||!to.length){
+     const won=!hands[0].length;
+     end(won,won?'あなたの かち！ '+memoryFriends[f][3]:name(f)+'の かち！ '+memoryFriends[f][4]);return;
+    }
+    if(!who){
+     draw();status.textContent=name(f)+'の ばん';middle.textContent='どれに しようかな？';
+     clock.later(800,()=>take(1,Math.floor(Math.random()*hands[0].length)));
+    }else prompt();
+   });
+  }
+  function prompt(){
+   busy=false;status.textContent='あなたの ばん';middle.textContent='↑ １まい えらんでね';
+   line.textContent=name(f)+'の ふだを １まい ひこう。';draw();
+  }
+  prompt();
+ }
+ function gemLines(a){
+  const matched=new Set();
+  for(let i=0;i<25;i++)for(const step of [1,5]){
+   if((step===1?i%5:Math.floor(i/5))>2)continue;
+   if(a[i]===a[i+step]&&a[i]===a[i+step*2])for(let j=0;j<3;j++)matched.add(i+step*j);
+  }
+  return matched;
+ }
+ function swap(a,i,j){[a[i],a[j]]=[a[j],a[i]]}
+ function gemHint(a){
+  let best=null,max=0;
+  for(let i=0;i<25;i++)for(const j of [i+1,i+5]){
+   if(j>=25||j===i+1&&i%5===4||a[i]===a[j])continue;
+   swap(a,i,j);const n=gemLines(a).size;swap(a,i,j);
+   if(n>max){best=[i,j];max=n}
+  }
+  return best;
+ }
+ function gemBoard(colors){
+  // Start without free triples. Keep a guaranteed move even with a fixed random source.
+  const a=[];
+  for(let i=0;i<25;i++){
+   const pool=colors.filter(v=>!(i%5>=2&&a[i-2]===v&&a[i-1]===v)&&!(i>=10&&a[i-10]===v&&a[i-5]===v));
+   a.push(pool[Math.floor(Math.random()*pool.length)]);
+  }
+  if(!gemHint(a)){
+   for(let i=0;i<25;i++)a[i]=colors[(i+Math.floor(i/5))%colors.length];
+   a[0]=a[2]=a[6]=colors[0];a[1]=colors[1];
+  }
+  return a;
+ }
+ function gemSwap(f,hard,{field,actions,line,status,score,btn,clock,end,cheer}){
+  const colors=shuffle([0,1,2,3,4,5,6,7]).slice(0,hard?5:4);
+  const goal=hard?32:20,cells=[];
+  let board=gemBoard(colors),remaining=hard?8:7,hints=hard?2:4,collected=0,first=null,busy=false,chain=0;
+  const help=btn('',()=>{
+   if(!clock.active()||busy||!hints)return;
+   first=null;hints--;paint();
+   for(const i of gemHint(board))cells[i].classList.add('tip1439');
+   line.textContent='ひかる ２つを いれかえてね！';
+  });
+  actions.append(help,E('span','rule1438','となりの ２つを タッチ。たてか よこに ３つ そろえよう！'));
+  function paint(){
+   board.forEach((v,i)=>{
+    const b=cells[i];b.disabled=busy;b.className='stone1439';
+    b.setAttribute('aria-pressed',String(i===first));
+    b.setAttribute('aria-label',(Math.floor(i/5)+1)+'だんめ '+(i%5+1)+'ばん '+jewels[v][0]);
+    if(b.gem1439!==v){b.gem1439=v;b.replaceChildren(jewelArt(v))}
+   });
+   status.textContent='あと '+remaining+'かい';score.textContent='✦ '+collected+' / '+goal+' こ';
+   help.disabled=busy||!hints;help.textContent=name(f)+'の ヒント　'+hints;
+  }
+  function resolve(){
+   const hits=gemLines(board);
+   if(hits.size){
+    chain++;collected+=hits.size;paint();cheer();
+    for(const i of hits)cells[i].classList.add('shine1439');
+    line.textContent=(chain>1?chain+' れんさ！ ':memoryFriends[f][2]+' ')+hits.size+'こ とれたよ！';
+    clock.later(570,()=>{
+     if(collected>=goal){end(true,collected+'こ！ '+memoryFriends[f][3]);return}
+     for(let x=0;x<5;x++){
+      let dst=20+x;
+      for(let i=dst;i>=0;i-=5)if(!hits.has(i)){board[dst]=board[i];dst-=5}
+      for(;dst>=0;dst-=5)board[dst]=colors[Math.floor(Math.random()*colors.length)];
+     }
+     paint();clock.later(300,resolve);
+    });
+    return;
+   }
+   if(!remaining){end(false,'あと '+(goal-collected)+'こだったね。'+memoryFriends[f][4]);return}
+   if(!gemHint(board)){board=gemBoard(colors);line.textContent='ほうせきを ならべなおしたよ！'}
+   busy=false;paint();
+  }
+  function choose(i){
+   if(busy||!clock.active())return;
+   const j=first;
+   if(j===null||j===i||Math.abs(j%5-i%5)+Math.abs(Math.floor(j/5)-Math.floor(i/5))!==1){
+    first=j===i?null:i;
+    cells.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===first)));
+    line.textContent=first===null?'どれを うごかす？':'となりを えらんでね。';return;
+   }
+   first=null;swap(board,i,j);
+   if(!gemLines(board).size){swap(board,i,j);line.textContent='そろわないね。もういちど！';paint();return}
+   busy=true;remaining--;chain=0;resolve();
+  }
+  for(let i=0;i<25;i++){const b=btn('',()=>choose(i));cells.push(b);field.append(b)}
+  line.textContent='ふたりで ほうせきを '+goal+'こ あつめよう！';paint();
+ }
+ function memoryGame(f,pairs,stage,actions,line,btn,live,current,finish){
+  const [base,intro,cheer]=memoryFriends[f],limit=base+(pairs===8?4:0);
+  const faces=shuffle(jewels.map((_,i)=>i)).slice(0,pairs);
+  const deck=shuffle([...faces,...faces]),seen=new Map(),taken=new Set(),cards=[];
+  const field=E('div','cards1438'),score=E('strong','gain1423'),turn=E('strong','turn1438');
+  field.style.setProperty('--rows',pairs/2);
+  const points=[0,0];
+  let who=0,first=null,busy=false;
+  const {active,later,stop}=playClock(field,live,current);
   function paint(i,state){
    const b=cards[i],hidden=state==='back';
    b.className='card1438 '+state;
@@ -744,7 +941,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    later(hit?760:1150,()=>{
     if(!hit){paint(a,'back');paint(i,'back');who=1-who}
     first=null;busy=false;
-    if(taken.size===deck.length){ended=true;finish(points);return}
+    if(taken.size===deck.length){stop();finish(points);return}
     update();
     if(who)later(690,opponent);
     else line.textContent=hit?'もう いちど めくれるよ！':'あなたの ばん！ ２まい めくろう。';

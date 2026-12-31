@@ -87,3 +87,30 @@
 }
 #app .player1438{display:grid;align-items:center;grid-template-columns:clamp(44px,13vh,94px) 1fr;gap:5px}
 #app .player1438 img{width:100%;height:clamp(44px,13vh,94px);border-radius:50%;object-fit:cover;object-position:50% 7%;background:#fff3d3;box-shadow:0 0 0 2px #ebb76f}
+/* Shared jewel table and two opposed hands. */
+#app .buddy1423 :is(.gem1439,.maid1439){
+ position:absolute;inset:1%;display:grid;min-width:0;min-height:0;gap:clamp(2px,.9vh,6px);padding:clamp(4px,1vh,10px);
+ background:radial-gradient(ellipse at top,#974f8dcc,#452657ed);box-shadow:inset 0 0 0 2px #ffe0a0;border-radius:15px
+}
+#app .gem1439{grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr))}
+#app .maid1439{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+#app .hand1439{display:flex;justify-content:center;gap:clamp(2px,.6vw,8px);min-height:0;align-items:center}
+#app .buddy1423 :is(button.stone1439,.hand1439 button,.hand1439 .palm1439){
+ display:grid;place-items:center;grid-template:100% / 100%;min-width:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;box-sizing:border-box;overflow:hidden;opacity:1!important;touch-action:manipulation;
+ background:linear-gradient(#fffdf9,#ffe6db)!important;border:2px solid #ffcb76!important;border-radius:clamp(6px,1.6vh,16px)!important;
+ box-shadow:inset 0 0 0 2px #fff9,0 2px 4px #46253955
+}
+#app .buddy1423 button.stone1439{width:100%!important;height:100%!important}
+#app .buddy1423 .hand1439>*{width:min(20%,16vh)!important;flex-shrink:1;height:89%!important}
+#app .buddy1423 .hand1439 button.back1439{background:repeating-linear-gradient(45deg,#ffffff13 0 3px,transparent 3px 9px),linear-gradient(#fc94c7,#ad347f)!important;color:#fff5b0!important;font-size:clamp(20px,5vh,56px)!important}
+#app :is(.hand1439,.gem1439) svg{width:94%;height:93%;filter:drop-shadow(0 2px 2px #82405b38)}
+#app .draw1439{text-align:center;color:#fff1c3;font-size:clamp(14px,3.5vh,24px)}
+#app .joker1439{color:#75358e;font-weight:bold;writing-mode:vertical-rl}
+#app .buddy1423 button.stone1439.tip1439{background:#fff082!important;outline:2px dashed #b43571;outline-offset:-4px}
+#app .buddy1423 button.stone1439[aria-pressed=true],#app .buddy1423 .hand1439 .picked1439{background:#ffcce9!important;border-color:#ff4c94!important;box-shadow:0 0 10px #ffe365;transform:translateY(-3%)}
+#app .buddy1423 button.stone1439.shine1439{background:#fff49b!important;box-shadow:0 0 14px #ffeb69;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ #app .shine1439 svg{animation:shine1438 .55s ease-out}
+ #app .picked1439 svg{animation:turn1438 .24s ease-out}
+}
