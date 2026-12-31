@@ -121,7 +121,12 @@ console.log('PASS Flora, Luna and Stella transformation cues, costumes, album ar
      used1302.add(key);
    }
  }
- assert.equal(used1302.size,22); // three sister lines in dev1344 and one signal in dev1362
+ assert.equal(used1302.size,20); // dev1430 replaced the unmasking and the sisters' reply
+ const updated1430=JSON.parse(fs.readFileSync('docs/dev1430/voice.json','utf8'));
+ for(const [id,i] of [['c6e1',1],['c7e4',6]]){
+   const k=JSON.stringify(eps.find(e=>e.id===id).lines[i].slice(0,2));
+   assert.equal(c.HMVoice1107[k],updated1430[k].file);
+ } // three sister lines in dev1344 and one signal in dev1362
  const sisters44=JSON.parse(fs.readFileSync('docs/dev1344/voice.json','utf8'));
  const gate44=eps.filter(e=>['c6e5','c7e1','c7e2'].includes(e.id)).flatMap(e=>e.lines);
  assert.equal(Object.keys(sisters44).length,8);

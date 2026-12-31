@@ -8,7 +8,7 @@ if(typeof module!=='undefined')module.exports=HMChapter407;
 if(typeof HMCore!=='undefined')HMChapter407.forEach((lines,i)=>{HMCore.episodes[25+i].lines=lines});
 
 // dev579: moonlight knight, preserving original episode and quest IDs.
-HMChapter407[0].splice(0,0,...[["月光の騎士", "ぼくの 名前は セレナイト。昔の 門を 守る 騎士だよ。"], ["セレナイト", "（仮面をそっと外す）門を守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。"], ["リボン", "一緒に 行こう、セレナイト！"]]);
+HMChapter407[0].splice(0,0,...[["月光の騎士", "ぼくの 名前は セレナイト。昔の 門を 守る 騎士だよ。"], ["セレナイト", "門を守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。"], ["リボン", "一緒に 行こう、セレナイト！"]]);
 
 // dev1255 c6e1
 HMChapter407[0].splice(2,0,...[

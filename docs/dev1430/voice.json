@@ -1,0 +1,130 @@
+{
+  "[\"フレア\",\"せーの！　「さっきは、ごめんね」……えっ？\"]": {
+    "file": "assets/voice1107/1faf805f948be0b104a34bf012d55fb2451f69817cc9f6accd550a5bc6c1b81f.wav",
+    "sha256": "1faf805f948be0b104a34bf012d55fb2451f69817cc9f6accd550a5bc6c1b81f",
+    "reading": "せーの！　「さっきは、ごめんね」……えっ？",
+    "speakerId": 61,
+    "seconds": 3.54,
+    "rms": 2313
+  },
+  "[\"リボン\",\"「さっきは、ごめんね」……ぷっ！　書き出しまでおんなじだ！\"]": {
+    "file": "assets/voice1107/7632676ba741561b49a2340621a5ad06090466f469ed3f9b452de30462d0ba5b.wav",
+    "sha256": "7632676ba741561b49a2340621a5ad06090466f469ed3f9b452de30462d0ba5b",
+    "reading": "「さっきは、ごめんね」……ぷっ！　かきだしまでおんなじだ！",
+    "speakerId": 8,
+    "seconds": 3.64,
+    "rms": 1492
+  },
+  "[\"セレナイト\",\"門を守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。\"]": {
+    "file": "assets/voice1107/9b7e963dba2906e5aee5f63343f990c2b6e4a32f585da5b3bd193856284f09b4.wav",
+    "sha256": "9b7e963dba2906e5aee5f63343f990c2b6e4a32f585da5b3bd193856284f09b4",
+    "reading": "もんを守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。",
+    "speakerId": 11,
+    "seconds": 5.67,
+    "rms": 1704
+  },
+  "[\"クリスタル女王\",\"エクリプス。約束の三回、今、ここでたたいてもいい？\"]": {
+    "file": "assets/voice1107/9a7ca615d4984168d83e4952b6fd592735209f551e306896ed6a51d797a42f65.wav",
+    "sha256": "9a7ca615d4984168d83e4952b6fd592735209f551e306896ed6a51d797a42f65",
+    "reading": "エクリプス。約束のさんかい、今、ここでたたいてもいい？",
+    "speakerId": 27,
+    "seconds": 7.13,
+    "rms": 1700
+  },
+  "[\"エクリプス\",\"ええ、姉さま。……とん、とん、とん。ふふっ、わたしの返事、聞こえた？\"]": {
+    "file": "assets/voice1107/8bda2c83e4d5840322ed61c8a2bc3f35ca12cc0bff7913a01bc77109132321ce.wav",
+    "sha256": "8bda2c83e4d5840322ed61c8a2bc3f35ca12cc0bff7913a01bc77109132321ce",
+    "reading": "ええ、ねえさま。……とん、とん、とん。ふふっ、わたしの返事、聞こえた？",
+    "speakerId": 14,
+    "seconds": 7.46,
+    "rms": 1477
+  },
+  "[\"リボン\",\"ミティ、聞こえたね。……百年ぶりの、お返事だね。\"]": {
+    "file": "assets/voice1107/72b1a1e5316c732ccf4d625e13e3a5846aff9b2824a62f9940f70495fafcfa65.wav",
+    "sha256": "72b1a1e5316c732ccf4d625e13e3a5846aff9b2824a62f9940f70495fafcfa65",
+    "reading": "ミティ、聞こえたね。……ひゃくねんぶりの、お返事だね。",
+    "speakerId": 8,
+    "seconds": 3.56,
+    "rms": 1507
+  },
+  "[\"リボン\",\"あっ、向こうの窓で、光が二回、またたいたよ！\"]": {
+    "file": "assets/voice1107/4ad10e2dd02e7b7f2c352d8dc5570acc608b73629dbacdb2be7c4102fbce0025.wav",
+    "sha256": "4ad10e2dd02e7b7f2c352d8dc5570acc608b73629dbacdb2be7c4102fbce0025",
+    "reading": "あっ、向こうの窓で、光がにかい、またたいたよ！",
+    "speakerId": 8,
+    "seconds": 3.39,
+    "rms": 1964
+  },
+  "[\"ミティ\",\"じゃあ、ぼくたちも二回。ハンカチをふって……いち、にっ！\"]": {
+    "file": "assets/voice1107/05acd3bdf19f537c8fdb1b7f0f9a3d603275126144fd08a982b7acb7f7061e96.wav",
+    "sha256": "05acd3bdf19f537c8fdb1b7f0f9a3d603275126144fd08a982b7acb7f7061e96",
+    "reading": "じゃあ、ぼくたちもにかい。ハンカチをふって……いち、にっ！",
+    "speakerId": 43,
+    "seconds": 4.42,
+    "rms": 1380
+  },
+  "[\"ミティ\",\"うん！　ぼくたちの魔法の毎日は、まだまだ続くよ！\"]": {
+    "file": "assets/voice1107/f0605aa9e0d2cc8c4da16de628ceaf9c4757eba6e360221b4f0b39fb9cb2ab71.wav",
+    "sha256": "f0605aa9e0d2cc8c4da16de628ceaf9c4757eba6e360221b4f0b39fb9cb2ab71",
+    "reading": "うん！　ぼくたちの魔法のまいにちは、まだまだ続くよ！",
+    "speakerId": 43,
+    "seconds": 3.66,
+    "rms": 2153
+  },
+  "[\"ミティ\",\"あの夜、窓をあけてくれてありがとう。ぼく、ほんとはこわかったんだ。\"]": {
+    "file": "assets/voice1107/969217c0420d1c7b2f77b3dc81ec74cce3253d774d56dbe731a54e8b1c4b5f38.wav",
+    "sha256": "969217c0420d1c7b2f77b3dc81ec74cce3253d774d56dbe731a54e8b1c4b5f38",
+    "reading": "あの夜、窓をあけてくれてありがとう。ぼく、ほんとはこわかったんだ。",
+    "speakerId": 43,
+    "seconds": 4.82,
+    "rms": 2396
+  },
+  "[\"アクア\",\"こんどは、あなたの好きな色を教えて。水の中に、うつしてみたいの。\"]": {
+    "file": "assets/voice1107/bb32b73ae7161ac26ea58a8d82c0027c003477ae322bc0f9e498b7e20caf6eb0.wav",
+    "sha256": "bb32b73ae7161ac26ea58a8d82c0027c003477ae322bc0f9e498b7e20caf6eb0",
+    "reading": "こんどは、あなたの好きな色を教えて。みずのなかに、うつしてみたいの。",
+    "speakerId": 10,
+    "seconds": 5.87,
+    "rms": 1772
+  },
+  "[\"フレア\",\"あの手紙、まだ持ってるよ。こんどは、遊ぼうって書くね！\"]": {
+    "file": "assets/voice1107/b211d3b45904f9b472e3915dfbb9e5371691f9e2aeab5e6659dd00269d8ce99a.wav",
+    "sha256": "b211d3b45904f9b472e3915dfbb9e5371691f9e2aeab5e6659dd00269d8ce99a",
+    "reading": "あの手紙、まだ持ってるよ。こんどは、あそぼうって書くね！",
+    "speakerId": 61,
+    "seconds": 5.13,
+    "rms": 2583
+  },
+  "[\"フローラ\",\"小さな芽が出たの。いっしょに、どんな花が咲くか見に行こうよ。\"]": {
+    "file": "assets/voice1107/5960a39e92fe1b369a7858c7e5da5a942e5e06b3eca09bd6633355d8dddf6404.wav",
+    "sha256": "5960a39e92fe1b369a7858c7e5da5a942e5e06b3eca09bd6633355d8dddf6404",
+    "reading": "小さな芽が出たの。いっしょに、どんな花が咲くか見に行こうよ。",
+    "speakerId": 20,
+    "seconds": 5.17,
+    "rms": 1668
+  },
+  "[\"ルーナ\",\"あなたの席、あけてあるよ。こんどは、となりにすわってね。\"]": {
+    "file": "assets/voice1107/60e47fa63b0908aae18ce70a8e1eba08134e9d1a98515e871d9483826e6d2381.wav",
+    "sha256": "60e47fa63b0908aae18ce70a8e1eba08134e9d1a98515e871d9483826e6d2381",
+    "reading": "あなたの席、あけてあるよ。こんどは、となりにすわってね。",
+    "speakerId": 16,
+    "seconds": 8.22,
+    "rms": 2019
+  },
+  "[\"ステラ\",\"星をふたつ、見つけたよ。ほら、あの窓のすぐ上！\"]": {
+    "file": "assets/voice1107/852bb96dfb57893c4ea417cb058aab3c42476e37d9b36cdaad0123c42b4dbb75.wav",
+    "sha256": "852bb96dfb57893c4ea417cb058aab3c42476e37d9b36cdaad0123c42b4dbb75",
+    "reading": "星をふたつ、見つけたよ。ほら、あの窓のすぐ上！",
+    "speakerId": 3,
+    "seconds": 4.01,
+    "rms": 2150
+  },
+  "[\"リボン\",\"ここまでいっしょに来てくれて、ありがとう！　明日も、窓をあけて待ってるね。\"]": {
+    "file": "assets/voice1107/16484e48d3932ecc8efae76648705c8b77b0d0bd4460beee3fade819805f5dd8.wav",
+    "sha256": "16484e48d3932ecc8efae76648705c8b77b0d0bd4460beee3fade819805f5dd8",
+    "reading": "ここまでいっしょに来てくれて、ありがとう！　あしたも、窓をあけて待ってるね。",
+    "speakerId": 8,
+    "seconds": 4.62,
+    "rms": 2033
+  }
+}

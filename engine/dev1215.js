@@ -43,6 +43,7 @@
  const chapters=hmChapters;
  hmChapters=function(...args){const ret=chapters.apply(this,args),n=hmState(),p=app.querySelector('.heartStory766');if(!p)return ret;
   const side=p.querySelector('.storySide734');
+  if(typeof HMCurtain1430!=='undefined')HMCurtain1430.shelf(side,n);
   // Replace the obsolete directory with a direct growth destination; keep the album distinct.
   for(const b of side?.querySelectorAll('button')||[]){if(b.textContent.includes('ぼうけん・')){b.replaceChildren(document.createTextNode('まほうの せいちょう'));b.onclick=()=>{if(b.isConnected)hmGrowth304('story')}}}
   for(const b of p.querySelectorAll('button[onclick^="hmStart("]')){const id=b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];if(id&&!n.completed.includes(id)&&pendingBefore(n,id))b.disabled=true}
@@ -107,7 +108,8 @@
  };
  const finishStory=hmFinish;
  hmFinish=function(...args){const old=hmRun,owner=s;const ret=finishStory.apply(this,args);if(ret===false||old?.owner!==owner||s!==owner||hmRun||!hmState().completed.includes(old.id))return ret;
-  const p=app.querySelector('.storyClear775'),next=p?.querySelector('.clearNext775');if(next){const route=routeAfter(old.id,hmState(),true);next.textContent=route.label+' ›';next.onclick=()=>{if(s===owner&&p.isConnected)route.run()};const label=next.nextElementSibling;if(label?.tagName==='SMALL')label.textContent=route.title}return ret;
+  const p=app.querySelector('.storyClear775'),next=p?.querySelector('.clearNext775');if(next){const route=routeAfter(old.id,hmState(),true);next.textContent=route.label+' ›';next.onclick=()=>{if(s===owner&&p.isConnected)route.run()};const label=next.nextElementSibling;if(label?.tagName==='SMALL')label.textContent=route.title}
+  if(old.id==='c7e5'&&typeof HMCurtain1430!=='undefined')HMCurtain1430.complete(p,hmState());return ret;
  };
  // The pause and return callbacks still use the checkpoint-aware hub wrapper.
  const renderAdventure=hmAdventureRender;

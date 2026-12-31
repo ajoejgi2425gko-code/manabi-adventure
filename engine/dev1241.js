@@ -123,7 +123,7 @@ const HMStory1241=(()=>{
   }
  }
  const render=hmRender;
- hmRender=function(...args){const result=render.apply(this,args),r=hmRun,ep=HMCore.episodes.find(x=>x.id===r?.id);if(r?.owner===s&&ep)decorate(app.querySelector('.story285'),r,ep);return result};
+ hmRender=function(...args){const result=render.apply(this,args),r=hmRun,ep=HMCore.episodes.find(x=>x.id===r?.id);if(r?.owner===s&&ep){const panel=app.querySelector('.story285');decorate(panel,r,ep);if(typeof HMCurtain1430!=='undefined')HMCurtain1430.stage(panel,r,ep)}return result};
  // The help action remains a real persisted quest; it leads straight into the existing mission.
  const oldGarden=hmGarden,oldWater=hmWater;
  const activeGarden=back=>back===true&&hmRun?.owner===s&&hmRun.id==='c1e2'&&hmRun.line>=HMCore.episodes.find(e=>e.id==='c1e2').lines.length;

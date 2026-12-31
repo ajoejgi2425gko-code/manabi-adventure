@@ -73,11 +73,13 @@
   if(aliasSource1158!==map){aliasSource1158=map;aliasMap1158=new Map();for(const [k,path] of Object.entries(map)){let pair;try{pair=JSON.parse(k)}catch{continue}if(!Array.isArray(pair)||pair.length!==2)continue;const a=JSON.stringify([pair[0],voiceAlias1158(pair[1])]);if(!aliasMap1158.has(a))aliasMap1158.set(a,path);else if(aliasMap1158.get(a)!==path)aliasMap1158.set(a,null)}}
   const [speaker,clean]=JSON.parse(exact);return aliasMap1158.get(JSON.stringify([speaker,voiceAlias1158(clean)]))||undefined;
  }
+ const levels1430={"assets/voice1107/1faf805f948be0b104a34bf012d55fb2451f69817cc9f6accd550a5bc6c1b81f.wav":[0.89,1],"assets/voice1107/7632676ba741561b49a2340621a5ad06090466f469ed3f9b452de30462d0ba5b.wav":[1,1],"assets/voice1107/9b7e963dba2906e5aee5f63343f990c2b6e4a32f585da5b3bd193856284f09b4.wav":[1,1],"assets/voice1107/9a7ca615d4984168d83e4952b6fd592735209f551e306896ed6a51d797a42f65.wav":[1,1.09],"assets/voice1107/8bda2c83e4d5840322ed61c8a2bc3f35ca12cc0bff7913a01bc77109132321ce.wav":[1,1.09],"assets/voice1107/72b1a1e5316c732ccf4d625e13e3a5846aff9b2824a62f9940f70495fafcfa65.wav":[1,1],"assets/voice1107/4ad10e2dd02e7b7f2c352d8dc5570acc608b73629dbacdb2be7c4102fbce0025.wav":[1,1],"assets/voice1107/05acd3bdf19f537c8fdb1b7f0f9a3d603275126144fd08a982b7acb7f7061e96.wav":[1,1],"assets/voice1107/f0605aa9e0d2cc8c4da16de628ceaf9c4757eba6e360221b4f0b39fb9cb2ab71.wav":[0.95,1],"assets/voice1107/969217c0420d1c7b2f77b3dc81ec74cce3253d774d56dbe731a54e8b1c4b5f38.wav":[0.86,1],"assets/voice1107/bb32b73ae7161ac26ea58a8d82c0027c003477ae322bc0f9e498b7e20caf6eb0.wav":[1,1],"assets/voice1107/b211d3b45904f9b472e3915dfbb9e5371691f9e2aeab5e6659dd00269d8ce99a.wav":[0.79,1],"assets/voice1107/5960a39e92fe1b369a7858c7e5da5a942e5e06b3eca09bd6633355d8dddf6404.wav":[1,1],"assets/voice1107/60e47fa63b0908aae18ce70a8e1eba08134e9d1a98515e871d9483826e6d2381.wav":[1,1.09],"assets/voice1107/852bb96dfb57893c4ea417cb058aab3c42476e37d9b36cdaad0123c42b4dbb75.wav":[0.95,1],"assets/voice1107/16484e48d3932ecc8efae76648705c8b77b0d0bd4460beee3fade819805f5dd8.wav":[1,1]};
  hmSpeakLines1015=function(lines,onerror){
  lines=careLines1156(lines);
  if(s.voiceEnabled1107===false){stopStoryVoice611();return false}
  // dev1260: corrected clips are mapped. Keep explicit readings for synthesis fallback.
  const readings1215={
+  "[\"フレア\",\"せーの！　「さっきは、ごめんね」……えっ？\"]":"せーの！　「さっきは、ごめんね」……えっ？","[\"リボン\",\"「さっきは、ごめんね」……ぷっ！　書き出しまでおんなじだ！\"]":"「さっきは、ごめんね」……ぷっ！　かきだしまでおんなじだ！","[\"セレナイト\",\"門を守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。\"]":"もんを守るのが仕事なのに、きみに背中を見せて逃げた。顔を見て謝りたかった。","[\"クリスタル女王\",\"エクリプス。約束の三回、今、ここでたたいてもいい？\"]":"エクリプス。約束のさんかい、今、ここでたたいてもいい？","[\"エクリプス\",\"ええ、姉さま。……とん、とん、とん。ふふっ、わたしの返事、聞こえた？\"]":"ええ、ねえさま。……とん、とん、とん。ふふっ、わたしの返事、聞こえた？","[\"リボン\",\"ミティ、聞こえたね。……百年ぶりの、お返事だね。\"]":"ミティ、聞こえたね。……ひゃくねんぶりの、お返事だね。","[\"リボン\",\"あっ、向こうの窓で、光が二回、またたいたよ！\"]":"あっ、向こうの窓で、光がにかい、またたいたよ！","[\"ミティ\",\"じゃあ、ぼくたちも二回。ハンカチをふって……いち、にっ！\"]":"じゃあ、ぼくたちもにかい。ハンカチをふって……いち、にっ！","[\"ミティ\",\"うん！　ぼくたちの魔法の毎日は、まだまだ続くよ！\"]":"うん！　ぼくたちの魔法のまいにちは、まだまだ続くよ！","[\"ミティ\",\"あの夜、窓をあけてくれてありがとう。ぼく、ほんとはこわかったんだ。\"]":"あの夜、窓をあけてくれてありがとう。ぼく、ほんとはこわかったんだ。","[\"アクア\",\"こんどは、あなたの好きな色を教えて。水の中に、うつしてみたいの。\"]":"こんどは、あなたの好きな色を教えて。みずのなかに、うつしてみたいの。","[\"フレア\",\"あの手紙、まだ持ってるよ。こんどは、遊ぼうって書くね！\"]":"あの手紙、まだ持ってるよ。こんどは、あそぼうって書くね！","[\"フローラ\",\"小さな芽が出たの。いっしょに、どんな花が咲くか見に行こうよ。\"]":"小さな芽が出たの。いっしょに、どんな花が咲くか見に行こうよ。","[\"ルーナ\",\"あなたの席、あけてあるよ。こんどは、となりにすわってね。\"]":"あなたの席、あけてあるよ。こんどは、となりにすわってね。","[\"ステラ\",\"星をふたつ、見つけたよ。ほら、あの窓のすぐ上！\"]":"星をふたつ、見つけたよ。ほら、あの窓のすぐ上！","[\"リボン\",\"ここまでいっしょに来てくれて、ありがとう！　明日も、窓をあけて待ってるね。\"]":"ここまでいっしょに来てくれて、ありがとう！　あしたも、窓をあけて待ってるね。",
   [JSON.stringify(['リボン','わたしに 何が できるか わからない。でも、ひとりで 泣いている ミティを 放っておけないよ。'])]:'わたしに なにが できるか わからない。でも、ひとりで ないている ミティを ほうっておけないよ。',
   [JSON.stringify(['ミティ','リボンの 心から 光が！ これは 王国の 魔法石と 同じ 光だ。'])]:'リボンの こころから ひかりが！ これは おうこくの まほうせきと おなじ ひかりだ。'
  };
@@ -239,12 +241,12 @@
  function next(){
   if(!valid())return;
   turnVoice=null;
-  if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;return}
+  if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;if(lines.length===1&&typeof HMCurtain1430!=='undefined')HMCurtain1430.ended(panel,...lines[0]);return}
   const [who,text]=lines[i],file=files[i++];
   if(!file){fallback(who,text);return}
   let a;try{a=new Audio(file)}catch{fallback(who,text);return}
-  audio=a;a.__hmPanel1108=panel;a.volume=volume();
-  const rate=who==='水の精霊'?1.30:who==='フレア'?1.16:who==='クリスタル女王'?1.18:1;
+  audio=a;a.__hmPanel1108=panel;const [gain1430,pace1430]=levels1430[file]||[1,1];a.volume=volume()*gain1430;
+  const rate=who==='水の精霊'?1.30:who==='フレア'?1.16:who==='クリスタル女王'?1.18:pace1430;
   if(rate!==1){a.preservesPitch=true;a.playbackRate=rate}
   let attempt=0,playing=false;
   a.onended=()=>{if(audio===a&&valid()){audio=null;next()}};

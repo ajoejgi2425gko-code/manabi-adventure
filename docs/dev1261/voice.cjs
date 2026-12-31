@@ -88,12 +88,14 @@ async function check(){
   a.equal(spoken,null);a.equal(recorded,school[JSON.stringify(['レイディ先生',text])]);clip.onerror();recorded=null;a.equal(spoken?.replaceAll(' ',''),r.replaceAll(' ',''));a.equal(recorded,null)
  }
  const cues=JSON.parse(read('docs/dev1261/代替読み.json'));
- a.equal(Object.keys(c.window.HMVoice1107).length,3650);
+ const additions=JSON.parse(read('docs/dev1430/voice.json'));
+ a.equal(Object.keys(additions).length,16);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3666);
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
   if(w==='水の精霊'){a.equal(clip.playbackRate,1.30);a.equal(clip.preservesPitch,true)}
-  else if(w!=='フレア'&&w!=='クリスタル女王')a.equal(clip.playbackRate??1,1);
+  else if(w!=='フレア'&&w!=='クリスタル女王')a.equal(clip.playbackRate??1,additions[k]?.seconds>7?1.09:1);
   if(t.startsWith('（仮面をそっと外す）')){
    clip.onerror();a.equal(spoken,t.split('）')[1]);
   }
@@ -108,7 +110,7 @@ async function check(){
   a.equal(recorded,updates[key].file);
   a.equal(clip.playbackRate??1,line[0]==='フレア'?1.16:line[0]==='クリスタル女王'?1.18:1);
  }
- console.log('PASS 3650 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3666 selections, 11 school clips and 89 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')
