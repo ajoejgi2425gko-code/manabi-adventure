@@ -39,6 +39,31 @@ const run=t=>vm.runInContext(t,env);
 for(const [f,k] of [['dev808','function commitFields1399('],['renew507','function mityBond1413('],['renew507','const friendLooks552='],['renew507','friendLooks552.flora.push'],['dev703','const friendOutfits703='],['dev703','friendLooks552[f].push'],['dev816','window.roomFinishArt1201='],['parts626','const HMDress644='],['ui357','function teaServe357(']])run(line(f,k).replace('window.roomFinishArt1201','var roomFinishArt1201'));
 run('function friendLook552(f){return friendLooks552[f][0]}');
 run(read('tea1421'));const tea=run('HMTea1421');
+// Compare the drawing commands used for live recipes and their saved copies.
+function traceRecipe(recipe){
+ const ops=[];
+ const canvas=new Proxy({},{
+  get:(_,op)=>(...args)=>{
+   ops.push([op,...args]);
+   if(op==='createLinearGradient'||op==='createRadialGradient')return {addColorStop:(...stop)=>ops.push(['stop',...stop])};
+  },
+  set:(_,op,value)=>{if(typeof value==='string')ops.push([op,value]);return true}
+ });
+ tea.treat(canvas,recipe,270,240,1);
+ assert.equal(ops.filter(x=>x[0]==='save').length,ops.filter(x=>x[0]==='restore').length);
+ return ops;
+}
+const looks=new Set();
+for(const type of [0,1])for(const kind of [0,1,2])for(const shape of type?[0,1,2]:[0]){
+ const marks=[[0,-50,0],[1,0,-44],[2,46,0],[3,0,42],[4,0,0]];
+ const recipe={...tea.blank(type),kind,shape,cut:true,marks};
+ const saved=JSON.stringify(recipe),ops=traceRecipe(recipe);
+ assert.equal(JSON.stringify(recipe),saved);
+ assert.deepEqual(traceRecipe(JSON.parse(saved)),ops);
+ assert.deepEqual(ops.filter(x=>x[0]==='translate').slice(-5),marks.map(([,x,y])=>['translate',x,y]));
+ looks.add(JSON.stringify(ops));
+}
+assert.equal(looks.size,12);
 const start=f=>{env.teaMemory361={owner:env.s,outfit:0,saved:false,baked:false};env.teaRun357=env.HMTea357.start(f,friends)};
 for(const f of friends){
  start(f);const d=tea.fresh(),r=env.teaRun357;
