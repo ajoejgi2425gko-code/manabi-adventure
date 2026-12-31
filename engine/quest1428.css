@@ -1,3 +1,6 @@
+#app .wards1429.starWard1429 button.seal1429{font-size:clamp(15px,3vw,32px)!important}
+#app .answers1435{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#app .answers1435 .choice1435{width:auto;min-width:52px}
 /* The board and its actions share one landscape viewport. */
 #app .trail1428{position:fixed;inset:0;z-index:32000;display:grid;grid-template-rows:auto minmax(0,1fr);box-sizing:border-box;padding:7px max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:7px;background:radial-gradient(ellipse at 30% 0,#fff6cb,#f7c6ee 43%,#ab87d9);font-size:clamp(15px,4.2vh,25px);color:#682752;line-height:1.45;text-align:center}
 #app .trail1428 header{display:flex;gap:10px;align-items:center;justify-content:space-between;min-width:0}

@@ -47,7 +47,7 @@ Object.assign(c,{app,document:{createElement:t=>new Node(t),createElementNS:(_,t
  $:k=>k==='answer338'?input:status,renderQ(){}});
 run(line('dev808','function commitFields1399('));run(src('battle338'));run(src('dev732'));run(line('hm-adventure-ui','function hmAdventureChoose('));
 for(const k of ['answer338','mode338'])run(line('ui338','function '+k+'('));
-run(src('dev684').split(' const care684=')[0]+'\n}');run(src('dev731'));Q.install();
+run(src('dev684').split(' const care684=')[0]+'\n}');run(src('dev731'));run(src('story-grade1434'));const G=run(src('adventure-grade1435')+';HMAdventureGrade1435');Q.install();
 const play=id=>{
  while(timers.length)timers.shift()();
  const order=Q.rule(id,c.hmAdventureRun?c.hmAdventureRun.simple338.quest||Q.init():Q.init(Q.init().seed+1));
@@ -91,6 +91,20 @@ for(const {id,friend,unlock} of data){
   for(let i=0;i<3;i++)turn();
  }
  play(id);assert.ok(!app.querySelector('.trail1428'));
+ const before=c.hmAdventureRun;
+ assert.equal(before.simple338.q.grade1435,c.s.grade);
+ if(id==='pond'){
+  const old=before.simple338.q,health=before.simple338.hp;
+  c.s.grade='3';input.value=old.answer;c.answer338();
+  assert.equal(before.simple338.hp,health);assert.equal(before.simple338.q.grade1435,'3');
+  const resumed=before.simple338.q.text;
+  c.hmAdventureHub();c.hmAdventureStart(id);
+  assert.equal(c.hmAdventureRun.simple338.q.text,resumed);
+  c.s.grade='2';c.hmAdventureHub();c.hmAdventureStart(id);
+  assert.equal(c.hmAdventureRun.simple338.q.grade1435,'2');
+  assert.equal(c.hmAdventureRun.simple338.hp,health);
+  assert.equal(c.hmAdventureRun.simple338.quest.i,before.simple338.quest.i);
+ }
  const a=c.hmAdventureRun;
  for(let i=0;i<7&&a.run.phase==='cast';i++){
   input.value=a.simple338.q.answer;c.answer338();
@@ -121,7 +135,20 @@ for(let r=0;r<5;r++){
  assert.equal(st.round||0,r);
  const bad=targets.find((n,j)=>j!==index&&!n.disabled);
  if(bad){bad.click();assert.ok(!c.s.quest1428.secret.helper)}
+ c.s.grade=String(r%3+1);
  targets[index].click();
+ const q=G.make(c.s.grade,r%2===1||r===4,st.day+r);
+ const options=app.querySelectorAll('.choice1435');
+ assert.equal(options.length,3);
+ const good=options.find(b=>b.textContent===q.answer);
+ options.find(b=>b!==good).click();
+ assert.ok(!c.s.quest1428.secret.barrier.solved1435);
+ fail=true;good.click();fail=false;assert.ok(!c.s.quest1428.secret.barrier.solved1435);
+ good.click();assert.equal(stored.quest1428.secret.barrier.solved1435,true);
+ if(r===1){
+  app.replaceChildren();c.s=structuredClone(stored);Q.atlas();click('ひみつの ほしぞら');
+  assert.equal(app.querySelectorAll('.choice1435').length,0);
+ }else click('まもりを とく');
  assert.equal(c.s.quest1428.secret.helper,data[index].friend);
  if(index===0){
   app.querySelectorAll('.seal1429')[0].click();
@@ -178,3 +205,29 @@ assert.ok(fs.existsSync(run("roomCatalog499().find(x=>x.id==='lantern1428').art"
 c.s={hmCampaign:{}};
 assert.equal(run("HMDress644.items.some(x=>x.id===9)||roomCatalog499().some(x=>x.id==='lantern1428')"),false);
 console.log('PASS 1830 boards, 5 combat routes, manual finish, checkpoint and award rollback, map, chests, daily and secret');
+
+for(const g of ['1','2','3'])for(const hard of [false,true])for(let i=0;i<90;i++){
+ const q=G.make(g,hard,i),[a,op,b]=q.text.split(' ');
+ assert.equal(q.damage,hard?3:1);
+ assert.ok((hard?{'1':'＋−','2':'×','3':'÷'}[g]:'＋−').includes(op));
+ const v=Number(q.answer);
+ assert.ok(Number.isInteger(v)&&v>=0&&v<=999);
+ assert.equal(v,({'＋':+a + +b,'−':a-b,'×':a*b,'÷':a/b})[op]);
+ if(g==='1')assert.ok(v<=18&&+a<=18&&+b<=9);
+ const answers=G.choices(q,i);
+ assert.equal(new Set(answers).size,3);assert.ok(answers.includes(v));
+ const help=G.guide(q);
+ assert.ok(help.prompt&&help.hint&&help.why.includes(q.answer));
+ assert.notEqual(G.make(g,hard,i,q.text).text,q.text);
+}
+for(const grade of ['1','2','3'])for(let seed=0;seed<3;seed++){
+ const rule=Q.seal('star',seed,[],grade),target=Number(rule.hint.split(' ').at(-1));
+ assert.equal(String(target).length,Number(grade));
+ for(let i=0;i<4;i++){
+  const next=Q.seal('star',seed,[i],grade);
+  const valid=rule.labels.map((label,j)=>i!==j&&Number(label)+Number(rule.labels[i])===target);
+  assert.equal(rule.accept(i),valid.some(Boolean));
+  if(rule.accept(i))valid.forEach((ok,j)=>assert.equal(next.accept(j),ok));
+ }
+}
+console.log('PASS 540 adventure grade cases and five final rounds');

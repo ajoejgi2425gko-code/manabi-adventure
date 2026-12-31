@@ -81,7 +81,9 @@ const HMQuest1428=(()=>{
   ['まぼろしの ゆめの かげ','かがみに うつると みぎと ひだりが はんたい！','en-dream-shadow679','これで いいゆめが みられるよ！'],
   ['けっかいの ほしの かげ','ほしを ２つ たして ひかりの かずに しよう。','en-star-shadow680','ほしが また かがやくよ！']
  ];
- function seal(id,seed,picks=[]){
+ function seal(id,seed,picks=[],grade=s.grade){
+  // Scale the values, keeping saved star indices and all valid pairs intact.
+  const unit=Number(grade)===3?115:Number(grade)===2?12:1;
   const i=ids.indexOf(id),j=picks.length,k=seed%3;
   const target=[5,6,7][k],mirror=['←','↑','→'];
   const rows=[
@@ -89,13 +91,40 @@ const HMQuest1428=(()=>{
    [Array.from({length:3},(_,v)=>v===k?'♥':'♦'),1,'♥ を さがしてね',v=>v===k],
    [['🍃','🍂','🍀'],3,['🍃','🍂','🍀'][(seed+2*j)%3]+' の つた',v=>v===(seed+2*j)%3],
    [mirror,2,mirror[(seed+j*2)%3]+' の かがみうつしは？',v=>v===2-(seed+j*2)%3],
-   [['1','2','3','4'],2,(j?picks[0]+1:'？')+' ＋ ？ ＝ '+target,v=>j?v!==picks[0]&&picks[0]+v+2===target:v+1!==target/2&&target-v-1<=4]
+   [[1,2,3,4].map(v=>String(v*unit)),2,(j?(picks[0]+1)*unit:'？')+' ＋ ？ ＝ '+target*unit,v=>j?v!==picks[0]&&picks[0]+v+2===target:v+1!==target/2&&target-v-1<=4]
   ];
   const [labels,total,hint,accept]=rows[i];
   return {labels,total,hint,accept,open:j>=total};
  }
  // No new math attempts or wallet writes during this phase.
- function guard(ui,id,seed,get,put,finish,ally){
+ function starQuestion(ui,id,q,seed,saveSolved,continueBattle){
+  const G=HMAdventureGrade1435,guide=G.guide(q);
+  const field=scene(id),side=el('div','questSide1428'),feedback=el('p','');
+  const choices=el('div','answers1435');
+  field.append(image(bosses[ids.indexOf(id)][2],'foe1429'));
+  const title=el('strong','',q.text);
+  const live=()=>ui.alive()&&title.isConnected&&String(s.grade)===q.grade1435;
+  feedback.setAttribute('role','status');
+  let solved=false;
+  const listen=btn('よみあげ',()=>{if(live())G.say(feedback.textContent||guide.prompt)});
+  const hint=btn('ヒント',()=>{if(live()&&!solved)feedback.textContent=guide.hint});
+  for(const n of G.choices(q,seed)){
+   choices.append(btn(String(n),()=>{
+    if(!live()||solved)return;
+    if(n!==Number(q.answer)){feedback.textContent='もういちど！ '+guide.hint;return}
+    if(!saveSolved()){ui.notice.textContent=retry;return}
+    solved=true;ui.notice.textContent='';
+    title.textContent=q.text.replace('?',q.answer);
+    feedback.textContent='せいかい！ '+guide.why;
+    hint.remove();
+    const next=btn('まもりを とく ›',()=>{if(live()&&solved){solved=false;continueBattle()}});
+    choices.replaceChildren(next);next.focus();
+   },'choice1435'));
+  }
+  side.append(el('small','','ほしの まほうを ためよう'),title,choices,feedback,hint,listen);
+  ui.body.replaceChildren(field,side);
+ }
+ function guard(ui,id,seed,get,put,finish,ally,explanation){
   const def=bosses[ids.indexOf(id)],field=scene(id),side=el('div','questSide1428');
   ui.body.replaceChildren(field,side);
   function draw(){
@@ -105,10 +134,21 @@ const HMQuest1428=(()=>{
    field.replaceChildren(enemy,controls);
    const text=el('strong','',rule.hint);
    side.replaceChildren(el('strong','',def[0]),el('p','',def[1]),text,el('small','','まもり '+picks.length+' / '+rule.total));
+   if(id==='star')side.append(btn('よみあげ',()=>{
+    if(ui.alive()&&before===get())HMAdventureGrade1435.say(text.textContent.replaceAll('？','しかく'));
+   }));
+   if(explanation&&!picks.length){
+    const review=btn('ときかた',()=>{
+     if(!ui.alive()||before!==get())return;
+     review.textContent=explanation;
+     HMAdventureGrade1435.say(explanation);
+    });
+    side.append(review);
+   }
    function choose(v,auto=false){
     if(!ui.alive()||before!==get())return;
     if(!rule.accept(v)){
-     text.textContent=id==='star'&&picks.length?'あと '+([5,6,7][seed%3]-picks[0]-1)+' だよ。':'もういちど！ '+rule.hint;
+     text.textContent=id==='star'&&picks.length?'ひかりの かずから '+rule.labels[picks[0]]+'を ひこう。'+rule.hint:'もういちど！ '+rule.hint;
      return;
     }
     const state={...before,picks:[...picks,v],assisted:before.assisted||auto};
@@ -377,12 +417,21 @@ const HMQuest1428=(()=>{
     if(run.helper===friend){
      const duel=layer('ほしぞらの かげ　'+(round+1)+' / 5',close=>{if(store({helper:null}))close();else duel.notice.textContent=retry});
      let saved=run,progress=run.barrier;
-     guard(duel,id,run.day+round,()=>progress,x=>{
+     const seed=run.day+round;
+     const q=HMAdventureGrade1435.make(s.grade,round%2===1||round===4,seed);
+     const start=()=>guard(duel,id,seed,()=>progress,x=>{
       const ended=seal(id,run.day+round,x.picks).open;
       const next=ended?{...saved,round:round+1,helper:null,barrier:null}:{...saved,barrier:x};
       if(book().secret!==saved||!commitFields1399({quest1428:{...book(),secret:next}}))return false;
       progress=x;run=saved=next;return true;
      },()=>{duel.close();display(run)},friend);
+     if(q&&!progress.solved1435&&!progress.picks.length){
+      starQuestion(duel,id,q,seed,()=>{
+       const barrier={...progress,solved1435:true},next={...saved,barrier};
+       if(book().secret!==saved||!commitFields1399({quest1428:{...book(),secret:next}}))return false;
+       progress=barrier;run=saved=next;return true;
+      },start);
+     }else start();
      return;
     }
     const shadow=image('en-star-shadow680','eclipse1429');
@@ -511,8 +560,22 @@ const HMQuest1428=(()=>{
    if(side&&!side.querySelector('.mapButton1428'))side.prepend(btn('✦ ぼうけんの ちず',atlas,'mapButton1428'));
    return result;
   };
+  const G=HMAdventureGrade1435,priorQuestion=HMBattle338.question;
+  HMBattle338.question=function(hard,seed){
+   return G.make(s.grade,hard,seed,hmAdventureRun?.simple338?.q?.text)||priorQuestion(hard,seed);
+  };
+  function refreshGrade(){
+   const a=hmAdventureRun,z=a?.simple338;
+   if(a?.owner!==s||!z||a.run.phase!=='cast')return false;
+   const grade=String(s.grade);
+   if(z.q.grade1435===grade||(!z.q.grade1435&&!['1','2','3'].includes(grade)))return false;
+   z.q=HMBattle338.question(z.hard,Math.floor(Math.random()*90));
+   delete z.review1435;
+   return true;
+  }
   const render=hmAdventureRender;
   hmAdventureRender=function(...args){
+   refreshGrade();
    const result=render.apply(this,args),a=hmAdventureRun;
    if(a?.owner===s&&!app.querySelector('.trail1428'))battle(a);
    return result;
@@ -522,6 +585,7 @@ const HMQuest1428=(()=>{
    const a=hmAdventureRun,z=a?.simple338,b=app.querySelector('.battle338');
    if(app.querySelector('.trail1428'))return;
    if(a?.owner!==s||!z||a.run.phase!=='cast'||!b||b.hidden)return answer.apply(this,args);
+   if(refreshGrade()){hmAdventureRender();return}
    const q=z.q,raw=$('answer338')?.value.normalize('NFKC').trim();
    if(!/^\d{1,3}$/.test(raw||''))return answer.apply(this,args);
    const x=state(a),friend=a.run.friend;
@@ -555,7 +619,7 @@ const HMQuest1428=(()=>{
    guard(ui,id,x.seed,()=>barrier,v=>{
     if(!change(a,{...state(a),barrier:v}))return false;
     barrier=v;return true;
-   },duo,friend);
+   },duo,friend,HMAdventureGrade1435.guide(q)?.why);
    function duo(){
    const field=scene(id,true),side=el('div','questSide1428'),tech=mastery(friend),call=spells[team.indexOf(friend)][2];
    const say=()=>{if(typeof speak==='function'&&s.voiceEnabled1107!==false)speak(call.replace(/ /g,'')+tech.skill.replace(/ /g,'')+'！',name)};

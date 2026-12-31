@@ -12,7 +12,7 @@ if(typeof app!=='undefined'){
   if(!d||!r||!z||!HMAdventure.available(hmState(),r.id)||!HMLife.available(hmState(),r.friend))return null;
   if(!['cast','done'].includes(r.phase)||r.step!==(r.phase==='done'?d.steps.length:0)||!Number.isInteger(z.hp)||z.hp<0||z.hp>6||(r.phase==='done')!==(z.hp===0)||typeof z.hard!=='boolean'||typeof z.used!=='boolean'||!/^\d{1,3}$/.test(z.q?.answer)||!/^\d+ [＋−×÷] \d+ = \?$/.test(z.q?.text)||z.q.damage!==(z.hard?3:1))return null;
   const m=z.q.text.match(/^(\d+) ([＋−×÷]) (\d+) = \?$/),x=Number(m[1]),y=Number(m[3]),v=m[2]==='＋'?x+y:m[2]==='−'?x-y:m[2]==='×'?x*y:x/y;if(!Number.isInteger(v)||v!==Number(z.q.answer))return null;
-  return {owner:s,run:{id:r.id,phase:r.phase,step:r.step,friend:r.friend},simple338:{...(typeof HMQuest1428!=="undefined"?HMQuest1428.restore(z):{}),hp:z.hp,hard:z.hard,used:z.used,q:{text:z.q.text,answer:z.q.answer,damage:z.q.damage}},clue398:c.clue398===true};}
+  return {owner:s,run:{id:r.id,phase:r.phase,step:r.step,friend:r.friend},simple338:{...(typeof HMQuest1428!=="undefined"?HMQuest1428.restore(z):{}),hp:z.hp,hard:z.hard,used:z.used,q:{text:z.q.text,answer:z.q.answer,damage:z.q.damage,...(typeof z.q.grade1435==='string'?{grade1435:z.q.grade1435}:{})}},clue398:c.clue398===true};}
  function snapshot685(){const a=hmAdventureRun;if(a?.owner!==s||!a.simple338||!['cast','done'].includes(a.run.phase))return false;
   const c={run:copy685(a.run),simple338:copy685(a.simple338),clue398:a.clue398===true};if(JSON.stringify(c)===JSON.stringify(s.hmAdventure685))return false;s.hmAdventure685=c;return true;}
  // Defer intermediate writes until wallet, checkpoint and first-clear reward are consistent.

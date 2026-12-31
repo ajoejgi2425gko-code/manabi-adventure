@@ -1,3 +1,7 @@
+@media (max-width:900px){
+ #app .combat708 .battleQuestion978:has(.battleHelp978 button:nth-of-type(3)){grid-template-columns:1fr auto auto}
+ #app .combat708 .battleQuestion978:has(.battleHelp978 button:nth-of-type(3)) h2{grid-column:1/-1}
+}
 /* Full-width wallpaper: all borders and decorative panels are drawn once. */
 #app .roomFree499.flat816[data-flatwall816="wide947"] > .finishWall643{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;}
 
@@ -102,7 +106,7 @@ body:has(#app>.story707) #saveToast971{top:86px;bottom:auto;right:10px;font-size
 #app .combat708 .rewardVisible978{font-size:13px!important;color:#78435e!important;margin:2px 0!important;line-height:1.35!important;}
 #app .combat708 .battle338modes button,#app .combat708 .keys296 button{min-height:44px!important;touch-action:manipulation;}
 
-#app .combat708 .battleQuestion978{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;}
+#app .combat708 .battleQuestion978{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px;align-items:center;}
 #app .combat708 .battleQuestion978 .battleHelp978{display:contents;}
 #app .combat708 .battleQuestion978 .battleHelp978 p{grid-column:1/-1;}
 #app .combat708 .battleGoal978{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#fff5e5;color:#68415c;border-radius:8px;padding:3px 6px;}
