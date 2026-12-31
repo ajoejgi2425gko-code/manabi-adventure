@@ -127,10 +127,10 @@
 #app .sky1411 .plate1414{display:grid;place-items:center;box-sizing:border-box;height:min(24vw,28vh);width:min(24vw,28vh);border-radius:50%;border:4px double #dc9f52;background:radial-gradient(#fffaf3,#fff2e7 60%,#ffbdd3 62%,#fff3df 69%);box-shadow:0 4px 12px #43184477}
 #app .sky1411 .plate1414 img{width:86%;height:86%;min-height:0;object-fit:contain}
 #app .sky1411 .order1414{height:42px;width:55px;object-fit:contain;border-radius:12px;background:#fff3ea}
-#app .sky1411[data-game=race] .skyField1411{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+#app .sky1411[data-game=race] .skyField1411{grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr))}
 #app .sky1411[data-game=race] .skyField1411 .skyLane1411{border-bottom:1px dashed #ffe2ad99!important}
-#app .sky1411[data-game=race]:not([data-phase=finish]) .skyField1411 .skyMity1411{left:16%!important;top:var(--flight)!important;bottom:auto!important;height:32%!important;width:22%!important;transform:translate(-50%,-50%)!important;transition:top .14s ease-out}
-#app .sky1411 .cloud1414{position:absolute;left:var(--cloud);top:50%;transform:translate(-50%,-50%);font:normal 18vh/1 system-ui;color:#59376e;text-shadow:0 0 4px #fff,0 3px 6px #270c46;-webkit-text-stroke:1px #fff4ff}
+#app .sky1411[data-game=race]:not([data-phase=finish]) .skyField1411 .skyMity1411{left:16%!important;top:var(--flight)!important;bottom:auto!important;height:21%!important;width:19%!important;transform:translate(-50%,-50%)!important;transition:top .14s ease-out}
+#app .sky1411 .cloud1414{position:absolute;left:var(--cloud);top:50%;transform:translate(-50%,-50%);font:normal 11vh/1 system-ui;color:#59376e;text-shadow:0 0 4px #fff,0 3px 6px #270c46;-webkit-text-stroke:1px #fff4ff}
 #app .sky1411:not([data-game=sky])[data-phase=feedback] .skyLane1411.hit1411 > :first-child{filter:drop-shadow(0 0 10px #ffe981)}
 #app .sky1411:not([data-game=sky])[data-result=hit][data-phase=feedback] .hit1411 .skyBurst1413{display:block;top:50%;z-index:4}
 #app .sky1411[data-game=race] .skyBurst1413{left:16%}
@@ -259,3 +259,9 @@
  #app .touch1415 .scene1415 .pet1415{transition:height .45s,translate .45s}
  #app .touch1415[data-close] .shine1415{animation:sparkA1415 1.7s infinite}
 }
+
+#app .sky1411[data-game=sky] .skyField1411{grid-template-columns:repeat(5,minmax(0,1fr))}
+#app .sky1411[data-game=sky]:not([data-phase=finish]) .skyField1411 .skyMity1411{width:20%!important}
+#app .sky1411[data-game=hide] .skyField1411 .skyLane1411{width:24%!important}
+#app .sky1411[data-phase=finish] .skyActions1411{display:flex;gap:4px}
+#app .sky1411[data-phase=finish] .skyActions1411 button{white-space:nowrap;padding-inline:6px!important}

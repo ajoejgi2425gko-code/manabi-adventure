@@ -17,6 +17,10 @@ const ctx=vm.createContext({s,HMCore:{read:structuredClone},hmState:()=>structur
  friendLook552:f=>'ch-'+f+'-casual.webp',speak(){},stopStoryVoice611(){},HMRoomGuests:{available:()=>false}});
 for(const file of ['data/kingdom.js','engine/hm-life.js','engine/hm-kingdom.js','engine/friends1423.js'])vm.runInContext(read(file),ctx);
 for(const [file,fn] of [['dev808','commitFields1399'],['hm-ui','hmCommit865']])vm.runInContext(read('engine/'+file+'.js').split('\n').find(l=>l.startsWith('function '+fn+'(')),ctx);
+for(const file of ['hm-letters','hm-keepsakes','hm-display']){
+ const script=read('engine/'+file+'.js');
+ vm.runInContext(script.slice(0,script.indexOf('});')+3),ctx);
+}
 const api=vm.runInContext('HMFriends1423',ctx);
 s.hmCampaign=vm.runInContext("({completed:['c1e3','c2e2','c3e2','c4e2','c5e2'],life:HMLife.read({}),kingdom:HMKingdom.read({items:{shell:2}})})",ctx);
 const before=JSON.stringify(s),gift=vm.runInContext("HMKingdom.gift(hmState(),'aqua','shell').state",ctx);
@@ -107,7 +111,7 @@ assert.equal(stored.bestDays1424.aqua.day,mark);
 N.prototype.querySelector=function(q){return this.children.find(x=>x.isConnected&&'.'+x.className===q)};
 const root=new N();ctx.app.querySelector=()=>root;
 function tap(label){
- const side=root.querySelector('.buddy1423').children[2],b=side.children[1].children.find(el=>el.textContent.includes(label));
+ const side=root.querySelector('.buddy1423').children[2],b=side.children[1].children.find(el=>el.tag==='button'&&el.textContent.includes(label));
  assert.ok(b&&!b.disabled,label);b.onclick();
 }
 api.invite(root);api.invite(root);assert.equal(root.children.length,1);
@@ -127,3 +131,31 @@ for(const f of Object.keys(api.cast)){
  const snapshot=JSON.stringify(s);tap('やくそくを もういちど');tap('みせて');tap('つぎへ');tap('つぎへ');tap('アルバム');assert.equal(JSON.stringify(s),snapshot);close();
 }
 console.log('PASS dev1424: 150 questions, 450 choices, profile save and dates, invitations, five promise events and album replay');
+
+const gifts=Object.keys(api.cast);
+s.hmCampaign.letters=gifts.slice(1);
+s.hmCampaign.keepsakes=['flare'];
+s.hmCampaign.displayKeepsakes=['flare'];
+const oldPhotos=JSON.stringify(s.bestDays1424);
+const detail=new N('div');
+api.entry(detail,'aqua');
+const labels=detail.children[0].children.slice(1).map(x=>x.textContent);
+assert.equal(labels.length,4);
+assert.match(labels[0],/おしゃべり/);assert.match(labels[1],/あそぶ/);
+assert.match(labels[2],/おてがみ/);assert.match(labels[3],/アルバム/);
+let roomUpdates=0;api.openAlbum('aqua',()=>roomUpdates++);tap('おてがみを よむ');tap('ゆうじょうの おてがみ');
+assert.ok(s.hmCampaign.letters.includes('aqua'));tap('アルバムへ');
+ok=false;tap('うけとる');assert.equal(s.hmCampaign.keepsakes.join(),'flare');
+ok=true;tap('うけとる');tap('おへやに かざる');
+assert.deepEqual([...s.hmCampaign.displayKeepsakes].sort(),['aqua','flare']);
+ok=false;tap('おへやから しまう');assert.ok(s.hmCampaign.displayKeepsakes.includes('aqua'));
+ok=true;tap('おへやから しまう');assert.equal(s.hmCampaign.displayKeepsakes.join(),'flare');
+tap('みんなの おくりもの');tap('フレア');tap('おへやから しまう');close();
+assert.equal(roomUpdates,2);
+for(const f of gifts.slice(2)){api.openAlbum(f);tap('うけとる');close()}
+assert.equal(new Set(s.hmCampaign.keepsakes).size,5);
+assert.equal(s.hmCampaign.keepsakes.length,5);
+assert.equal(s.hmCampaign.displayKeepsakes.length,0);
+assert.equal(JSON.stringify(s.bestDays1424),oldPhotos);
+assert.equal(ctx.family.profiles[0].record.hmCampaign.keepsakes.length,5);
+console.log('PASS album entry, mail, five keepsakes, display, rollback and photos');

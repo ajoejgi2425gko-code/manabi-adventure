@@ -15,7 +15,7 @@ class Element {
  removeEventListener(k){delete this.events[k]}
  focus(){}
  click(){if(!this.disabled)this.onclick()}
- getBoundingClientRect(){return {width:300,left:0}}
+ getBoundingClientRect(){return {width:300,left:0,top:0,height:200}}
 }
 const panel=new Element(),play=new Element(),stage=new Element(),controls=new Element();
 panel.append(stage,controls);controls.append(play);
@@ -49,8 +49,8 @@ function open(mode='sky'){
  assert.deepEqual(buttons.map(b=>b.dataset.game),['sky','hide','dance','snack','race']);
  for(const b of buttons)assert.ok(fs.existsSync(b.firstElementChild.src));
  buttons.find(b=>b.dataset.game===mode).click();game=panel.lastElementChild;[top,sky,foot]=game.children;
- lanes=sky.children.slice(0,3);[wish,actions]=foot.children;
- assert.ok(controls.inert);assert.ok(fs.existsSync(sky.children[3].src));
+ lanes=sky.children.slice(0,mode==='hide'?4:['sky','race'].includes(mode)?5:3);[wish,actions]=foot.children;
+ assert.ok(controls.inert);assert.ok(fs.existsSync(sky.children[lanes.length].src));
 }
 function until(phase){
  for(let i=0;i<60&&game.dataset.phase!==phase;i++){const fn=frame;frame=null;fn(now+=100)}
@@ -66,13 +66,13 @@ function round(hits){
   const i=target();
   if(n<hits){
    sky.events.pointerdown({isPrimary:true,pointerId:1,clientX:150});
-   sky.events.pointermove({pointerId:1,clientX:50+i*100});
+   sky.events.pointermove({pointerId:1,clientX:30+i*60});
    sky.events.pointerup();
   }
   until('reaction');assert.equal(game.dataset.result,n<hits?'hit':'miss');
   if(n===2&&hits>=3)assert.ok(game.classList.has('aurora1411'));
   if(n===9||n===19)assert.equal(game.dataset.sky,n===9?'moon':'dawn');
-  until(n===29?'finish':'fall');
+  if(n===29||n===hits+2){until('finish');break}until('fall');
  }
  assert.equal(frame,null);
  assert.ok(sky.lastElementChild.firstElementChild.textContent.includes('★ '+hits+' / 30'));
@@ -96,7 +96,7 @@ for(const [start,end,joy,bond] of [[0,5,5,1],[6,10,10,2],[11,15,15,3],[16,20,20,
 }
 assert.equal(saves,31);
 env.s=JSON.parse(JSON.stringify(env.s));grown=true;
-const all=round(30);assert.match(sky.children[3].src,/917qa2-play/);all.click();
+const all=round(30);assert.match(sky.children[lanes.length].src,/917qa2-play/);all.click();
 assert.equal(env.s.mityBond1413,20);assert.equal(env.s.careNeed513.play,100);
 assert.equal(run('careLevel518()'),2);
 const before=JSON.stringify(env.s.careNeed513);
@@ -121,7 +121,7 @@ function stepFrame(){
 function playNew(mode,hits){
  open(mode);
  const phase=()=>game.dataset.phase;
- const count={hide:6,dance:15,snack:10,race:15}[mode];
+ const count={hide:10,dance:15,snack:15,race:30}[mode];
  let queue=[],previousPose,box,turn=0,seen=false;
  for(let i=0;i<1400&&phase()!=='finish';i++){
   if(phase()==='peek')box=lanes.findIndex(b=>b['aria-pressed']==='true');
@@ -143,7 +143,7 @@ function playNew(mode,hits){
    }
    let correct;
    if(mode==='hide'){
-    assert.equal(new Set(lanes.map(b=>Math.round(parseFloat(b.style.left)))).size,3);
+    assert.equal(new Set(lanes.map(b=>Math.round(parseFloat(b.style.left)))).size,4);
     correct=box;
    }
    if(mode==='dance')correct=queue.shift();
@@ -152,10 +152,12 @@ function playNew(mode,hits){
     correct=lanes.findIndex(b=>b.firstElementChild.firstElementChild.src===img.src);
    }
    if(mode==='race')correct=lanes.findIndex(b=>b.firstElementChild.hidden);
-   assert.ok(correct>=0&&correct<=2);
+   assert.ok(correct>=0&&correct<lanes.length);
    const win=turn<hits;
    if(mode==='snack'&&!win)until('feedback');
-   else lanes[win?correct:(correct+1)%3].click();
+   else if(mode==='race'){
+    sky.events.pointerdown({isPrimary:true,pointerId:2,clientY:20+(win?correct:(correct+1)%5)*40});sky.events.pointerup();
+   }else lanes[win?correct:(correct+1)%lanes.length].click();
    if(mode==='race')until('feedback');
    assert.equal(phase(),'feedback');assert.equal(game.dataset.result,win?'hit':'miss');
    lanes[0].click();assert.equal(phase(),'feedback');
@@ -163,11 +165,11 @@ function playNew(mode,hits){
   }
   stepFrame();
  }
- assert.equal(turn,count);assert.equal(phase(),'finish');assert.equal(frame,null);
+ assert.equal(turn,Math.min(count,hits+3));assert.equal(phase(),'finish');assert.equal(frame,null);
  assert.equal(top.children[1].textContent,'★ '+(30*hits/count)+' / 30');
  return actions.firstElementChild;
 }
-for(const [mode,count] of Object.entries({hide:6,dance:15,snack:10,race:15})){
+for(const [mode,count] of Object.entries({hide:10,dance:15,snack:15,race:30})){
  const fresh=()=>({careNeed513:{play:20},hmEconomy:{jewels:100}});
  env.s=fresh();open(mode);stepFrame();top.lastElementChild.click();assert.equal(frame,null);
  assert.equal(env.s.mityBond1413,undefined);
@@ -188,7 +190,7 @@ for(const [mode,count] of Object.entries({hide:6,dance:15,snack:10,race:15})){
  console.log('PASS '+mode+' play, interruption, rotation, scores and save retry');
 }
 
-env.s={};playNew('hide',6);
+env.s={};playNew('hide',10);
 const again=actions.lastElementChild;again.click();again.click();
 assert.equal(env.s.mityBond1413,10);
 panel.lastElementChild.children[1].children[4].click();
@@ -196,6 +198,32 @@ assert.equal(panel.lastElementChild.dataset.game,'race');
 panel.lastElementChild.firstElementChild.lastElementChild.click();
 assert.equal(frame,null);
 console.log('PASS switch games after a single settlement');
+
+// A retry settles exactly once. The third miss ends the round even between hits.
+env.s={};open('sky');
+for(const win of [false,true,false,true,false]){
+ if(win)lanes[target()].click();
+ until('reaction');until(top.children[1].textContent.includes('♡♡♡')?'finish':'fall');
+}
+assert.equal(game.dataset.phase,'finish');
+const retry1436=actions.children[1];retry1436.click();retry1436.click();
+assert.equal(env.s.care512.counts.play,1);
+game=panel.lastElementChild;[top,sky,foot]=game.children;lanes=sky.children.slice(0,5);
+assert.equal(game.dataset.phase,'fall');assert.ok(top.children[1].textContent.includes('♥♥♥'));
+top.lastElementChild.click();panel.lastElementChild.firstElementChild.lastElementChild.click();
+for(const mode of ['sky','race']){
+ open(mode);
+ const times=[];
+ for(let i=0;i<30;i++){
+  const j=mode==='sky'?target():lanes.findIndex(b=>b.firstElementChild.hidden);
+  lanes[j].click();
+  const start=now;until(mode==='sky'?'reaction':'feedback');times.push(now-start);
+  until(i===29?'finish':mode==='sky'?'fall':'fly');
+ }
+ assert.ok(times[0]>times[15]&&times[15]>times[29],times.join());
+ actions.firstElementChild.click();
+}
+console.log('PASS cumulative misses, direct retry, sky and race acceleration');
 
 // Play all three daily routines using the production room bindings.
 const baseSelector=panel.querySelector;

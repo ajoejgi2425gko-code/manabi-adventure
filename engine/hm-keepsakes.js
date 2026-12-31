@@ -5,6 +5,6 @@ const HMKeepsakes=Object.freeze({
  available(n,f){return Object.hasOwn(this.items,f)&&HMLife.available(n,f)&&n.life.bonds[f]>=5&&HMLetters.read(n.letters).includes(f)},
  collect(n,f){if(!this.available(n,f)||this.read(n.keepsakes).includes(f))return null;return {...n,keepsakes:[...this.read(n.keepsakes),f]}}
 });
-function hmKeepsakeBox(){const n=hmState(),owned=HMKeepsakes.read(n.keepsakes);hmPage('友情の 宝物箱','<p>仲間からの 大切な 贈り物。いつでも 見られるよ。</p><div class="hmKeepsakeGrid">'+Object.entries(HMKeepsakes.items).map(([f,[name,desc]])=>`<section class="hmRoutine"><strong>${hmFriendNames[f]}</strong>${owned.includes(f)?`<p>🎁 ${name}</p><p>${desc}</p>`:HMKeepsakes.available(n,f)?`<button onclick="hmKeepsakeCollect('${f}')">贈り物を うけとる</button>`:'<p>まだ ひみつだよ</p>'}</section>`).join('')+'</div>')}
+function hmKeepsakeBox(){HMFriends1423.openAlbum(app.querySelector('[data-friend734][aria-pressed=true]')?.dataset.friend734)}
 function hmKeepsakeCollect(f){const n=HMKeepsakes.collect(hmState(),f);if(n)hmSave(n);hmKeepsakeBox()}
-const hmKeepsakeMap=hmMapVisit;hmMapVisit=function(id){hmKeepsakeMap(id);if(id==='room'||id==='square')app.querySelector('.hmNav')?.insertAdjacentHTML('beforebegin','<button onclick="hmKeepsakeBox()">🎁 友情の 宝物箱</button>')};
+const hmKeepsakeMap=hmMapVisit;hmMapVisit=function(id){hmKeepsakeMap(id);if(id==='room'||id==='square')app.querySelector('.hmNav')?.insertAdjacentHTML('beforebegin','<button onclick="hmKeepsakeBox()">🎁 ゆうじょう アルバム</button>')};
