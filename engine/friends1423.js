@@ -218,7 +218,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
  function memories(f){
   const p=data(f);
   return [
-   ['はじめての '+cast[f][3],p.wins>0,p.firstPlay,'game'],
+   ['はじめての '+(p.firstMemory1438?memoryName:cast[f][3]),p.wins>0,p.firstPlay,'game'],
    ['はじめての プレゼントこうかん',!!p.returned,p.firstExchange,'exchange'],
    ['しんゆうに なった ひ',bond(f)>=15,s.bestDays1424?.[f]?.day,'best'],
    ['ずっと しんゆうの やくそく',!!p.badge,p.firstPromise,'forever']
@@ -301,8 +301,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(bond(f)<20||p.badge)return false;
    fields.badge=true;fields.firstPromise=day();letters.unshift(stamp('forever',row[9]));
   }else if(kind==='game'){
-   fields.wins=number(p.wins)+1;if(!p.wins){fields.firstPlay=day();fields.playLook=outfit(s,f)}
-   if(!p.wins)letters.unshift(stamp('play',row[3]+'、いっしょに あそべて うれしかったよ！'));
+   const memory=choice===6||choice===8;
+   if(memory)fields.memoryWins1438=number(p.memoryWins1438)+1;
+   fields.wins=number(p.wins)+1;if(!p.wins){if(memory)fields.firstMemory1438=true;fields.firstPlay=day();fields.playLook=outfit(s,f)}
+   if(!p.wins)letters.unshift(stamp('play',(memory?memoryName:row[3])+'、いっしょに あそべて うれしかったよ！'));
   }else{
    if(!['talk','advice'].includes(kind)||![0,1,2].includes(choice))return false;
    fields.turn=number(p.turn)+1;fields.last=choice;
@@ -342,7 +344,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }
   const n=hmState(),ready=HMKeepsakes.available(n,f)&&!HMKeepsakes.read(n.keepsakes).includes(f);
   box.append(E('strong','',ranks[next]+' ♡ '+(next===4?'20':('あと '+((next+1)*5-bond(f))+' で '+ranks[next+1]))),
-   button('おしゃべり・そうだん',jump('home')),button('あそぶ　'+cast[f][3],jump('game')),
+   button('おしゃべり・そうだん',jump('home')),button('あそぶ',jump('game')),
    button('おてがみ'+(fresh?'　とどいたよ！':unanswered?'　おへんじ あと'+unanswered+'つ':''),jump('mail')),
    button('ゆうじょう アルバム'+(ready?'　🎁':''),jump('album')));
   const meter=detail.querySelector('.bondPanel896');if(meter)meter.after(box);else detail.prepend(box);
@@ -382,7 +384,12 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const say=t=>{line.textContent=t;if(s.storyAutoVoice611!==false)speak(t,name(f))};
   const warn=()=>line.textContent='ほぞん できなかったよ。もういちど おしてね。';
   const go=fn=>{close(false);fn()};
-  const back=btn('‹ もどる',()=>page===originPage||page==='home'||page==='door'||page==='invite'?close():show(['photo','gifts'].includes(page)?'album':page==='letter'?'mail':'home'));
+  const back=btn('‹ もどる',()=>{
+   if(page==='memory6'||page==='memory8')return show('memory');
+   if(['memory','memoryResult','local'].includes(page))return show('game');
+   if(page===originPage||['home','door','invite'].includes(page))return close();
+   show(['photo','gifts'].includes(page)?'album':page==='letter'?'mail':'home');
+  });
   top.append(back,title,btn('よみあげ',()=>speak(line.textContent,name(f))),btn('とじる',()=>close()));
   box.setAttribute('role','dialog');box.setAttribute('aria-label',name(f)+'と ふたりの じかん');
   box.onkeydown=e=>{if(e.key==='Escape')close()};
@@ -409,7 +416,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     if(ranksAt(before)!==ranksAt(bond(f)))actions.append(E('strong','gain1423','✦ '+ranks[ranksAt(bond(f))]+'に なったよ！'));
     if(kind==='forever'){picture('friend1424-'+f+'.png',row[4]);sparkle();actions.append(E('strong','gain1423','♡ '+row[4]));}
     if(kind==='game'||kind==='forever'||(before<15&&bond(f)>=15))add('アルバムを みる',()=>show('album'));
-    if(kind==='game')add('もういちど あそぶ',()=>show('game'));
+    if(kind==='game'){
+     add('もういちど あそぶ',()=>show(choice?'memory'+choice:'local'));
+     add('あそびを えらぶ',()=>show('game'));
+    }
     if(bond(f)===20&&!data(f).badge)add('ずっと しんゆうの あかし',()=>show('forever'));
     add('おしゃべり・そうだんへ',()=>show('home'));add('おてがみ',()=>show('mail'));
    }
@@ -498,10 +508,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
       say(row[9]);add('やくそくを もういちど',()=>promise(0));picture('friend1424-'+f+'.png',label);
      }else{
       const print=E('div','print1424'),pair=E('div','pair1424');
-      const icon=key==='game'?{aqua:'🐚',flare:'♫',flora:'💐',luna:'☾',stella:'★'}[f]:key==='exchange'?'🎁':'♡';
+      const icon=key==='game'&&p.firstMemory1438?'✦':key==='game'?{aqua:'🐚',flare:'♫',flora:'💐',luna:'☾',stella:'★'}[f]:key==='exchange'?'🎁':'♡';
       pair.append(...portraits(f,key));
       print.classList.add(key);print.append(pair,E('strong','',icon+' '+caption+' ✦'));stage.replaceChildren(print);sparkle();
-      say(key==='game'?row[3]+'、また ふたりで やりたいな！':key==='exchange'?(gifts[p.firstGift]||'おくりもの')+'を ありがとう。おかえし、よろこんで くれたかな？':row[8]);
+      say(key==='game'?(p.firstMemory1438?memoryName:row[3])+'、また ふたりで やりたいな！':key==='exchange'?(gifts[p.firstGift]||'おくりもの')+'を ありがとう。おかえし、よろこんで くれたかな？':row[8]);
      }
      add('アルバムへ',()=>show('album'));
     });
@@ -517,7 +527,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     if(!commitFields1399({inviteDay1424:day()}))return warn();
     knock?.remove();if(next)show(next);else close();
    };
-   add(row[3]+'を しよう！',()=>answer('game'));add('おしゃべり しよう',()=>answer('talk'));add('また こんど',()=>answer(null));
+   add('あそびを えらぶ',()=>answer('game'));add('おしゃべり しよう',()=>answer('talk'));add('また こんど',()=>answer(null));
   }
   function show(next){
    page=next;const p=data(f),level=ranksAt(bond(f));
@@ -573,6 +583,38 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     say(greeting+q[0]);for(let j=0;j<3;j++)add(q[1+j*2],()=>reward(page,j,q[2+j*2]));return;
    }
    if(page==='game'){
+    title.textContent=name(f)+'と あそぶ';
+    say('どっちで あそぶ？');
+    add('✦ '+memoryName,()=>show('memory'));
+    add(row[3],()=>show('local'));
+    if(number(p.memoryWins1438))actions.append(E('strong','gain1423','カードで かった かず　'+p.memoryWins1438+'かい'));
+    return;
+   }
+   if(page==='memory'){
+    title.textContent=memoryName;
+    say('２まい めくって、おなじ えを さがそう。ふたりで しょうぶだよ！');
+    add('やさしい　12まい',()=>show('memory6'));
+    add('チャレンジ　16まい',()=>show('memory8'));
+    return;
+   }
+   if(page==='memory6'||page==='memory8'){
+    const pairs=page==='memory6'?6:8,ticket=serial;
+    title.textContent=memoryName;
+    memoryGame(f,pairs,stage,actions,line,btn,live,()=>serial===ticket,([mine,theirs])=>{
+     const score=mine+' たい '+theirs+'。';
+     if(mine>theirs){
+      reward('game',pairs,score+'あなたの かち！ '+memoryFriends[f][3]);return;
+     }
+     const draw=mine===theirs;
+     page='memoryResult';begin(draw?'ひきわけ':name(f)+'の かち',true);
+     say(score+(draw?'ひきわけ！ いい しょうぶだったね。':memoryFriends[f][4]));
+     add('もういちど あそぶ',()=>show('memory'+pairs));
+     add('つよさを えらぶ',()=>show('memory'));
+     add('あそびを えらぶ',()=>show('game'));
+    });
+    return;
+   }
+   if(page==='local'){
     stage.classList.add('play1423');
     const ticket=serial;
     game(f,stage,actions,line,btn,()=>live()&&serial===ticket,()=>reward('game',null,['きらきらの かいがら、ふたりの たからものだね！','ふたりの ステップ、ぴったりだったよ！','ふたりの ブーケ、きみの おへやに かざりたいな。','おつきさまも わらっているね。','ふたりの せいざが できたわ！'][Object.keys(cast).indexOf(f)]));return;
@@ -583,7 +625,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(page==='outing'&&level>=3){
     begin(row[0],true);say(row[8]);
     const ribbon=img('ch-ribbon-casual');ribbon.className='host1423';stage.classList.add('duo1423');stage.prepend(ribbon);
-    add(row[3]+'を しよう！',()=>show('game'));
+    add('あそびを えらぶ',()=>show('game'));
     add('ふたりで おちゃかい',()=>go(()=>teaStart357(f)));
     add('また こんど',()=>show('home'));return;
    }
@@ -608,6 +650,118 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
  function shuffle(a){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a;
+ }
+ // The opponent can only consult the recently revealed cards in seen.
+ const memoryName='きらきら しんけいすいじゃく';
+ const memoryFriends={
+  aqua:[4,'なみの ように、ゆっくり おぼえよう！','あっ、そこに あったんだね！','しずくみたいに きらきらの ペアだね！','つぎは なみの りずむで さがそう！'],
+  flare:[5,'よーし、まけないよ！','すごい！ その ちょうし！','リボンの いきおい、すごかったよ！','もう いっかい しょうぶしようよ！'],
+  flora:[4,'ふたつ そろえて おはなを さかせよう。','おはなが さいたみたい！','えがおも ふたつ そろったね！','ふたりで いっぱい そろえたね。'],
+  luna:[6,'めくった ばしょを そっと おぼえてね。','よく おぼえていたのね。','つきの ひかりも おいわい しているわ。','こんどは すみの カードから どうかしら？'],
+  stella:[7,'ほしを つなぐように さがしましょう。','きらり！ みつけたわね。','あなたが きょうの いちばんぼしね！','また いっしょに ほしを さがしましょう。']
+ };
+ const jewels=[
+  ['ハート','#d91d69','M50 88 L13 50 C-6 21 28 2 50 26 C72 2 106 21 87 50Z'],
+  ['しずく','#108ad6','M50 5Q86 47 82 65A33 33 0 0 1 18 65Q14 47 50 5Z'],
+  ['ほし','#ec9100','M50 4L63 34L96 38L71 60L78 93L50 76L22 93L29 60L4 38L37 34Z'],
+  ['おはな','#c055c8','M35 31C29 1 71 1 65 31C93 13 106 53 75 58C100 81 64 101 50 72C36 101 0 81 25 58C-6 53 7 13 35 31Z'],
+  ['はっぱ','#089e76','M18 80Q-5 15 90 10Q86 104 18 80L67 32Z'],
+  ['つき','#7355c4','M67 8A43 43 0 1 0 91 70A39 39 0 0 1 67 8Z'],
+  ['リボン','#e25339','M46 40Q1 1 9 50Q1 99 46 60L54 60Q99 99 91 50Q99 1 54 40Z'],
+  ['ダイヤ','#198ba2','M5 36L25 12H75L95 36L50 91Z']
+ ];
+ function jewelArt(i){
+  const [,color,path]=jewels[i];
+  const svg=(tag,attrs)=>{
+   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+   return node;
+  };
+  const icon=svg('svg',{viewBox:'0 0 100 100','aria-hidden':'true'});
+  icon.append(svg('path',{d:path,fill:color,stroke:'#ffcf63','stroke-width':4,'stroke-linejoin':'round'}),
+   svg('path',{d:'M31 30L34 40L44 43L34 46L31 56L28 46L18 43L28 40Z',fill:'white'}));
+  return icon;
+ }
+ function memoryGame(f,pairs,stage,actions,line,btn,live,current,finish){
+  const owner=s,wide=matchMedia('(orientation: landscape)'),[base,intro,cheer]=memoryFriends[f],limit=base+(pairs===8?4:0);
+  const faces=shuffle(jewels.map((_,i)=>i)).slice(0,pairs);
+  const deck=shuffle([...faces,...faces]),seen=new Map(),taken=new Set(),cards=[];
+  const field=E('div','cards1438'),score=E('strong','gain1423'),turn=E('strong','turn1438');
+  field.style.setProperty('--rows',pairs/2);
+  const points=[0,0];
+  let who=0,first=null,busy=false,ended=false;
+  const active=()=>!ended&&current()&&field.isConnected&&live();
+  function later(ms,fn){
+   let elapsed=0,last=null;
+   function tick(now){
+    if(ended||owner!==s||!current()||!field.isConnected)return;
+    if(document.hidden||!wide.matches){last=null;requestAnimationFrame(tick);return}
+    if(last!==null)elapsed+=Math.min(100,now-last);
+    last=now;
+    if(elapsed<ms)requestAnimationFrame(tick);else if(active())fn();
+   }
+   requestAnimationFrame(tick);
+  }
+  function paint(i,state){
+   const b=cards[i],hidden=state==='back';
+   b.className='card1438 '+state;
+   b.disabled=!hidden;
+   b.setAttribute('aria-label',(i+1)+'ばん　'+(hidden?'うら':jewels[deck[i]][0]+(taken.has(i)?'　そろった':'')));
+   b.replaceChildren(hidden?E('span','','✦'):jewelArt(deck[i]));
+  }
+  function update(){
+   score.textContent='リボン '+points[0]+'　たい　'+name(f)+' '+points[1];
+   turn.textContent=(who?name(f):'あなた')+'の ばん';
+   cards.forEach((b,i)=>b.disabled=busy||!!who||taken.has(i)||first===i);
+  }
+  function opponent(){
+   const open=cards.map((_,i)=>i).filter(i=>i!==first&&!taken.has(i));
+   const known=open.filter(i=>seen.has(i));
+   const match=known.find(i=>first===null?known.some(j=>i!==j&&seen.get(i)===seen.get(j)):seen.get(i)===seen.get(first));
+   const unknown=open.filter(i=>!seen.has(i));
+   flip(match??shuffle(unknown.length?unknown:open)[0]);
+  }
+  function flip(i){
+   if(!active()||busy||taken.has(i)||i===first)return;
+   paint(i,'face');
+   seen.delete(i);seen.set(i,deck[i]);
+   if(seen.size>limit)seen.delete(seen.keys().next().value);
+   if(first===null){
+    first=i;line.textContent=who?name(f)+'が さがしているよ。':'おなじ えは どこかな？';update();
+    if(who)later(720,opponent);
+    else if(document.activeElement===document.body)cards.find(b=>!b.disabled)?.focus();
+    return;
+   }
+   const a=first,hit=deck[a]===deck[i];
+   busy=true;update();
+   if(hit){
+    points[who]++;
+    for(const j of [a,i]){taken.add(j);seen.delete(j);paint(j,who?'friend':'mine')}
+    line.textContent=who?'やった！ そろったよ！':cheer;
+    if(typeof HMAudio!=='undefined')HMAudio.play('heart');
+    update();
+   }else line.textContent='ちがったね。ばしょを おぼえてね！';
+   later(hit?760:1150,()=>{
+    if(!hit){paint(a,'back');paint(i,'back');who=1-who}
+    first=null;busy=false;
+    if(taken.size===deck.length){ended=true;finish(points);return}
+    update();
+    if(who)later(690,opponent);
+    else line.textContent=hit?'もう いちど めくれるよ！':'あなたの ばん！ ２まい めくろう。';
+   });
+  }
+  stage.replaceChildren(field);
+  line.textContent=intro;
+  const player=E('div','player1438'),portrait=img(cast[f][2]);
+  portrait.alt=name(f);
+  turn.setAttribute('role','status');
+  player.append(portrait,turn);
+  actions.append(player,score,E('span','rule1438','そろったら もう１かい！ たくさん とった ほうが かち。'));
+  deck.forEach((_,i)=>{
+   const b=btn('',()=>{if(!who)flip(i)});
+   cards.push(b);field.append(b);paint(i,'back');
+  });
+  update();cards[0].focus();
  }
  function game(f,stage,actions,line,btn,live,finish){
   const field=E('div','field1423 '+f),progress=E('strong','gain1423'),tray=E('div','tray1423');

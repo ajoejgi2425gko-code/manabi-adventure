@@ -53,3 +53,37 @@
 #app .stage1423 .print1424.exchange{transform:rotate(2deg);border-color:#ffb1c8;background:linear-gradient(150deg,#ffc2ce55,#ffe8ba77)}
 #app .stage1423 .print1424.best{transform:none;border-color:#fbe995;box-shadow:0 0 20px #ffd482,inset 0 0 24px #fff38c}
 #app .stage1423 .print1424.best strong{background:#733866;color:#fff7be}
+/* Matching cards use the existing landscape stage. */
+#app .cards1438{
+ position:absolute;inset:2%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+ gap:clamp(4px,1.5vh,12px);padding:clamp(4px,1.7vh,16px);border-radius:16px;
+ background:radial-gradient(ellipse at top,#965995c9,#482755de);box-shadow:inset 0 0 0 2px #ffdf91
+}
+#app .buddy1423 .cards1438 button.card1438{
+ position:relative;display:grid;place-items:center;grid-template:100% / 100%;width:100%!important;height:100%!important;min-height:0!important;
+ padding:0!important;overflow:hidden;opacity:1!important;border:2px solid #ffe296!important;border-radius:clamp(7px,2vh,18px)!important;
+ background:radial-gradient(ellipse at top,#fff,#fff0d6)!important;box-shadow:0 3px 0 #633567,inset 0 0 0 2px #fffe;touch-action:manipulation
+}
+#app .buddy1423 .cards1438 button.back{
+ background:linear-gradient(135deg,#ff9bc9,#cd4c92 48%,#963c91)!important;
+ box-shadow:inset 0 0 0 2px #a63874,inset 0 0 0 3px #ffd8ac,0 3px 0 #532456
+}
+#app .card1438 span{color:#fff2b1;text-shadow:0 2px 4px #a33562;font:clamp(21px,7vh,56px)/1 serif;transform:rotate(12deg)}
+#app .card1438.back:before,#app .card1438.back:after{content:"♡";position:absolute;top:6%;left:9%;color:#ffe9cb;font-size:clamp(11px,3vh,22px)}
+#app .card1438.back:after{inset:auto 9% 6% auto;transform:rotate(180deg)}
+#app .card1438 svg{display:block;width:84%;height:84%;filter:drop-shadow(0 2px 2px #7a324344)}
+#app .buddy1423 .cards1438 button.mine{background:#ffe8f1!important;border-color:#ff8fba!important}
+#app .buddy1423 .cards1438 button.friend{background:#e1edff!important;border-color:#92ceff!important}
+#app .cards1438 :is(.mine,.friend) svg{opacity:.46;transform:scale(.74)}
+#app .cards1438 :is(.mine,.friend):after{content:'♥';position:absolute;right:7%;bottom:4%;color:#d42469}
+#app .cards1438 .friend:after{content:'★';color:#3062ab}
+#app .turn1438{background:linear-gradient(110deg,#8d397f,#b84479);padding:7px 4px;color:#fff;text-align:center;border-radius:24px}
+#app .rule1438{line-height:1.45;color:#74335c}
+@media(prefers-reduced-motion:no-preference){
+ #app .cards1438 .face svg{animation:turn1438 .2s ease-out}
+ #app .cards1438 :is(.mine,.friend) svg{animation:shine1438 .58s ease-out}
+ @keyframes turn1438{from{transform:scaleX(.08)}}
+ @keyframes shine1438{40%{transform:scale(1.1);filter:drop-shadow(0 0 8px gold);opacity:1}}
+}
+#app .player1438{display:grid;align-items:center;grid-template-columns:clamp(44px,13vh,94px) 1fr;gap:5px}
+#app .player1438 img{width:100%;height:clamp(44px,13vh,94px);border-radius:50%;object-fit:cover;object-position:50% 7%;background:#fff3d3;box-shadow:0 0 0 2px #ebb76f}

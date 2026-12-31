@@ -4,7 +4,7 @@ class N{
  constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(k,v){this[k]=v}};this.classList={toggle(){},add(){}};this.isConnected=true}
  append(...nodes){this.children.push(...nodes)}
  prepend(...nodes){this.children.unshift(...nodes)}
- replaceChildren(...nodes){this.children=nodes}
+ replaceChildren(...nodes){for(const old of this.children)old.isConnected=false;this.children=nodes}
  querySelector(q){return this.children.find(x=>'.'+x.className===q)}
  setAttribute(){} focus(){} remove(){this.isConnected=false}
  getContext(){return {beginPath(){},moveTo(){},lineTo(){},stroke(){}}}
@@ -159,3 +159,68 @@ assert.equal(s.hmCampaign.displayKeepsakes.length,0);
 assert.equal(JSON.stringify(s.bestDays1424),oldPhotos);
 assert.equal(ctx.family.profiles[0].record.hmCampaign.keepsakes.length,5);
 console.log('PASS album entry, mail, five keepsakes, display, rollback and photos');
+
+
+// Use a fixed shuffle to exercise the public buttons without exposing card faces.
+ctx.document.createElementNS=(_,tag)=>new N(tag);
+vm.runInContext('Math.random=()=>0.99999',ctx);
+const board=()=>modal().children[1].querySelector('.cards1438');
+const back1438=()=>modal().children[0].children[0].onclick();
+function start1438(f,pairs){
+ api.open(f,'game');tap('しんけい');tap(pairs===6?'12まい':'16まい');
+ assert.equal(board().children.length,2*pairs);
+ for(const b of board().children){assert.equal(b.className,'card1438 back');assert.equal(b.children[0].textContent,'✦')}
+}
+function pair1438(i,j){
+ const cards=board().children;
+ assert.ok(!cards[i].disabled&&!cards[j].disabled);
+ cards[i].onclick();cards[i].onclick();
+ assert.equal(cards[i].className,'card1438 face');
+ cards[j].onclick();assert.ok(cards.every(x=>x.disabled));drain();
+}
+for(const f of Object.keys(api.cast)){
+ s.friends1423[f]={};s.hmCampaign.life.bonds[f]=1;
+ for(const count of [6,8]){
+  start1438(f,count);
+  const snapshot=JSON.stringify(s);
+  for(let i=0;i<count-1;i++)pair1438(i,i+count);
+  ok=false;pair1438(count-1,2*count-1);
+  assert.equal(JSON.stringify(s),snapshot);
+  ok=true;tap('ほぞんする');
+  assert.equal(s.friends1423[f].memoryWins1438,count===6?1:2);
+  assert.equal(s.hmCampaign.life.bonds[f],count===6?3:5);
+  assert.equal(api.mail(f).filter(x=>x.id==='play').length,1);
+  assert.match(api.mail(f).find(x=>x.id==='play').text,/しんけい/);
+  assert.match(api.memories(f)[0][0],/しんけい/);
+  tap('もういちど あそぶ');assert.equal(board().children.length,count*2);
+  back1438();back1438();tap(api.cast[f][3]);back1438();close();drain();
+ }
+}
+const unchanged=JSON.stringify(s);
+start1438('flare',6);
+const interrupted=board().children;
+interrupted[0].onclick();interrupted[1].onclick();
+ctx.s={};drain();ctx.s=s;close();
+assert.equal(JSON.stringify(s),unchanged);
+start1438('stella',6);
+pair1438(0,1);
+assert.ok(board().children.every(c=>c.className==='card1438 back'));
+pair1438(6,7);
+assert.equal(board().children.filter(c=>c.className==='card1438 friend').length,4);
+pair1438(8,9);
+assert.match(modal().children[0].children[1].textContent,/ステラの かち/);
+tap('もういちど あそぶ');
+for(let i=0;i<3;i++)pair1438(i,i+6);
+pair1438(3,4);pair1438(10,11);
+assert.match(modal().children[0].children[1].textContent,/ひきわけ/);
+tap('あそびを えらぶ');close();
+start1438('aqua',6);
+const cards1438=board().children;
+cards1438[0].onclick();cards1438[1].onclick();
+ctx.document.hidden=true;
+for(let i=0;i<30;i++)frames.shift()(i*100);
+assert.equal(cards1438[0].className,'card1438 face');
+ctx.document.hidden=false;close();drain();
+assert.equal(JSON.stringify(s),unchanged);
+assert.equal(ctx.family.profiles[1].record.friends1423,undefined);
+console.log('PASS memory: five partners, two decks, remembered pairs, win/draw/loss, pause, retry, album and letters');
