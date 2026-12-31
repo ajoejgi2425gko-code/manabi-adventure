@@ -57,7 +57,8 @@
   if(window.HMTeam1301)return window.HMTeam1301.story(e,i,current,next);
   return next();
  }
- const line=e.quiz?.at===i?[e.lines[i][0],e.lines[i][1]+'　答えは「'+e.quiz.options[e.quiz.correct]+'」']:e.lines[i],f=storyCG775(e,i);
+ const graded=e.quiz?.at===i&&typeof HMGrade1434!=='undefined'&&HMGrade1434.inline(e,s.grade);
+ const line=graded?[e.lines[i][0],graded.text+'　こたえは「'+graded.answer+'」。'+graded.why]:e.quiz?.at===i?[e.lines[i][0],e.lines[i][1]+'　答えは「'+e.quiz.options[e.quiz.correct]+'」']:e.lines[i],f=storyCG775(e,i);
  const name=line[0],text=line[1],cast=name==='アクア'?(e.id==='c1e4'?'aquaMagic':'aqua'):name==='フレア'?hmFlareStoryKey(text):name==='フローラ'?hmFloraStoryKey(text):name==='ルーナ'?hmLunaStoryKey(text):name==='ステラ'?hmStellaStoryKey(text):name==='ミティ'?hmMityExpression271(text):hmSpeakerKey636(name)==='リボン'?hmRibbonStoryKey(text,e.id,i):hmKnightSpeaker580(name)?[hmKnightListening581(text),hmKnightPortrait949(e.id,i,name,text)]:name==='ノア'?'noah':name==='クリスタル女王'?'queen':name==='ネージュ'?hmNeigeArt1377(e.id,text):name==='ヴィオラ'?hmViolaArt1352(e.id,text):name==='エクリプス'?hmEclipseArt1378(text):'';const stage=node('div','replayArt759');const visual=e.illustration?.(i,true);
  stage.innerHTML=visual?'<div class="hmScene">'+visual.portrait+'</div>':hmScene(e.scene,cast,{episode:e,index:i});
  if(visual)stage.querySelector('.hmScene').style.backgroundImage=visual.background;
@@ -65,7 +66,7 @@
  if(e.id==='c1e4'&&typeof HMStory1241!=='undefined')scene?.style.setProperty('background-image','url("'+HMStory1241.pondBackground(e.lines,i)+'")','important');
  window.HMAwakeningArt1286?.attach?.(scene,e,i);
  if(e.id==='c1e2')scene?.style.setProperty('background-image','url(assets/bg-garden-before1241.webp)','important');p.append(stage);if(f&&Object.hasOwn(HMCG710,f)){const im=image(f,HMCG710[f][0]);cgPresent959(im,stage,f,owner,valid)}
- p.append(btn('‹ もどる',gallery,'albumBack759'));const d=node('section','dialog759 replayDialog759'),controls=node('div','dialogControls759'),prev=btn('まえへ',()=>replay(e,i-1));prev.disabled=i===0;controls.append(prev,btn('よみあげ',()=>{if(valid())speak(line[1],line[0])}),btn(i===e.lines.length-1&&e.id!=='c5e4'?'おしまい':'つぎへ',()=>i===e.lines.length-1?(e.id==='c5e4'?branchReplay(e):gallery()):advanceReplay()));const speech=node('p','',line[1]);storyText419(speech,line[1],e.quiz?.at===i?HMQuizRuby1392:HMStoryRuby419.parts);d.append(node('strong','dialogName759',hmStoryName1350(e,i,line[0])),speech,controls);p.append(d);}
+ p.append(btn('‹ もどる',gallery,'albumBack759'));const d=node('section','dialog759 replayDialog759'),controls=node('div','dialogControls759'),prev=btn('まえへ',()=>replay(e,i-1));prev.disabled=i===0;controls.append(prev,btn('よみあげ',()=>{if(valid())speak(graded?HMGrade1434.voice(line[1]):line[1],line[0])}),btn(i===e.lines.length-1&&e.id!=='c5e4'?'おしまい':'つぎへ',()=>i===e.lines.length-1?(e.id==='c5e4'?branchReplay(e):gallery()):advanceReplay()));const speech=node('p','',line[1]);if(graded)d.gradeVoice1434=HMGrade1434.voice(line[1]);storyText419(speech,line[1],e.quiz?.at===i?HMQuizRuby1392:HMStoryRuby419.parts);d.append(node('strong','dialogName759',hmStoryName1350(e,i,line[0])),speech,controls);p.append(d);}
  function branchReplay(e){if(!valid()||!hmState().completed.includes(e.id))return;HMBranch780.show({e,owner,mode:'replay',choice:null,back:()=>replay(e,e.lines.length-1),next:gallery});}
  hmDiary=()=>{context();gallery()};cgAlbum710=hmDiary;cgView710=f=>{context();view(f)};
  function decorate(d){d.classList.add('dialog759');d.querySelector('strong')?.classList.add('dialogName759');d.querySelector('.story285Controls')?.classList.add('dialogControls759')}

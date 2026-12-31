@@ -17,7 +17,13 @@
  const stop=stopStoryVoice611;stopStoryVoice611=function(){voiceEpoch++;turnVoice=null;queuePanel=null;queueOwner=null;if(audio){const a=audio;audio=null;a.onended=null;a.onerror=null;try{a.pause()}catch{}}return stop.apply(this,arguments)};
  function play(who,text){return hmSpeakLines1015([[who,text]])}
  speak=function(text,who){return play(who,text)};
- readStory611=function(){const r=hmRun,l=r?.owner===s?HMCore.episodes.find(e=>e.id===r.id)?.lines[r.line]:null;if(l){if(s.voiceEnabled1107===false){stopStoryVoice611();return false}return play(l[0],l[1])}};hmRead=readStory611;
+ readStory611=function(){const r=hmRun,ep=r?.owner===s?HMCore.episodes.find(e=>e.id===r.id):null,l=ep?.lines[r.line];if(l){
+  if(s.voiceEnabled1107===false){stopStoryVoice611();return false}
+  if(ep.quiz?.at===r.line&&typeof HMGrade1434!=='undefined'){
+   const q=HMGrade1434.inline(ep,s.grade);
+   if(q)return play('レイディ先生',HMGrade1434.voice(q.text));
+  }
+  return play(l[0],l[1])}};hmRead=readStory611;
  const configs=[['.story707','.hmDialog','.story285Frame','.cgScene749,.hmCG259,.hmScene'],['.intro740','.introDialog740',null,':scope > img'],['.replay759','.replayDialog759',null,'.replayArt759'],['.hmPanel','.outingContent924','.outing924','.outingArt924'],['.friendScene716','.sceneControls715','.sceneBody715','.sceneView715'],['.branch780','.branchBox780',null,'.branchStage780']];
  const choiceSelector='button[onclick^="hmChoose"],button[onclick^="hmFriendPick"],button[onclick^="friendshipPick510"],button[onclick^="hmAdventureChoose"],.friendChoices716 button,.story285Choices button,.quiz1309,.part1309 [role=status] button,.storySaveRetry976,.cgRetry960,[data-friend-save963],.friendSave865';
  function blocked(frame){return !!frame.querySelector(choiceSelector)|| (frame.matches('.branch780')&&!Array.from(frame.querySelectorAll('.branchControls780 button')).some(b=>b.textContent==='よみあげ'));}
@@ -29,7 +35,7 @@
   if(previous!==undefined&&previous!==signature&&queuePanel===p)stopStoryVoice611();
   lastDialogue1162.set(d,signature);
   if(frame.classList.contains('artOnly1107')||s.storyAutoVoice611===false)return;
-  if(autoRead1160.get(d)!==signature){autoRead1160.set(d,signature);speak(text,name)}
+  if(autoRead1160.get(d)!==signature){autoRead1160.set(d,signature);speak(d.gradeVoice1434||text,name)}
  }
  // Short friend scenes have their own choice controls, separate from long story bubbles.
  function readFriendScene(p){

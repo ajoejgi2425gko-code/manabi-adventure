@@ -61,23 +61,50 @@
  function inlineQuestion(run,ep){
   const dialog=app.querySelector('.story285 .hmDialog'),controls=dialog?.querySelector('.story285Controls');
   if(!controls)return;
-  const {at,options,correct,hint}=ep.quiz;
+  const grade=s.grade;
+  const variant=typeof HMGrade1434!=='undefined'&&HMGrade1434.inline(ep,grade);
+  const {at,options,correct,hint}=variant||ep.quiz;
+  let solved=false;
+  function say(text){if(live()&&s.voiceEnabled1107!==false)speak(HMGrade1434.voice(text),'レイディ先生')}
   const live=()=>hmRun===run&&run.owner===s&&run.line===at&&controls.isConnected;
   dialog.classList.add('quiz1309');
   const read=(el,text)=>{if(el&&typeof HMQuizRuby1392==='function')storyText419(el,text,HMQuizRuby1392)};
-  read(dialog.querySelector(':scope > p'),ep.lines[at][1]);
+  const prompt=dialog.querySelector(':scope > p');
+  if(variant){
+   prompt.classList.add('kanjiAnswer1392');
+   prompt.textContent=variant.text;
+  }else read(prompt,ep.lines[at][1]);
   const status=make('p','quizHint1390');status.setAttribute('role','status');
   const back=button('‹ もどる',()=>{if(live())hmNext(-1)});back.disabled=!at;
   controls.replaceChildren(back);
   options.forEach((label,i)=>{const choice=button(label,()=>{
    if(!live())return;
-   if(i!==correct){status.textContent=hint;read(status,hint);return}
-   run.answered=true;hmNext(1);
+   if(!variant){
+    if(i!==correct){status.textContent=hint;read(status,hint);return}
+    run.answered=true;hmNext(1);return;
+   }
+   if(s.grade!==grade)return hmRender();
+   if(solved)return;
+   solved=i===correct;
+   status.textContent=solved?'せいかい！ '+variant.why:hint;
+   if(s.storyAutoVoice611!==false)say(status.textContent);
+   if(!solved)return;
+   const next=button('つぎへ ›',()=>{
+    if(!live()||!solved)return;
+    if(s.grade!==grade)return hmRender();
+    solved=false;run.answered=true;hmNext(1);
+   });
+   controls.replaceChildren(back,button('よみあげ',()=>say(status.textContent)),next);
+   next.focus({preventScroll:true});
   });
-   if(ep.quiz.hideChoiceReading)choice.classList.add('kanjiAnswer1392');
+   if(variant||ep.quiz.hideChoiceReading)choice.classList.add('kanjiAnswer1392');
    else read(choice,label);
    controls.append(choice);
   });
+  if(variant){
+   status.classList.add('kanjiAnswer1392');
+   controls.append(button('よみあげ',()=>say(status.textContent||variant.text)));
+  }
   controls.before(status);
   if(at){
    const review=make('details');review.append(make('summary','','ここまでの おはなしを 見返す'));

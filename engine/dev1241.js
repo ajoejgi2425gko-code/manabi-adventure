@@ -46,7 +46,7 @@ const HMStory1241=(()=>{
   if(String(plus?a+b:a-b)!==q.answer||a<b&&!plus)return q;
   const noun=spec.math;
   const retry1401=plus?'あわせると いくつかな。'+a+' ＋ '+b+' を かんがえよう。':'のこりは いくつかな。'+a+' − '+b+' を かんがえよう。';
-  return {...q,retry1401,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
+  return {...q,retry1401,equation1434:a+(plus?'＋':'−')+b,text:plus?noun+'が '+a+'こ。あと '+b+'こ 集めると、全部で 何こ？':noun+'が '+a+'こ。'+b+'こ 魔法に 使うと、残りは 何こ？'};
  }
  function gardenAt(line,end,watered){return line>=end&&!!watered}
  function pondBackground(lines,line){
@@ -59,7 +59,8 @@ const HMStory1241=(()=>{
 (()=>{
  const {specs,gardenBefore,gardenPartial,contextualQuestion}=HMStory1241,make=(tag,cls='',txt)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt||''});
  const oldQ=HMStoryMission298.question;
- HMStoryMission298.question=function(i,j){const q=oldQ.call(this,HMCore.episodes[i]?.missionIndex??i,j);return contextualQuestion(q,HMCore.episodes[i]?.id)};
+ HMStoryMission298.question=function(i,j){const q=oldQ.call(this,HMCore.episodes[i]?.missionIndex??i,j);const e=HMCore.episodes[i],item=contextualQuestion(q,e?.id);
+  return typeof HMGrade1434==='undefined'?item:HMGrade1434.mission(item,s.grade,e,j,specs[e?.id]?.math)};
  // The original illustration contains flowing water. Retain its album identity; use after water is restored.
  const storyCG=storyCG775;
  storyCG775=function(e,i){
@@ -109,6 +110,18 @@ const HMStory1241=(()=>{
    const path=milestone(spec,done);const objective=make('p','missionObjective1241',spec.intro);
    const reaction=make('p','missionReaction1241',done?spec.steps[done-1]:'魔法の 光を 集めよう。');reaction.setAttribute('role','status');
    mission.prepend(objective,path,reaction);
+   const q=r.questions484?.[done];
+   if(q&&typeof HMGrade1434!=='undefined'&&typeof HMStudy1425!=='undefined'){
+    const listen=make('button','','よみあげ');
+    listen.type='button';
+    listen.onclick=()=>{
+     if(!listen.isConnected||hmRun!==r||r.owner!==s||s.voiceEnabled1107===false)return;
+     const kind=HMStudy1425.reading(q.key,q.text);
+     const text=mission.querySelector('details[open]')?(kind?HMStudy1425.clue(kind):q.hint):HMStudy1425.prompt({k:q.key,q:{t:q.text}});
+     speak(HMGrade1434.voice(text),'レイディ先生');
+    };
+    mission.querySelector('small')?.append(listen);
+   }
    // The five problem answers remain exactly as generated/saved. Visual light is tied to completed steps.
    if(stage){stage.dataset.magicProgress1241=String(done);stage.append(make('div','magicLight1241'))}
   }else if(complete){
@@ -116,13 +129,13 @@ const HMStory1241=(()=>{
    const reward=box.querySelector('p.reward295');if(reward)reward.textContent=spec.finish;else box.prepend(make('p','reward295',spec.finish));
    box.prepend(milestone(spec,5));
    const note=make('p','missionEnding1241',spec.ending);box.querySelector('button[onclick="hmFinish()"]')?.before(note);
-   const readings=(r.questions484||[]).filter(q=>typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(q.key,q.text)==='read');
+   const readings=(r.questions484||[]).filter(q=>q.why||typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(q.key,q.text)==='read');
    if(readings.length){
     const answers=make('details','missionRead1433');
-    answers.append(make('summary','','かんじの よみを みる'));
+    answers.append(make('summary','',readings.some(q=>q.why)?'こたえと ときかたを みる':'かんじの よみを みる'));
     for(const q of readings){
-     const b=make('button','kanjiAnswer1392',q.text+'　→　'+q.answer+'　🔊');
-     b.type='button';b.onclick=()=>{if(b.isConnected&&hmRun===r&&r.owner===s)speak(q.answer,'レイディ先生')};
+     const b=make('button','kanjiAnswer1392',q.text+'　→　'+(q.why||q.answer)+'　🔊');
+     b.type='button';b.onclick=()=>{if(b.isConnected&&hmRun===r&&r.owner===s)speak(q.why&&typeof HMGrade1434!=='undefined'?HMGrade1434.voice(q.why):q.answer,'レイディ先生')};
      answers.append(b);
     }
     note.after(answers);
