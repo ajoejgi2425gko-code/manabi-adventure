@@ -108,3 +108,21 @@
  @keyframes flame1429{0%{opacity:0;transform:translateY(30vh) scale(.6)}40%{opacity:1}100%{opacity:0;transform:rotate(var(--ray)) translateY(-50vh) scale(1.65)}}
  @keyframes petals1429{0%{opacity:0;transform:rotate(var(--ray)) translateY(-4vh)}55%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--ray) + 130deg)) translateY(-48vh) rotate(210deg)}}
 }
+/* The two voices share the existing landscape battle stage. */
+#app .questSide1428 .duetCaption1441{
+ width:100%;box-sizing:border-box;padding:5px 8px;background:#fffcf3;border:2px solid #ebc693;border-radius:12px;
+ font-size:clamp(13px,3.2vh,21px);line-height:1.4;color:#673055
+}
+#app .questSide1428 .duetCaption1441.speaking1441{border-color:#ce4d95;background:#fff1bd;box-shadow:0 0 8px #ed936e88}
+#app .field1428 .duo1428.speaking1441{filter:drop-shadow(0 0 11px var(--partner)) brightness(1.08)}
+#app .field1428 .duo1428:first-child.speaking1441{filter:drop-shadow(0 0 11px #ff579b) brightness(1.08)}
+#app .ring1441{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 60%,#ffebbc77,transparent 42%);overflow:hidden}
+#app .ring1441 i{position:absolute;top:60%;left:50%;color:var(--partner);text-shadow:0 0 6px white;font:normal clamp(19px,5vh,55px)/1 system-ui;transform:translate(-50%,-50%) rotate(var(--ray)) translateY(-22vh) rotate(calc(-1 * var(--ray)))}
+#app .ring1441 i:nth-child(even){color:#ff438c}
+#app .skill1441{position:absolute;bottom:5%;max-width:95%;padding:5px 11px;box-sizing:border-box;text-align:center;color:#fff;background:#712955eb;border:2px solid #ffdd89;border-radius:20px;font-size:clamp(16px,4vh,34px);box-shadow:0 0 14px var(--partner)}
+@media(prefers-reduced-motion:no-preference){
+ #app .casting1441 .heart1428{animation:pulse1441 1.15s ease-out both}
+ #app .ring1441 i{animation:burst1441 1.22s ease-out both}
+ @keyframes pulse1441{0%{transform:scale(.6)}45%{transform:scale(1.45);filter:drop-shadow(0 0 18px #fff)}100%{transform:scale(1)}}
+ @keyframes burst1441{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{opacity:1}100%{opacity:.6}}
+}

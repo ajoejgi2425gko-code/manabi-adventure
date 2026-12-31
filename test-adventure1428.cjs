@@ -4,6 +4,19 @@ const c={s:{grade:'2',hmCampaign:{completed:[],adventure:{cleared:[]},life:{star
 c.window=c;vm.createContext(c);const run=text=>vm.runInContext(text,c);
 run(file('data/adventures.js'));run(file('data/campaign.js'));run(src('hm-adventure'));
 const Q=run(src('quest1428')+';HMQuest1428'),data=run('HMAdventureData');
+const voices=JSON.parse(file('docs/dev1441/voice.json')),used=new Set();
+for(const {friend} of data)for(const awake of [false,true]){
+ const lines=Q.duet(friend,awake);
+ assert.equal(lines.length,3);
+ for(const pair of lines){
+  const key=JSON.stringify(pair),v=voices[key];assert.ok(v,key);used.add(key);
+  assert.equal(v.speakerId,({リボン:8,アクア:10,フレア:61,フローラ:20,ルーナ:16,ステラ:3})[pair[0]]);
+  const wav=fs.readFileSync(v.file);
+  assert.equal(wav.toString('ascii',8,12),'WAVE');
+  assert.equal(require('crypto').createHash('sha256').update(wav).digest('hex'),v.sha256);
+ }
+}
+assert.equal(used.size,20);
 assert.equal(Q.ids.join(),data.map(x=>x.id).join());
 const solve=(id,x)=>{
  const order=Q.rule(id,x);
@@ -108,7 +121,30 @@ for(const {id,friend,unlock} of data){
  const a=c.hmAdventureRun;
  for(let i=0;i<7&&a.run.phase==='cast';i++){
   input.value=a.simple338.q.answer;c.answer338();
-  if(app.querySelector('.trail1428')){if(id==='pond'){app.querySelectorAll('.seal1429')[0].click();assert.deepEqual(Array.from(Q.restore(stored.hmAdventure685.simple338).quest.barrier.picks),[0])}solveBoss(id,a.simple338.quest.seed,()=>a.simple338.quest.barrier,true);click('ふたりで')}
+  if(app.querySelector('.trail1428')){if(id==='pond'){app.querySelectorAll('.seal1429')[0].click();assert.deepEqual(Array.from(Q.restore(stored.hmAdventure685.simple338).quest.barrier.picks),[0])}
+   let queued;
+   c.hmSpeakLines1015=(lines,err,events)=>{queued={lines,events};events.line?.(0);return true};
+   c.s.voiceEnabled1107=friend!=='flora';
+   c.s.storyAutoVoice611=friend!=='luna';
+   solveBoss(id,a.simple338.quest.seed,()=>a.simple338.quest.barrier,true);
+   const expected=Q.duet(friend,Q.mastery(friend).awake);
+   if(friend==='flora'||friend==='luna'){
+    assert.equal(queued,undefined);click('ふたりで');assert.ok(app.querySelector('.skill1441'));click('スキップ');
+   }else{
+    assert.deepEqual(queued.lines,expected.slice(0,2));
+    const first=queued;click('もういちど');click('ふたりで');first.events.done();
+    assert.equal(queued.lines.length,2);
+    const intro=queued;
+    if(id==='pond'){click('スキップ');intro.events.done();assert.equal(queued,intro)}
+    else{
+     intro.events.line(1);intro.events.done();
+     assert.deepEqual(queued.lines,expected.slice(2));
+     assert.ok(app.querySelector('.skill1441'));
+     queued.events.done();queued.events.done();
+    }
+   }
+   delete c.hmSpeakLines1015;delete c.s.voiceEnabled1107;delete c.s.storyAutoVoice611;
+  }
  }
  assert.equal(a.run.phase,'done');assert.equal(stored.hmAdventure685.run.phase,'done');
  fail=true;c.hmAdventureFinish();assert.ok(!c.s.quest1428?.ratings[id]);fail=false;

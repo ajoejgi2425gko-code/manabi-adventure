@@ -46,6 +46,11 @@ const HMQuest1428=(()=>{
   ['つきの ハートミラー','ムーンハートの ゆりかご','つきの かがみに、ハートを うつして！','２つの こたえに けいさんの ヒントも つくよ。','☾'],
   ['ほしの ハートアーチ','ハートスターの はし','きらめく ほしよ、ハートの はしに なって！','２コンボから ずっと れんぞくまほう！','★']
  ];
+ const replies=["アクア、ひとつぶずつ ハートで つなぐよ！","フレア、いっしょに はばたこう！","フローラ、ふたりで かねを ならそう！","ルーナ、ピンクの ひかりを かさねるよ！","ステラ、むこうまで ハートを とどけよう！"];
+ function duet(f,awake){
+  const i=team.indexOf(f);
+  return [[powers[f][0],spells[i][2]],['リボン',replies[i]],['リボン',spells[i][Number(awake)]+'！']];
+ }
  const ranks=['ひかりの たね','いずみの たびびと','かがやきの まもりて','ほしぞらの きし','ハートの ゆうしゃ'];
  function mastery(f,p=book()){
   const n=p.training?.[f]||0,level=n>=4?3:n>=2?2:1;
@@ -621,18 +626,67 @@ const HMQuest1428=(()=>{
     barrier=v;return true;
    },duo,friend,HMAdventureGrade1435.guide(q)?.why);
    function duo(){
-   const field=scene(id,true),side=el('div','questSide1428'),tech=mastery(friend),call=spells[team.indexOf(friend)][2];
-   const say=()=>{if(typeof speak==='function'&&s.voiceEnabled1107!==false)speak(call.replace(/ /g,'')+tech.skill.replace(/ /g,'')+'！',name)};
-   ui.bar.children[1].textContent=tech.skill;
-   const voice=btn('🔊 '+name+'「'+call+'」',say);
-   if(s.storyAutoVoice611!==false)say();
-   field.style.setProperty('--partner',color);
-   field.append(image('ch-ribbon-magic','duo1428'),image(({aqua:'ch-aqua-magic',flare:'ch-flare',flora:'ch-flora',luna:'sprite892/luna-cast',stella:'sprite890/stella-cast'})[friend],'duo1428'),el('span','heart1428','♥'));
-   side.append(el('strong','','♥ ♥ ♥ ♥ ♥ ♥'),voice,el('p','','リボン「ハートの ひかり！」'),btn('♥ ふたりで はなつ！',()=>{
-    if(a!==hmAdventureRun||a.owner!==s||q!==z.q||!b.isConnected||!ui.alive())return;
-    ui.close();$('answer338').value=raw;answer.apply(this,args);
-   }));
-   ui.body.replaceChildren(field,side);
+    const field=scene(id,true),side=el('div','questSide1428'),tech=mastery(friend);
+    const lines=duet(friend,tech.awake),intro=lines.slice(0,2);
+    const live=()=>a===hmAdventureRun&&a.owner===s&&q===z.q&&b.isConnected&&ui.alive();
+    const captions=intro.map(([who,text])=>el('p','duetCaption1441',who+'「'+text+'」'));
+    const ribbon=image('ch-ribbon-magic','duo1428'),partner=image(({aqua:'ch-aqua-magic',flare:'ch-flare',flora:'ch-flora',luna:'sprite892/luna-cast',stella:'sprite890/stella-cast'})[friend],'duo1428');
+    ui.bar.children[1].textContent=tech.skill;
+    field.style.setProperty('--partner',color);
+    field.append(ribbon,partner,el('span','heart1428','♥'));
+    let finished=false,casting=false,reading=false,epoch=0;
+    const enabled=()=>s.voiceEnabled1107!==false&&typeof hmSpeakLines1015==='function';
+    function highlight(i){
+     captions.forEach((p,j)=>p.classList.toggle('speaking1441',j===i));
+     partner.classList.toggle('speaking1441',i===0);
+     ribbon.classList.toggle('speaking1441',i===1);
+    }
+    function listen(){
+     if(!live()||casting||!enabled())return;
+     const ticket=++epoch;
+     reading=true;
+     const started=hmSpeakLines1015(intro,null,{
+      line(i){if(ticket===epoch&&live())highlight(i)},
+      done(){
+       if(ticket!==epoch||!live())return;
+       reading=false;highlight(-1);
+       if(casting)release();
+      }
+     });
+     if(!started)reading=false;
+    }
+    function finish(){
+     if(finished||!live()||document.hidden||!matchMedia('(orientation: landscape)').matches)return;
+     finished=true;epoch++;
+     if(typeof stopStoryVoice611==='function')stopStoryVoice611();
+     ui.close();$('answer338').value=raw;answer.apply(this,args);
+    }
+    function release(){
+     if(finished||!live())return;
+     const ticket=++epoch;
+     highlight(-1);field.classList.add('casting1441');
+     const ring=el('div','ring1441');ring.setAttribute('aria-hidden','true');
+     for(let j=0;j<16;j++){
+      const spark=el('i','',j%2?'♥':spells[team.indexOf(friend)][4]);
+      spark.style.setProperty('--ray',j*22.5+'deg');ring.append(spark);
+     }
+     field.append(ring,el('strong','skill1441',lines[2][1]));
+     const complete=()=>{if(ticket===epoch)finish()};
+     if(s.storyAutoVoice611!==false&&enabled()&&hmSpeakLines1015([lines[2]],null,{done:complete})){setTimeout(complete,4500);return}
+     setTimeout(complete,1450);
+    }
+    const replay=btn('🔊 もういちど きく',listen);
+    replay.disabled=!enabled();
+    const cast=btn('♥ ふたりで はなつ！',()=>{
+     if(!live()||casting)return;
+     casting=true;cast.disabled=true;replay.disabled=true;
+     const skip=btn('スキップ ›',finish);
+     side.replaceChildren(...captions,skip);skip.focus();
+     if(!reading)release();
+     else setTimeout(()=>{if(reading&&!finished&&live()){reading=false;release()}},8500);
+    });
+    side.append(...captions,replay,cast);ui.body.replaceChildren(field,side);
+    if(s.storyAutoVoice611!==false)listen();
    }
   };
   const finish=hmAdventureFinish;
@@ -649,6 +703,6 @@ const HMQuest1428=(()=>{
    return ret;
   };
  }
- return {seal,mastery,rank,decorate,init,ids,rule,step,done,wrong,hit,bonus,plus,resolve,restore,award,daily,install,atlas,battleGame};
+ return {duet,seal,mastery,rank,decorate,init,ids,rule,step,done,wrong,hit,bonus,plus,resolve,restore,award,daily,install,atlas,battleGame};
 })();
 if(typeof app!=='undefined')HMQuest1428.install();

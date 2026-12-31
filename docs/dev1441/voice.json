@@ -1,0 +1,162 @@
+{
+  "[\"アクア\",\"いずみの しずくよ、リボンの ハートに あつまって！\"]": {
+    "file": "assets/voice1107/73e1d2cc78676506282028315f2b1b294351509947abe9bbca4405963c72c7a4.wav",
+    "sha256": "73e1d2cc78676506282028315f2b1b294351509947abe9bbca4405963c72c7a4",
+    "reading": "いずみのしずくよ、リボンのハートにあつまって！",
+    "speakerId": 10,
+    "seconds": 3.59,
+    "rms": 1766
+  },
+  "[\"リボン\",\"アクア、ひとつぶずつ ハートで つなぐよ！\"]": {
+    "file": "assets/voice1107/ea74ae8ccb1ba1e373edce8362f787ec9a7d527eee74e6bcf0b304dd5d807bff.wav",
+    "sha256": "ea74ae8ccb1ba1e373edce8362f787ec9a7d527eee74e6bcf0b304dd5d807bff",
+    "reading": "アクア、ひとつぶずつハートでつなぐよ！",
+    "speakerId": 8,
+    "seconds": 2.46,
+    "rms": 1472
+  },
+  "[\"リボン\",\"しずくの ハートシャワー！\"]": {
+    "file": "assets/voice1107/0d704c08b7e0bc6d33adffe3add8be959e95cda6c66a7c09b5b16c8f68830616.wav",
+    "sha256": "0d704c08b7e0bc6d33adffe3add8be959e95cda6c66a7c09b5b16c8f68830616",
+    "reading": "しずくのハートシャワー！",
+    "speakerId": 8,
+    "seconds": 1.31,
+    "rms": 1670
+  },
+  "[\"リボン\",\"マリンハートの めぐみ！\"]": {
+    "file": "assets/voice1107/98d737050e8c4706f6ea400a2f6dd47cefa9b7ca3c1dfa8c07442523391acfc9.wav",
+    "sha256": "98d737050e8c4706f6ea400a2f6dd47cefa9b7ca3c1dfa8c07442523391acfc9",
+    "reading": "マリンハートのめぐみ！",
+    "speakerId": 8,
+    "seconds": 1.29,
+    "rms": 2024
+  },
+  "[\"フレア\",\"あたたかい ほのおで、ハートに つばさを！\"]": {
+    "file": "assets/voice1107/13a58bfa912ba157ffd36fd5643b5e1906c3865341d6027eabaaeb98ebd18080.wav",
+    "sha256": "13a58bfa912ba157ffd36fd5643b5e1906c3865341d6027eabaaeb98ebd18080",
+    "reading": "あたたかいほのおで、ハートにつばさを！",
+    "speakerId": 61,
+    "seconds": 3.03,
+    "rms": 2742
+  },
+  "[\"リボン\",\"フレア、いっしょに はばたこう！\"]": {
+    "file": "assets/voice1107/6b7a8bf7d5be178e7c086172c093e73c43106c16ca3c077e8776ffb968bf0f21.wav",
+    "sha256": "6b7a8bf7d5be178e7c086172c093e73c43106c16ca3c077e8776ffb968bf0f21",
+    "reading": "フレア、いっしょにはばたこう！",
+    "speakerId": 8,
+    "seconds": 1.93,
+    "rms": 1584
+  },
+  "[\"リボン\",\"ほのおの ハートリボン！\"]": {
+    "file": "assets/voice1107/dea66008eb54fd18d2f398cb1b67904cc063e1a9ec5e3ab6081078ccbbea6e9a.wav",
+    "sha256": "dea66008eb54fd18d2f398cb1b67904cc063e1a9ec5e3ab6081078ccbbea6e9a",
+    "reading": "ほのおのハートリボン！",
+    "speakerId": 8,
+    "seconds": 1.23,
+    "rms": 2143
+  },
+  "[\"リボン\",\"ハートフレアの つばさ！\"]": {
+    "file": "assets/voice1107/e59e522076deab5fe7e4a81686e0e93e800239c146bad7eef3fb477e0f1d0874.wav",
+    "sha256": "e59e522076deab5fe7e4a81686e0e93e800239c146bad7eef3fb477e0f1d0874",
+    "reading": "ハートフレアのつばさ！",
+    "speakerId": 8,
+    "seconds": 1.27,
+    "rms": 1735
+  },
+  "[\"フローラ\",\"やさしい はなびら、ハートを つつんで！\"]": {
+    "file": "assets/voice1107/902b302ca2cf38ed89ab62b14a9839dd95b6d85e129035c524e85269bb84eda9.wav",
+    "sha256": "902b302ca2cf38ed89ab62b14a9839dd95b6d85e129035c524e85269bb84eda9",
+    "reading": "やさしいはなびら、ハートをつつんで！",
+    "speakerId": 20,
+    "seconds": 2.86,
+    "rms": 2182
+  },
+  "[\"リボン\",\"フローラ、ふたりで かねを ならそう！\"]": {
+    "file": "assets/voice1107/e459a1d433f84264664a4384e1fac46932decd72e0578ec7e7351bd0b6eafb10.wav",
+    "sha256": "e459a1d433f84264664a4384e1fac46932decd72e0578ec7e7351bd0b6eafb10",
+    "reading": "フローラ、ふたりで鐘をならそう！",
+    "speakerId": 8,
+    "seconds": 2.08,
+    "rms": 2205
+  },
+  "[\"リボン\",\"はなびらの ハートベル！\"]": {
+    "file": "assets/voice1107/0814d88d7d16b206e47d911a7a1bcb83b613b3a4c89925e4864db4553cd35f42.wav",
+    "sha256": "0814d88d7d16b206e47d911a7a1bcb83b613b3a4c89925e4864db4553cd35f42",
+    "reading": "はなびらのハートベル！",
+    "speakerId": 8,
+    "seconds": 1.26,
+    "rms": 2071
+  },
+  "[\"リボン\",\"ハートブルームの かね！\"]": {
+    "file": "assets/voice1107/6db421a8bbb5998cbf452b2f858d15f9b8f8c9ffa86d5732cc33d3f7d9afec16.wav",
+    "sha256": "6db421a8bbb5998cbf452b2f858d15f9b8f8c9ffa86d5732cc33d3f7d9afec16",
+    "reading": "ハートブルームの鐘！",
+    "speakerId": 8,
+    "seconds": 1.24,
+    "rms": 1771
+  },
+  "[\"ルーナ\",\"つきの かがみに、ハートを うつして！\"]": {
+    "file": "assets/voice1107/b0a43095266658c89bdcb2e6960497eea82afeb816a1c07996d6aafad7d545c8.wav",
+    "sha256": "b0a43095266658c89bdcb2e6960497eea82afeb816a1c07996d6aafad7d545c8",
+    "reading": "つきのかがみに、ハートをうつして！",
+    "speakerId": 16,
+    "seconds": 4.02,
+    "rms": 2078
+  },
+  "[\"リボン\",\"ルーナ、ピンクの ひかりを かさねるよ！\"]": {
+    "file": "assets/voice1107/d2374db2807ec06c871ad5b1f1185fc5ebe0e64d98432eba28b3999f1b803354.wav",
+    "sha256": "d2374db2807ec06c871ad5b1f1185fc5ebe0e64d98432eba28b3999f1b803354",
+    "reading": "ルーナ、ピンクのひかりをかさねるよ！",
+    "speakerId": 8,
+    "seconds": 2.36,
+    "rms": 1416
+  },
+  "[\"リボン\",\"つきの ハートミラー！\"]": {
+    "file": "assets/voice1107/d628e1655deaace0ae816bd0f9036d63fd9e5e6a051d4792b78f428fd7566024.wav",
+    "sha256": "d628e1655deaace0ae816bd0f9036d63fd9e5e6a051d4792b78f428fd7566024",
+    "reading": "つきのハートミラー！",
+    "speakerId": 8,
+    "seconds": 1.14,
+    "rms": 2033
+  },
+  "[\"リボン\",\"ムーンハートの ゆりかご！\"]": {
+    "file": "assets/voice1107/10fcfd6fa183bac85252eab1df20bcd8ca067cdf859785de8e2e2c6575ca2ef5.wav",
+    "sha256": "10fcfd6fa183bac85252eab1df20bcd8ca067cdf859785de8e2e2c6575ca2ef5",
+    "reading": "ムーンハートのゆりかご！",
+    "speakerId": 8,
+    "seconds": 1.33,
+    "rms": 2401
+  },
+  "[\"ステラ\",\"きらめく ほしよ、ハートの はしに なって！\"]": {
+    "file": "assets/voice1107/693da26205d433c162c8a2e58920a9fa9fd2525fe03ed4baf6bc7da43bd3711f.wav",
+    "sha256": "693da26205d433c162c8a2e58920a9fa9fd2525fe03ed4baf6bc7da43bd3711f",
+    "reading": "きらめくほしよ、ハートのはしになって！",
+    "speakerId": 3,
+    "seconds": 2.83,
+    "rms": 1515
+  },
+  "[\"リボン\",\"ステラ、むこうまで ハートを とどけよう！\"]": {
+    "file": "assets/voice1107/66d35201242226d5e553b1824c00582e178e16f64ebf2ec9afc9b5f5dc0b7346.wav",
+    "sha256": "66d35201242226d5e553b1824c00582e178e16f64ebf2ec9afc9b5f5dc0b7346",
+    "reading": "ステラ、むこうまでハートをとどけよう！",
+    "speakerId": 8,
+    "seconds": 2.27,
+    "rms": 1701
+  },
+  "[\"リボン\",\"ほしの ハートアーチ！\"]": {
+    "file": "assets/voice1107/9747267249e34629116e41df26f427fd5183ab0fca7919d39c9565a0df9522d9.wav",
+    "sha256": "9747267249e34629116e41df26f427fd5183ab0fca7919d39c9565a0df9522d9",
+    "reading": "ほしのハートアーチ！",
+    "speakerId": 8,
+    "seconds": 1.25,
+    "rms": 2117
+  },
+  "[\"リボン\",\"ハートスターの はし！\"]": {
+    "file": "assets/voice1107/9082f63841a14d7e05ce90e252f209670105bf89ccdb37c13a78f18cc8c8944e.wav",
+    "sha256": "9082f63841a14d7e05ce90e252f209670105bf89ccdb37c13a78f18cc8c8944e",
+    "reading": "ハートスターの橋！",
+    "speakerId": 8,
+    "seconds": 1.22,
+    "rms": 1590
+  }
+}

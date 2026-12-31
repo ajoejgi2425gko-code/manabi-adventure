@@ -82,7 +82,7 @@
   const [speaker,clean]=JSON.parse(exact);return aliasMap1158.get(JSON.stringify([speaker,voiceAlias1158(clean)]))||undefined;
  }
  const levels1430={"assets/voice1107/1faf805f948be0b104a34bf012d55fb2451f69817cc9f6accd550a5bc6c1b81f.wav":[0.89,1],"assets/voice1107/7632676ba741561b49a2340621a5ad06090466f469ed3f9b452de30462d0ba5b.wav":[1,1],"assets/voice1107/9b7e963dba2906e5aee5f63343f990c2b6e4a32f585da5b3bd193856284f09b4.wav":[1,1],"assets/voice1107/9a7ca615d4984168d83e4952b6fd592735209f551e306896ed6a51d797a42f65.wav":[1,1.09],"assets/voice1107/8bda2c83e4d5840322ed61c8a2bc3f35ca12cc0bff7913a01bc77109132321ce.wav":[1,1.09],"assets/voice1107/72b1a1e5316c732ccf4d625e13e3a5846aff9b2824a62f9940f70495fafcfa65.wav":[1,1],"assets/voice1107/4ad10e2dd02e7b7f2c352d8dc5570acc608b73629dbacdb2be7c4102fbce0025.wav":[1,1],"assets/voice1107/05acd3bdf19f537c8fdb1b7f0f9a3d603275126144fd08a982b7acb7f7061e96.wav":[1,1],"assets/voice1107/f0605aa9e0d2cc8c4da16de628ceaf9c4757eba6e360221b4f0b39fb9cb2ab71.wav":[0.95,1],"assets/voice1107/969217c0420d1c7b2f77b3dc81ec74cce3253d774d56dbe731a54e8b1c4b5f38.wav":[0.86,1],"assets/voice1107/bb32b73ae7161ac26ea58a8d82c0027c003477ae322bc0f9e498b7e20caf6eb0.wav":[1,1],"assets/voice1107/b211d3b45904f9b472e3915dfbb9e5371691f9e2aeab5e6659dd00269d8ce99a.wav":[0.79,1],"assets/voice1107/5960a39e92fe1b369a7858c7e5da5a942e5e06b3eca09bd6633355d8dddf6404.wav":[1,1],"assets/voice1107/60e47fa63b0908aae18ce70a8e1eba08134e9d1a98515e871d9483826e6d2381.wav":[1,1.09],"assets/voice1107/852bb96dfb57893c4ea417cb058aab3c42476e37d9b36cdaad0123c42b4dbb75.wav":[0.95,1],"assets/voice1107/16484e48d3932ecc8efae76648705c8b77b0d0bd4460beee3fade819805f5dd8.wav":[1,1]};
- hmSpeakLines1015=function(lines,onerror){
+ hmSpeakLines1015=function(lines,onerror,events){
  lines=careLines1156(lines);
  if(s.voiceEnabled1107===false){stopStoryVoice611();return false}
  // dev1260: corrected clips are mapped. Keep explicit readings for synthesis fallback.
@@ -249,7 +249,8 @@
  function next(){
   if(!valid())return;
   turnVoice=null;
-  if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;if(lines.length===1&&typeof HMCurtain1430!=='undefined')HMCurtain1430.ended(panel,...lines[0]);return}
+  if(i>=lines.length){audio=null;queuePanel=null;queueOwner=null;if(lines.length===1&&typeof HMCurtain1430!=='undefined')HMCurtain1430.ended(panel,...lines[0]);events?.done?.();return}
+  events?.line?.(i);
   const [who,text]=lines[i],file=files[i++];
   if(!file){fallback(who,text);return}
   let a;try{a=new Audio(file)}catch{fallback(who,text);return}
