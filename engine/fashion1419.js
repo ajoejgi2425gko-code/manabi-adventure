@@ -7,7 +7,7 @@ const HMFashion1419=(()=>{
   ['ステラ','おしろの ダンス','すきな ドレスで おどりましょう！','bg-ball','ch-stella-casual',1]
  ];
  const seasons=['ふゆ','はる','なつ','あき'],names=['ふだんぎ','ハートの ふく','ほしの ドレス','つきの ドレス','おはなの ドレス'];
- const special=['おはなの ワンピース','あおい おでかけふく','むらさきの ドレス','ほしの パジャマ','ピンクの おちゃかいふく','しろと きんの ドレス','みつあみの ふだんぎ','まほうがっこうの せいふく'];
+ const special=['おはなの ワンピース','あおい おでかけふく','むらさきの ドレス','ほしの パジャマ','ピンクの おちゃかいふく','しろと きんの ドレス','みつあみの ふだんぎ','まほうがっこうの せいふく','はなあかりの ドレス'];
  const colors={pink:'ピンク',blue:'みずいろ',purple:'むらさき',green:'みどり',p:'ピンク',b:'みずいろ',l:'むらさき'};
  const marks={pond:'しずく',dream:'つき',tree:'おはな',star:'ほし',lantern:'ほのお'};
  const pending=new WeakMap(),last=new WeakMap(),limit=24;
@@ -55,6 +55,8 @@ const HMFashion1419=(()=>{
  }
  function hint(item){
   if(item.price===null)return 'はじめから つかえるよ';
+  if(item.id===9)return 'ぼうけんの プレゼント';
+  if(item.id===8)return 'まほうがっこうの プレゼント';
   if(item.price===0)return 'おみせの プレゼント';
   return 'おみせ・'+item.price+' ジュエル';
  }
