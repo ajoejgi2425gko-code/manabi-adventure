@@ -63,3 +63,27 @@
 #app .goal1426 input{width:6em;font-size:16px;padding:7px}
 #app .board1425>strong{line-height:1.65}
 #app .help1425{display:block}
+
+
+#app .tabs1427,#app .grid1427{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+#app .tabs1427 button,#app .grid1427 button{font-size:clamp(13px,3.3vh,18px);padding:5px;min-height:42px;overflow-wrap:anywhere;white-space:normal;line-height:1.4}
+#app .tabs1427 [aria-pressed=true]{background:#833270!important;color:white!important}
+#app .info1427,#app .certificate1427{display:flex;align-items:center;justify-content:safe center;flex-direction:column;text-align:center;gap:6px}
+#app .stone1427{display:block;flex:none;margin:2px auto;width:clamp(27px,7vh,52px);aspect-ratio:1.12;clip-path:polygon(20% 0,80% 0,100% 35%,50% 100%,0 35%);background:conic-gradient(from 0deg at 50% 35%,#ffe9f5,#ee5a91,#ffdbec,#b60a79,#ff81c2,#ffeb9a,#fff);filter:grayscale(1)}
+#app .stage0{opacity:.48;transform:scale(.55)}
+#app .stage1{filter:hue-rotate(245deg);transform:scale(.72)}
+#app .stage2{filter:hue-rotate(295deg)}
+#app .stage3{filter:none}
+#app .info1427 .stone1427{width:clamp(48px,14vh,130px)}
+#app .certificate1427{min-height:0;overflow:auto;padding:10px;border:7px double #d29040;border-radius:15px;background:linear-gradient(135deg,#fff3ca,#fffcf4 40%,#ffdff0);color:#76305b;font-size:clamp(15px,4vh,24px)}
+#app .certificate1427>*{margin:0;flex:none}
+#app .certificate1427 img{height:18vh}
+#app .board1425:has(.info1427){align-items:center;justify-content:safe center;overflow:auto}
+#app .board1425:has(.info1427)>*{flex:none}
+@media(max-height:450px){#app .tabs1427{grid-template-columns:repeat(6,minmax(0,1fr))}#app .tabs1427 button{padding:1px}}
+
+#app .retry1427{position:relative;overflow:hidden;padding:5px}
+#app .buttons1427{display:flex;gap:5px;flex-wrap:wrap;padding:4px}
+#app .buttons1427 button{flex:1 1 6em;white-space:normal;min-height:44px}
+
+#app .magic1425 .grid1427 button,#app .magic1425 .tabs1427 button{font-size:clamp(13px,3.3vh,18px)!important;padding:4px!important}

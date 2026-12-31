@@ -53,6 +53,7 @@ const HMStudy1425=(()=>{
   if(!z||z.preview||z.q.game||z.q.gamePractice||z.k==='trace'||!units[z.k])return;
   const old=read(),solo=!z.miss&&!z.hints,streak=solo?(z.i?num(z.run1425):0)+1:0;
   z.run1425=streak;
+  z.return1427=solo&&!!old.records?.["unit:"+z.k]?.plan?.miss;
   const next=addScore(old,'unit:'+z.k,units[z.k][1],subject(z),solo,today());
   next.records["unit:"+z.k].plan.lastPrompt=String(z.q.t||"").slice(0,300);
   z.best1425=streak>num(old.best)&&streak>1;
@@ -431,7 +432,8 @@ const HMStudy1425=(()=>{
     const keys=HMCourse995.keys(String(g),t),count=keys.filter(k=>HMCourse995.metrics(s,k).state==='ready').length;
     return subjects[t]+' '+count+' / '+keys.length;
    });
-   box.append(E('div','',g+'年　'+lines.join('　')));
+   const cert=read().certificates?.[g],a=albumData(g);
+   box.append(E('div','',g+'年　'+lines.join('　')+'　合格 '+a.items.filter(v=>v.passed).length+' / '+a.items.length+(cert?'　修了証 '+cert.date:a.complete?'　図鑑で修了式を開けます':'')));
   }
   box.append(E('small','','学年別は既存コースの練習目標を満たした単元数です。'));
   for(const exam of (s.assessment998||[]).filter(x=>x.month1426&&x.n===5).slice(-5).reverse())box.append(E('p','',exam.month1426+' 月例テスト　'+(units[exam.k]?.[1]||exam.k)+'　'+exam.correct+' / 5'));
@@ -599,6 +601,126 @@ const HMStudy1425=(()=>{
   ];
   return make(...bank[i+(g>=3?3:0)],id===1?'lang':'science');
  }
+ // Use the same passing records as the course. A certificate is a dated snapshot.
+ function albumData(g){
+  const exam=globalThis.HMAssessment998,course=globalThis.HMCourse995;
+  if(!exam||!course)return {items:[],complete:false};
+  const keys=new Set(exam.keys()),items=[];
+  for(const t of ['math','lang'])for(const k of course.keys(String(g),t)){
+   if(!keys.has(k)||items.some(v=>v.k===k))continue;
+   const passed=exam.certified(k),m=course.metrics(s,k),r=read().records?.['unit:'+k];
+   const stage=passed?3:r?.medal||m.state==='ready'?2:r||m.state!=='new'?1:0;
+   items.push({t,k,stage,passed,ready:m.state==='ready',label:units[k][1]});
+  }
+  return {items,complete:items.length>0&&items.every(v=>v.passed)};
+ }
+ function graduate(g){
+  if(!/^[1-6]$/.test(String(g)))return false;
+  const {items,complete}=albumData(g),old=read();
+  if(!complete)return false;
+  const certs={...old.certificates};
+  if(!certs[g])certs[g]={date:today(),n:items.length,math:items.filter(v=>v.t==='math').length};
+  const all=[1,2,3,4,5,6].every(i=>certs[i])&&HMAssessment998.keys().every(k=>HMAssessment998.certified(k));
+  if(old.certificates?.[g]&&(!all||old.trophy1427))return true;
+  return commitFields1399({school1425:{...old,certificates:certs,trophy1427:!!(old.trophy1427||all)}});
+ }
+ const cheers=[
+  'ひとつずつ できることが ふえたね！','さいごまで あきらめなかったね！','きみの がんばりが はなを さかせたよ！',
+  'むずかしい なぞも とけたね！','かんがえる ちからが ほしみたいに ひかってる！','６ねんの まほうが みんなを てらしているよ！'
+ ];
+ function album(g=1){
+  const d=modal(app,'まほうせき ずかん'),body=d.body;
+  function show(grade){
+   const {items,complete}=albumData(grade),n=items.filter(v=>v.passed).length;
+   const detail=E('div','board1425'),list=E('div','side1425'),tabs=E('div','tabs1427');
+   for(let i=1;i<=6;i++){
+    const b=button(String(i)+'ねん'+(read().certificates?.[i]?' ★':''),()=>show(i));
+    b.setAttribute('aria-pressed',String(i===grade));tabs.append(b);
+   }
+   const info=E('div','info1427');detail.append(tabs,info);
+   d.name.textContent='まほうせき ずかん　'+grade+'ねん　'+n+' / '+items.length;
+   function select(v){
+    const name=['まほうの たね','ちいさな いし','かがやく いし','かんせい！'][v.stage];
+    const stone=E('span','stone1427 stage'+v.stage);
+    const go=button(v.ready&&!v.passed?'かくにん テストへ':'いっしょに まなぶ',()=>{
+     if(session)return;
+     if(studyLimitReached709()){d.close();studyLimitScreen709();return}
+     d.close();gradeMenu45(String(grade),v.t);
+     if(v.ready&&!v.passed)HMAssessment998.open(String(grade),v.t,v.k);
+     else HMCourse995.launch(String(grade),v.t,v.k);
+    });
+    info.replaceChildren(stone,E('strong','',v.label+'　'+name),E('small','',v.passed?'ごうかく おめでとう！':v.ready?'テストで ５もんのうち ４もん できたら かんせい！':'れんしゅう ５もん いじょう。ひとりで ８わりを めざそう。'),go);
+   }
+   for(const t of ['math','lang']){
+    list.append(E('strong','',subjects[t]));
+    const grid=E('div','grid1427');
+    for(const v of items.filter(x=>x.t===t)){
+     const b=button('',()=>select(v));b.append(E('span','stone1427 stage'+v.stage),E('span','',v.label));
+     b.setAttribute('aria-label',v.label+'　'+['たね','いし','かがやき','かんせい'][v.stage]);grid.append(b);
+    }
+    list.append(grid);
+   }
+   if(items.length)select(items.find(v=>!v.passed)||items[0]);
+   detail.append(E('small','','６つの しょうじょうと ぜんたんげん ごうかくで おへやに トロフィー！'));
+   if(complete||read().certificates?.[grade]){
+    const b=button(read().certificates?.[grade]?'しょうじょうを みる':'★ しゅうりょうしきへ',()=>{
+     if(!graduate(grade)){b.textContent='ほぞん できなかったよ。もういちど';return}
+     const cert=read().certificates[grade],[who,img]=Object.values(friends)[(grade-1)%5],msg=cheers[grade-1];
+     const sheet=E('section','certificate1427');
+     sheet.append(E('h2','','✦　しゅうりょうしょう　✦'),E('strong','','まほうがっこう　'+grade+'ねん'),E('p','','さんすう '+cert.math+' ・ こくご '+(cert.n-cert.math)+' たんげん'),E('p','','すべての テストに ごうかくしました。'),E('small','',cert.date+'　レイディせんせい'));
+     const party=E('div','board1425');
+     party.append(art(img+'.webp'),E('strong','',who+'「'+msg+'」'),button('ずかんへ',()=>show(grade)));
+     if(read().trophy1427)sheet.append(art('school1427-trophy.svg'),E('small','','おへやに トロフィーを かざれるよ！'));
+     body.replaceChildren(party,sheet);stars(party,6);speak(msg,who);
+    });
+    detail.insertBefore(b,info);
+   }
+   body.replaceChildren(detail,list);
+  }
+  show(/^[1-6]$/.test(String(g))?Number(g):1);
+ }
+ function retryExam(parent,k,q,chosen){
+  const owner=s,wrap=E('div','retry1427'),name=friends[companion({k})][0];
+  const problem={t:q.prompt,c:q.c,opts:q.opts};
+  const status=E('p','',name+'「'+correction(problem,k,chosen)+'」');
+  status.setAttribute('role','status');
+  const start=button('もういちど とく',()=>{
+   if(owner!==s)return;
+   const row=E('div','buttons1427');
+   const help=button('いっしょに かんがえる',()=>visual(app,guide(problem,k)));
+   let solved=false;
+   for(const opt of q.opts){
+    const b=button(String(opt),()=>{
+     if(solved)return;
+     if(opt!==q.c){
+      b.disabled=true;status.textContent=name+'「'+correction(problem,k,opt)+'」';return;
+     }
+     solved=true;status.textContent=name+'「できたね！ さいごまで がんばったね！」';
+     row.remove();help.remove();stars(wrap,5);
+    });
+    row.append(b);
+   }
+   wrap.replaceChildren(status,help,row,E('small','','ときなおしても テストの てんは かわらないよ。'));
+  });
+  wrap.append(start);parent.append(wrap);
+ }
+ function correction(q,k,pick){
+  const x=parse(q),v=Number(pick);
+  if(x&&Number.isFinite(v)){
+   const {a,b,op,ans}=x;
+   if(op==='+'&&v===Math.abs(a-b))return 'へらさずに、ふたつを あわせよう。';
+   if(op==='-'&&v===a+b)return 'ふやさずに、ひく ぶんを とろう。';
+   if(op==='×'&&v===a+b)return a+'こずつ '+b+'くみを つくろう。';
+   if(op==='÷'&&v===a*b)return b+'くみに おなじ かずずつ わけよう。';
+   if(Math.abs(v-ans)===1)return 'あと すこし！ １つずつ かぞえなおそう。';
+   if(op==='+'&&v===ans-10)return '10の まとまりを わすれていないかな？';
+   if(op==='-'&&v===ans+10)return '10を かりた あとの くらいを みよう。';
+  }
+  if(/kanji|reverse48|readings/.test(k))return 'まえと うしろの もじも つなげて よもう。';
+  if(/read|story|sentence|refer|paragraph/.test(k))return 'なにを きかれたかな？ ぶんから さがそう。';
+  if(/frac|fm46|fd46/.test(k))return 'いくつに わけたか、したの かずを みよう。';
+  return 'いっしょに やりかたを たしかめよう。';
+ }
  function practice(panel,z){
   if(z.preview)return;
   const stage=panel.querySelector('.rehearsal712'),face=stage?.querySelector('.teacherPortrait782'),line=stage?.querySelector('.teacher739');
@@ -607,16 +729,19 @@ const HMStudy1425=(()=>{
   face.src='assets/'+(z.locked?joy:'ch-'+f+'-casual')+'.webp';face.alt=name;
   const n=num(z.run1425);
   const message=z.locked?(z.best1425?'しんきろく！ '+n+'もん れんぞく！':n>1?n+'もん れんぞく！ '+happy:n?happy:'やりかたを たしかめたね！'):(z.hints||z.miss?again:ready);
-  line.textContent=name+'「'+message+'」';
+  const retry=z.retry1427?.q===q&&!z.locked;
+  line.textContent=name+'「'+(retry?correction(q,z.k,z.retry1427.pick):z.locked&&z.return1427?'こんどは ひとりで できたね！ すごい！':message)+'」';
   if(z.locked){
    panel.querySelector('.help1425')?.remove();
-   if(z.effect1425!==q){z.effect1425=q;stars(stage,n)}
+   if(z.effect1425!==q){z.effect1425=q;stars(stage,z.return1427?6:n)}
    if(read().award&&!panel.querySelector('.award1425'))panel.querySelector('#next')?.append(E('strong','award1425','✦ '+read().award));
    return;
   }
   const plan=guide(q,z.k);
-  if(!plan||panel.querySelector('.help1425'))return;
-  const help=button('◆ おしえて',()=>{
+  const existing=panel.querySelector('.help1425');
+  if(existing&&retry)existing.textContent='◆ '+name+'と ときなおす';
+  if(!plan||existing)return;
+  const help=button(retry?'◆ '+name+'と ときなおす':'◆ おしえて',()=>{
    if(session!==z||z.q!==q||z.locked)return;
    hint();if(session===z&&!z.locked&&panel.isConnected)visual(panel,plan);
   });
@@ -739,9 +864,9 @@ const HMStudy1425=(()=>{
   function refresh(){
    const p=read(),run=p.run?.day===dayKey()?p.run:null;
    const label=run?.i===3?'きょうの きろく':run?'クエストの つづき':'きょうの クエスト';
-   bar.replaceChildren(button('なかまと じゅぎょう',()=>chooseClass(g,refresh)),button('✦ '+label,()=>quest(g,refresh)),button(rank(num(p.stars))>num(p.rank)?'★ しんきゅうしき':'★ '+num(p.stars)+'　まほうの きろく',()=>report(refresh)),button('ふくしゅう・ぎょうじ',()=>events(g,refresh)));
+   bar.replaceChildren(button('なかまと じゅぎょう',()=>chooseClass(g,refresh)),button('✦ '+label,()=>quest(g,refresh)),button(rank(num(p.stars))>num(p.rank)?'★ しんきゅうしき':'★ '+num(p.stars)+'　まほうの きろく',()=>report(refresh)),button('ふくしゅう・ぎょうじ',()=>events(g,refresh)),button('◆ まほうせき ずかん',()=>album(g)));
   }
   refresh();quick.prepend(bar);
  }
- return {guide,adaptive,variant,events,periods,calendar,goalSettings,reviews,seasonal,theme,worked,visual,classProblem,chooseClass,school,record,practice,math,parse,question,puzzle,attempt,challenge,dayKey,rank,promote,addScore,companion,quest,report};
+ return {retryExam,graduate,albumData,album,correction,guide,adaptive,variant,events,periods,calendar,goalSettings,reviews,seasonal,theme,worked,visual,classProblem,chooseClass,school,record,practice,math,parse,question,puzzle,attempt,challenge,dayKey,rank,promote,addScore,companion,quest,report};
 })();
