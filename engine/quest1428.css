@@ -49,3 +49,59 @@
 #app .portrait1428 .face1428{height:238%!important;width:130%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:top center;position:absolute;top:0;left:-15%}
 #app .world1428 .restored1428{background:linear-gradient(white,#fce0a1)!important;box-shadow:0 0 13px #ffed96}
 @media(max-height:400px){#app .world1428 .pin1428{min-height:38px!important}#app .world1428 .portrait1428{height:8vh}}
+
+/* Boss interactions, illuminated by the companion's stone. */
+#app .master1429{position:absolute;bottom:2%;width:91%;display:grid;gap:4px;border:4px double #e4af5c;border-radius:18px;background:#fff9f0f5;padding:6px;max-height:53%;overflow:auto}
+#app .foe1429,#app .eclipse1429{position:absolute;top:1%;height:48%;width:65%;object-fit:contain;filter:drop-shadow(0 0 14px #603da0)}
+#app .eclipse1429{top:8%;height:62%;filter:drop-shadow(0 0 22px #a03291) hue-rotate(36deg)}
+#app .wards1429,#app .team1429{position:absolute;bottom:6%;width:96%;height:41%;display:flex;justify-content:center;align-items:center;gap:4%;isolation:isolate}
+#app .wards1429 button.seal1429{position:relative;width:21%!important;height:70%;font-size:clamp(21px,7vh,50px)!important;color:#be427e!important;padding:0!important;border:3px double #ffcf64!important;box-shadow:0 0 12px #ffeea8}
+#app .pondWard1429 button.seal1429{background:radial-gradient(circle at 28% 20%,white 4%,#c1fdff88 14%,#659bdfcc 72%,#f7fdff)!important;color:white!important;aspect-ratio:1;height:auto;border-radius:50%!important}
+#app .pondWard1429 button:nth-child(2){bottom:18%}
+#app .treeWard1429 button.seal1429{background:linear-gradient(#ffffdf,#c6f5bf)!important;border-color:#629e52!important}
+#app .lanternWard1429 button.seal1429{height:100%;flex-direction:column;background:#fff4e4ee!important;line-height:1!important}
+#app .clone1429{height:58%;width:95%;object-fit:contain}
+#app .dreamWard1429 button.seal1429{background:linear-gradient(135deg,#fff,#dbc7fc 48%,white 51%,#aabbf5)!important;color:#5b267a!important}
+#app .starWard1429 button.seal1429{color:#71366d!important;background:linear-gradient(#fff,#ffdc86)!important}
+#app .starWard1429 button.seal1429:before{content:'★';color:#ed9a33;font-size:.55em}
+#app .team1429{height:26%;bottom:3%;gap:1%;pointer-events:none}
+#app .team1429 img{width:17%;height:100%;object-fit:cover;object-position:top;border-radius:50%;background:#aa8dae;filter:grayscale(1) brightness(.63);border:3px double #fff}
+#app .team1429 img.ready1429{background:#fff3cb;filter:drop-shadow(0 0 6px #fffaaa);border-color:#ecac38}
+#app .call1429{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app .call1429 button{padding:3px!important;font-size:clamp(13px,3.6vh,19px)!important}
+#app .magic1429{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--tint);filter:drop-shadow(0 0 7px var(--tint))}
+#app .magic1429 span{position:absolute;top:46%;left:48%;font-size:clamp(17px,5vh,55px);opacity:0}
+#app .magic1429.flareFx1429{--arc:52deg}
+#app .magic1429.lunaFx1429{--arc:-88deg}
+#app .magic1429.stellaFx1429{--arc:144deg}
+#app .magic1429.floraFx1429{--arc:-36deg}
+#app .magic1429.aquaFx1429{--arc:15deg}
+#app .magic1429 .spirit1429{position:absolute;bottom:24%;left:8%;font-size:clamp(24px,8vh,68px);text-shadow:0 0 10px #fff;background:#fff6dccf;border-radius:50%;padding:7px}
+@media(prefers-reduced-motion:no-preference){
+ #app .magic1429 span{animation:duet1429 1.75s calc(.3s + var(--wait)) both}
+ #app .magic1429 .spirit1429{animation:cheer1429 1.5s 2.1s both}
+ #app .eclipse1429{animation:float1429 2s infinite alternate ease-in-out}
+ @keyframes float1429{to{transform:translateY(7%) scale(1.06)}}
+ @keyframes duet1429{0%{transform:rotate(var(--ray)) translateY(-14vh) scale(.1);opacity:0}36%{opacity:1}78%{opacity:.9}100%{transform:rotate(calc(var(--ray) + var(--arc))) translateY(-57vh);opacity:0}}
+ @keyframes cheer1429{0%{opacity:0;transform:translateY(40%) scale(.1)}35%,75%{opacity:1;transform:translateY(-30%) rotate(12deg)}55%,100%{opacity:1;transform:translateY(0)}}
+}
+
+#app .finish1367:has(.magic1429) .triumph1394 strong{font-size:min(4.8vw,8vh)}
+#app .finish1367:has(.magic1429) .triumph1394 small{font-size:clamp(13px,2.1vw,24px)}
+#app .finish1367 .magic1429{z-index:0}
+#app .finish1367 .triumph1394,#app .finish1367 button{z-index:1}
+#app .prize1429{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#app .prize1429 i{font-style:normal;position:absolute;left:var(--x);top:var(--y);font-size:clamp(14px,5vh,36px);color:var(--tone);text-shadow:0 0 6px white}
+#app .field1428 .sealBar1429{position:absolute;top:5%;padding:4px 15px;border-radius:20px;letter-spacing:.22em;background:#412456e8;border:2px solid #ffcf5e;color:#ffda7d;font-size:clamp(13px,4vh,24px)}
+#app .field1428 .eclipse1429{top:16%;height:52%;transition:transform .4s ease}
+#app .resultNav777 .gain1429{font-size:clamp(13px,3.4vh,19px);line-height:1.45;color:#652752;background:#fff4df;border-radius:12px;padding:5px 8px}
+@media(prefers-reduced-motion:no-preference){
+ #app .prize1429 i{animation:blessing1429 2.3s var(--wait) infinite ease-in-out}
+ @keyframes blessing1429{0%,100%{transform:translateY(6px) scale(.65) rotate(-12deg);opacity:.5}50%{transform:translateY(-12px) scale(1.08) rotate(16deg);opacity:1}}
+ #app .aquaFx1429 span{animation-name:rain1429}
+ #app .flareFx1429 span{animation-name:flame1429}
+ #app .floraFx1429 span{animation-name:petals1429}
+ @keyframes rain1429{0%{opacity:0;transform:rotate(var(--ray)) translateY(-48vh)}50%{opacity:1}100%{opacity:0;transform:translateY(30vh) scale(.7)}}
+ @keyframes flame1429{0%{opacity:0;transform:translateY(30vh) scale(.6)}40%{opacity:1}100%{opacity:0;transform:rotate(var(--ray)) translateY(-50vh) scale(1.65)}}
+ @keyframes petals1429{0%{opacity:0;transform:rotate(var(--ray)) translateY(-4vh)}55%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--ray) + 130deg)) translateY(-48vh) rotate(210deg)}}
+}

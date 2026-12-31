@@ -93,6 +93,7 @@
   const art=scene.querySelector('.caster');
   art.onerror=()=>{art.onerror=null;art.className='caster fallback1394';scene.classList?.add('fallbackHeart1396');art.src='assets/ribbon-magic-resolve.webp'};
   art.src=cutIn;
+  if(typeof HMQuest1428!=='undefined')HMQuest1428.decorate(scene,id,hmAdventureRun.run.friend);
   panel.append(scene);
   const wide=globalThis.matchMedia?.('(orientation: landscape)');
   let remaining=5400,start=null,timer,closed=false;

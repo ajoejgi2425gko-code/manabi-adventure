@@ -56,6 +56,30 @@ const play=id=>{
  }
  click('つぎへ');
 };
+const solveBoss=(id,seed,progress,checkFailure=false)=>{
+ for(let count=0;count<4;count++){
+  const picks=progress()?.picks||[],rule=Q.seal(id,seed,picks);
+  const buttons=app.querySelectorAll('.seal1429');
+  if(!buttons.length)return;
+  assert.equal(buttons.length,rule.labels.length);
+  const good=rule.labels.findIndex((_,i)=>rule.accept(i));
+  assert.ok(good>=0,id);
+  const bad=rule.labels.findIndex((_,i)=>!rule.accept(i));
+  if(bad>=0){buttons[bad].click();assert.equal(progress()?.picks?.length||0,picks.length)}
+  if(checkFailure&&!count){fail=true;buttons[good].click();fail=false;assert.equal(progress()?.picks?.length||0,picks.length)}
+  buttons[good].click();
+ }
+ assert.equal(app.querySelectorAll('.seal1429').length,0);
+};
+for(const id of Q.ids)for(let seed=0;seed<6;seed++){
+ function walk(picks){
+  const b=Q.seal(id,seed,picks);if(b.open)return;
+  const paths=b.labels.map((_,i)=>i).filter(i=>b.accept(i));
+  assert.ok(paths.length>0,id);
+  paths.forEach(i=>walk([...picks,i]));
+ }
+ walk([]);
+}
 for(const {id,friend,unlock} of data){
  c.s.hmCampaign.completed.push(unlock);c.s.hmCampaign.life.bonds[friend]=0;
  c.hmAdventureStart(id);c.hmAdventureChoose(friend);
@@ -70,7 +94,7 @@ for(const {id,friend,unlock} of data){
  const a=c.hmAdventureRun;
  for(let i=0;i<7&&a.run.phase==='cast';i++){
   input.value=a.simple338.q.answer;c.answer338();
-  if(app.querySelector('.trail1428'))click('ふたりで');
+  if(app.querySelector('.trail1428')){if(id==='pond'){app.querySelectorAll('.seal1429')[0].click();assert.deepEqual(Array.from(Q.restore(stored.hmAdventure685.simple338).quest.barrier.picks),[0])}solveBoss(id,a.simple338.quest.seed,()=>a.simple338.quest.barrier,true);click('ふたりで')}
  }
  assert.equal(a.run.phase,'done');assert.equal(stored.hmAdventure685.run.phase,'done');
  fail=true;c.hmAdventureFinish();assert.ok(!c.s.quest1428?.ratings[id]);fail=false;
@@ -92,6 +116,57 @@ for(const id of Q.ids){
  for(const j of id==='pond'?order.flatMap((n,i)=>Array(n).fill(i)):order)app.querySelector('.game1428 '+id+'1428').children.filter(b=>b.tag==='button')[j].click();
  click('つぎへ');
 }
+for(let r=0;r<5;r++){
+ const st=c.s.quest1428.secret,index=(st.day+2*r)%5,targets=app.querySelector('.call1429').children;
+ assert.equal(st.round||0,r);
+ const bad=targets.find((n,j)=>j!==index&&!n.disabled);
+ if(bad){bad.click();assert.ok(!c.s.quest1428.secret.helper)}
+ targets[index].click();
+ assert.equal(c.s.quest1428.secret.helper,data[index].friend);
+ if(index===0){
+  app.querySelectorAll('.seal1429')[0].click();
+  assert.equal(stored.quest1428.secret.barrier.picks.length,1);
+  app.replaceChildren();c.s=structuredClone(stored);Q.atlas();click('ひみつの ほしぞら');
+  assert.equal(app.querySelectorAll('.seal1429')[0].style.visibility,'hidden');
+ }
+ solveBoss(Q.ids[index],st.day+r,()=>c.s.quest1428.secret.barrier,true);
+ assert.equal(c.s.quest1428.secret.round,r+1);
+}
+fail=true;click('みんなで はなつ');assert.ok(!c.s.quest1428.crowned);fail=false;click('みんなで はなつ');
+assert.ok(c.s.quest1428.crowned&&stored.quest1428.secret.celebrated);
+assert.equal(Q.rank(c.s.quest1428).i,4);
+assert.ok(app.all.some(n=>n.textContent?.includes('ハートの ゆうしゃ')));
+assert.equal(c.s.hmDressOwned644.filter(n=>n===9).length,1);
+for(const {friend:f} of data){
+ assert.equal(c.s.quest1428.training[f],1);
+ assert.equal(Q.mastery(f,{training:{[f]:2}}).level,2);
+ assert.equal(Q.mastery(f,{training:{[f]:4}}).awake,true);
+}
+const names=new Set();
+for(const {id,friend} of data){
+ const dialog=new Node(),caption=new Node(),label=new Node(),desc=new Node();
+ caption.className='triumph1394';desc.textContent='たすかった！';caption.append(label,desc);dialog.append(caption);
+ caption.querySelector=k=>k==='strong'?label:desc;
+ Q.decorate(dialog,id,friend);
+ assert.ok(label.textContent.includes(Q.mastery(friend).skill));
+ assert.ok(desc.textContent.includes('たすかった！'));
+ assert.ok(dialog.querySelector('magic1429 '+friend+'Fx1429')||dialog.children.at(-1).className.includes(friend+'Fx1429'));
+ names.add(label.textContent);
+}
+assert.equal(names.size,5);
+assert.equal(Q.rank({training:{aqua:10}}).i,3);
+assert.equal(Q.rank({training:{aqua:5}}).i,2);
+assert.equal(Q.rank({training:{aqua:1}}).i,1);
+assert.equal(Q.rank({}).i,0);
+click('ちずへ');click('なかまの まほう');assert.ok(app.querySelector('.master1429'));click('ちずへ');
+const oldTraining=c.s.quest1428.training;
+c.s.quest1428.training=Object.fromEntries(data.map(d=>[d.friend,4]));
+let guarded=Q.wrong('aqua',{...Q.init(),combo:3});
+assert.equal(Q.wrong('aqua',guarded).combo,3);
+assert.equal(Q.bonus('flare',Q.hit('flare',Q.init())),1);
+assert.equal(Q.bonus('stella',{combo:2}),1);
+c.s.quest1428.training=oldTraining;
+console.log('PASS boss seals, invalid inputs, partner growth, finale rollback and celebration');
 assert.ok(run('HMDress644.read(s.hmDressOwned644).includes(9)'));
 run(src('dev729').split('\n').filter(x=>/const art=k=>|HMDress644.items.push|catalog1425/.test(x)).join('\n'));
 Object.assign(c,{decor61:[],HMKingdomData:{shop:{}},HMCatalog349:{read:()=>({owned:[]})},sprites240:[],dressOwned314:()=>false});
