@@ -41,7 +41,7 @@
    bar.append(msg);heading.before(row);row.append(heading,bar);
   }
   // Actual reward prediction already computed by dev920; keep it visible, not inside collapsed mission details.
-  const reward=app.querySelector('.battleReward920'),guide=p.querySelector('.battleGuide568');if(reward&&guide){const row=document.createElement('div');row.className='battleGoal978';guide.before(row);row.append(guide,reward);reward.classList.add('rewardVisible978');}
+  const reward=app.querySelector('.battleReward920'),battleGuide=p.querySelector('.battleGuide568');if(reward&&battleGuide){const row=document.createElement('div');row.className='battleGoal978';battleGuide.before(row);row.append(battleGuide,reward);reward.classList.add('rewardVisible978');}
   const keys=p.querySelector('.keys296');if(keys){for(const key of keys.querySelectorAll('button'))key.setAttribute('type','button');}
   return ret;
  };
