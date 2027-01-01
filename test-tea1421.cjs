@@ -112,7 +112,7 @@ function press(t){const b=find(t);assert.ok(b&&!b.disabled,t);b.click()}
  start('mity');render();press('fruit');press('cake');press('cookie');assert.equal(env.s.mityBond1413,2);assert.equal(old.mityBond1413,undefined);
  start('flora');render();press('cookie');press('cake');press('fruit');assert.equal(env.s.hmCampaign.life.bonds.flora,1);
  const memory=env.teaMemory361;memory.saved=false;env.s=JSON.parse(saved);const before=JSON.stringify(env.s);tea.finish(env.teaRun357,memory);assert.equal(JSON.stringify(env.s),before);
- start('aqua');env.s.hmCampaign.life.bonds.aqua=19;render();press('cookie');press('fruit');press('cake');assert.equal(env.s.hmCampaign.life.bonds.aqua,20);
+ start('aqua');env.s.hmCampaign.life.bonds.aqua=99;render();press('cookie');press('fruit');press('cake');assert.equal(env.s.hmCampaign.life.bonds.aqua,100);
  console.log('PASS tea: 6 guests, 12 conversations, 5 specials, table, mixing, decorating, serving, PNG request, save retry, reload, bond cap and idempotence');
  // Real kitchen and album handlers. Simulate two different render rates and a portrait pause.
  const frames=[],symbols=[];ctx.fillText=t=>symbols.push(t);ctx.isPointInPath=()=>true;

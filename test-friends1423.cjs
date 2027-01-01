@@ -31,7 +31,7 @@ ok=true;assert.ok(api.sendGift('aqua','shell',gift));assert.match(api.mail('aqua
 ok=false;assert.equal(api.reply('aqua','gift1',0),false);ok=true;
 assert.ok(api.reply('aqua','gift1',0));assert.equal(api.reply('aqua','gift1',0),false);
 assert.equal(s.hmCampaign.kingdom.items.ribbon,1);
-assert.deepEqual([0,4,5,9,10,14,15,19,20].map(api.ranksAt),[0,0,1,1,2,2,3,3,4]);
+assert.deepEqual([0,4,5,9,10,14,15,19,20,49,50,99,100].map(api.ranksAt),[0,0,1,1,2,2,3,3,4,4,5,5,6]);
 function drain(){for(let now=1;frames.length&&now<100000;now+=80)frames.shift()(now);assert.equal(frames.length,0)}
 const button=(textContent,fn)=>Object.assign(new N('button'),{textContent,click(){if(!this.disabled)fn()}});
 for(const [f,row] of Object.entries(api.cast)){
@@ -53,7 +53,7 @@ for(const [f,row] of Object.entries(api.cast)){
  for(const kind of ['talk','advice'])for(let i=0;i<3;i++)assert.ok(api.complete(f,kind,i));
  assert.equal(api.mail(f).filter(x=>x.id==='talk').length,1);
  for(let i=0;i<10;i++)api.complete(f,'game');
- assert.equal(s.hmCampaign.life.bonds[f],20);assert.ok(api.complete(f,'forever'));assert.equal(api.complete(f,'forever'),false);
+ assert.ok(s.hmCampaign.life.bonds[f]>20);assert.ok(api.complete(f,'forever'));assert.equal(api.complete(f,'forever'),false);
 }
 ctx.app.querySelector=()=>panel;
 const nav=new N();api.door(nav,()=>true);nav.children[0].onclick();
@@ -483,6 +483,7 @@ console.log('PASS replay follows the selected album');
 // Drive the six-turn sequence through the actual entry buttons for each friend.
 const script510=read('engine/renew507.js');
 vm.runInContext(script510.slice(script510.indexOf('const friendship510='),script510.indexOf('let friendshipRun510=')),ctx);
+vm.runInContext(script510.split('\n').find(l=>l.startsWith('const friendCG538=')),ctx);
 ctx.friendshipOpen510=f=>visited='story:'+f;
 ctx.hmFriendStory=f=>visited='outing:'+f;
 for(const f of Object.keys(api.cast)){
@@ -512,3 +513,40 @@ for(const f of Object.keys(api.cast)){
 }
 assert.equal(sent,'');
 console.log('PASS five friends: automatic chat, advice, optional gift, story, outing, secret and cancellation');
+
+// Long friendships retain the first promise. A favorite win pays once per in-game day.
+const life63=vm.runInContext('HMLife',ctx);
+for(const [raw,expected] of [[-2,0],[20,20],[66,66],[120,100]])assert.equal(life63.read({bonds:{aqua:raw}}).bonds.aqua,expected);
+for(const [f,game] of Object.entries({aqua:'gem',flare:'grab',flora:'maid',luna:'memory',stella:'lights'})){
+ const win=()=>api.complete(f,'game',game==='memory'?6:{game,mode:'Easy'});
+ s.friends1423[f]={badge:true};s.hmCampaign.life.bonds[f]=20;
+ api.open(f,'game');assert.equal(answers().filter(b=>b.textContent.startsWith('♥ ')).length,1);close();
+ const snapshot=JSON.stringify(s);ok=false;assert.equal(win(),false);assert.equal(JSON.stringify(s),snapshot);ok=true;
+ assert.ok(win());assert.equal(s.hmCampaign.life.bonds[f],23);
+ assert.ok(win());assert.equal(s.hmCampaign.life.bonds[f],25);
+ s.hmCampaign.life.day++;assert.ok(win());assert.equal(s.hmCampaign.life.bonds[f],28);
+ assert.equal(api.complete(f,'forever'),false);
+ for(const pick of [0,1]){
+  s.friends1423[f]={badge:true};
+  let firstChoice;
+  for(const mark of [35,50,75,100]){
+   s.hmCampaign.life.bonds[f]=mark;
+   const view=new N('div');api.entry(view,f);assert.match(view.children[0].children[0].textContent,/✦/);
+   api.open(f);assert.equal(answers().length,2);const original=answers()[pick].textContent;
+   if(mark===35)firstChoice=original;
+   const saved=JSON.stringify(s);back1438();assert.equal(JSON.stringify(s),saved);
+   api.open(f);const selected=answers()[pick];assert.equal(selected.textContent,original);
+   ok=false;selected.onclick();assert.equal(JSON.stringify(s),saved);
+   ok=true;selected.onclick();selected.onclick();
+   const result=modal().children[2].children[0].textContent;
+   assert.ok(result.includes(original));if(mark===100)assert.ok(result.includes(firstChoice));
+   assert.equal(s.friends1423[f].project1463[mark].choice,pick);
+   assert.equal(ctx.family.profiles[0].record.friends1423[f].project1463[mark].choice,pick);
+   const after=JSON.stringify(s);tap('アルバムへ');tap('♡ '+mark+'　');tap('あのときの へんじ');
+   assert.equal(modal().children[2].children[0].textContent,result);back1438();assert.ok(answers().some(b=>b.textContent.includes('おてがみを よむ')));close();assert.equal(JSON.stringify(s),after);
+   api.open(f);assert.equal(answers().length,3);assert.doesNotMatch(modal().children[2].children[0].textContent,/undefined/);close();
+  }
+ }
+ assert.ok(win());assert.equal(s.hmCampaign.life.bonds[f],100);
+}
+console.log('PASS seven ranks, daily favorites, 20 friendship scenes, both paths, retry, album replay and cap');

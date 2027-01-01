@@ -3,11 +3,11 @@
  'use strict';
  const make=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
  const heart=(value,compact=false)=>{
-  const n=Math.max(0,Math.min(20,Number(value)||0)),box=make('span',compact?'bondMini896':'bondFull896');
-  box.setAttribute('aria-label','なかよし度 '+n+' / 20');
+  const n=Math.max(0,Math.min(HMLife.bondMax,Number(value)||0)),box=make('span',compact?'bondMini896':'bondFull896');
+  box.setAttribute('aria-label','なかよし度 '+n+' / '+HMLife.bondMax);
   const row=make('span','bondHearts896');
-  for(let i=0;i<5;i++){const h=make('span','bondHeart896','♥');h.style.setProperty('--fill896',Math.max(0,Math.min(100,(n-i*4)*25))+'%');row.append(h)}
-  row.setAttribute('aria-hidden','true');box.append(row,make('span','bondCount896',n+'/20'));return box;
+  for(let i=0;i<5;i++){const h=make('span','bondHeart896','♥');h.style.setProperty('--fill896',Math.max(0,Math.min(100,(n*5/HMLife.bondMax-i)*100))+'%');row.append(h)}
+  row.setAttribute('aria-hidden','true');box.append(row,make('span','bondCount896',n+'/'+HMLife.bondMax));return box;
  };
  const club=hmFriendClub;
  hmFriendClub=function(...args){

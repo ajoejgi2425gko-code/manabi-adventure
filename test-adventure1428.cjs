@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const file=n=>fs.readFileSync(n,'utf8'),src=n=>file('engine/'+n+'.js'),line=(n,k)=>src(n).split('\n').find(x=>x.startsWith(k));
-const c={s:{grade:'2',hmCampaign:{completed:[],adventure:{cleared:[]},life:{stars:0,bonds:{},memories:[]}}},hmAdventureRun:null,hmAdventureEffect:'',HMLife:{available:()=>true},HMCore:{read:structuredClone}};
+const c={s:{grade:'2',hmCampaign:{completed:[],adventure:{cleared:[]},life:{stars:0,bonds:{},memories:[]}}},hmAdventureRun:null,hmAdventureEffect:'',HMLife:{...vm.runInNewContext(src('hm-life')+';HMLife'),available:()=>true},HMCore:{read:structuredClone}};
 c.window=c;vm.createContext(c);const run=text=>vm.runInContext(text,c);
 run(file('data/adventures.js'));run(file('data/campaign.js'));run(src('hm-adventure'));
 const Q=run(src('quest1428')+';HMQuest1428'),data=run('HMAdventureData');
