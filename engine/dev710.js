@@ -112,7 +112,7 @@ function cgPresent959(img,scene,file,owner,valid,decorate=()=>{}){
   retry.type='button';retry.className='cgRetry959';
   retry.textContent='えを もういちど ほぞん';
   retry.onclick=()=>{if(!current()||!retry.isConnected)return;retry.remove();record()};
-  const host=scene.parentElement?.querySelector('.hmDialog,.replayDialog759');
+  const host=scene.parentElement?.querySelector('.hmDialog,.replayDialog759,.branchControls780');
   if(host){retry.classList.add('cgRetry960');host.append(retry)}else scene.after(retry);
  };
  const ready=()=>{

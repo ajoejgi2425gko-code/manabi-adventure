@@ -12,9 +12,9 @@
 #app .story707 .story285Frame.viewFrame1107:not(.artOnly1107)>.hmDialog.dialog759:has(>.storyTools1432){display:block!important}
 #app .story707 .hmDialog:has(>.storyTools1432)>p{clear:both}
 #app .story707 .story285Frame.artOnly1107>.viewToggle1107{width:auto!important;min-width:0!important;max-width:75%!important}
-#app .story707 dialog.preview1432[open]{position:fixed;inset:0;display:block;box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;background:#302038;border:0;border-radius:0;padding:0;margin:0}
+#app :is(.story707,.branch780) dialog.preview1432[open]{position:fixed;inset:0;display:block;box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;background:#302038;border:0;border-radius:0;padding:0;margin:0}
 .preview1432::backdrop{background:#302038}
-#app .story707 dialog.preview1432>button,#app .story707 dialog.preview1432>button>img{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important;filter:none!important;box-shadow:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#app :is(.story707,.branch780) dialog.preview1432>button,#app :is(.story707,.branch780) dialog.preview1432>button>img{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important;filter:none!important;box-shadow:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
 @media(orientation:landscape) and (max-height:440px){
  #app .story707 .hmDialog>.storyTools1432>button{height:28px!important;min-height:28px!important}
  #app .story707 .story285Frame .hmDialog.dialog759:has(>.storyTools1432){max-height:56svh!important;overflow-y:auto!important}

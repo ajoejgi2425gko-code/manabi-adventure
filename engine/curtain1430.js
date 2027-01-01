@@ -111,15 +111,21 @@ const HMCurtain1430=(()=>{
   return art.matches('.hmCG259,.cgScene749')?art.querySelector('img')?.getAttribute('src'):null;
  }
  function preview(panel,run,src,auto){
-  const at=run.line,owner=s,box=document.createElement('dialog'),image=document.createElement('img');
-  const live=()=>box.isConnected&&hmRun===run&&run.line===at&&s===owner&&panel===app.firstElementChild;
+  const at=run.line;
+  previewArt(panel,src,auto,()=>hmRun===run&&run.line===at,()=>{
+   if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)readStory611();
+  });
+ }
+ function previewArt(panel,src,auto,current,onResume){
+  const owner=s,box=document.createElement('dialog'),image=document.createElement('img');
+  const live=()=>box.isConnected&&s===owner&&panel===app.firstElementChild&&current();
   let timer;
   function finish(){
    const resume=live();
    clearTimeout(timer);
    if(box.open)box.close();
    box.remove();
-   if(resume&&s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)readStory611();
+   if(resume)onResume?.();
   }
   function schedule(){
    clearTimeout(timer);
@@ -191,5 +197,5 @@ const HMCurtain1430=(()=>{
   if(again)begin();
  }
  if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- return {firstView,picture,stage,ended,complete,shelf,ready,award,cards,moments,stop};
+ return {firstView,picture,previewArt,stage,ended,complete,shelf,ready,award,cards,moments,stop};
 })();

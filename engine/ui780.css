@@ -3,7 +3,7 @@
 #app .branchStage780{position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;overflow:hidden}
 #app .branchStage780 .hmScene{width:100%;height:100%;display:flex;justify-content:center;align-items:end;background:transparent!important;border:0!important;margin:0!important}
 #app .branchStage780 .hmScene img{width:30%;height:87%;object-fit:contain;object-position:center bottom;max-height:none!important}
-#app .branchStage780>.branchCG780{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#app .branchStage780>.branchCG780{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#302038}
 #app .branchHead780{display:flex;align-items:center;gap:8px;background:#623853d9;border:1px solid #e5c284;border-radius:13px;padding:4px 8px;margin:0!important}
 #app .branchHead780 h2{flex:1;margin:0!important;text-align:center;color:#fff8ed!important;font-size:clamp(16px,2.4vw,26px)!important}
 #app .branch780 button{width:auto!important;min-height:38px!important;margin:0!important;padding:5px 12px!important;font-size:clamp(12px,1.8vw,18px)!important;border:1px solid #dbb479!important;border-radius:16px!important}

@@ -13,7 +13,7 @@ const activation='水の光よ、みんなを守って！';
 // The change of clothes and the restoration of the spring are separate beats.
 const change='アクア・プリズムチェンジ';
 const casualScenes={
- c1e5:['aqua'],c2e5:['aqua','flare'],c4e5:['aqua','flora','luna'],c5e4:['stella']
+ c1e5:['aqua'],c2e5:['aqua','flare'],c4e5:['aqua','flora','luna'],c5e3:['stella','luna','flora'],c5e4:['stella']
 };
 function everyday(cast){
  if(cast.includes('Casual'))return cast;

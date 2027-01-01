@@ -128,7 +128,7 @@ for(const e of es)for(const [i,[who,text]] of e.lines.entries()){
   if(e.id<id||e.id===id&&i<at)assert.match(src,/casual/,e.id+' '+i);
   if(e.id===id&&i>=at)assert.doesNotMatch(src,/casual/);
  }
- if(['c1e5','c4e5','c5e4'].includes(e.id))assert.match(src,/casual/);
+ if(['c1e5','c4e5','c5e3','c5e4'].includes(e.id))assert.match(src,/casual/);
  if(e.id==='c2e5')assert.match(src,who==='リボン'?/-ball-/:/casual/);
 }
 console.log('55 episodes:',lines,'lines,',portraits,'speaker costumes,',images,'CG selections');

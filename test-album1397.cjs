@@ -75,3 +75,45 @@ console.log('PASS 55 episodes, CG registration, forest cue and legacy album crop
 
 for(const module of ['dev740','dev759'])assert.ok(read('engine/'+module+'.js').includes("school:'cg-school1449.png'"));
 assert.deepEqual([...c.cgRead710(['cg745-school.webp','cg-school749.webp','cg-school1449.png'])],['cg-school1449.png']);
+
+// Run the real song branch, image registration, preview and retry paths.
+{
+ const ep=book.find(e=>e.id==='c5e4'),file='cg780-c5e4.webp';
+ const make=tag=>({tag,children:[],isConnected:true,style:{},classList:{add:noop},
+  append(...items){for(const item of items){item.parentElement=this;this.children.push(item)}},
+  replaceChildren(...items){for(const x of this.children)x.isConnected=false;this.children=[];this.append(...items)},
+  contains(x){return this.children.includes(x)},remove(){this.isConnected=false},
+  querySelector(q){return q.includes('.branchControls780')?this.children[2].children[2]:null},
+  setAttribute:noop,showModal(){this.open=true},close(){this.open=false;this.onclose()},
+  addEventListener(k,fn){this[k]=fn}});
+ const panel=make('main'),images=[];
+ Object.assign(c,{s:{},document:{createElement:make,addEventListener:noop,getElementById:()=>null},
+  app:{querySelector:()=>panel,firstElementChild:panel},hmRender:noop,hmNext:noop,scrollTo:noop,stopStoryVoice611:noop,
+  Image:class{constructor(){const img=make('img');images.push(img);return img}},
+  MutationObserver:class{observe(){} disconnect(){}},AbortController,clearTimeout,
+  button:(_,onclick)=>Object.assign(make('button'),{onclick}),HMAssets:{scene:()=>''},hmScene:(_,keys)=>keys.join(',')});
+ run(read('engine/curtain1430.js'));
+ run(read('engine/dev780.js'));
+ const controls=()=>panel.children[2].children[2].children;
+ c.hmRun={id:ep.id,line:ep.lines.length,owner:c.s,choice:null};
+ c.hmRender();assert.match(panel.children[0].innerHTML,/violaSong,stellaCasual/);
+ controls()[1].onclick();const stale=images.at(-1);
+ panel.children[1].children[0].onclick();assert.equal(c.hmRun.choice,null);
+ stale.naturalWidth=1200;stale.load();assert.equal(c.s.eventCG710,undefined);
+ controls()[0].onclick();assert.equal(images.length,1);
+ panel.children[1].children[0].onclick();
+ controls()[1].onclick();c.save=()=>false;
+ const img=images.at(-1);img.naturalWidth=1200;img.load();
+ const dialog=panel.children.at(-1);assert.equal(dialog.open,true);
+ assert.equal(dialog.children[0].children[0].src,'assets/'+file);
+ dialog.children[0].onclick();assert.equal(dialog.open,false);assert.equal(c.hmRun.choice,1);
+ assert.equal(c.s.eventCG710,undefined);c.save=()=>true;
+ controls().at(-1).onclick();assert.deepEqual([...c.s.eventCG710],[file]);
+ const saved=JSON.stringify(c.s);
+ run("HMBranch780").show({e:ep,owner:c.s,mode:'replay',choice:1,back:noop,next:noop});
+ const replay=images.at(-1);replay.naturalWidth=1200;replay.load();
+ assert(panel.children.at(-1).open);
+ panel.children.at(-1).oncancel({preventDefault:noop});
+ assert.equal(JSON.stringify(c.s),saved);
+ console.log('PASS song choice, late load, full picture, save retry and replay');
+}
