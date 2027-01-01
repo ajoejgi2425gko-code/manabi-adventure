@@ -153,3 +153,22 @@ console.log('PASS friend unlock, stale image callback, held key and pose cleanup
  toggle();choose('');pending.shift()();a.equal(im.src,base);a.equal(ctx.s.roomPoses1242.aqua,undefined);
 }
 console.log('PASS furniture resize, saved pose restore, cancellation, rollback, retry and reset');
+
+// Home reuses the same image between taps and after the speech timer expires.
+{
+ const star='assets/ribbon1217-star-base.webp',pending=[];
+ const owner={},im={src:star,isConnected:true,addEventListener(){},getAttribute(){return this.src}};
+ const ctx={s:owner,window:{},safe:()=>true,bind62(){},bounds62:{'assets/exp1178/ribbon-star-surprise.webp':true},
+  live:(o,node)=>o===ctx.s&&node.isConnected,preload:(src,ok,fail)=>pending.push({src,ok,fail})};
+ const poses=reactions.slice(reactions.indexOf(' const poses='),reactions.indexOf(';',reactions.indexOf(' const poses='))+1);
+ vm.runInNewContext(poses+'\n'+reactions.slice(reactions.indexOf(' window.hmHomePose1253='),reactions.lastIndexOf('})();')),ctx);
+ const request=n=>{ctx.window.hmHomePose1253(im,star,n);return pending.shift()};
+ const first=request(0),second=request(1);
+ a.equal(im.src,star);second.ok();first.ok();a.equal(im.src,'assets/exp1178/ribbon-star-surprise.webp');
+ im.src=star;request(2).fail();a.equal(im.src,star);
+ const late=request(0);im._homePose1253=null;late.ok();a.equal(im.src,star);
+ const switched=request(1);ctx.s={};switched.ok();a.equal(im.src,star);
+ ctx.s=owner;const changed=request(2);im.src='assets/ch-ribbon-casual.webp';changed.ok();a.equal(im.src,'assets/ch-ribbon-casual.webp');
+ a.ok(read('dev744').includes('function reset(){r._homePose1253=null;'));
+ console.log('PASS star home pose load, failure, reset, late callback and profile change');
+}

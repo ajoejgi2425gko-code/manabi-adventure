@@ -1026,6 +1026,11 @@
   const set=poses[initial];if(!set||!safe(im,initial)||s.hmCloset866?.active)return;
   bind62(im,initial);const keys=(set.shy&&set.surprise&&bounds62[set.surprise.path]?['shy','joy','surprise','smile','think']:['joy','wave','smile','wink','cheer','bow','gift','think']).filter(k=>set[k]);if(!keys.length)return;
   const src=set[keys[n%keys.length]].path;
-  if(!im._recover1253){im._recover1253=true;im.addEventListener('error',()=>{if(im.getAttribute('src')!==initial)im.src=initial})}im.src=src
+  if(!im._recover1253){im._recover1253=true;im.addEventListener('error',()=>{if(im.getAttribute('src')!==initial)im.src=initial})}
+  const owner=s,request={},before=im.getAttribute("src");
+  im._homePose1253=request;
+  preload(src,()=>{
+   if(im._homePose1253===request&&live(owner,im)&&im.getAttribute("src")===before&&!owner.hmCloset866?.active&&safe(im,initial))im.src=src;
+  },()=>{});
  };
 })();
