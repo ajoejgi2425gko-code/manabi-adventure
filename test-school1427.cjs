@@ -168,3 +168,56 @@ for(const g of grades){
 }
 delete c.Date;
 console.log('PASS 96 daily sessions, all 160 units, 135 English entries, 3 modes, next-day review');
+
+// Exercise both entrances, including a failed settings write and a paused session.
+N.prototype.querySelector=function(sel){
+ for(const n of this.children){
+  if(n.className?.split(' ').includes(sel.slice(1)))return n;
+  const nested=n.querySelector?.(sel);if(nested)return nested;
+ }
+ return null;
+};
+N.prototype.setAttribute=function(k,v){this[k]=v};
+let clock47=0,threshold47=Infinity,limits47=0;
+Object.assign(c,{today:()=>new Date().toLocaleDateString('ja-JP'),app:new N(),s:{grade:'2',logs:[],pin:'0123'},studyNow1403:()=>clock47,
+ studyLimitReached709:(extra=0)=>c.s.logs.reduce((sum,row)=>sum+row.seconds,0)+extra>=threshold47,
+ studyLimitScreen709:()=>limits47++});
+const dash47=X.school(new N(),2),button47=(parent,label)=>parent.children.find(x=>x.textContent===label);
+function gate47(viaRecords){
+ dash47.children[viaRecords?3:4].onclick();
+ if(viaRecords)button47(modal45().children[0],'保護者の方へ').onclick();
+ const form=right45(),pin=form.children[1];
+ assert.equal(pin.type,'password');pin.value='0000';button47(form,'開く').onclick();
+ assert.equal(right45(),form);assert.equal(form.querySelector('.goal1426'),null);
+ pin.value='0123';button47(form,'開く').onclick();
+ const settings=right45().querySelector('.goal1426');assert.ok(settings);return settings;
+}
+const settings47=gate47(true),save47=button47(settings47,'目標を保存');
+settings47.children[1].children[0].value='50';save47.onclick();
+assert.equal(c.s.school1425.goal,50);
+assert.match(right45().querySelector('.weekGoal1447').textContent,/0 \/ 50/);
+success=false;button47(settings47,'8問').onclick();assert.equal(c.s.school1425.dailySize,undefined);
+success=true;button47(settings47,'8問').onclick();assert.equal(button47(settings47,'8問')['aria-pressed'],'true');
+exit45();assert.match(dash47.children[0].children[1].textContent,/0 \/ 8/);
+dash47.children[0].onclick();
+const daily47=()=>c.s.school1425.dailyByGrade[2],task47=daily47().tasks[0];
+clock47=2400;success=false;
+button47(right45(),String(task47.opts.find(v=>v!==task47.c))).onclick();
+success=true;button47(right45(),String(task47.c)).onclick();
+assert.deepEqual(Array.from(daily47().answers),[false]);
+assert.equal(c.s.school1425.stars,0);assert.equal(c.s.logs.length,1);
+exit45();button47(gate47(false),'24問').onclick();exit45();
+assert.equal(c.s.school1425.dailySize,24);
+assert.match(dash47.children[0].children[1].textContent,/1 \/ 8/);
+dash47.children[0].onclick();
+const second47=daily47().tasks[1];
+threshold47=4;clock47+=2000;button47(right45(),String(second47.c)).onclick();
+assert.equal(limits47,1);assert.equal(daily47().answers.length,1);
+assert.equal(X.calendar(X.dayKey(),1).time,4);
+threshold47=Infinity;dash47.children[0].onclick();
+assert.equal(daily47().tasks[1].prompt,second47.prompt);
+button47(right45(),String(second47.c)).onclick();exit45();
+assert.equal(X.calendar(X.dayKey(),1).n,2);
+assert.equal(X.calendar(X.dayKey(),1).c,1);
+assert.equal(X.dailyPlan(2,X.dayKey()+1).total,24);
+console.log('PASS school PIN routes, settings rollback, session length, time limit, resume, daily and weekly totals');

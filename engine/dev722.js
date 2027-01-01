@@ -19,6 +19,7 @@
    }else if(!b.disabled)b.onclick=()=>{if(s===owner)begin(k,p)};
   }
  };
+ const turns={hide:10,dance:15,snack:15,race:20,sky:20};
  const games1414=[
   ['ほしぞらキャッチ','ほしを あつめる','sky','bg-castle-night','excited'],
   ['かくれんぼ','はこを おいかける','hide','bg-forest','wink'],
@@ -42,7 +43,7 @@
    const b=btn('choice1414','',()=>start(id)),pic=el('img','');
    b.dataset.game=id;b.style.setProperty('--scene','url("../assets/'+bg+'.webp")');
    pic.alt='';pic.src='assets/'+(grown?'mity917qa2-play':'mity-'+expression)+'.webp';
-   b.append(pic,el('strong','',label),el('small','',hint));list.append(b);
+   b.append(pic,el('strong','',label),el('small','',hint+'　'+turns[id]+'かい'));list.append(b);
   }
   for(const n of siblings)n.inert=true;
   menu.append(header,list);p.append(menu);list.firstElementChild.focus({preventScroll:true});
@@ -117,7 +118,8 @@
    }else{
     misses++;streak=0;face('surprised');wish.textContent='おしい！';
    }
-   if(turn===10||turn===20)game.dataset.sky=turn===10?'moon':'dawn';
+   if(turn===Math.round(total/3))game.dataset.sky='moon';
+   if(turn===Math.round(2*total/3))game.dataset.sky='dawn';
    showMeter();
   }
   // Accelerate more sharply after halfway. Keep the first turn slow for orientation.
@@ -131,7 +133,7 @@
   const foods=[['ケーキ','cake'],['クッキー','cookie'],['くだもの','fruit']];
   const poses=['←','↑','→'],directions=['ひだり','ジャンプ','みぎ'];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const total={hide:10,dance:15,snack:15,race:30,sky:30}[mode];
+  const total=turns[mode];
   let route=[],beat=0,positions=[],swaps=0,pair=[],last=-1;
   const sample=el('img','order1414');
   const replay=btn('','もういちど みる',()=>{
@@ -226,7 +228,7 @@
   }
   function respond(i){
    const right=mode==='dance'?route[beat]:target,hit=i===right;
-   turn++;if(!hit)misses++;score+=hit?30/total:0;streak=hit?streak+1:0;
+   turn++;if(!hit)misses++;if(hit)score++;streak=hit?streak+1:0;
    if(mode==='hide')move(positions[target]);
    if(mode==='dance')pose(right);
    if(mode==='snack')mity.style.left=lanes[target].style.left;
@@ -266,18 +268,20 @@
   }
   function finish(retry=false){
    phase='finish';game.dataset.phase=phase;drag=null;exit.hidden=true;
-   game.dataset.pose='';meter.textContent='★ '+score+' / 30';
+   // Display actual hits. Only the shared care reward uses a 30-point scale.
+   const points=Math.round(score*30/total),result='★ '+score+' / '+total;
+   game.dataset.pose='';meter.textContent=result;meter.setAttribute('aria-label',result);
    for(const b of lanes)b.disabled=true;
-   card.hidden=false;face(score===30?'wink':score?'excited':'normal');
-   const reward=skyReward1413(owner,score);
-   words.textContent='★ '+score+' / 30　'+(reward.joy?'ごきげん ＋'+reward.joy:'ごきげん まんたん')+'　♡ なかよし ＋'+reward.bond;
+   card.hidden=false;face(score===total?'wink':score?'excited':'normal');
+   const reward=skyReward1413(owner,points);
+   words.textContent=result+'　'+(reward.joy?'ごきげん ＋'+reward.joy:'ごきげん まんたん')+'　♡ なかよし ＋'+reward.bond;
    note.textContent=retry?'ほぞん できなかったよ。もういちど おしてね。':
-    misses>=3?'３かい ミス！ もういちど ちょうせんしよう！':score===30?'すごい！ パーフェクト！':score>=20?'ふたりの いきが ぴったりだね！':score?'いっしょに あそべて うれしいな！':'また いっしょに あそぼうね！';
+    misses>=3?'３かい ミス！ もういちど ちょうせんしよう！':score===total?'すごい！ パーフェクト！':points>=20?'ふたりの いきが ぴったりだね！':score?'いっしょに あそべて うれしいな！':'また いっしょに あそぼうね！';
    wish.textContent='♡ なかよし　'+mityBond1413(owner)+' → '+reward.total;
    function saveRound(again){
     if(!live()||phase!=='finish'||!wide.matches||document.hidden)return;
     phase='saving';dispose();
-    const saved=careAct512('play',{caught:score})!==false;
+    const saved=careAct512('play',{caught:points})!==false;
     if(owner!==s)return;
     const room=app.querySelector('.mityScene715');
     if(!room)return;

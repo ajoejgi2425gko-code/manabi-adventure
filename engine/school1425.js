@@ -428,6 +428,7 @@ const HMStudy1425=(()=>{
   const row=E('div','graph1426'),g=E('progress');
   g.max=100;g.value=pc??0;g.setAttribute('aria-label',label);row.append(E('span','',label),g,E('span','',caption));return row;
  }
+ function weekGoal(){return '今週の目標　'+periods('week')[3].n+' / '+(read().goal||15)+'問（保護者設定で変更）'}
  function summary1426(list,mode='week'){
   const box=E('section','summary1426'),history=periods(mode),p=history[3],prev=history[2],diff=p.pct===null||prev.pct===null?null:p.pct-prev.pct;
   const change=diff===null?'比較データなし':(diff>0?'+':'')+diff+'ポイント';
@@ -435,8 +436,8 @@ const HMStudy1425=(()=>{
   box.append(E('p','',p.days+'日　'+p.n+'問　自力 '+(p.pct===null?'―':p.pct+'%')+'（前期比 '+change+'）　克服 '+p.won+'件'),
    E('p','','記録時間 '+Math.floor(p.time/60)+'分'+p.time%60+'秒（テスト等を含む）。日数と正答率は今回の更新後に練習・授業・クエストで解き終えた問題が対象。今期は今日まで。'));
   for(const d of history)box.append(bar(d.label,d.pct,d.n?d.c+' / '+d.n+'問':'データなし'));
-  const st=read(),goal=st.goal||15;
-  box.append(E('h4','','今週の目標　'+periods('week')[3].n+' / '+goal+'問（保護者設定で変更）'),E('h4','','教科別の自力正答率と復習候補（累計）'));
+  const st=read();
+  box.append(E('h4','weekGoal1447',weekGoal()),E('h4','','教科別の自力正答率と復習候補（累計）'));
   const records=Object.values(st.records||{});
   for(const [t,label] of Object.entries(subjects)){
    const rows=records.filter(v=>v.subject===t),c=rows.reduce((a,x)=>a+x.solo,0),n=rows.reduce((a,x)=>a+x.solo+x.guided,0);if(!n)continue;
@@ -465,17 +466,23 @@ const HMStudy1425=(()=>{
   input.type='number';input.min=1;input.max=500;input.value=read().goal||15;label.append(input);
   row.append(E('h3','','学習レポート'),label,button('目標を保存',()=>{
    const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>500){note.textContent='1～500の整数を入力してください。';return}
-   note.textContent=commitFields1399({school1425:{...read(),goal:n}})?'週に'+n+'問を目標にしました。':'保存できませんでした。もう一度お試しください。';
-  }),button('レポートを見る',()=>report(null,true)),note);
-  if(inside)row.children[3].remove();
+   if(!commitFields1399({school1425:{...read(),goal:n}})){note.textContent='保存できませんでした。もう一度お試しください。';return}
+   note.textContent='週に'+n+'問を目標にしました。';
+   const goal=parent.querySelector('.weekGoal1447');
+   if(goal)goal.textContent=weekGoal();
+  }));
+  if(!inside)row.append(button('レポートを見る',()=>report(null,true)));
+  row.append(note);
   const caption=E('p','','今日の学習の問題数（開始済みの分は変更しません）');
+  const options=[];
   row.append(caption);
   for(const count of [8,16,24]){
    const choice=button(count+'問',()=>{
     if(!commitFields1399({school1425:{...read(),dailySize:count}})){note.textContent='保存できませんでした。';return}
-    caption.textContent='次の学習から '+count+'問';note.textContent='保存しました。';
+    caption.textContent='次の学習から '+count+'問（開始済みの分は変更しません）';note.textContent='保存しました。';
+    for(const opt of options)opt.setAttribute('aria-pressed',String(opt===choice));
    });
-   row.append(choice);
+   options.push(choice);choice.setAttribute('aria-pressed',String((read().dailySize||16)===count));row.append(choice);
   }
   caption.textContent+='　現在 '+(read().dailySize||16)+'問';parent.prepend(row);
  }
@@ -833,7 +840,13 @@ const HMStudy1425=(()=>{
    }
    summary1426(list);body.replaceChildren(list);goalSettings(list,true);
   }
-  head.append(button('きろく',show),button('保護者の方へ',parent));if(parents)parent();else show();
+  if(parents){
+   d.name.textContent='おうちの かたへ';
+   parent();
+  }else{
+   head.append(button('保護者の方へ',()=>{d.close();familyReport(host)}));
+   show();
+  }
  }
  function quest(g,refresh,lesson=null){
   if(studyLimitReached709())return studyLimitScreen709();
@@ -999,7 +1012,7 @@ const HMStudy1425=(()=>{
   }
   function leave(){
    if(timer&&elapsed()&&!saveRun(run))return false;
-   clearInterval(timer);return true;
+   clearInterval(timer);timer=null;return true;
   }
   function check(){
    if(!d.live()){clearInterval(timer);return false}
@@ -1027,15 +1040,17 @@ const HMStudy1425=(()=>{
     side.append(button('まほうせき ずかん',()=>{d.close();album(g)}),button('もっと ちょうせん',()=>{d.close();events(g,refresh)}),button('がっこうへ',d.close));return;
    }
    const q=run.tasks[i];
+   let missed=run.miss;
    function answer(v){
     if(!check()||run.answers.length!==i)return;
     stopStoryVoice611();
     if(v!==q.c){
      if(run.miss){feedback.textContent='こたえは「'+q.c+'」。えらんで たしかめよう。';return}
-     if(!run.miss&&!saveRun({...run,miss:true}))return;
+     missed=true;
+     if(!saveRun({...run,miss:true}))return;
      feedback.textContent='おしい！ もういちど かんがえよう。';return;
     }
-    const solo=!run.miss,answers=[...run.answers,solo],tasks=[...run.tasks];
+    const solo=!missed,answers=[...run.answers,solo],tasks=[...run.tasks];
     if(answers.length===run.total-run.review){
      const ranked=tasks.map((v,j)=>({v,j,rank:!answers[j]?0:read().records?.['daily:'+v.k]?.waiting?1:2}));
      ranked.sort((a,b)=>a.rank-b.rank||a.j-b.j);

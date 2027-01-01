@@ -47,7 +47,10 @@ function open(mode='sky'){
  env.hmMityLife();play.click();
  const menu=panel.lastElementChild,buttons=menu.children[1].children;
  assert.deepEqual(buttons.map(b=>b.dataset.game),['sky','hide','dance','snack','race']);
- for(const b of buttons)assert.ok(fs.existsSync(b.firstElementChild.src));
+ for(const [i,b] of buttons.entries()){
+  assert.ok(fs.existsSync(b.firstElementChild.src));
+  assert.ok(b.lastElementChild.textContent.endsWith([20,10,15,15,20][i]+'かい'));
+ }
  buttons.find(b=>b.dataset.game===mode).click();game=panel.lastElementChild;[top,sky,foot]=game.children;
  lanes=sky.children.slice(0,mode==='hide'?4:['sky','race'].includes(mode)?5:3);[wish,actions]=foot.children;
  assert.ok(controls.inert);assert.ok(fs.existsSync(sky.children[lanes.length].src));
@@ -62,7 +65,7 @@ function target(){
 }
 function round(hits){
  open();assert.equal(game.dataset.phase,'fall');
- for(let n=0;n<30;n++){
+ for(let n=0;n<20;n++){
   const i=target();
   if(n<hits){
    sky.events.pointerdown({isPrimary:true,pointerId:1,clientX:150});
@@ -71,11 +74,11 @@ function round(hits){
   }
   until('reaction');assert.equal(game.dataset.result,n<hits?'hit':'miss');
   if(n===2&&hits>=3)assert.ok(game.classList.has('aurora1411'));
-  if(n===9||n===19)assert.equal(game.dataset.sky,n===9?'moon':'dawn');
-  if(n===29||n===hits+2){until('finish');break}until('fall');
+  if(n===6||n===12)assert.equal(game.dataset.sky,n===6?'moon':'dawn');
+  if(n===19||n===hits+2){until('finish');break}until('fall');
  }
  assert.equal(frame,null);
- assert.ok(sky.lastElementChild.firstElementChild.textContent.includes('★ '+hits+' / 30'));
+ assert.ok(sky.lastElementChild.firstElementChild.textContent.includes('★ '+hits+' / 20'));
  return actions.firstElementChild;
 }
 open();top.lastElementChild.click();panel.lastElementChild.firstElementChild.lastElementChild.click();assert.equal(saves,0);assert.ok(!controls.inert);
@@ -83,7 +86,7 @@ open();doc.hidden=true;doc.events.visibilitychange();assert.equal(frame,null);
 doc.hidden=false;doc.events.visibilitychange();wide.matches=false;wide.events.change();assert.equal(frame,null);
 wide.matches=true;wide.events.change();top.lastElementChild.click();assert.equal(frame,null);
 const run=src=>vm.runInContext(src,env);
-for(const [start,end,joy,bond] of [[0,5,5,1],[6,10,10,2],[11,15,15,3],[16,20,20,4],[21,25,30,5],[26,29,40,6],[30,30,50,10]]){
+for(const [start,end,joy,bond] of [[0,3,5,1],[4,6,10,2],[7,10,15,3],[11,13,20,4],[14,16,30,5],[17,19,40,6],[20,20,50,10]]){
  for(let i=start;i<=end;i++){
   env.s={careNeed513:{play:20},hmEconomy:{jewels:42,xp:7}};
   const claim=round(i);
@@ -94,16 +97,16 @@ for(const [start,end,joy,bond] of [[0,5,5,1],[6,10,10,2],[11,15,15,3],[16,20,20,
   assert.equal(env.s.care512.counts.play,1);assert.deepEqual(env.s.hmEconomy,{jewels:42,xp:7});
  }
 }
-assert.equal(saves,31);
+assert.equal(saves,21);
 env.s=JSON.parse(JSON.stringify(env.s));grown=true;
-const all=round(30);assert.match(sky.children[lanes.length].src,/917qa2-play/);all.click();
+const all=round(20);assert.match(sky.children[lanes.length].src,/917qa2-play/);all.click();
 assert.equal(env.s.mityBond1413,20);assert.equal(env.s.careNeed513.play,100);
 assert.equal(run('careLevel518()'),2);
 const before=JSON.stringify(env.s.careNeed513);
-round(30).click();round(30).click();
+round(20).click();round(20).click();
 assert.equal(env.s.mityBond1413,40);assert.equal(env.s.care512.counts.play,2);
 assert.equal(JSON.stringify(env.s.careNeed513),before);assert.equal(run('careLevel518()'),3);
-env.s={hmEconomy:{jewels:5,xp:7}};fail=true;round(8).click();
+env.s={hmEconomy:{jewels:5,xp:7}};fail=true;round(6).click();
 assert.equal(env.s.mityBond1413,undefined);assert.equal(env.s.care512,undefined);
 assert.equal(panel.lastElementChild.dataset.phase,'finish');
 fail=false;panel.lastElementChild.children[2].lastElementChild.firstElementChild.click();
@@ -111,7 +114,7 @@ assert.equal(env.s.mityBond1413,2);assert.equal(env.s.careNeed513.play,70);
 assert.equal(env.s.care512.counts.play,1);
 env.careAct512('feed');assert.equal(env.s.careNeed513.feed,92);assert.equal(env.s.mityBond1413,2);
 const stale=round(7);env.s={};stale.click();assert.equal(env.s.mityBond1413,undefined);
-console.log('Mity: 0–30, no currency, care, bond, pause, cap, duplicate claim, rollback, retry and profile isolation OK');
+console.log('Mity: 0–20, no currency, care, bond, pause, cap, duplicate claim, rollback, retry and profile isolation OK');
 
 // Drive each activity through what the player sees, including the actual dance sequence.
 function stepFrame(){
@@ -121,7 +124,7 @@ function stepFrame(){
 function playNew(mode,hits){
  open(mode);
  const phase=()=>game.dataset.phase;
- const count={hide:10,dance:15,snack:15,race:30}[mode];
+ const count={hide:10,dance:15,snack:15,race:20}[mode];
  let queue=[],previousPose,box,turn=0,seen=false;
  for(let i=0;i<1400&&phase()!=='finish';i++){
   if(phase()==='peek')box=lanes.findIndex(b=>b['aria-pressed']==='true');
@@ -166,10 +169,10 @@ function playNew(mode,hits){
   stepFrame();
  }
  assert.equal(turn,Math.min(count,hits+3));assert.equal(phase(),'finish');assert.equal(frame,null);
- assert.equal(top.children[1].textContent,'★ '+(30*hits/count)+' / 30');
+ assert.equal(top.children[1].textContent,'★ '+hits+' / '+count);
  return actions.firstElementChild;
 }
-for(const [mode,count] of Object.entries({hide:10,dance:15,snack:15,race:30})){
+for(const [mode,count] of Object.entries({hide:10,dance:15,snack:15,race:20})){
  const fresh=()=>({careNeed513:{play:20},hmEconomy:{jewels:100}});
  env.s=fresh();open(mode);stepFrame();top.lastElementChild.click();assert.equal(frame,null);
  assert.equal(env.s.mityBond1413,undefined);
@@ -198,6 +201,16 @@ assert.equal(panel.lastElementChild.dataset.game,'race');
 panel.lastElementChild.firstElementChild.lastElementChild.click();
 assert.equal(frame,null);
 console.log('PASS switch games after a single settlement');
+for(const hits of [17,18,19]){
+ env.s={careNeed513:{play:20}};
+ const claim=playNew('race',hits);
+ assert.match(sky.lastElementChild.lastElementChild.textContent,hits===17?/３かい ミス/:/ぴったり/);
+ fail=true;claim.click();fail=false;
+ const result=panel.lastElementChild;
+ assert.equal(result.children[0].children[1].textContent,'★ '+hits+' / 20');
+ result.children[2].lastElementChild.firstElementChild.click();
+ assert.equal(env.s.mityBond1413,6);assert.equal(env.s.careNeed513.play,60);
+}
 
 // A retry settles exactly once. The third miss ends the round even between hits.
 env.s={};open('sky');
@@ -213,14 +226,15 @@ assert.equal(game.dataset.phase,'fall');assert.ok(top.children[1].textContent.in
 top.lastElementChild.click();panel.lastElementChild.firstElementChild.lastElementChild.click();
 for(const mode of ['sky','race']){
  open(mode);
+ assert.match(top.children[1].textContent,/0\/20$/);
  const times=[];
- for(let i=0;i<30;i++){
+ for(let i=0;i<20;i++){
   const j=mode==='sky'?target():lanes.findIndex(b=>b.firstElementChild.hidden);
   lanes[j].click();
   const start=now;until(mode==='sky'?'reaction':'feedback');times.push(now-start);
-  until(i===29?'finish':mode==='sky'?'fall':'fly');
+  until(i===19?'finish':mode==='sky'?'fall':'fly');
  }
- assert.ok(times[0]>times[15]&&times[15]>times[29],times.join());
+ assert.ok(times[0]>times[10]&&times[10]>times[19],times.join());
  actions.firstElementChild.click();
 }
 console.log('PASS cumulative misses, direct retry, sky and race acceleration');
