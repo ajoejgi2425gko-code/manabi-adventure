@@ -170,3 +170,38 @@
 #app .board1425.slate1452>*{flex-shrink:0}
 #app .body1425:has(.class1452) .side1425 button:disabled{color:#5e4356!important;background:#efe2ea!important}
 #app .lesson996>.class1452 .pair1452,#app .exam1445 .class1452 .pair1452{background:linear-gradient(transparent,#ffc3df5e)}
+
+/* Landscape question boards and feedback */
+#app .slate1452 .assessmentTable1041{border-collapse:collapse;background:#fffaed;color:#502843;line-height:1.3;font-size:clamp(14px,3.7vh,21px)}
+#app .slate1452 .assessmentTable1041 :is(td,th){border:1px solid #ba8854;padding:3px 9px;text-align:center}
+#app .slate1452 .assessmentTable1041 caption{color:#fff9e5}
+#app .slate1452>.assessmentVisual1028{box-sizing:border-box;max-width:100%!important;width:100%;min-width:0;overflow:auto;color:#47294f;background:#fff8ec;padding:5px;border-radius:12px}
+#app .slate1452>.assessmentVisual1028>*{max-width:100%;box-sizing:border-box}
+#app .slate1452>svg{width:100%!important;height:auto!important;max-height:clamp(120px,40vh,330px);background:#fff8f2}
+#app .slate1452:has(>svg,>.assessmentVisual1028,>table){justify-content:safe center;gap:4px}
+#app .magic1425 .side1425 .symbol1453,#app .assessment998 .lessonChoices996 button.symbol1453{font-size:clamp(27px,7vh,42px)!important;line-height:1!important}
+#app .side1425 .hint1453{font-size:clamp(14px,3.7vh,22px);line-height:1.4;text-wrap:pretty}
+#app .side1425 .success1453{color:#7a2359;background:#fff6ce;border:2px solid #dcaa53;border-radius:18px;padding:10px;line-height:1.5}
+#app .complete1453{background:linear-gradient(#ffdef322,#7a365944),url(../assets/classroom778.webp) center/cover}
+#app .complete1453 strong{background:#fffbef;color:#732453;border:2px solid #d7993b;border-radius:16px;padding:5px 10px}
+#app .party1453{display:flex;align-items:center;justify-content:center;min-height:0;height:75%;width:100%}
+#app .party1453 img{width:50%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #65245455)}
+#app .party1453 img+img{max-height:70%}
+@media(prefers-reduced-motion:no-preference){
+ #app .class1452 .gem1453{animation:gem1453 .65s ease-out}
+ @keyframes gem1453{50%{transform:scale(1.45) rotate(14deg);filter:drop-shadow(0 0 6px #ffc643)}}
+}
+@media(orientation:landscape) and (max-height:450px){
+ #app .body1425:has(>.class1452){grid-template-columns:minmax(0,22fr) minmax(0,45fr) minmax(0,33fr);gap:5px}
+ #app .class1452 .pair1452 img{width:108%!important;height:150%!important;left:-23%;object-position:50% 0}
+ #app .class1452 .pair1452 img+img{top:29%;left:23%;width:96%!important;height:125%!important}
+ #app .magic1425:has(.class1452) .board1425{gap:4px;padding:6px}
+ #app .magic1425 .slate1452 small{font-size:12px;line-height:1.25}
+ #app .magic1425 .board1425.slate1452 .assessmentQuestion1022{line-height:1.4;font-size:clamp(16px,4.9vh,21px)}
+ #app .body1425:has(>.class1452) .side1425{padding:5px;gap:5px}
+ #app .slate1452>.assessmentVisual1028{gap:4px!important;margin:0!important}
+ #app .slate1452>.assessmentVisual1028 [data-fruit1075]{padding:3px!important;gap:2px!important}
+ #app .slate1452>.assessmentVisual1028 [data-fruit1075] span{font-size:18px!important}
+ #app .exam1445 .assessment998 .assessmentGuide1022{position:sticky;top:0}
+ #app .exam1445 .assessmentGuideText1205 p{font-size:12px;line-height:1.2}
+}

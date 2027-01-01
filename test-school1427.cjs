@@ -47,7 +47,7 @@ assert.match(A.oral('areaunit980','3cm²'),/へいほうセンチメートル/);
 assert.match(X.correction({t:'8 ＋ 7 は？',c:15},'add',1),/あわせ/);
 assert.match(X.correction({t:'8 ＋ 7 は？',c:15},'add',5),/10/);
 class N{
- constructor(){this.children=[];this.isConnected=true;this.style={setProperty(){}}}
+ constructor(){this.dataset={};this.children=[];this.isConnected=true;this.style={setProperty(){}}}
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(...nodes){this.children=nodes}
  insertBefore(b,n){this.children.splice(this.children.indexOf(n),0,b)}
@@ -235,3 +235,36 @@ for(const [t,who] of Object.entries({math:'アクア',lang:'フローラ',englis
 const shape52=new N();X.shape(shape52,'□ は どんな かたち？');X.shape(shape52,'□ に はいる かずは？');
 assert.deepEqual(shape52.children.map(c=>c.textContent),['□']);
 console.log('PASS 7 classroom casts, progress, poses and shape prompt');
+
+// Render both assessment banks using the same production board as daily practice.
+const units53=new Set(),types53=new Map(items.map(x=>[x.k,x.t]));
+for(const q of all){
+ const board=new N(),heading=Object.assign(new N(),{textContent:q.prompt,className:'assessmentQuestion1022'});
+ A.questionBoard(board,q.k,[q],0,heading);
+ assert.equal(board.children.filter(v=>v===heading).length,1,q.k);
+ assert.ok(heading.textContent?.trim(),q.k);
+ if(board.children.length>1)units53.add(q.k);
+ const svg=board.children.find(v=>v.tag==='svg');
+ if(['book8','book16'].includes(q.k)){
+  const hands=svg.children.filter(n=>n['data-clock1076']);
+  assert.equal(hands.length,q.k==='book8'?2:1);
+  const minute=hands.find(n=>n['data-clock1076']==='minute');
+  if(q.k==='book8')assert.equal(minute.y2>90,String(q.c).includes('はん'));
+ }
+ if(q.k==='book1'){
+  const fruit=board.querySelector('.assessmentVisual1028').children;
+  assert.deepEqual(fruit.map(row=>row.children.length),q.prompt.match(/[0-9]+/g).map(Number));
+ }
+ if(['table79','frequency990','bar990','line990','rate990'].includes(q.k))assert.ok(board.querySelector('.assessmentTable1041'));
+ if(['bar990','line990','rate990'].includes(q.k))assert.ok(svg?.children.length);
+ for(const pick of q.opts.filter(v=>v!==q.c)){
+  const tip=X.dailyHint({...q,t:types53.get(q.k)},pick);
+  assert.ok(tip&&!/undefined|NaN|こたえは「/.test(tip),q.prompt);
+  if(X.reading(q.k,q.prompt)==='read')assert.equal(tip,X.clue('read'));
+ }
+}
+assert.match(X.dailyHint({k:'add',prompt:'8＋6 は？',c:14},2),/あわせ/);
+assert.match(X.dailyHint({k:'book1',prompt:'りんごは なんこ？'}),/だけ/);
+assert.match(X.dailyHint({k:'book8',prompt:'なんじ？'}),/はり/);
+assert.match(X.dailyHint({word:'apple',mode:2}),/おと/);
+console.log('PASS',all.length,'question boards and hints,',units53.size,'units with drawings or tables');
