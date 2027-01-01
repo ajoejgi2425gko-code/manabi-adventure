@@ -89,3 +89,44 @@ assert.ok(c.s.school1425.trophy1427);
 const saved=writes;assert.ok(X.graduate(6));assert.equal(writes,saved);
 c.s={};assert.equal(X.graduate(6),false);
 console.log('PASS 160 units, 1600 unique prompts, 1520 oral prompts, guided retry, ceremony and atomic reward');
+
+// Open the actual dashboard, answer all lessons and reopen the report.
+N.prototype.prepend=function(...nodes){this.children.unshift(...nodes)};
+Object.assign(c,{studyLimitReached709:()=>false,setInterval:()=>1,clearInterval(){},studyNow1403:()=>1000});
+const modal45=()=>c.app.children.filter(n=>n.isConnected).at(-1);
+const right45=()=>modal45().children[1].children.at(-1);
+const exit45=()=>modal45().children[0].children[0].onclick();
+for(const grade of grades)for(const count of [8,16,24]){
+ c.s={grade:String(grade),logs:[],school1425:{dailySize:count}};
+ const open=()=>X.school(new N(),grade).children[0].onclick();
+ open();
+ const state=()=>c.s.school1425.dailyByGrade[grade];
+ assert.equal(state().total,count);
+ if(count===16)assert.deepEqual(['math','lang','english'].map(t=>state().tasks.filter(q=>q.t===t).length),[5,5,3]);
+ const first=state().tasks[0];
+ for(let i=0;i<count;i++){
+  const q=state().tasks[i];
+  assert.ok(q.opts.includes(q.c));assert.equal(new Set(q.opts.map(String)).size,q.opts.length);
+  if(!q.word)assert.ok(c.HMCourse995.keys(String(grade),q.t).includes(q.k));
+  const choose=v=>right45().children.find(b=>b.textContent===String(v)).onclick();
+  if(!i){
+   success=false;choose(q.c);assert.equal(state().answers.length,0);success=true;
+   choose(q.opts.find(v=>v!==q.c));exit45();c.s=JSON.parse(JSON.stringify(c.s));open();
+   assert.equal(state().tasks[0].prompt,first.prompt);assert.ok(state().miss);
+  }
+  choose(q.c);assert.equal(state().answers.length,i+1);
+  right45().children.at(-1).onclick();
+ }
+ assert.equal(state().tasks[count-state().review].prompt,first.prompt);
+ assert.equal(c.s.school1425.stars,count-1);
+ assert.equal(c.s.logs.filter(x=>x.n===1).length,count===16?10:count===8?4:16);
+ assert.equal(c.HMCourse995.metrics(c.s,first.k).c,0);
+ assert.ok(X.albumData(grade).items.find(v=>v.k===first.k).stage>=1);
+ exit45();open();assert.match(modal45().children[0].children[1].textContent,/きょうの きろく/);
+ right45().children.find(n=>n.textContent.includes('まちがえた')).onclick();
+ right45().children.find(b=>b.textContent===String(first.c)).onclick();right45().children.at(-1).onclick();
+ assert.equal(c.s.school1425.stars,count-1);exit45();
+ const gate=X.school(new N(),grade).children[4];gate.onclick();
+ assert.ok(right45().children.some(node=>node.textContent?.includes('保護者向け')));exit45();
+}
+console.log('PASS 18 daily courses, 288 answers, rollback, grade, review, parent report, retry and reopen');

@@ -99,3 +99,34 @@
 #app .academy746 .back1433{min-height:36px!important;font-size:14px!important}
 #app .academy746:has(.back1433)>.academyContext897{display:none!important}
 #app .academy746 .start1433 button:focus-visible{outline:3px solid #5d358e;outline-offset:2px}
+/* Shared academy controls and full landscape test stage. */
+#app .academy718 .academyHero291 .welcome735,#app .academy776.academy718 .teacher737>div.welcome735.frame776{overflow:visible!important;box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere;max-height:none!important;height:auto!important;line-height:1.5!important}
+#app .academy718 .academyHero291 .welcome735>*{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#app .academy746 .start1433>.family1445{font-size:clamp(13px,1.7vw,17px)!important;background:#fffcf3!important;border-style:dashed!important}
+#app .magic1425 .grid1427>button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0!important;gap:3px}
+#app .grid1427 button>span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app .magic1425 .grid1427>button.done1445{background:linear-gradient(#fff6c5,#ffdb95)!important;border-color:#af671c!important}
+#app .grid1427 small{font-size:clamp(12px,3vh,16px);color:#60204d;font-weight:700}
+#app .magic1425 .side1425 button.kanjiAnswer1392{width:96%!important;background:#fffaf3!important;color:#572243!important;-webkit-text-fill-color:#572243!important}
+#app .lesson996 button,#app .lesson996 .lessonChoices996 button,#app .course995 button.courseStart995{background:linear-gradient(140deg,#963461,#643369)!important;color:white!important;-webkit-text-fill-color:white!important;border:1px solid #edbd79!important;opacity:1!important}
+#app .lesson996 button :is(span,ruby,rt){color:inherit!important;-webkit-text-fill-color:inherit!important}
+#app .lesson996 button:disabled,#app .lesson996 .lessonChoices996 button:disabled{background:#eee5f3!important;color:#57375e!important;-webkit-text-fill-color:#57375e!important}
+#app .lesson996 .lessonChoices996 button:is([data-lesson-result1201=correct],[data-assessment-result1205=correct]){background:#e2ffde!important;color:#184721!important;-webkit-text-fill-color:#184721!important}
+#app .lesson996 .lessonChoices996 button:is([data-lesson-result1201=retry],[data-assessment-result1205=retry]){background:#fff0d2!important;color:#633111!important;-webkit-text-fill-color:#633111!important}
+#app>.exam1445{position:fixed;inset:0;z-index:32000;box-sizing:border-box;display:grid;place-items:center;background:linear-gradient(#631c4630,#63326955),url('../assets/classroom778.webp') center/cover,#c797d7;padding:2vh max(2vw,env(safe-area-inset-right)) 2vh max(2vw,env(safe-area-inset-left))}
+#app .exam1445>.lesson996.assessment998{box-sizing:border-box;display:block!important;width:min(96vw,1150px)!important;max-width:100%!important;max-height:96vh!important;max-height:96svh!important;overflow:auto!important;position:relative;padding:clamp(10px,2vw,26px);background:#fffaf5f7;border:5px double #bd803a;border-radius:20px;margin:0!important;color:#5d284c;font-size:clamp(15px,3.6vh,22px)}
+#app .exam1445 .assessmentGuide1022{width:100%;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+#app .exam1445 .assessmentGuide1022 img{height:clamp(76px,32vh,280px);width:100%;object-fit:contain}
+#app .exam1445 .assessmentGuideText1205 p{margin:.3em;font-size:clamp(12px,3vh,17px)}
+#app .exam1445 .assessmentProgress1022{display:flex;align-items:center;gap:12px}
+#app .exam1445 .assessmentProgress1022 progress{flex:1;min-width:0;accent-color:#a03672}
+#app .exam1445 .assessment998 .assessmentBody1205{grid-template-columns:minmax(112px,23%) minmax(0,1fr);align-items:start}
+#app .exam1445 .assessment998 .assessmentGuide1022{background:#ffedf7;border:2px solid #eac181;border-radius:16px}
+#app .exam1445 .assessment998 .assessmentGuide1022 img{height:clamp(88px,36vh,270px);max-width:100%}
+#app .exam1445 .assessment998 .assessmentMain1205{gap:5px}
+#app .exam1445 .assessment998 .assessmentQuestion1022{margin:0;padding:8px}
+#app .exam1445 .assessment998 .assessmentProgress1022{margin-bottom:6px}
+#app .exam1445 .assessmentQuestion1022{font-size:clamp(18px,4.6vh,30px);margin:10px 0}
+#app .exam1445 .lessonChoices996{grid-template-columns:repeat(auto-fit,minmax(min(110px,30%),1fr))}
+#app .magic1425 .parent1425{grid-column:1/-1}
+#app .magic1425 .parent1425 .goal1426{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}

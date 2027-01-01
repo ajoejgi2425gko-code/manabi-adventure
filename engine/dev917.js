@@ -20,7 +20,10 @@
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)portrait.animate?.(
     [{scale:1},{scale:bond>=40?1.12:1.05,rotate:'-4deg'},{scale:1}],{duration:700});
   }
-  if(s.storyAutoVoice611!==false)speak(storySpeech612(p.innerHTML),'ミティ');return r;
+  if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false){
+   if(typeof hmSpeakLines1015==='function')hmSpeakLines1015([['ミティ',replies[i]]]);
+   else speak(storySpeech612(p.innerHTML),'ミティ');
+  }return r;
  };
  careAct512=function(...a){
   const before=grown(),profile=s,r=act.apply(this,a);

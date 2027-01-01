@@ -1,0 +1,98 @@
+{
+  "[\"ミティ\",\"リボンの こえを きくと、うれしくなるよ！\"]": {
+    "file": "assets/voice1107/769f7cbb9353288f08086788bd1c1ab38ab48338a850bdb01757c1faebf762ff.wav",
+    "sha256": "769f7cbb9353288f08086788bd1c1ab38ab48338a850bdb01757c1faebf762ff",
+    "reading": "リボンのこえをきくと、うれしくなるよ！",
+    "speakerId": 43,
+    "seconds": 2.51,
+    "rms": 1832
+  },
+  "[\"ミティ\",\"もうちょっと なでてほしいな。リボンの て、あったかいね！\"]": {
+    "file": "assets/voice1107/c74e896af57cc6f9960c2a612b56d906e0ac094df7fd621ffce2c817de738b66.wav",
+    "sha256": "c74e896af57cc6f9960c2a612b56d906e0ac094df7fd621ffce2c817de738b66",
+    "reading": "もうちょっとなでてほしいな。リボンのて、あったかいね！",
+    "speakerId": 43,
+    "seconds": 3.52,
+    "rms": 2115
+  },
+  "[\"ミティ\",\"ぎゅっ！ リボン、だいすき！\"]": {
+    "file": "assets/voice1107/befa34365816ec27c51ec5b2973a1c8a55070cf88a3f08f9a412b83f7bfa1911.wav",
+    "sha256": "befa34365816ec27c51ec5b2973a1c8a55070cf88a3f08f9a412b83f7bfa1911",
+    "reading": "ぎゅっ！リボン、だいすき！",
+    "speakerId": 43,
+    "seconds": 2.28,
+    "rms": 1741
+  },
+  "[\"ミティ\",\"きょうは どんな おはなしを しよう？\"]": {
+    "file": "assets/voice1107/fb116478283d3eefda67695751cac27f6eb0b931a798fa5d7254e1c274056424.wav",
+    "sha256": "fb116478283d3eefda67695751cac27f6eb0b931a798fa5d7254e1c274056424",
+    "reading": "きょうはどんなおはなしをしよう？",
+    "speakerId": 43,
+    "seconds": 2.02,
+    "rms": 2493
+  },
+  "[\"ミティ\",\"お花の かおりって しあわせだね！\"]": {
+    "file": "assets/voice1107/d547fd6e3e19db31a7ff43de9796f54ebcd809a99674d832413978b04b8f31b6.wav",
+    "sha256": "d547fd6e3e19db31a7ff43de9796f54ebcd809a99674d832413978b04b8f31b6",
+    "reading": "おはなのかおりってしあわせだね！",
+    "speakerId": 43,
+    "seconds": 2.04,
+    "rms": 2772
+  },
+  "[\"ミティ\",\"いつか 星の 海を いっしょに みようね！\"]": {
+    "file": "assets/voice1107/56f3520b683051bfef3716689b45ac6612f4edb18e9b0772e579f25b037155a0.wav",
+    "sha256": "56f3520b683051bfef3716689b45ac6612f4edb18e9b0772e579f25b037155a0",
+    "reading": "いつかほしのうみをいっしょにみようね！",
+    "speakerId": 43,
+    "seconds": 2.18,
+    "rms": 2548
+  },
+  "[\"ミティ\",\"ちょっと どきどき することが あるの。\"]": {
+    "file": "assets/voice1107/31afc5a9985880669038c929ed8a984616c2e863025b78565a20fafc6f8a789a.wav",
+    "sha256": "31afc5a9985880669038c929ed8a984616c2e863025b78565a20fafc6f8a789a",
+    "reading": "ちょっとどきどきすることがあるの。",
+    "speakerId": 43,
+    "seconds": 1.97,
+    "rms": 2125
+  },
+  "[\"ミティ\",\"そばに いてくれて ありがとう！\"]": {
+    "file": "assets/voice1107/d2ccbbf67c91085e9695cfdf28b5cdd4db98b5b6458ebb837b2ed2aa6d1d9afc.wav",
+    "sha256": "d2ccbbf67c91085e9695cfdf28b5cdd4db98b5b6458ebb837b2ed2aa6d1d9afc",
+    "reading": "そばにいてくれてありがとう！",
+    "speakerId": 43,
+    "seconds": 1.83,
+    "rms": 2179
+  },
+  "[\"ミティ\",\"リボンちゃんの ことばで 元気が でたよ！\"]": {
+    "file": "assets/voice1107/32d1e44e05ecb3bdecb3a5e4983ef7d57d9b53320c616da30990d91acbcbb729.wav",
+    "sha256": "32d1e44e05ecb3bdecb3a5e4983ef7d57d9b53320c616da30990d91acbcbb729",
+    "reading": "リボンちゃんのことばでげんきがでたよ！",
+    "speakerId": 43,
+    "seconds": 2.27,
+    "rms": 2332
+  },
+  "[\"ミティ\",\"こんどは どこへ いこうか？\"]": {
+    "file": "assets/voice1107/1ce3c28148340642be42dfc4cf500cd9d385a131f2ada405dfa4c4a1e1da9e7b.wav",
+    "sha256": "1ce3c28148340642be42dfc4cf500cd9d385a131f2ada405dfa4c4a1e1da9e7b",
+    "reading": "こんどはどこへいこうか？",
+    "speakerId": 43,
+    "seconds": 1.71,
+    "rms": 2571
+  },
+  "[\"ミティ\",\"きれいな お花を さがそうね！\"]": {
+    "file": "assets/voice1107/60a66e7c33d306fa3f6bfba3bc8bd2325cc3e686dc54de411395a70b698c05d0.wav",
+    "sha256": "60a66e7c33d306fa3f6bfba3bc8bd2325cc3e686dc54de411395a70b698c05d0",
+    "reading": "きれいなおはなをさがそうね！",
+    "speakerId": 43,
+    "seconds": 1.78,
+    "rms": 2272
+  },
+  "[\"ミティ\",\"ふしぎな 本を いっしょに よもうね！\"]": {
+    "file": "assets/voice1107/1debb25167621aa65661d9c47d22cc3df0b8a7f2fabc5dc6b3c6f62a8fbc7456.wav",
+    "sha256": "1debb25167621aa65661d9c47d22cc3df0b8a7f2fabc5dc6b3c6f62a8fbc7456",
+    "reading": "ふしぎなほんをいっしょによもうね！",
+    "speakerId": 43,
+    "seconds": 2.03,
+    "rms": 2121
+  }
+}

@@ -213,7 +213,7 @@ function open(g,t,k,challenge=false,month=null){
  const owner=s,qs=questions(k,challenge),begin=clock();let i=0,correct=0,locked=false,ended=false,timer;const answers=[];
  const panel=E('section','lesson996 assessment998'),live=()=>s===owner&&panel.isConnected;panel.setAttribute('aria-label',challenge?'魔法学園のチャレンジ':'魔法学園の確認テスト');
  const seconds=()=>Math.max(1,Math.ceil((clock()-begin)/1000));
- app.replaceChildren(panel);
+ const stage=E('section','exam1445');stage.append(panel);app.replaceChildren(stage);
  function stopIfLimit(){if(!live()||ended)return false;if(studyLimitReached709(seconds())){finish('limit');return true}return false}
  function draw(){if(stopIfLimit())return;panel.replaceChildren();
  panel.append(E('h3','',month?'こんげつの テスト':challenge?'③ チャレンジ':'④ 確認テスト'));
