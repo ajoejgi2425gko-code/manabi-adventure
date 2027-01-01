@@ -38,3 +38,12 @@
 #app .post1430 footer{display:flex;justify-content:flex-end;gap:6px}
 #app .post1430>div{display:flex;align-items:center;justify-content:center;flex:1;min-height:20vh;overflow:hidden}
 #app .post1430 img{max-height:100%;width:28vw;object-fit:contain;filter:drop-shadow(0 0 12px white)}
+
+/* dev1461: keep the first transformation in the shared landscape story frame. */
+#app .story707.transform1271 .hmDialog>.storyTools1432>button[hidden]{display:none!important}
+#app .story707.transform1271 .story285Frame.viewFrame1107:not(.artOnly1107)>.hmDialog.dialog759{
+ box-sizing:border-box!important;min-width:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+}
+#app .story707.transform1271 .hmDialog .transformControls1271{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#app .story707.transform1271 .transformControls1271>button{width:auto!important;max-width:100%;min-width:0!important;white-space:normal}
+#app .story707.transform1271 .cgScene749>img.transformCG743{width:100%!important;height:100%!important;object-fit:contain!important}

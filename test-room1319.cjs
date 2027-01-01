@@ -154,6 +154,29 @@ console.log('PASS friend unlock, stale image callback, held key and pose cleanup
 }
 console.log('PASS furniture resize, saved pose restore, cancellation, rollback, retry and reset');
 
+// Guest poses must never change either character's own room.
+for(const id of ['aqua','flare','flora','luna','stella']){
+ const actor=name=>({src:'assets/ch-'+name+'-casual.webp',getAttribute(){return this.src}});
+ const resident=actor('ribbon'),visitor=actor(id),base=visitor.src;
+ const guest={dataset:{roomResident755:id},querySelector:()=>visitor};
+ const nav={items:[],append(b){this.items.push(b)}},pending=[];
+ let sheet,failed=false;
+ const panel={dataset:{roomEditor755:'ribbon'},querySelector:k=>k.includes('resident')?resident:k.includes('guest')?guest:nav,querySelectorAll:()=>[],append(n){sheet=n}};
+ const make=()=>({dataset:{},children:[],append(...items){this.children.push(...items)},remove(){sheet=null},focus(){},setAttribute(k,v){this[k]=v},
+  get firstChild(){return this.children[0]},querySelectorAll(){return this.children.filter(x=>'pose1253' in x.dataset)}});
+ const ctx={s:{roomFriend736:id},teaName357:x=>x,app:{querySelector:()=>panel},document:{createElement:make},live:o=>o===ctx.s,safe:()=>true,bind62(){},positionSheet(){},preload:(path,ok)=>pending.push(ok),save:()=>!failed};
+ const src=reactions.slice(reactions.indexOf(' const poses='),reactions.indexOf(';',reactions.indexOf('const poses='))+1);
+ vm.runInNewContext(read('poses1242')+'\n'+src+'\n'+reactions.slice(reactions.indexOf(' function room(){'),reactions.indexOf(' let queued=false'))+';room();room()',ctx);
+ a.equal(nav.items.length,2);
+ const choose=k=>sheet.children.find(b=>b.dataset.pose1253===k).onclick();
+ nav.items[0].onclick();choose('joy');pending.shift()();
+ nav.items[1].onclick();const key=id==='luna'?'shy':'joy';
+ failed=true;choose(key);pending.shift()();a.equal(visitor.src,base);
+ failed=false;choose(key);pending.shift()();a.notEqual(visitor.src,base);
+ const saved=ctx.s.roomPoses1242;a.equal(saved.ribbon,'joy');a.equal(saved[id],undefined);a.equal(saved['guest@'+id],key);
+ nav.items[1].onclick();choose('');pending.shift()();a.equal(visitor.src,base);a.equal(ctx.s.roomPoses1242.ribbon,'joy');
+ nav.items[1].onclick();choose(key);ctx.s.roomFriend736=null;pending.shift()();a.equal(visitor.src,base);
+}
 // Home reuses the same image between taps and after the speech timer expires.
 {
  const star='assets/ribbon1217-star-base.webp',pending=[];

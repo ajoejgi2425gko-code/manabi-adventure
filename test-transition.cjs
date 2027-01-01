@@ -5,6 +5,7 @@ class Element {
  append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node)}}
  replaceChildren(){this.children=[]}
  replaceWith(node){const p=this.parentNode;p.children[p.children.indexOf(this)]=node;node.parentNode=p;this.parentNode=null}
+ click(){this.events.click()}
  addEventListener(name,fn){this.events[name]=fn}
  setAttribute(){}
 }
@@ -27,19 +28,19 @@ function scene(mode,replay=false,story=false){
  }
  vm.runInNewContext(read('engine/first-transform1275.js'),ctx);
  if(story)ctx.hmNext(1);else if(replay)ctx.replayMagic374();else ctx.firstMagic373();
- const [,dialog]=panel.children, [,line,buttons]=dialog.children;
- function click(j=0){const b=buttons.children.at(j);assert.ok(!b.disabled);b.events.click()}
- const src=()=>panel.children[0].src;
+ const [head,stage,dialog]=panel.children[0].children, [tools,,line,buttons]=dialog.children;
+ function click(j=0){const b=buttons.children.at(j===-1?0:j===1?-1:buttons.children[1].textContent==='よみあげ'?-1:1);assert.ok(!b.disabled);b.events.click()}
+ assert.equal(head.children[1].textContent,'色をなくした庭');assert.equal(tools.children[0].textContent,'▶ AUTO');const src=()=>stage.children[0].src;
  for(let i=0;i<7;i++){assert.match(src(),/casual/);click()}
  click(replay?1:0);click();assert.match(line.textContent,/言うの/);click();
  assert.equal(line.textContent,'ピンクの魔法石よ、心に光を！');click();
  assert.equal(line.textContent,'ハート・プリズムチェンジ！');
  if(mode!=='ready'){
-  assert.match(src(),/casual/);assert.ok(buttons.children[0].disabled);
+  assert.match(src(),/casual/);assert.ok(buttons.children.at(-1).disabled);
   if(mode.startsWith('rotate')){
    const before=writes,stale=timer;
    assert.equal(delay,3000);now=1200;rotate(false);assert.equal(timer,null);
-   now+=5000;stale();buttons.children[0].events.click();
+   now+=5000;stale();buttons.children.at(-1).events.click();
    assert.equal(line.textContent,'ハート・プリズムチェンジ！');
    ctx.document.hidden=true;ctx.document.visibilitychange();
    if(mode==='rotateLoad'){image.complete=true;image.naturalWidth=100;image.events.load()}
@@ -124,7 +125,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
 {
  const panel=new Element();
  panel.isConnected=true;
- panel.querySelector=q=>q==='.introDialog740'?panel.children[1]:null;
+ panel.querySelector=q=>q==='.introDialog740'?panel.children[0].children[2]:null;
  let failed=false,writes=0,completed=[];
  const ep={id:'c1e2',lines:[['a'],['b'],['c']]};
  const ctx={s:{},profileBlocked971:false,HMCore:{episodes:[ep],unlocked:()=>true},
@@ -139,8 +140,8 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  run(read('engine/dev936.js').split('/* dev972:')[1].split('*/').slice(1).join('*/').split('/* dev973:')[0]);
  run(read('engine/first-transform1275.js'));
  const start=()=>{ctx.hmRun={id:ep.id,owner:ctx.s,line:1};ctx.hmRender();ctx.hmNext(1)};
- const dialog=()=>panel.children[1],line=()=>dialog().children[1].textContent;
- const click=(i=0)=>dialog().children[2].children.at(i).events.click();
+ const dialog=()=>panel.children[0].children[2],line=()=>dialog().children[2].textContent;
+ const click=(i=0)=>dialog().children[3].children.at(i===-1?0:i===1?-1:dialog().children[3].children[1].textContent==='よみあげ'?-1:1).events.click();
  const reload=()=>{
   ctx.s=JSON.parse(JSON.stringify(ctx.s));ctx.hmRun=null;
   assert.ok(ctx.hmResumeStoryCheckpoint1216(ep.id));
@@ -152,7 +153,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  click(-1);reload();click();click(1);assert.equal(line(),chosen);
  failed=true;click();
  assert.equal(ctx.s.hmStoryResume971.transform1295.beat,7);
- const retry=dialog().children[3].children[1];
+ const retry=dialog().children[4].children[1];
  failed=false;retry.onclick();assert.equal(ctx.s.hmStoryResume971.transform1295.beat,8);
  click();retry.onclick();reload();assert.equal(line(),'ピンクの魔法石よ、心に光を！');
  click();reload();assert.equal(line(),'ハート・プリズムチェンジ！');
@@ -268,4 +269,29 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
   assert.equal(music.forPage(episode.title),line===change?'prism':line<change?'orchestra10':'cyber31');
  }
  console.log('PASS Aqua transformation music and fountain mission backgrounds');
+}
+// The garden uses the real ruby dictionary, pauses AUTO at choices and waits for the CG.
+{
+ const panel=new Element(),timers=[],voices=[],previews=[];
+ const ctx={s:{},firstMagic373(){},replayMagic374(){},hmPage(){},
+  document:{createElement:()=>new Element()},app:{contains:()=>true,querySelector:()=>panel},
+  Image:class extends Element{constructor(){super();this.complete=true;this.naturalWidth=1200}},
+  setTimeout(fn){timers.push(fn);return timers.length},clearTimeout(){},
+  hmSpeakLines1015(rows,fail,events){voices.push(events.done);return true},
+  HMCurtain1430:{previewArt(p,src,auto,current,resume){assert.ok(current());previews.push(resume)}}};
+ ctx.window=ctx;
+ vm.runInNewContext(read('engine/ruby332.js')+'\n'+read('engine/ruby419.js')+'\n'+
+  'storyText419=(el,t)=>{el.textContent=t;for(const [word,r] of HMStoryRuby419.parts(t))if(/[一-龠]/.test(word)&&!r)throw Error(word)};\n'+read('engine/first-transform1275.js'),ctx);
+ ctx.firstMagic373();
+ const [, ,dialog]=panel.children[0].children,[tools,,line,controls]=dialog.children;
+ const auto=tools.children[0],next=()=>controls.children.at(-1).events.click();
+ auto.onclick();
+ for(let n=0;n<7;n++){voices.at(-1)();timers.pop()()}
+ assert.ok(auto.hidden);voices.at(-1)();assert.equal(timers.length,0);
+ next();assert.match(line.textContent,/一緒/);
+ next();next();const before=voices.length;next();
+ assert.equal(voices.length,before);assert.equal(previews.length,1);previews.pop()();
+ assert.equal(voices.length,before+1);
+ for(let n=0;n<4;n++)next();
+ assert.ok(auto.hidden);
 }

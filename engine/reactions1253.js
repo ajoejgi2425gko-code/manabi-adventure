@@ -921,7 +921,7 @@
  const safe=(im,base)=>!im.closest('.partsWorn866')&&!im.parentElement.querySelector('.roomJewel755,.jewel774,.jewel313,.roomCanvas866')&&!(base==='assets/ribbon818-floral.webp'&&s.floral1244&&s.floral1244!=='original');
  function preload(src,ok,fail){const pic=new Image();pic.onload=ok;pic.onerror=fail;pic.src=src}
  function positionSheet(){
-  const sheet=app.querySelector('.sheet1253'),im=app.querySelector('[data-role755="resident"] .roomFigureArt755 > img');
+  const sheet=app.querySelector('.sheet1253'),im=sheet?._actor1461;
   if(!sheet||!im)return;
   const r=im.getBoundingClientRect(),left=r.left,right=innerWidth-r.right;
   sheet.style.left=left>=right?'8px':'auto';
@@ -938,6 +938,7 @@
  #app .roomEditor755 .roomSurface755{position:relative!important}
  @media(orientation:landscape){#app .portrait734 .say1253{bottom:9%;padding:4px;font-size:15px}}
  #app .roomShell756 button.pose1253{position:absolute!important;bottom:9px!important;left:9px!important;z-index:115;min-height:44px!important;width:auto!important;padding:7px 14px!important;background:#fff8ed!important;border:2px solid #d4a05d!important;border-radius:16px!important;color:#783357!important;box-shadow:0 2px 6px #492c5050}
+ #app .roomShell756 button.pose1253.guestPose1461{left:auto!important;right:9px!important}
  #app .roomShell756 .roomVisitActions762 button.pose1253{position:relative!important;inset:auto!important;flex:none;white-space:nowrap}
  #app .sheet1253{position:fixed;z-index:9999;left:50%;bottom:10px;transform:translateX(-50%);background:#fff8ed;border:2px solid #be9157;border-radius:18px;padding:10px;width:min(350px,93vw);box-sizing:border-box;box-shadow:0 4px 25px #39233d77;max-height:80vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #app .sheet1253 button{width:100%!important;min-height:44px!important;font-size:15px!important;margin:0!important;padding:5px!important}
@@ -983,11 +984,24 @@
  }
  function room(){
   const p=app.querySelector('.roomShell756'),id=p?.dataset.roomEditor755||p?.dataset.roomVisit756;if(!id)return;
-  const im=p.querySelector('[data-role755="resident"] .roomFigureArt755 > img:first-child');if(!im||p._bound1253===im)return;
-  p._bound1253=im;p.querySelectorAll('.pose1253,.sheet1253').forEach(x=>x.remove());
-  const base=im.getAttribute('src'),set=poses[base],casual=base==='assets/ch-'+id+'-casual.webp';
-  if(!set||id==='ribbon'&&s.hmCloset866?.active||!safe(im,base)||casual&&p.dataset.roomVisit756)return;
-  bind62(im,base);const slot=casual?id:id+'@'+base,owner=s,nav=p.querySelector('.roomVisitActions762')||p.querySelector('.roomSurface755');
+  const resident=p.querySelector('[data-role755="resident"] .roomFigureArt755 > img:first-child');
+  const guest=id==='ribbon'&&s.roomFriend736?p.querySelector('[data-role755="guest"]'):null;
+  const guestId=guest?.dataset?.roomResident755;
+  const visitor=guestId&&guestId===s.roomFriend736?guest.querySelector('.roomFigureArt755 > img:first-child'):null;
+  bindActor(p,id,resident,false,!!visitor);
+  bindActor(p,guestId,visitor,true,!!visitor);
+ }
+ function bindActor(p,id,im,guest,pair){
+  const field=guest?'_guest1461':'_bound1253';
+  if(p[field]===im&&(!im||im._paired1461===pair))return;
+  p[field]=im;
+  p.querySelectorAll(guest?'.guestPose1461':'.pose1253:not(.guestPose1461),.sheet1253:not(.guestPose1461)').forEach(x=>x.remove());
+  if(!im)return;
+  im._paired1461=pair;
+  im._base1461 ||= im.getAttribute('src');
+  const base=im._base1461,set=poses[base],casual=base==='assets/ch-'+id+'-casual.webp';
+  if(!set||id==='ribbon'&&s.hmCloset866?.active||!safe(im,base)||!guest&&casual&&p.dataset.roomVisit756)return;
+  bind62(im,base);const slot=(guest?'guest@':'')+(casual?id:id+'@'+base),owner=s,nav=p.querySelector('.roomVisitActions762')||p.querySelector('.roomSurface755');
   if(!nav)return;
   const button=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b};
   let serial=0,menu;
@@ -995,7 +1009,7 @@
   function choose(key,restore=false){
    const token=++serial,src=key?set[key].path:base;
    // Closing the picker cancels pending edits, not the saved pose on entry.
-   const valid=()=>live(owner,im)&&p._bound1253===im&&safe(im,base)&&
+   const valid=()=>live(owner,im)&&p[field]===im&&(!guest||s.roomFriend736===id)&&safe(im,base)&&
     (restore?HMPoses1242.read(owner,slot,set)===key&&im.getAttribute('src')===base:token===serial);
    const error=t=>{if(menu&&valid())menu.firstChild.textContent=t};
    preload(src,()=>{
@@ -1006,16 +1020,17 @@
     else{close();toggle.focus({preventScroll:true})}
    },()=>error('よみこめなかったよ。もういちど ためしてね。'))
   }
-  const toggle=button('しぐさ',()=>{
+  const toggle=button(pair?(guest?teaName357(id):'リボン')+'の しぐさ':'しぐさ',()=>{
    if(menu){close();return}
-   menu=document.createElement('section');menu.className='sheet1253';menu.setAttribute('aria-label','しぐさ');toggle.setAttribute('aria-expanded','true');
+   p._closePose1461?.();p._closePose1461=close;
+   menu=document.createElement('section');menu._actor1461=im;menu.className=guest?'sheet1253 guestPose1461':'sheet1253';menu.setAttribute('aria-label','しぐさ');toggle.setAttribute('aria-expanded','true');
    const h=document.createElement('span');h.textContent='しぐさを えらんでね';h.setAttribute('role','status');menu.append(h);
    for(const [k,o] of Object.entries(set)){const b=button(o.label,()=>choose(k));b.dataset.pose1253=k;b.setAttribute('aria-pressed',String(im.getAttribute('src')===o.path));menu.append(b)}
    const reset=button('いつもの ポーズ',()=>choose(null));reset.dataset.pose1253='';reset.setAttribute('aria-pressed',String(im.getAttribute('src')===base));
    menu.append(reset,button('とじる',()=>{close();toggle.focus({preventScroll:true})}));p.append(menu);positionSheet();
    menu.onkeydown=e=>{if(e.key==='Escape'){close();toggle.focus()}};
   });
-  toggle.className='pose1253';toggle.setAttribute('aria-expanded','false');nav.append(toggle);
+  toggle.className=guest?'pose1253 guestPose1461':'pose1253';toggle.setAttribute('aria-expanded','false');nav.append(toggle);
   const key=HMPoses1242.read(owner,slot,set);if(key)choose(key,true)
  }
  let queued=false;
