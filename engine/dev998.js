@@ -270,10 +270,12 @@ function open(g,t,k,challenge=false,month=null,album=false){
  const label1427=panel.querySelector('.assessmentQuestion1022');
  if(label1427&&mathKey(k)&&typeof storyText419==='function'&&globalThis.HMLesson996?.parts)storyText419(label1427,label1427.textContent,t=>readings(k,t));
  if(canListen(k)){const listen=B('🔊 もんだいを きく',()=>{if(live()&&!ended&&!stopIfLimit())speak(oral(k,qs[i].prompt),'レイディ先生')});listen.className='assessmentListen1205';panel.append(listen)}
+ const room=typeof HMStudy1425==='undefined'?null:HMStudy1425.classroom?.(challenge?'challenge':t,i,5);
+ if(room){guide.insertBefore(room.rail,portrait);portrait.className='mentor1452';}
  const current=i,choices=E('div','lessonChoices996');const feedback=E('p','assessmentFeedback1205','');feedback.setAttribute('role','status');feedback.hidden=true;const actions=E('div','assessmentActions1205');
  for(const v of qs[i].opts){const button=B(String(v),()=>{if(!live()||ended||locked||i!==current||stopIfLimit())return;locked=true;answers.push({prompt:qs[i].prompt,chosen:v,correct:qs[i].c,diagram:v!==qs[i].c?(()=>{const nodes=panel.querySelectorAll('svg,.assessmentTable1041,.assessmentVisual1028');if(!nodes.length)return null;const wrap=E('div');nodes.forEach(n=>wrap.append(n.cloneNode(true)));return wrap})():null});correct+=Number(v===qs[i].c);if(challenge){
   const isCorrect=v===qs[i].c;choices.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(qs[i].opts[j]===qs[i].c){b.dataset.assessmentResult1205='correct';b.setAttribute('aria-label',String(qs[i].opts[j])+'、せいかい')}else if(b===button){b.dataset.assessmentResult1205='retry';b.setAttribute('aria-label',String(v)+'、えらんだ こたえ')}});
-  bar.value=i+1;feedback.hidden=false;feedback.dataset.result1205=isCorrect?'correct':'retry';feedback.textContent=isCorrect?'せいかい！ よくできたね。':'おしいね。せいかいは '+qs[i].c+' だよ。'+answerGuide(k,qs[i].prompt);
+  room?.react(isCorrect);bar.value=i+1;feedback.hidden=false;feedback.dataset.result1205=isCorrect?'correct':'retry';feedback.textContent=isCorrect?'せいかい！ よくできたね。':'おしいね。せいかいは '+qs[i].c+' だよ。'+answerGuide(k,qs[i].prompt);
   if(typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(k,qs[i].prompt)==='read'){
    const value=String(qs[i].c);
    feedback.textContent=(isCorrect?'せいかい！ ':'おしいね。')+'よみ：'+value;
@@ -283,7 +285,7 @@ function open(g,t,k,challenge=false,month=null,album=false){
  }else{i++;if(i===5)finish('complete');else{locked=false;draw()}}});choices.append(button)}
  const abort=B(challenge?'チャレンジを やめる':'テストを やめる',()=>{if(live()&&!ended&&!stopIfLimit())finish('abort')});abort.className='assessmentAbort1205';actions.append(abort);panel.append(choices,feedback,actions);
  const body=E('div','assessmentBody1205'),main=E('div','assessmentMain1205');while(guide.nextSibling)main.append(guide.nextSibling);body.append(guide,main);panel.append(body);
- const heading=main.querySelector('.assessmentQuestion1022');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}panel.scrollIntoView({block:'start'});
+ const heading=main.querySelector('.assessmentQuestion1022');if(room&&heading)HMStudy1425.shape(heading,qs[i].prompt);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}panel.scrollIntoView({block:'start'});
  }
  function finish(reason){
   if(!live()||ended)return;ended=true;clearInterval(timer);

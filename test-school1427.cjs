@@ -221,3 +221,17 @@ assert.equal(X.calendar(X.dayKey(),1).n,2);
 assert.equal(X.calendar(X.dayKey(),1).c,1);
 assert.equal(X.dailyPlan(2,X.dayKey()+1).total,24);
 console.log('PASS school PIN routes, settings rollback, session length, time limit, resume, daily and weekly totals');
+
+for(const [t,who] of Object.entries({math:'アクア',lang:'フローラ',english:'ステラ',review:'ミティ',challenge:'ミラ',science:'フレア',social:'ルーナ'})){
+ const room=X.classroom(t,2,8),[level,pair,caption]=room.rail.children;
+ assert.ok(caption.textContent.includes(who));
+ assert.ok(pair.children[0].src.includes('ribbon'));
+ for(const state of [null,false,true]){
+  if(state!==null)room.react(state);
+  for(const img of pair.children)assert.ok(fs.existsSync(img.src),img.src);
+  assert.equal(level.children[1].value,state?3:2);
+ }
+}
+const shape52=new N();X.shape(shape52,'□ は どんな かたち？');X.shape(shape52,'□ に はいる かずは？');
+assert.deepEqual(shape52.children.map(c=>c.textContent),['□']);
+console.log('PASS 7 classroom casts, progress, poses and shape prompt');

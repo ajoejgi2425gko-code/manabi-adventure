@@ -140,9 +140,9 @@ const oldPhotos=JSON.stringify(s.bestDays1424);
 const detail=new N('div');
 api.entry(detail,'aqua');
 const labels=detail.children[0].children.slice(1).map(x=>x.textContent);
-assert.equal(labels.length,4);
-assert.match(labels[0],/おしゃべり/);assert.match(labels[1],/あそぶ/);
-assert.match(labels[2],/おてがみ/);assert.match(labels[3],/アルバム/);
+assert.equal(labels.length,3);
+assert.equal(labels[0],'おはなし');assert.match(labels[1],/あそぶ/);
+assert.match(labels[2],/アルバム.*おてがみ/);
 let roomUpdates=0;api.openAlbum('aqua',()=>roomUpdates++);tap('おてがみを よむ');tap('ゆうじょうの おてがみ');
 assert.ok(s.hmCampaign.letters.includes('aqua'));tap('アルバムへ');
 ok=false;tap('うけとる');assert.equal(s.hmCampaign.keepsakes.join(),'flare');
@@ -403,3 +403,25 @@ open1440('luna','grab',true);until1440(()=>!table('grab').children[2].children[0
 ctx.s={};drain();ctx.s=s;close();
 assert.equal(JSON.stringify(s),before1440);
 console.log('PASS lights and sweets: 20 scenarios, previews, pause, replay, failed saves, scoring, timeout and profile isolation');
+
+const portal=new N('div'),portrait=new N('div');
+portal.parentElement={querySelector:()=>portrait};
+let visited='',sent='';
+const oldAction=(textContent,code,album=false)=>({textContent,getAttribute:()=>code,hasAttribute:k=>album&&k==='data-replay914',click(){visited=textContent}});
+portal.querySelectorAll=()=>[oldAction('おへや','friendRoom551('),oldAction('きせかえ','friendDress552('),oldAction('おでかけの おはなしを もういちど','',true)];
+ctx.hmGiftMenu=f=>sent=f;
+api.entry(portal,'aqua');
+const doors=portal.children[0].children;
+assert.equal(doors.length,4);
+doors[1].onclick();tap('すきな もの');tap('プレゼント');assert.equal(sent,'aqua');
+doors[2].onclick();tap('しんけい');close();
+doors[3].onclick();tap('おてがみを よむ');close();
+doors[3].onclick();tap('おでかけの おはなし');assert.match(visited,/もういちど/);
+portrait.children[0].onclick();tap('きせかえ');assert.equal(visited,'きせかえ');
+console.log('PASS three companion routes, gift, play, mail, replay and portrait');
+
+s.hmCampaign.kingdom.items.shell=2;
+doors[1].onclick();tap('すきな もの');ok=false;tap('ひとつ あげる');
+assert.equal(s.hmCampaign.kingdom.items.shell,2);ok=true;tap('ひとつ あげる');
+assert.equal(s.hmCampaign.kingdom.items.shell,1);tap('おへんじを よむ');close();
+console.log('PASS direct favorite gift, rollback and letter');

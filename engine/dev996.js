@@ -128,6 +128,7 @@ function open(g,t,k,practice,album=false){let l=lessons[k];if(!l||!HMCourse995.k
  const check=typeof HMStudy1425!=='undefined'&&HMStudy1425.reading(k,l[2]);
  if(check)l=[l[0],check==='read'?'まえと うしろの ことばが ヒントだよ。':l[1].replaceAll(l[3][l[4]],'□'),...l.slice(2)];
  const course=app.querySelector('.course995');if(!course)return false;const owner=s;const panel=E('section','lesson996');panel.setAttribute('aria-label','先生の予習');
+ const room=typeof HMStudy1425==='undefined'?null:HMStudy1425.classroom?.(t,0,1);if(room)panel.append(room.rail);
  const title=E('h3','','① まなぶ：'+units[k][1]);title.tabIndex=-1;const teacher=E('div','lessonTeacher996');const img=E('img');img.src='assets/npc737-teacher-guide.webp';img.alt='魔法学園の先生';teacher.append(img,annotate(E('p','',l[0]),l[0]));
  const example=annotate(E('div','lessonExample996',l[1]),l[1]);
  // dev1199: the already-owned dress remains unchanged during reading lessons.
@@ -143,7 +144,7 @@ function open(g,t,k,practice,album=false){let l=lessons[k];if(!l||!HMCourse995.k
  const back=B(album?'ずかんへ もどる':'学習マップへ もどる',()=>{if(s!==owner||!panel.isConnected)return;stopStoryVoice611();panel.replaceWith(course);if(album)return HMStudy1425.album(g,k);course.querySelector('.courseStart995')?.focus()});
  const order=[0,1,2];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  // dev1201: retain a clear, non-colour-only answer marker until the next attempt.
- order.forEach(i=>{const button=B(l[3][i],()=>{if(s!==owner||!panel.isConnected||button.disabled)return;for(const b of choices.children){delete b.dataset.lessonResult1201;b.removeAttribute('aria-label')}const correct=i===l[4];button.dataset.lessonResult1201=correct?'correct':'retry';button.setAttribute('aria-label',l[3][i]+'、'+(correct?'せいかい':'もういちど'));if(correct){feedback.textContent='せいかい！ れんしゅうへ すすもう。';if(check){feedback.textContent='せいかい！ '+l[3][i];feedback.append(B('こたえを きく',()=>{if(panel.isConnected&&s===owner)speak(l[3][i],'レイディ先生')}))}go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent=check?HMStudy1425.clue(check):'もういちど 例を みて かんがえよう。';}});choices.append(button)});
+ order.forEach(i=>{const button=B(l[3][i],()=>{if(s!==owner||!panel.isConnected||button.disabled)return;for(const b of choices.children){delete b.dataset.lessonResult1201;b.removeAttribute('aria-label')}const correct=i===l[4];room?.react(correct);button.dataset.lessonResult1201=correct?'correct':'retry';button.setAttribute('aria-label',l[3][i]+'、'+(correct?'せいかい':'もういちど'));if(correct){feedback.textContent='せいかい！ れんしゅうへ すすもう。';if(check){feedback.textContent='せいかい！ '+l[3][i];feedback.append(B('こたえを きく',()=>{if(panel.isConnected&&s===owner)speak(l[3][i],'レイディ先生')}))}go.disabled=false;for(const b of choices.children)b.disabled=true;}else{feedback.textContent=check?HMStudy1425.clue(check):'もういちど 例を みて かんがえよう。';}});choices.append(button)});
  const diagram=visual1031(k);if(diagram)example.appendChild(diagram);panel.append(title,teacher,example,B('🔊 先生の説明を きく',()=>{if(s!==owner||!panel.isConnected)return;speak(l[0]+(/[。！？]$/.test(l[0])?'':'。')+l[1],'レイディ先生')}),question,choices,feedback,go,back);course.replaceWith(panel);title.focus();return true;
 }
 // Only annotate reviewed lesson text. Never supply readings on assessed kanji.
