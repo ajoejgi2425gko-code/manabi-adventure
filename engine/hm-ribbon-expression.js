@@ -9,8 +9,14 @@ const HMRibbonExpression=Object.freeze({
 const hmExpressionScene=hmScene;
 hmScene=function(scene,cast=''){const list=Array.isArray(cast)?cast:[cast];return hmExpressionScene(scene,list.map(k=>{if(typeof k!=='string'||! /^(?:ribbonExpr|storyRibbon):/.test(k))return k;const fixed=k.startsWith('storyRibbon:');const [,costume,mood]=k.split(':');const base=costume==='magic'?'ribbonMagic':'ribbon';const original=HMArt254[base];const fallback=fixed&&costume==='casual'?'assets/ch-ribbon-casual.webp':original[0];const path=!fixed&&costume==='casual'&&outfit240()!==0?fallback:HMRibbonExpression.resolve(costume,mood,fallback);if(!fixed&&path===original[0])return base;const id=(fixed?'storyRibbonResolved':'ribbonResolved')+costume+mood;HMArt254[id]=[path,'リボン'];return id}))};
 function hmRibbonStoryKey(line,id,index){
- const casual=id==='c1e1'||(id==='c1e2'&&index<2)||(id==='c2e1'&&index===0)||(id==='c3e2'&&index<=6)||(id==='c7e3'&&index<2);
+ const casual=['c1e1','c1e5','c4e5','c5e4'].includes(id)||(id==='c1e2'&&index<2)||(id==='c2e1'&&index===0)||(id==='c3e2'&&index<=6)||(id==='c7e3'&&index<2);
  const mood=Number.isInteger(index)&&hmRibbonDirectedMood(id,index);
+ if(id==='c2e5'){
+  const pose=/worried|sad|surprise/.test(mood||HMRibbonExpression.detect(line))?'worried':'joy';
+  const key='storyBall'+pose;
+  HMArt254[key]=[pose==='joy'?'assets/ribbon827-ball-joy.webp':'assets/ribbon828-ball-worried.webp','リボン'];
+  return key;
+ }
  return 'storyRibbon:'+(casual?'casual:':'magic:')+(mood||HMRibbonExpression.detect(line));
 }
 

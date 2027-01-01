@@ -6,7 +6,7 @@ const HMBranch780=(()=>{
   if(owner!==s||e.id!=='c5e4')return;
   stopStoryVoice611();const panel=app.querySelector('.hmPanel');if(!panel)return;
   panel.className='hmPanel branch780';panel.replaceChildren();
-  const stage=make('div','branchStage780');stage.style.backgroundImage=`url('${HMAssets.scene(e.scene)}')`;stage.innerHTML=hmScene(e.scene,['storyRibbon:casual:normal','viola','stella']);panel.append(stage);
+  const stage=make('div','branchStage780');stage.style.backgroundImage=`url('${HMAssets.scene(e.scene)}')`;stage.innerHTML=hmScene(e.scene,['storyRibbon:casual:normal','viola','stellaCasual'],{episode:e,index:e.lines.length});panel.append(stage);
   const head=make('header','branchHead780');head.append(btn('‹ もどる',()=>{if(owner===s&&panel.isConnected)back()}),make('h2','',e.title));panel.append(head);
   const box=make('section','branchBox780 dialog759'),controls=make('div','branchControls780');box.append(make('strong','dialogName759',choice===null?'リボン':'ものがたり'),make('p','',choice===null?'どうする？':e.choices[choice][1]));
   if(choice===null){for(let i=0;i<e.choices.length;i++)controls.append(btn(e.choices[i][0],()=>{if(owner!==s||!panel.isConnected)return;if(mode==='replay')show({e,owner,mode,choice:i,back:()=>show({e,owner,mode,choice:null,back,next}),next});else pick(i)}))}

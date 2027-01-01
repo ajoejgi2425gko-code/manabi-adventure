@@ -78,3 +78,57 @@ for(const e of es){
  if(e.quiz)assert.equal(texts.size,3,e.id);
 }
 console.log('55 episodes × 3 grades: story questions, inline feedback, grade changes OK');
+
+// Check the final 55-episode order, including the inserted illustrated chapters.
+const artSource=read('engine/hm-ui.js');
+Object.assign(c,{hmScene:(_,keys)=>keys,hmRun:null,outfit240:()=>0,
+ sprites240:['assets/ch-ribbon-casual.webp'],mity239:'assets/mity-normal.webp',hmMityExpression271:()=>'mity'});
+run(artSource.split('function hmCG259')[0]);
+for(const f of ['hm-ribbon-expression','story-expressions1285','aqua-costume1287'])run(read('engine/'+f+'.js'));
+const art=run('HMArt254'),base=read('engine/dev753.js'),chapter=read('engine/dev1241.js');
+const start=base.indexOf('const storyArt753=');
+run(base.slice(start,base.indexOf('if(typeof app',start)));
+run(chapter.slice(chapter.indexOf('const storyCG=storyCG775'),chapter.indexOf('// Replay has its own scene')));
+assert.equal(c.hmSpeakerKey636('ルル'),'ルル');
+assert.equal(c.hmSpeakerKey636('ハートミネラルリボンちゃん'),'リボン');
+const gates={アクア:['c1e4',4],フレア:['c2e4',6],フローラ:['c3e4',6],ルーナ:['c4e2',5],ステラ:['c5e2',5]};
+const selectors={リボン:c.hmRibbonStoryKey,アクア:(_,id)=>id==='c1e4'?'aquaMagic':'aqua',
+ フレア:c.hmFlareStoryKey,フローラ:c.hmFloraStoryKey,ルーナ:c.hmLunaStoryKey,ステラ:c.hmStellaStoryKey};
+let lines=0,portraits=0,images=0;
+const checked=new Set();
+function verify(file){
+ if(!checked.has(file))assert.ok(fs.existsSync(file),file);
+ checked.add(file);
+}
+for(const e of es)for(const [i,[who,text]] of e.lines.entries()){
+ lines++;
+ const file=c.storyCG775(e,i);
+ if(['c1e3','c2e1','c2e2','c2e3','c3e2','c3e3','c4e1','c5e1'].includes(e.id))assert.equal(file,null,e.id);
+ if(file){verify('assets/'+file);images++}
+ if(e.illustration){
+  const view=e.illustration(i,true);
+  assert.equal(view.portrait,e.illustration(i).portrait);
+  for(const [,src] of view.portrait.matchAll(/src="([^"]+)"/g)){
+   verify(src);
+   assert.doesNotMatch(src,/-(magic|determined)\b/);
+  }
+  continue;
+ }
+ if(!Object.hasOwn(selectors,who))continue;
+ const key=selectors[who](text,e.id,i);
+ c.hmRun={owner:c.s,id:e.id,line:i};
+ const live=c.hmScene(e.scene,key);
+ c.hmRun={owner:c.s,id:'c1e4',line:i===0?5:0};
+ assert.deepEqual(c.hmScene(e.scene,key,{episode:e,index:i}),live);
+ for(const k of live)verify(art[k][0]);
+ const src=art[live[0]][0];portraits++;
+ if(gates[who]){
+  const [id,at]=gates[who];
+  if(e.id===id&&i===at)assert.match(text,/プリズムチェンジ/);
+  if(e.id<id||e.id===id&&i<at)assert.match(src,/casual/,e.id+' '+i);
+  if(e.id===id&&i>=at)assert.doesNotMatch(src,/casual/);
+ }
+ if(['c1e5','c4e5','c5e4'].includes(e.id))assert.match(src,/casual/);
+ if(e.id==='c2e5')assert.match(src,who==='リボン'?/-ball-/:/casual/);
+}
+console.log('55 episodes:',lines,'lines,',portraits,'speaker costumes,',images,'CG selections');

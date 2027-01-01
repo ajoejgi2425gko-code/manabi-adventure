@@ -10,6 +10,20 @@ const entrances=Object.freeze({
  'c2e1:0':'en-lantern-shadow678','c3e2:6':'en-tree-shadow679'
 });
 const activation='水の光よ、みんなを守って！';
+// The change of clothes and the restoration of the spring are separate beats.
+const change='アクア・プリズムチェンジ';
+const casualScenes={
+ c1e5:['aqua'],c2e5:['aqua','flare'],c4e5:['aqua','flora','luna'],c5e4:['stella']
+};
+function everyday(cast){
+ if(cast.includes('Casual'))return cast;
+ if(cast.startsWith('aqua'))return cast==='aquaJoy'?'aquaCasualJoy':'aquaCasual';
+ if(cast.startsWith('flare'))return cast==='flareWorried'?'flareCasualWorried':cast==='flareSmile'?'flareCasualJoy':'flareCasual';
+ if(cast.startsWith('flora'))return cast==='floraWorried'?'floraCasualThink':'floraCasual';
+ if(cast.startsWith('luna'))return 'lunaCasual';
+ if(cast.startsWith('stella'))return 'stellaCasual';
+ return cast;
+}
 // Shared by the story and album. Keep attacks tied to the actual dialogue.
 function costume(ep,index,cast){
  if(!ep)return cast;
@@ -23,7 +37,14 @@ function costume(ep,index,cast){
   const cue=ep.lines.findIndex(([who,t])=>who==='ステラ'&&t.includes('ステラ・プリズムチェンジ'));
   if(cue<0||index<cue)return 'stellaCasual';
  }
- if(ep.id==='c3e2'&&index<=6&&cast.startsWith('aqua'))return 'aquaCasual';
+ if(casualScenes[ep.id]?.some(k=>cast.startsWith(k)))return everyday(cast);
+ if(ep.id==='c3e2'&&index<=6)return everyday(cast);
+ if(ep.id==='c1e3'&&cast.startsWith('aqua'))return everyday(cast);
+ if(ep.id==='c1e4'&&cast.startsWith('aqua')){
+  const cue=ep.lines.findIndex(([who,t])=>who==='アクア'&&(t.includes(change)||t.includes(activation)));
+  if(cue<0||index<cue)return everyday(cast);
+  return 'aquaMagic';
+ }
  if(ep.id==='c1e3'&&index===0&&cast.startsWith('storyRibbon:'))return [cast,'aquaCasual'];
  if(/^c2e[1-4]$/.test(ep.id)&&cast.startsWith('flare')){
   const cue=ep.lines.findIndex(([who,t])=>who==='フレア'&&t.includes('フレア・プリズムチェンジ'));
@@ -32,11 +53,6 @@ function costume(ep,index,cast){
  if(/^c3e[1-4]$/.test(ep.id)&&cast.startsWith('flora')){
   const cue=ep.lines.findIndex(([who,t])=>who==='フローラ'&&t.includes('小さな命を守る力'));
   if(cue<0||index<cue)return cast==='floraWorried'?'floraCasualThink':'floraCasual';
- }
- if(ep.id==='c1e3'&&(cast==='aqua'||cast==='aquaMagic'))return 'aquaCasual';
- if(ep.id==='c1e4'&&(cast==='aquaMagic'||cast==='aqua')){
-  const cue=ep.lines.findIndex(([who,t])=>who==='アクア'&&t.includes(activation));
-  if(cue>=0&&index<cue)return 'aquaCasual';
  }
  return cast;
 }

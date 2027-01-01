@@ -100,7 +100,7 @@ const cue=aqua.findIndex(([s,t])=>s==='アクア'&&t.includes(c.HMAquaCostume128
 assert.ok(cue>0);
 for(const line of [0,cue-1,cue,cue+1,0,aqua.length]){
  c.hmRun={owner:c.s,id:'c1e4',line};
- assert.equal(c.hmScene('garden','aquaMagic'),line<cue?'aquaCasual':'aquaMagic');
+ assert.equal(c.hmScene('garden','aquaMagic'),line<cue-1?'aquaCasual':'aquaMagic');
  const pond=story.pondBackground(aqua,line);
  assert.equal(pond,line<cue?'assets/bg-pond-before.webp':'assets/bg-pond-after.webp');
  assert.ok(fs.existsSync(pond));
@@ -225,6 +225,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
   c.replay(ep,cue);
   const controls=()=>panel.children.at(-1).children.at(-1).children;
   const img=art.children[0];
+  if(id==='c1e4')assert.equal(stage.innerHTML,'aquaMagic');
   assert.equal(img.src,'assets/'+file+(id==='c1e4'?'.png':'.webp'));
   assert.equal(portrait.style.visibility,undefined);
   assert.equal(img.style.visibility,'hidden');

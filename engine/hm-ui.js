@@ -1,5 +1,5 @@
 function hmFlareStoryKey(text){if(/すぐ 消えてしまうの|わたしが 何度も 火を ともしたから|しっぱいしたら|こわいんだね|さびしい 歌/.test(text))return 'flareWorried';if(/火の 魔法石が 光っている！|火の 精が ランタンから 出られなくなっている！|火の まほう石だ！|火の 精が にっこり/.test(text))return 'flareSurprised';if(/わたしが 守る|わたしが あなたを 手伝う番|たすけたい！|たすけなくちゃ|みんなを てらす 火/.test(text))return 'flareDetermined';return 'flareNormal'}
-function hmSpeakerKey636(name){return /^(?:ハートミネラル)?リボン(?:ちゃん)?$|^ルル(?:ちゃん)?$/.test(name||'')?'リボン':name}
+function hmSpeakerKey636(name){return /^(?:ハートミネラル)?リボン(?:ちゃん)?$/.test(name||'')?'リボン':name}
 // dev587: candidate portraits assigned to story dialogue only.
 function hmKnightSpeaker580(name){return name==='月光の騎士'||name==='セレナイト'}
 function hmKnightPortrait949(episodeId,lineIndex,speaker,text){
