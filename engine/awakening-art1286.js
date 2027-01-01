@@ -3,8 +3,8 @@
 (()=>{'use strict';
 const scenes=Object.freeze({
  c1e4:{speaker:'アクア',phrase:'アクア・プリズムチェンジ！',asset:'assets/cg-aqua-transform1396.png'},
- c2e4:{speaker:'フレア',phrase:'赤い魔法石よ',asset:'assets/cg-flare-magic.webp'},
- c3e4:{speaker:'フローラ',phrase:'小さな命を守る力',asset:'assets/cg-flora-magic.webp'}
+ c2e4:{speaker:'フレア',phrase:'赤い魔法石よ',asset:'assets/cg-flare-transform1469.png'},
+ c3e4:{speaker:'フローラ',phrase:'小さな命を守る力',asset:'assets/cg-flora-transform1469.png'}
 });
 if(typeof hmRender!=='function'||typeof HMCore==='undefined'){
  window.HMAwakeningArt1286=Object.freeze({integrated:false,reason:'renderer unavailable'});return;

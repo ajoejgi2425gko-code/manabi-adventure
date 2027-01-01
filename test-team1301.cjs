@@ -31,7 +31,7 @@ function check(count,magic){
  });
 }
 const names=['リボン','アクア','フレア','フローラ','ルーナ','ステラ'];
-const art=['cg-transform743.webp','cg-aqua-transform1396.png','cg-flare-magic.webp','cg-flora-magic.webp','cg808-luna.webp','cg809-stella.webp'];
+const art=['cg-transform743.webp','cg-aqua-transform1396.png','cg-flare-transform1469.png','cg-flora-transform1469.png','cg-luna-transform1469.png','cg-stella-transform1469.png'];
 let done;
 c.hmSpeakLines1015=(lines,error,events)=>{spoken.push(lines[0]);done=events.done;return true};
 function fire(ms){

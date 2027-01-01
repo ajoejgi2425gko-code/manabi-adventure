@@ -219,7 +219,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
  run(read('engine/ruby419.js'));
  const src=read('engine/dev759.js');
  run(src.slice(src.indexOf('function replay(e,i)'),src.indexOf('function branchReplay')));
- for(const [id,file] of [['c1e4','cg-aqua-transform1396'],['c2e4','cg-flare-magic'],['c3e4','cg-flora-magic']]){
+ for(const [id,file] of [['c1e4','cg-aqua-transform1396'],['c2e4','cg-flare-transform1469'],['c3e4','cg-flora-transform1469']]){
   const ep=core.episodes.find(e=>e.id===id);
   const cue=ep.lines.findIndex(([,t])=>/アクア・プリズムチェンジ|赤い魔法石よ|小さな命を守る力/.test(t));
   assert.ok(cue>0);
@@ -227,7 +227,7 @@ console.log('PASS revised expressions, chapter one save round trips and repeat c
   const controls=()=>panel.children.at(-1).children.at(-1).children;
   const img=art.children[0];
   if(id==='c1e4')assert.equal(stage.innerHTML,'aquaMagic');
-  assert.equal(img.src,'assets/'+file+(id==='c1e4'?'.png':'.webp'));
+  assert.equal(img.src,'assets/'+file+'.png');
   assert.equal(portrait.style.visibility,undefined);
   assert.equal(img.style.visibility,'hidden');
   img.events.error();assert.equal(portrait.style.visibility,undefined);

@@ -70,8 +70,8 @@ const HMStory1241=(()=>{
   if(['c1e2','c1e3','c2e1','c2e2','c2e3','c3e2','c3e3','c4e1','c5e1'].includes(e?.id))return null;
   if(e?.id==='c4e2'||e?.id==='c5e2'){
    const [who,spell,file]=e.id==='c4e2'
-    ?['ルーナ','ルーナ・プリズムチェンジ','cg808-luna.webp']
-    :['ステラ','ステラ・プリズムチェンジ','cg809-stella.webp'];
+    ?['ルーナ','ルーナ・プリズムチェンジ','cg-luna-transform1469.png']
+    :['ステラ','ステラ・プリズムチェンジ','cg-stella-transform1469.png'];
    const line=e.lines[i];
    return line?.[0]===who&&line[1].includes(spell)?file:null;
   }

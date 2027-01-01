@@ -16,7 +16,7 @@
   c6e3:[4,6,'バラに からまった 光を ほどこう！'],
   c7e3:[1,6,'みんなの 光で 門を 支えよう！']
  };
- const art=['cg-transform743.webp','cg-aqua-transform1396.png','cg-flare-magic.webp','cg-flora-magic.webp','cg808-luna.webp','cg809-stella.webp'];
+ const art=['cg-transform743.webp','cg-aqua-transform1396.png','cg-flare-transform1469.png','cg-flora-transform1469.png','cg-luna-transform1469.png','cg-stella-transform1469.png'];
  const finale='cg-team1468.png';
  let active=null;
  function show(count,title,valid,next){

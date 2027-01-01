@@ -23,11 +23,26 @@ assert.match(ep('c3e1').lines[5][1],/剣を抜かず/);
 assert.match(ep('c2e1').lines[7][1],/わたし、フレア/);
 const album=read('dev759');
 const canView=vm.runInNewContext(album.slice(album.indexOf('const bonusAfter='),album.indexOf('const valid='))+';availableArt');
-for(const [file,gate] of [['cg-aqua749.webp','c1e4'],['cg-aqua-transform1396.png','c1e4'],['cg807-lantern.webp','c2e4'],['cg808-clock.webp','c3e4']]){
+for(const [file,gate] of [['cg-flare-transform1469.png','c2e4'],['cg-flora-transform1469.png','c3e4'],['cg-luna-transform1469.png','c4e2'],['cg-stella-transform1469.png','c5e2'],['cg-aqua749.webp','c1e4'],['cg-aqua-transform1396.png','c1e4'],['cg807-lantern.webp','c2e4'],['cg808-clock.webp','c3e4']]){
  assert.equal(canView(file,[],[]),false);
+ assert.equal(canView(file,[],[gate.slice(0,3)+'1']),false);
+ assert.ok(read('dev710').includes(file));
  assert.ok(canView(file,[],[gate]));
  assert.ok(canView(file,[file],[]));
 }
+const galleryFiles=vm.runInNewContext(album.slice(album.indexOf('const bonusAfter='),album.indexOf('const valid='))+';viewableArt');
+const solo=['flare','flora','luna','stella'].map(id=>'cg-'+id+'-transform1469.png');
+assert.deepEqual(galleryFiles(solo,[solo[0]],{completed:['c2e4','c3e4']}),solo.slice(0,2));
+assert.deepEqual(galleryFiles(solo,[],{completed:['c2e4','c3e4','c4e2','c5e2']}),solo);
+let bonusCount=0;
+const dummy=()=>({append(){},dataset:{},setAttribute(){}});
+const viewSolo=vm.runInNewContext(album.slice(album.indexOf('function view(file)'),album.indexOf('\n }',album.indexOf('function view(file)'))+3)+';view',{
+ valid:()=>true,seen:()=>[solo[0]],viewableArt:galleryFiles,HMCG710:Object.fromEntries(solo.map(f=>[f,[f]])),
+ hmState:()=>({completed:['c2e4','c3e4']}),frame:dummy,image:dummy,node:dummy,btn:dummy,owner:{},
+ cgPresent959:()=>bonusCount++
+});
+viewSolo(solo[0]);viewSolo(solo[2]);assert.equal(bonusCount,0);
+viewSolo(solo[1]);assert.equal(bonusCount,1);
 const heart='cg-ribbon-heart1396.png';
 assert.equal(canView(heart,[],['c1e3'],[]),false);
 assert.equal(canView(heart,[],[],['pond']),true);
@@ -84,8 +99,8 @@ assert.equal(c.storyCG775(petals53,0),'cg-nocturne-lantern.png');
 assert.equal(c.storyCG775(petals53,2),'cg790-c5e5.webp');
 assert.equal(petals53.lines.filter((_,i)=>c.storyCG775(petals53,i)==='cg-nocturne-lantern.png').length,1);
 for(const [chapter,who,key,file,early] of [
- [4,'ルーナ','luna','cg808-luna.webp','cg757-c4e1.webp'],
- [5,'ステラ','stella','cg809-stella.webp','cg-chart1449.png']
+ [4,'ルーナ','luna','cg-luna-transform1469.png','cg757-c4e1.webp'],
+ [5,'ステラ','stella','cg-stella-transform1469.png','cg-chart1449.png']
 ]){
  const first=ep('c'+chapter+'e1'),event=ep('c'+chapter+'e2');
  const cue=event.lines.findIndex(([speaker,text])=>speaker===who&&text.includes(who+'・プリズムチェンジ！'));

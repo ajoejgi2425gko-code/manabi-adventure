@@ -1,5 +1,5 @@
 const assert=require('assert'),vm=require('vm'),fs=require('fs');
-const cases=[['c1e4','アクア','アクア・プリズムチェンジ！','cg-aqua-transform1396.png'],['c2e4','フレア','赤い魔法石よ','cg-flare-magic.webp'],['c3e4','フローラ','小さな命を守る力','cg-flora-magic.webp']];
+const cases=[['c1e4','アクア','アクア・プリズムチェンジ！','cg-aqua-transform1396.png'],['c2e4','フレア','赤い魔法石よ','cg-flare-transform1469.png'],['c3e4','フローラ','小さな命を守る力','cg-flora-transform1469.png']];
 const makeEl=()=>({children:[],classes:new Set(),classList:{add(...names){names.forEach(n=>this.owner.classes.add(n))},remove(...names){names.forEach(n=>this.owner.classes.delete(n))}},appendChild(x){this.children.push(x);x.parentNode=this},querySelectorAll(){return this.children},querySelector(sel){return this.children.find(x=>x.className==='hmAwakeningCG1286')||null}});
 for(const [id,speaker,phrase,asset] of cases){
  const panel=makeEl(),head=makeEl(),run={owner:42,id,line:0};let originalCalls=0;panel.classList.owner=panel;
