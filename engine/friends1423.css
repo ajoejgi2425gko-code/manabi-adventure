@@ -149,6 +149,3 @@
 #app .friends896 .friendDetail734:has(>.corner1423)>button{display:none!important}
 #app .friends896 .friendDetail734 .corner1423{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1.3vh,12px);padding:clamp(5px,1.4vh,14px)}
 #app .friends896 .friendDetail734 .corner1423 button{width:100%!important;min-height:clamp(43px,11vh,76px)!important;font-size:clamp(14px,3.6vh,21px)!important;padding:4px!important;white-space:normal!important;line-height:1.25}
-#app .actions1423.chats1454{grid-template-columns:repeat(2,minmax(0,1fr))}
-#app .actions1423.chats1454 button{min-width:0;white-space:normal;overflow-wrap:anywhere}
-#app .actions1423.chats1454 .next1454{grid-column:1/-1}

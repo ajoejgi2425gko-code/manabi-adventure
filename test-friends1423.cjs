@@ -413,7 +413,19 @@ ctx.hmGiftMenu=f=>sent=f;
 api.entry(portal,'aqua');
 const doors=portal.children[0].children;
 assert.equal(doors.length,7);
-doors[1].onclick();tap('すきな もの');tap('プレゼント');assert.equal(sent,'aqua');
+const answers=()=>modal().children[2].children[1].children.filter(b=>b.tag==='button');
+const replyFirst=()=>{assert.equal(answers().length,3);answers()[0].onclick()};
+s.friends1423.aqua.turn=0;s.hmCampaign.kingdom.items.shell=0;
+doors[1].onclick();const first=answers()[0];close();
+assert.equal(s.friends1423.aqua.turn,0);
+doors[1].onclick();assert.equal(answers()[0].textContent,first.textContent);
+const beforeTalk1462=JSON.stringify(s);
+ok=false;replyFirst();assert.equal(JSON.stringify(s),beforeTalk1462);
+ok=true;tap('ほぞんする');assert.equal(s.friends1423.aqua.turn,1);
+assert.ok(!answers().some(b=>/プレゼント|あげる|さがす/.test(b.textContent)));
+tap('もっと はなす');assert.equal(answers()[0].textContent,api.chats.aqua[api.topic('aqua','advice')][1]);
+replyFirst();assert.equal(s.friends1423.aqua.turn,2);tap('またね');assert.equal(sent,'');
+
 doors[2].onclick();tap('しんけい');close();
 doors[6].onclick();tap('おてがみを よむ');close();
 doors[6].onclick();tap('おでかけの おはなし');assert.match(visited,/もういちど/);
@@ -433,7 +445,7 @@ for(const f of Object.keys(api.cast)){
 console.log('PASS six companion routes, gift, play, mail, replay and portrait');
 
 s.hmCampaign.kingdom.items.shell=2;
-doors[1].onclick();tap('すきな もの');ok=false;tap('ひとつ あげる');
+s.friends1423.aqua.turn=6;doors[1].onclick();replyFirst();ok=false;tap('ひとつ あげる');
 assert.equal(s.hmCampaign.kingdom.items.shell,2);ok=true;tap('ひとつ あげる');
 assert.equal(s.hmCampaign.kingdom.items.shell,1);tap('おへんじを よむ');
 console.log('PASS direct favorite gift, rollback and letter');
@@ -446,7 +458,7 @@ ok=false;tap('わたしも うれしい');assert.equal(JSON.stringify(s),snapsho
 ok=true;tap('わたしも うれしい');assert.equal(api.mail('aqua').find(x=>x.id===gift1454.id).answer,0);
 back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おてがみ/);
 tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
-back1438();back1438();tap('すきな もの');close();
+back1438();back1438();assert.equal(answers().length,3);close();
 doors[6].onclick();tap('おてがみを よむ');back1438();tap('みんなの おくりもの');back1438();close();
 for(const f of Object.keys(api.cast)){
  fixed();start1438(f,6);
@@ -467,3 +479,36 @@ doors[6].onclick();tap('みんなの おくりもの');tap('フレア');tap('fla
 assert.equal(visited,'flare の おもいで');
 ctx.app.querySelector=query1454;
 console.log('PASS replay follows the selected album');
+
+// Drive the six-turn sequence through the actual entry buttons for each friend.
+const script510=read('engine/renew507.js');
+vm.runInContext(script510.slice(script510.indexOf('const friendship510='),script510.indexOf('let friendshipRun510=')),ctx);
+ctx.friendshipOpen510=f=>visited='story:'+f;
+ctx.hmFriendStory=f=>visited='outing:'+f;
+for(const f of Object.keys(api.cast)){
+ const panel=new N('div');panel.querySelectorAll=portal.querySelectorAll;
+ api.entry(panel,f);
+ const enter=()=>panel.children[0].children[1].onclick();
+ const gift=vm.runInContext('HMKingdomData.friends.'+f+'.gift',ctx);
+ s.hmCampaign.kingdom.items[gift]=2;
+ s.hmCampaign.kingdom.events=[];s.hmCampaign.friendship510={};
+ s.friends1423[f]={turn:0,badge:true};
+ s.hmCampaign.life.bonds[f]=20;
+ for(let n=0;n<6;n++){
+  enter();
+  const kind=n%3===1?'advice':'talk',question=api.chats[f][api.topic(f,kind)];
+  assert.deepEqual(answers().map(b=>b.textContent),[question[1],question[3],question[5]]);
+  const old=answers()[0];replyFirst();old.onclick();
+  assert.equal(s.friends1423[f].turn,n+1);
+  assert.equal(s.hmCampaign.kingdom.items[gift],2);
+  assert.ok(!answers().some(b=>/さがす|えらぶ/.test(b.textContent)));
+  if(n===0||n===3){assert.ok(answers().some(b=>b.textContent.includes('ひとつ あげる')));tap('またね')}
+  if(n===1){tap('きかせて');assert.equal(visited,'story:'+f);s.hmCampaign.friendship510[f]=[0,1]}
+  if(n===2){tap('いっしょに いこう');assert.equal(visited,'outing:'+f)}
+  if(n===4){tap('ききたいな');assert.equal(modal().children[2].children[0].textContent,api.cast[f][7]);close()}
+  if(n===5){tap('いこう！');tap('また こんど');back1438()}
+  assert.equal(s.hmCampaign.kingdom.items[gift],2);
+ }
+}
+assert.equal(sent,'');
+console.log('PASS five friends: automatic chat, advice, optional gift, story, outing, secret and cancellation');
