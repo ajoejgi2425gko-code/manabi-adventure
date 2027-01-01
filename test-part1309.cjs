@@ -44,17 +44,40 @@ c.storyText419=(node,text)=>{
 for(const file of ['data/campaign','engine/hm-life','engine/hm-core'])vm.runInContext(read(file+'.js'),c);
 const part=vm.runInContext(read('engine/part1309.js')+'\nHMPart1309',c);
 const added=JSON.parse(read('docs/dev1331/voice.json'));
-const voices={...JSON.parse(read("docs/dev1430/voice.json")),...JSON.parse(read("docs/dev1381/voice.json")),...JSON.parse(read("docs/dev1380/voice.json")),...JSON.parse(read("docs/dev1379/voice.json")),...JSON.parse(read("docs/dev1376/voice.json")),...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
+const voices={...JSON.parse(read('docs/dev1466/voice.json')),...JSON.parse(read("docs/dev1430/voice.json")),...JSON.parse(read("docs/dev1381/voice.json")),...JSON.parse(read("docs/dev1380/voice.json")),...JSON.parse(read("docs/dev1379/voice.json")),...JSON.parse(read("docs/dev1376/voice.json")),...JSON.parse(read("docs/dev1375/voice.json")),...JSON.parse(read("docs/dev1374/voice.json")),...JSON.parse(read("docs/dev1372/voice.json")),...JSON.parse(read("docs/dev1370/voice.json")),...JSON.parse(read("docs/dev1369/voice.json")),...JSON.parse(read("docs/dev1367/voice.json")),...JSON.parse(read("docs/dev1366/voice.json")),...JSON.parse(read("docs/dev1364/voice.json")),...JSON.parse(read('docs/dev1363/voice.json')),...JSON.parse(read('docs/dev1360/voice.json')),...added,...JSON.parse(read('docs/dev1333/voice.json')),...JSON.parse(read('docs/dev1313/voice.json')),...JSON.parse(read('docs/dev1312/voice.json')),...JSON.parse(read('docs/dev1311/voice.json')),...JSON.parse(read('docs/dev1309/voice.json')),...JSON.parse(read('docs/dev1310/voice.json'))};
 const ids=read('docs/story-part1.md').split('\n').filter(l=>/^\| \d+ /.test(l)).map(l=>l.split('|')[3].trim());
 a.deepEqual(Array.from(part.rows,r=>r.id),ids);
 for(const [storyId,story] of Object.entries(part.stories)){
- a.equal(story.lines.length,({'p1-dress':24,'p1-lesson':16,'p1-nest':26,'p1-watch':13,'p1-name':13,'p1-next':23}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
+ a.equal(story.lines.length,({'p1-bread':16,'p1-dress':24,'p1-lesson':16,'p1-nest':26,'p1-watch':13,'p1-name':13,'p1-next':23}[storyId]??8));a(fs.existsSync('assets/'+story.bg+'.webp'));
  for(const line of story.lines)a(fs.existsSync(voices[JSON.stringify(line)].file));
 }
 
 // Load the same order-dependent content and route controllers as index.html.
 const run=code=>vm.runInContext(code,c);
 const core=run('HMCore'),book=core.episodes;
+// Episode 2 ties the return route to the mill without changing the bread quiz.
+{
+ const bread=book[1],clips=JSON.parse(read('docs/dev1466/voice.json'));
+ const player={window:{}};
+ vm.runInNewContext(read('engine/voice1107.js'),player);
+ a.equal(bread.id,'p1-bread');a.equal(bread.quiz.at,13);
+ a.equal(Object.keys(clips).length,8);
+ const parts=run('HMStoryRuby419.parts');
+ for(const pair of bread.lines.slice(1,9)){
+  const key=JSON.stringify(pair),clip=clips[key];
+  a.equal(clip.speakerId,pair[0]==='ミティ'?43:8);
+  a.equal(player.window.HMVoice1107[key],clip.file);
+  a.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(clip.file)).digest('hex'),clip.sha256);
+  a.equal(parts(pair[1]).map(([w,r])=>r||w).join('').replace(/\s/g,''),clip.reading);
+ }
+ a.match(bread.lines.map(l=>l[1]).join(''),/光の道.*人間界.*王国.*水車が回った.*花の精.*星の精.*魔法石/);
+ a.match(bread.illustration(15).portrait,/ch-mint-worried/);
+ for(const i of [1,3,5,7,11,14]){
+  const img=bread.illustration(i).portrait;
+  a.equal(img,bread.illustration(i,true).portrait);
+  a.ok(fs.existsSync(img.match(/src="([^"]+)"/)[1]),img);
+ }
+}
 a.equal(book.length,55);a.deepEqual(Array.from(book,e=>e.id),ids);
 a.deepEqual(Array.from(run('HMData.chapters.flatMap(c=>c.episodes)'),e=>e.id),ids);
 a.equal(book.filter(e=>e.quiz).length,20);
@@ -120,7 +143,13 @@ for(const [i,ep] of episodes.entries()){
    a(fs.existsSync(art.background.split('"')[1]),art.background);
   }
   a.equal(core.complete(state,ep.id,0),null);
-  for(let j=0;j<ep.quiz.at;j++)ui.hmNext(1);
+  for(let j=0;j<ep.quiz.at;j++){
+   ui.hmNext(1);
+   if(ep.id==='p1-bread'&&j===4){
+    ui.s=JSON.parse(stored);ui.hmRun=null;ui.hmStart(ep.id);a.equal(ui.hmRun.line,5);
+    ui.hmNext(-1);a.equal(ui.hmRun.line,4);ui.hmNext(1);
+   }
+  }
   const wrong=controls.children[1+(ep.quiz.correct+1)%3],right=controls.children[1+ep.quiz.correct];
   wrong.onclick();a.equal(status.textContent,ep.quiz.hint);
   verifyReading(page.querySelector(':scope > p'),ep.lines[ep.quiz.at][1]);

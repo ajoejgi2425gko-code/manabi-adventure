@@ -4,6 +4,7 @@ const extra=`遊ぼう:あそぼう 芽:め 次々:つぎつぎ 消し:けし �
 // Dialogue, story titles, speaker names and replay share the same longest-match readings.
 const storyWords=`
 伸ば:のば 胸:むね 愛:あい
+人間界:にんげんかい 住ん:すん 夜空:よぞら 飾る:かざる
 暮:く 屋:や 最近:さいきん 様子:ようす 姉:ねえ 七歳:ななさい 娘:むすめ 横:よこ
 粉:こな 父:とう 弱:よわ 机:つくえ 小:ちい 走:はし 拭:ふ 盾:たて
 狙:ねら 転校生:てんこうせい 寄宿舎:きしゅくしゃ 担任:たんにん 初:はじ 授業:じゅぎょう 町:まち 回:かい

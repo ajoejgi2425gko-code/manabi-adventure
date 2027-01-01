@@ -23,7 +23,7 @@ for(const e of [...es,...shadows]){
   if(v[k])count1430++;
  }
 }
-assert.equal(clips,609);assert.equal(count1430,9);
+assert.equal(clips,617);assert.equal(count1430,9);
 assert.equal(h.cards.length,7);
 for(const [bg,w,t] of h.cards){
  assert.ok(fs.existsSync('assets/cg-'+bg+'.webp'));
@@ -71,7 +71,7 @@ assert.equal(h.picture(es[0],0,art),null);
 assert.equal(h.picture(es[7],4,{querySelector:()=>({src:'assets/cg-aqua-transform1396.png'})}),'assets/cg-aqua-transform1396.png');
 assert(!read('index.html').includes('engine/dev1092.js'));
 for(const [source,old] of [['ui302','ミティと 宝物を みにいく'],['dev734','ぼうけん・魔法の 成長'],['dev1215','まほうの せいちょう'],['dev722','まほうの なまえ'],['dev1004','data-letter1010'],['friends1423','hmLetterBox(']])assert(!read('engine/'+source+'.js').includes(old),source);
-console.log('PASS 609 story voices, 7 letters, completion, rewards, rollback and playback');
+console.log('PASS 617 story voices, 7 letters, completion, rewards, rollback and playback');
 // Drive the actual first chapter preview through the shared renderer.
 let modal,spoken=0,delay=0,clock;
 Object.assign(c,{

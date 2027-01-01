@@ -103,8 +103,13 @@ async function check(){
   a.equal(seen.at(-1),i);a.equal(recorded,duets[JSON.stringify(pair)].file);clip.onended();
  }
  a.equal(seen.length,21);a.equal(seen.at(-1),'end');
- a.equal(Object.keys(c.window.HMVoice1107).length,3698);
+ a.equal(Object.keys(c.window.HMVoice1107).length,3706);
  for(const [key,v] of Object.entries(duets))a.equal(c.window.HMVoice1107[key],v.file);
+ const mill=JSON.parse(read('docs/dev1466/voice.json'));
+ for(const [key,v] of Object.entries(mill)){
+  recorded=null;spoken=null;c.hmSpeakLines1015([JSON.parse(key)]);
+  a.equal(recorded,v.file);clip.onerror();a.equal(spoken,v.reading);
+ }
  for(const [k,file] of Object.entries(c.window.HMVoice1107)){
   let [w,t]=JSON.parse(k);recorded=null;spoken=null;
   c.hmSpeakLines1015([[w,t]]);a.equal(recorded,file,k);a.equal(spoken,null);
@@ -124,7 +129,7 @@ async function check(){
   a.equal(recorded,updates[key].file);
   a.equal(clip.playbackRate??1,line[0]==='フレア'?1.16:line[0]==='クリスタル女王'?1.18:1);
  }
- console.log('PASS 3698 selections, 11 school clips and 89 fallback cues');
+ console.log('PASS 3706 selections, 11 school clips and 97 fallback cues');
  const key=Object.keys(c.window.HMVoice1107)[0];c.hmSpeakLines1015([JSON.parse(key)]);a.equal(recorded,c.window.HMVoice1107[key]);
  c.s.voiceEnabled1107=false;a.equal(c.hmSpeakLines1015([JSON.parse(key)]),false);
  console.log('PASS live/replay timing, cancel, skip, failure, timeout, 32 new recordings and 32 fallback readings, speech ducking and recorded priority')

@@ -1,0 +1,74 @@
+{
+  "[\"リボン\",\"ねえ、あの光の道の先に見えるの、わたしの部屋の窓？\"]": {
+    "file": "assets/voice1107/73ea1599a09317728bdbb58e6196494efe1d9fb1ed13406b4629468fb0fc51d6.wav",
+    "sha256": "73ea1599a09317728bdbb58e6196494efe1d9fb1ed13406b4629468fb0fc51d6",
+    "reading": "ねえ、あのひかりのみちのさきにみえるの、わたしのへやのまど？",
+    "speakerId": 8,
+    "seconds": 4.14,
+    "rms": 1432,
+    "emotion": "surprise"
+  },
+  "[\"ミティ\",\"うん。リボンの住んでる人間界と、この王国をつなぐ道だよ。\"]": {
+    "file": "assets/voice1107/f4915850b68f327d8495655d96f7590ca1d51a2ae0682b1ae0670fed12b208c9.wav",
+    "sha256": "f4915850b68f327d8495655d96f7590ca1d51a2ae0682b1ae0670fed12b208c9",
+    "reading": "うん。リボンのすんでるにんげんかいと、このおうこくをつなぐみちだよ。",
+    "speakerId": 43,
+    "seconds": 4.43,
+    "rms": 2321,
+    "emotion": "normal"
+  },
+  "[\"リボン\",\"じゃあ、帰るときもあの道を通るんだね。あっ、水の精が手を振ってる！\"]": {
+    "file": "assets/voice1107/fdd0a988e2081dfd5139c1d5fa534c825940dfdbf7cba4a519e705b86844eab3.wav",
+    "sha256": "fdd0a988e2081dfd5139c1d5fa534c825940dfdbf7cba4a519e705b86844eab3",
+    "reading": "じゃあ、かえるときもあのみちをとおるんだね。あっ、みずのせいがてをふってる！",
+    "speakerId": 8,
+    "seconds": 4.78,
+    "rms": 1788,
+    "emotion": "joy"
+  },
+  "[\"ミティ\",\"ほら、あの子が川の水を流すと……。\"]": {
+    "file": "assets/voice1107/94489d3696e874ad81456fd95cdeea045896515c7bdaeeb90cbf7ca82fd7ab60.wav",
+    "sha256": "94489d3696e874ad81456fd95cdeea045896515c7bdaeeb90cbf7ca82fd7ab60",
+    "reading": "ほら、あのこがかわのみずをながすと……。",
+    "speakerId": 43,
+    "seconds": 2.6,
+    "rms": 2491,
+    "emotion": "gentle"
+  },
+  "[\"リボン\",\"わあ、水車が回った！　……くんくん。パンのいいにおい！\"]": {
+    "file": "assets/voice1107/cc723dda39733d5583456c2333b5f4cd360970d4d6de18c37da3e18db4f38069.wav",
+    "sha256": "cc723dda39733d5583456c2333b5f4cd360970d4d6de18c37da3e18db4f38069",
+    "reading": "わあ、すいしゃがまわった！……くんくん。パンのいいにおい！",
+    "speakerId": 8,
+    "seconds": 3.68,
+    "rms": 1637,
+    "emotion": "joy"
+  },
+  "[\"ミティ\",\"ふふっ。花の精は花を咲かせて、星の精は夜空に星を飾るんだよ。\"]": {
+    "file": "assets/voice1107/fa253f5a05e7bc3dca116758f8d77f88c422b47e5075c4c4b84c770f93fa3f38.wav",
+    "sha256": "fa253f5a05e7bc3dca116758f8d77f88c422b47e5075c4c4b84c770f93fa3f38",
+    "reading": "ふふっ。はなのせいははなをさかせて、ほしのせいはよぞらにほしをかざるんだよ。",
+    "speakerId": 43,
+    "seconds": 5.14,
+    "rms": 2092,
+    "emotion": "normal"
+  },
+  "[\"リボン\",\"じゃあ、魔法石の光がなくなったら……あの子も、川を流せなくなるの？\"]": {
+    "file": "assets/voice1107/1b1590a1363568511f55f9372f0c10f4bbab1f930fb20d6474b903306236aa2c.wav",
+    "sha256": "1b1590a1363568511f55f9372f0c10f4bbab1f930fb20d6474b903306236aa2c",
+    "reading": "じゃあ、まほうせきのひかりがなくなったら……あのこも、かわをながせなくなるの？",
+    "speakerId": 8,
+    "seconds": 5.09,
+    "rms": 2048,
+    "emotion": "worried"
+  },
+  "[\"ミティ\",\"うん。だから、ぼく、ここのパン屋さんが心配で……。\"]": {
+    "file": "assets/voice1107/424501a375ba60b88d371bf930938ccb712f97c693e9b4bc66ce24bcc2504b5c.wav",
+    "sha256": "424501a375ba60b88d371bf930938ccb712f97c693e9b4bc66ce24bcc2504b5c",
+    "reading": "うん。だから、ぼく、ここのパンやさんがしんぱいで……。",
+    "speakerId": 43,
+    "seconds": 3.91,
+    "rms": 2184,
+    "emotion": "worried"
+  }
+}
