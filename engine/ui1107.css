@@ -498,3 +498,12 @@
 /* dev1208: distinguish a retry, requested hint and unsuccessful save. */
 #app .practice1206 #feedback[data-state1206="hint"]{background:#f2ecfa!important;color:#563b70!important}
 #app .practice1206 #feedback[data-state1206="save-error"]{background:#fff0d9!important;color:#754618!important}
+
+/* The heart and the bell are low in these compositions. Reserve dialogue space. */
+@media (orientation:landscape){
+ #app .story707 .story285Frame.viewFrame1107.cgFrame749:not(.artOnly1107)>.cgScene749.viewArt1107:has(>img:is([src$="cg-spring1457.png"],[src$="cg-bell1457.png"])){grid-row:2!important}
+ #app .replay759.viewFrame1107:not(.artOnly1107):has(>.replayArt759>img:is([src$="cg-spring1457.png"],[src$="cg-bell1457.png"])){
+  grid-template-rows:48px minmax(0,1fr) auto!important;
+ }
+ #app .replay759.viewFrame1107:not(.artOnly1107):has(>.replayArt759>img:is([src$="cg-spring1457.png"],[src$="cg-bell1457.png"]))>.viewDialog1107{grid-row:3!important}
+}

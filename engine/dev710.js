@@ -42,7 +42,7 @@ const HMCG710=Object.freeze({
  'cg757-c4e1.webp':["眠れない夜", 'ものがたり'],
 
  'cg745-c1e1.webp':["窓辺の星", "ものがたり"],
- 'cg745-c1e4.webp':["はじめての共闘", "ものがたり"],
+ 'cg-spring1457.png':["はじめての共闘", "ものがたり"],
  'cg745-c2e3.webp':["小さな火の精", "ものがたり"],
  'cg745-c2e1.webp':["消えたランタン", "ものがたり"],
  'cg745-c1e5.webp':["ふたりの約束", "ものがたり"],
@@ -62,12 +62,14 @@ const HMCG710=Object.freeze({
  'cg-flare-magic.webp':['フレアの まほう','ぼうけん'],
  'cg-flora-magic.webp':['フローラの まほう','ぼうけん'],
  ...Object.fromEntries(Object.entries(HMFriendCG).map(([f,[file,title]])=>[file,[title,'なかま']])),
- "cg760-c4e3.webp":["ルルの鈴", 'ものがたり'],
+ "cg-bell1457.png":["ルルの鈴", 'ものがたり'],
  "cg-chart1449.png":["星の手紙", 'ものがたり'],
  "cg760-c5e3.webp":["騎士の灯台", 'ものがたり'],
 });
 // Older crops share the same discovery with the current illustration.
 const cgAliases710=new Map([
+ ["cg745-c1e4.webp","cg-spring1457.png"],
+ ["cg760-c4e3.webp","cg-bell1457.png"],
  ["cg757-c3e1.webp","cg-forest1449.png"],
  ["cg760-c5e1.webp","cg-chart1449.png"],
  ["cg-school749.webp","cg-school1449.png"],

@@ -66,7 +66,7 @@ assert.match(forest.lines[0][1],/小鳥/);
 assert.equal(c.storyCG775(forest,0),'cg-forest1449.png');
 assert.equal(c.storyCG775(forest,6),null);
 assert.ok(registry['cg-nocturne-lantern.png']);
-for(const [old,current] of [["cg757-c3e1.webp","cg-forest1449.png"],["cg760-c5e1.webp","cg-chart1449.png"],["cg-school749.webp","cg-school1449.png"],['cg745-c1e2.webp','cg-garden749.webp'],['cg745-c1e3.webp','cg-aqua749.webp'],['cg745-school.webp','cg-school1449.png']]){
+for(const [old,current] of [...[["cg745-c1e4.webp","cg-spring1457.png"],["cg760-c4e3.webp","cg-bell1457.png"]],["cg757-c3e1.webp","cg-forest1449.png"],["cg760-c5e1.webp","cg-chart1449.png"],["cg-school749.webp","cg-school1449.png"],['cg745-c1e2.webp','cg-garden749.webp'],['cg745-c1e3.webp','cg-aqua749.webp'],['cg745-school.webp','cg-school1449.png']]){
  assert.ok(!Object.hasOwn(registry,old)&&Object.hasOwn(registry,current));
  assert.deepEqual([...c.cgRead710([old])],[current]);
  assert.deepEqual([...c.cgRead710([old,current])],[current]);
@@ -116,4 +116,16 @@ assert.deepEqual([...c.cgRead710(['cg745-school.webp','cg-school749.webp','cg-sc
  panel.children.at(-1).oncancel({preventDefault:noop});
  assert.equal(JSON.stringify(c.s),saved);
  console.log('PASS song choice, late load, full picture, save retry and replay');
+}
+
+for(const [id,index,who,phrase,file] of [
+ ['c1e4',6,'リボン','アクアの魔法が泉','cg-spring1457.png'],
+ ['c4e3',3,'フレア','鈴が あるよ','cg-bell1457.png']
+]){
+ const episode=book.find(e=>e.id===id);
+ assert.equal(episode.lines[index][0],who);
+ assert(episode.lines[index][1].includes(phrase));
+ assert.deepEqual([...episode.lines].flatMap((_,i)=>c.storyCG775(episode,i)===file?[i]:[]),[index]);
+ const image=fs.readFileSync('assets/'+file);
+ assert(image.readUInt32BE(16)>image.readUInt32BE(20));
 }
