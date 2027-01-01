@@ -423,5 +423,35 @@ console.log('PASS three companion routes, gift, play, mail, replay and portrait'
 s.hmCampaign.kingdom.items.shell=2;
 doors[1].onclick();tap('すきな もの');ok=false;tap('ひとつ あげる');
 assert.equal(s.hmCampaign.kingdom.items.shell,2);ok=true;tap('ひとつ あげる');
-assert.equal(s.hmCampaign.kingdom.items.shell,1);tap('おへんじを よむ');close();
+assert.equal(s.hmCampaign.kingdom.items.shell,1);tap('おへんじを よむ');
 console.log('PASS direct favorite gift, rollback and letter');
+
+const actions1454=()=>modal().children[2].children[1].children;
+const gift1454=api.mail('aqua').find(x=>x.id==='gift'+s.friends1423.aqua.sent);
+assert.equal(modal().children[2].children[0].textContent,gift1454.text);
+const snapshot1454=JSON.stringify(s);
+ok=false;tap('わたしも うれしい');assert.equal(JSON.stringify(s),snapshot1454);
+ok=true;tap('わたしも うれしい');assert.equal(api.mail('aqua').find(x=>x.id===gift1454.id).answer,0);
+back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おてがみ/);
+tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
+back1438();back1438();tap('すきな もの');close();
+doors[3].onclick();tap('おてがみを よむ');back1438();tap('みんなの おくりもの');back1438();close();
+for(const f of Object.keys(api.cast)){
+ fixed();start1438(f,6);
+ for(let i=0;i<6;i++)pair1438(i,i+6);
+ const saved=JSON.stringify(s);
+ if(f==='aqua'){tap('アルバムを みる');tap('おてがみを よむ');back1438()}
+ back1438();tap('しんけい');close();drain();assert.equal(JSON.stringify(s),saved);
+}
+console.log('PASS direct replies, saved answers, album and game return routes for five friends');
+const query1454=ctx.app.querySelector;
+let selected1454='aqua';
+ctx.app.querySelector=selector=>{
+ if(selector==='[data-friend734="flare"]')return {click(){selected1454='flare'}};
+ if(selector==='.friendDetail734')return {querySelectorAll:()=>[oldAction(selected1454+' の おもいで','',true)]};
+ return query1454(selector);
+};
+doors[3].onclick();tap('みんなの おくりもの');tap('フレア');tap('flare の おもいで');
+assert.equal(visited,'flare の おもいで');
+ctx.app.querySelector=query1454;
+console.log('PASS replay follows the selected album');

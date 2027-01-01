@@ -344,7 +344,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const next=ranksAt(bond(f));
   const portrait=detail.parentElement?.querySelector('.portrait734');
   if(portrait){
-   const options=button('おへや・きせかえ',jump('visit'));
+   const options=button('おへや・きせかえ・おちゃかい',jump('visit'));
    options.className='visit1452';options.setAttribute('aria-label',name(f)+'の おへや・きせかえ・おちゃかい');
    portrait.append(options);
   }
@@ -375,7 +375,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const row=cast[f],box=E('section','buddy1423'),top=E('div','top1423'),title=E('strong'),stage=E('div','stage1423'),side=E('div','side1423'),line=E('div','line1423'),actions=E('div','actions1423');
   const rest=[...panel.children].filter(x=>!x.inert),origin=document.activeElement;
   const live=()=>owner===s&&box.isConnected&&available(f)&&!document.hidden&&matchMedia('(orientation: landscape)').matches;
-  let serial=0,changed=false;
+  let serial=0,changed=false,resultFrom='home',albumFrom='home',mailFrom='album';
   function close(refresh=true){
    serial++;stopStoryVoice611();box.remove();rest.forEach(x=>x.inert=false);
    if(owner!==s)return;
@@ -411,10 +411,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
      const before=bond(f),result=HMKingdom.gift(hmState(),f,item);
      if(!result)return offer();
      if(!sendGift(f,item,result.state))return warn();
-     give.disabled=true;changed=true;page='result';begin('ありがとう！',true);say(result.message);
+     give.disabled=true;changed=true;resultFrom='home';page='result';begin('ありがとう！',true);say(result.message);
      const gain=bond(f)-before;
      if(gain>0)actions.append(E('strong','gain1423','♡ なかよし ＋'+gain));
-     add('おへんじを よむ',()=>show('mail'));
+     const id='gift'+data(f).sent;
+     add('おへんじを よむ',()=>{mailFrom='home';letter(id)});
      add('おはなしへ',()=>show('home'));
     });
    }
@@ -427,10 +428,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(playing(page))return show(page.slice(0,-1));
    if(['memory','memoryResult','local'].includes(page))return show('game');
    if(page===originPage||['home','door','invite'].includes(page))return close();
-   show(['photo','gifts'].includes(page)?'album':page==='letter'?'mail':page==='mail'&&originPage==='album'?'album':'home');
+   const parents={photo:'album',gifts:'album',letter:'mail',mail:mailFrom,album:albumFrom,result:resultFrom};
+   show(parents[page]||'home');
   });
   top.append(back,title,btn('よみあげ',()=>speak(line.textContent,name(f))),btn('とじる',()=>close()));
-  box.setAttribute('role','dialog');box.setAttribute('aria-label',name(f)+'と ふたりの じかん');
+  box.setAttribute('role','dialog');box.setAttribute('aria-label',name(f)+'と すごす');
   box.onkeydown=e=>{if(e.key==='Escape')close()};
   line.setAttribute('role','status');side.append(line,actions);box.append(top,stage,side);rest.forEach(x=>x.inert=true);panel.append(box);back.focus();
   function begin(label,joy=false){
@@ -449,7 +451,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     if(!complete(f,kind,choice)){
      begin('もういちど');warn();add('ほぞんする',saveResult);return;
     }
-    done=true;changed=true;page='result';begin(ranks[ranksAt(bond(f))],true);
+    done=true;changed=true;resultFrom=kind==='game'?'game':'home';page='result';begin(ranks[ranksAt(bond(f))],true);
     say(answer);
     if(kind==='talk'||kind==='advice')add('すきな ものを きく',offer);
     const increase=bond(f)-before;
@@ -538,7 +540,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    const items=memories(f),p=data(f),n=hmState(),count=items.filter(x=>x[1]).length;
    begin('ゆうじょう アルバム　しゃしん '+count+' / 4',true);
    say(count?'ふたりの おもいで、どれを みようか？':'いっしょに あそんで、さいしょの しゃしんを とろう！');
-   add('おてがみを よむ・かく',()=>show('mail'));
+   const waiting=mail(f).filter(item=>item.answer===undefined).length;
+   add('おてがみを よむ・かく'+(waiting?'　おへんじ まだ '+waiting+'つう':''),()=>show('mail'));
    links('album');
    present(n);
    add('みんなの おくりもの　'+HMKeepsakes.read(n.keepsakes).length+' / 5',()=>show('gifts'));
@@ -573,6 +576,9 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    add('あそびを えらぶ',()=>answer('game'));add('おしゃべり しよう',()=>answer('talk'));add('また こんど',()=>answer(null));
   }
   function show(next){
+   // Return to a menu, never replay a completed activity or its reward.
+   if(next==='album'&&page==='result')albumFrom=resultFrom;
+   if(next==='mail'&&page!=='letter')mailFrom=page==='result'?resultFrom:page;
    page=next;const p=data(f),level=ranksAt(bond(f));
    begin(ranks[level]);
    if(page==='visit'){
@@ -588,7 +594,10 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
      const status=owned.includes(k)?HMKeepsakes.items[k][0]+(display.includes(k)?'　かざっているよ':''):HMKeepsakes.available(n,k)?'🎁 うけとれるよ':'まだ ひみつ';
      const tile=add(name(k)+'　'+status,()=>{
       if(k===f)return show('album');
-      close();open(k,'album',null,refreshRoom);
+      close();
+      const card=detail&&app.querySelector('[data-friend734="'+k+'"]');
+      card?.click?.();
+      open(k,'album',null,refreshRoom,card?app.querySelector('.friendDetail734'):null);
      });
      tile.disabled=!available(k);
     }
@@ -608,7 +617,6 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    }
    if(page==='mail'){
     say('リボンに おてがみを かいたよ。');
-    for(const item of mail(f))add((item.answer===undefined?'♡ ':'✓ ')+(item.id.startsWith('gift')?'おくりものの おれい':item.id.startsWith('day')?item.id.slice(3)+'にちめの おてがみ':item.id==='play'?'あそんだ きねん':item.id==='talk'?'そうだんの おれい':'しんゆうの やくそく'),()=>letter(item.id));
     const status=keepsake(f);
     add(status==='locked'?'なかよし 3 で おてがみ':(status==='read'?'✓ ':'♡ ')+'ゆうじょうの おてがみ',()=>{
      const n=hmState();
@@ -621,7 +629,20 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
      page='letter';begin('ゆうじょうの おてがみ',true);say(HMLetters.messages[f]);
      if(HMKeepsakes.available(hmState(),f))add('ゆうじょう アルバムへ',()=>show('album'));
      add('おてがみに もどる',()=>show('mail'));
-    });return;
+    });
+    const letters=mail(f);
+    for(const answered of [false,true]){
+     const group=letters.filter(item=>(item.answer!==undefined)===answered);
+     if(!group.length)continue;
+     actions.append(E('strong','gain1423',answered?'おへんじ したよ':'おへんじを かこう'));
+     for(const item of group){
+      const id=item.id;
+      const label=id.startsWith('gift')?(gifts[item.item]||'おくりもの')+'の おれい　#'+id.slice(4):
+       id.startsWith('day')?id.slice(3)+'にちめの おてがみ':id==='play'?'あそんだ きねん':id==='talk'?'そうだんの おれい':'しんゆうの やくそく';
+      add((answered?'✓ ':'♡ ')+label,()=>letter(id));
+     }
+    }
+    return;
    }
    if(page==='talk'||page==='advice'){
     const i=topic(f,page),q=chats[f][i];
@@ -699,11 +720,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     add('また こんど',()=>show('home'));return;
    }
    if(page==='forever'&&level===4)return promise(0);
-   page='home';begin('おはなし');say(hello(f));
+   page='home';begin('おはなし');actions.className='actions1423 chats1454';say(hello(f));
    if(typeof friendship510!=='undefined'){
     const index=friendshipRead510(hmState().friendship510)[f].length;
     const next=friendship510[f][index];
-    if(next)add('つぎの おはなし　'+next[0],()=>go(()=>friendshipOpen510(f)));
+    if(next)add('つぎの おはなし　'+next[0],()=>go(()=>friendshipOpen510(f))).className='next1454';
    }
    add('きょうの おしゃべり',()=>show('talk'));
    add('なやみを きいて こたえる',()=>show('advice'));
