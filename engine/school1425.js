@@ -839,7 +839,7 @@ const HMStudy1425=(()=>{
   help.className='help1425';const choices=panel.querySelector('.practiceControls712 .choices');
   if(choices&&!q.game&&!q.gamePractice)choices.after(help);else panel.querySelector('.practiceControls712')?.append(help);
  }
- function report(host,parents=false){
+ function report(host,parents=false,settings=null){
   const d=modal(app,'まほうの せいちょう',()=>{host?.()}),{body,head}=d;
   const state=read(),level=Math.min(4,num(state.rank)),st=num(state.stars),left=goals[level+1]-st;
   const show=()=>{
@@ -879,6 +879,8 @@ const HMStudy1425=(()=>{
   }
   if(parents){
    d.name.textContent='おうちの かたへ';
+   d.root.setAttribute('aria-label',d.name.textContent);
+   if(settings)head.append(button('保護者設定',()=>{if(d.live()){d.close();settings()}}));
    parent();
   }else{
    head.append(button('保護者の方へ',()=>{d.close();familyReport(host)}));
@@ -1212,13 +1214,14 @@ const HMStudy1425=(()=>{
   }
   begin();
  }
- function familyReport(refresh){
-  if(!s.pin){report(refresh,true);return}
+ function familyReport(refresh,settings=null){
+  if(!s.pin){report(refresh,true,settings);return}
   const d=modal(app,'おうちの かたへ'),box=E('div','side1425 parent1425'),pin=E('input'),msg=E('p');
   pin.type='password';pin.inputMode='numeric';pin.placeholder='PIN';
   const enter=button('開く',()=>{
+   if(!d.live())return;
    if(pin.value!==String(s.pin)){msg.textContent='PINが違います';return}
-   d.close();report(refresh,true);
+   d.close();report(refresh,true,settings);
   });
   pin.onkeydown=e=>{if(e.key==='Enter')enter.click()};
   box.append(E('strong','','保護者用のPINを入力してください'),pin,enter,msg);d.body.append(box);pin.focus();
@@ -1242,5 +1245,5 @@ const HMStudy1425=(()=>{
   refresh();quick.prepend(bar);
   return home;
  }
- return {dailyHint,classroom,shape,daily,dailyPlan,reading,prompt,exerciseHelp,clue,retryExam,graduate,albumData,album,correction,guide,adaptive,variant,events,periods,calendar,goalSettings,reviews,seasonal,theme,worked,visual,classProblem,chooseClass,school,record,practice,math,parse,question,puzzle,attempt,challenge,dayKey,rank,promote,addScore,companion,quest,report};
+ return {dailyHint,classroom,shape,daily,dailyPlan,reading,prompt,exerciseHelp,clue,retryExam,graduate,albumData,album,correction,guide,adaptive,variant,events,periods,calendar,goalSettings,reviews,seasonal,theme,worked,visual,classProblem,chooseClass,school,record,practice,math,parse,question,puzzle,attempt,challenge,dayKey,rank,promote,addScore,companion,quest,report,familyReport};
 })();

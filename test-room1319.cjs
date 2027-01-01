@@ -6,7 +6,7 @@ const c=vm.createContext({HMRoom901:art,HMRoom753:require('./engine/dev753.js'),
  roomSize526:size,roomDepth565:v=>v.layer1012??40,roomWall534:wall,
  HMRoom816:{isWindow:()=>false},HMRoomWindow772:{isCurtain:()=>false}});
 vm.runInContext(code.slice(0,code.indexOf('(()=>{'))+
- code.slice(code.indexOf('function roomFigureKey1012'),code.indexOf('/* Voice samples')),c);
+ code.slice(code.indexOf('function roomFigureKey1012'),code.indexOf('/* BGM volume')),c);
 const id='furn662-2',copy=id+'-copy1012-3';
 for(const ratio of [9/16,1,16/9,21/9]){
  for(const scale of [0.5,1,1.5,2,3]){
@@ -171,4 +171,19 @@ console.log('PASS furniture resize, saved pose restore, cancellation, rollback, 
  ctx.s=owner;const changed=request(2);im.src='assets/ch-ribbon-casual.webp';changed.ok();a.equal(im.src,'assets/ch-ribbon-casual.webp');
  a.ok(read('dev744').includes('function reset(){r._homePose1253=null;'));
  console.log('PASS star home pose load, failure, reset, late callback and profile change');
+}
+
+// The sound menu controls music and narration without changing recorded voices.
+{
+ const node=()=>({children:[],isConnected:true,setAttribute(){},append(...x){this.children.push(...x)},add(x){this.append(x)}});
+ let section,saved=false,sync=0;
+ const env={s:{},document:{createElement:node},Option:class{},hmAudioSettings(){},stopStoryVoice611(){},
+  app:{querySelector:()=>({insertBefore:x=>section=x})},roomSave1318:()=>saved,
+  HMMusic:{level1015:()=>env.s.musicLevel1015??65,syncGain1015:()=>sync++}};
+ vm.runInNewContext(code.slice(code.indexOf('/* BGM volume'),code.indexOf('/* dev1013: room')),env);
+ env.hmAudioSettings();const [label,auto,status]=section.children,volume=label.children[0];
+ a.equal(volume.children.length,3);volume.value='35';volume.onchange();a.equal(volume.value,'65');a.match(status.textContent,/ほぞん/);
+ saved=true;volume.value='35';volume.onchange();a.equal(sync,1);a.equal(env.s.musicLevel1015,35);
+ auto.onclick();a.equal(env.s.storyAutoVoice611,false);saved=false;auto.onclick();a.equal(env.s.storyAutoVoice611,false);
+ saved=true;env.s={};auto.onclick();a.deepEqual(env.s,{});a.ok(!code.includes('ききくらべよう'));
 }

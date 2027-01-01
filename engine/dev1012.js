@@ -113,17 +113,34 @@ function roomBindFigures1012(stage,a,valid,redraw,fail,select){
  stage.addEventListener('lostpointercapture',cancel,true);
 }
 
-/* Voice samples in the ordinary sound menu, not just the parent menu. */
+/* BGM volume is separate from recorded dialogue and device speech. */
 (()=>{
  const old=hmAudioSettings;
- hmAudioSettings=function(){const ret=old.apply(this,arguments),p=app.querySelector('.hmPanel');if(!p)return ret;
-  const el=(tag,txt='')=>Object.assign(document.createElement(tag),{textContent:txt}),section=el('section'),title=el('h3','こえを ききくらべよう'),voice=el('select'),style=el('select'),status=el('p'),cast=el('select'),volume=el('select'),sample=el('button','リボンの こえを きく'),mity=el('button','ミティの こえを きく');section.className='voice1012';voice.setAttribute('aria-label','日本語の こえ');style.setAttribute('aria-label','こえの ふんいき');status.setAttribute('role','status');sample.type=mity.type='button';cast.setAttribute('aria-label','こえを えらぶ キャラクター');cast.add(new Option('みんなの 基本の こえ',''));for(const who of ['リボン','ミティ','アクア','フレア','フローラ','ルーナ','ステラ'])cast.add(new Option(who,who));volume.setAttribute('aria-label','BGMの おおきさ');for(const [v,l] of [['35','ちいさく'],['65','ふつう'],['100','おおきく']])volume.add(new Option(l,v));volume.value=String(HMMusic.level1015());
-  for(const [key,name] of [['cute','かわいらしく'],['soft','やさしく'],['bright','明るく'],['calm','おだやか'],['natural','もとの こえ']])style.add(new Option(name,key));style.value=s.voiceStyle519||'cute';
-  function refresh(){if(!section.isConnected)return;voice.replaceChildren(new Option(cast.value?'みんなの 基本の こえ':'おすすめ（自動）',''));const voices=voices519();for(const v of voices)voice.add(new Option(v.name,v.voiceURI));voice.value=cast.value?(s.voiceCast1015?.[cast.value]||''):(s.voiceURI519||'');if(voice.selectedIndex<0)voice.selectedIndex=0;status.textContent=voices.length?'こえは たんまつに よって ちがうよ。':'日本語の こえが みつからないよ。おうちの 人に きいてね。'}
-  function change(key,value){const owner=s,had=Object.prototype.hasOwnProperty.call(owner,key),before=owner[key];owner[key]=value;if(!roomSave1318()){if(had)owner[key]=before;else delete owner[key];refresh();style.value=owner.voiceStyle519||'cute';status.textContent='ほぞん できなかったよ。もういちど ためしてね。';return false}return true}
-  function hear(who,text){refresh();const failed=()=>{if(section.isConnected)status.textContent='こえが きけなかったよ。たんまつの 音を かくにんしてね。'};if(!hmSpeakLines1015([[who,text]],failed))failed()}
-  cast.onchange=refresh;voice.onchange=()=>{if(!cast.value)return change('voiceURI519',voice.value);const next={...s.voiceCast1015};if(voice.value)next[cast.value]=voice.value;else delete next[cast.value];return change('voiceCast1015',next)};volume.onchange=()=>{change('musicLevel1015',Number(volume.value));volume.value=String(HMMusic.level1015());HMMusic.syncGain1015()};style.onchange=()=>change('voiceStyle519',style.value);sample.onclick=()=>hear('リボン','こんにちは！ いっしょに、まほうの せかいで あそぼうね！');mity.onclick=()=>hear('ミティ','ミティだよ！ きょうも いっしょに あそぼう！');
-  section.append(title,el('p','キャラクターごとに こえを えらべるよ。'),cast,voice,style,el('p','BGMの おおきさ（おはなし中は ちいさくなるよ）'),volume,sample,mity);for(const [who,text] of [['アクア','いっしょに、きれいな 音を さがそうね。'],['フレア','さあ、げんきに あそぼう！'],['フローラ','お花が きれいだね。'],['ルーナ','ゆっくり おはなし しようね。'],['ステラ','きらきらの 星を みに いこう！']]){const b=el('button',who+'の こえを きく');b.type='button';b.onclick=()=>hear(who,text);section.append(b)}const stop=el('button','こえを とめる');stop.type='button';stop.onclick=()=>{try{window.speechSynthesis?.cancel()}catch{}};section.append(stop,status);p.insertBefore(section,p.lastElementChild);refresh();window.speechSynthesis?.addEventListener?.('voiceschanged',refresh,{once:true});return ret;
+ hmAudioSettings=function(){
+  const ret=old.apply(this,arguments),p=app.querySelector('.hmPanel');if(!p)return ret;
+  const owner=s,section=document.createElement('section'),volume=document.createElement('select'),status=document.createElement('p');
+  section.className='voice1012';status.setAttribute('role','status');
+  const label=document.createElement('label');label.textContent='BGMの おおきさ ';
+  for(const [v,l] of [['35','ちいさく'],['65','ふつう'],['100','おおきく']])volume.add(new Option(l,v));
+  volume.value=String(HMMusic.level1015());
+  function change(key,value){
+   if(owner!==s||!section.isConnected)return false;
+   const had=Object.hasOwn(owner,key),before=owner[key];owner[key]=value;
+   if(roomSave1318()){status.textContent='';return true}
+   if(had)owner[key]=before;else delete owner[key];
+   status.textContent='ほぞん できなかったよ。もういちど ためしてね。';return false;
+  }
+  volume.onchange=()=>{
+   if(change('musicLevel1015',Number(volume.value)))HMMusic.syncGain1015();
+   volume.value=String(HMMusic.level1015());
+  };
+  const auto=document.createElement('button');auto.type='button';
+  function refresh(){
+   const on=owner.storyAutoVoice611!==false;
+   auto.textContent='じどう よみあげ '+(on?'ON':'OFF');auto.setAttribute('aria-pressed',String(on));
+  }
+  auto.onclick=()=>{if(change('storyAutoVoice611',owner.storyAutoVoice611===false)){stopStoryVoice611();refresh()}};
+  refresh();label.append(volume);section.append(label,auto,status);p.insertBefore(section,p.lastElementChild);return ret;
  };
 })();
 

@@ -140,9 +140,9 @@ const oldPhotos=JSON.stringify(s.bestDays1424);
 const detail=new N('div');
 api.entry(detail,'aqua');
 const labels=detail.children[0].children.slice(1).map(x=>x.textContent);
-assert.equal(labels.length,3);
+assert.equal(labels.length,6);
 assert.equal(labels[0],'おはなし');assert.match(labels[1],/あそぶ/);
-assert.match(labels[2],/アルバム.*おてがみ/);
+assert.match(labels[5],/アルバム.*おてがみ/);
 let roomUpdates=0;api.openAlbum('aqua',()=>roomUpdates++);tap('おてがみを よむ');tap('ゆうじょうの おてがみ');
 assert.ok(s.hmCampaign.letters.includes('aqua'));tap('アルバムへ');
 ok=false;tap('うけとる');assert.equal(s.hmCampaign.keepsakes.join(),'flare');
@@ -408,17 +408,29 @@ const portal=new N('div'),portrait=new N('div');
 portal.parentElement={querySelector:()=>portrait};
 let visited='',sent='';
 const oldAction=(textContent,code,album=false)=>({textContent,getAttribute:()=>code,hasAttribute:k=>album&&k==='data-replay914',click(){visited=textContent}});
-portal.querySelectorAll=()=>[oldAction('おへや','friendRoom551('),oldAction('きせかえ','friendDress552('),oldAction('おでかけの おはなしを もういちど','',true)];
+portal.querySelectorAll=()=>[Object.assign(oldAction('おへやに よぶ',''),{classList:{contains:k=>k==='inviteRoom734'}}),oldAction('おへや','friendRoom551('),oldAction('きせかえ','friendDress552('),oldAction('おでかけの おはなしを もういちど','',true)];
 ctx.hmGiftMenu=f=>sent=f;
 api.entry(portal,'aqua');
 const doors=portal.children[0].children;
-assert.equal(doors.length,4);
+assert.equal(doors.length,7);
 doors[1].onclick();tap('すきな もの');tap('プレゼント');assert.equal(sent,'aqua');
 doors[2].onclick();tap('しんけい');close();
-doors[3].onclick();tap('おてがみを よむ');close();
-doors[3].onclick();tap('おでかけの おはなし');assert.match(visited,/もういちど/);
-portrait.children[0].onclick();tap('きせかえ');assert.equal(visited,'きせかえ');
-console.log('PASS three companion routes, gift, play, mail, replay and portrait');
+doors[6].onclick();tap('おてがみを よむ');close();
+doors[6].onclick();tap('おでかけの おはなし');assert.match(visited,/もういちど/);
+assert.equal(portrait.children.length,0);
+ctx.roomVisit756=f=>visited='room:'+f;ctx.friendDress552=f=>visited='dress:'+f;
+ctx.teaGuests357=()=>Object.keys(api.cast);ctx.teaStart357=f=>visited='tea:'+f;
+for(const f of Object.keys(api.cast)){
+ const panel=new N('div');panel.querySelectorAll=portal.querySelectorAll;
+ api.entry(panel,f);const row=panel.children[0].children;
+ assert.deepEqual(row.slice(1,6).map(b=>b.textContent),['おはなし','あそぶ','おへや','きせかえ','おちゃかい']);
+ assert.match(row[6].textContent,/ゆうじょう アルバム/);
+ row[3].onclick();tap('の おへやへ');assert.equal(visited,'room:'+f);
+ row[3].onclick();tap('リボンの おへやに よぶ');assert.equal(visited,'おへやに よぶ');
+ row[4].onclick();assert.equal(visited,'dress:'+f);
+ row[5].onclick();assert.equal(visited,'tea:'+f);
+}
+console.log('PASS six companion routes, gift, play, mail, replay and portrait');
 
 s.hmCampaign.kingdom.items.shell=2;
 doors[1].onclick();tap('すきな もの');ok=false;tap('ひとつ あげる');
@@ -435,7 +447,7 @@ ok=true;tap('わたしも うれしい');assert.equal(api.mail('aqua').find(x=>x
 back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おてがみ/);
 tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
 back1438();back1438();tap('すきな もの');close();
-doors[3].onclick();tap('おてがみを よむ');back1438();tap('みんなの おくりもの');back1438();close();
+doors[6].onclick();tap('おてがみを よむ');back1438();tap('みんなの おくりもの');back1438();close();
 for(const f of Object.keys(api.cast)){
  fixed();start1438(f,6);
  for(let i=0;i<6;i++)pair1438(i,i+6);
@@ -451,7 +463,7 @@ ctx.app.querySelector=selector=>{
  if(selector==='.friendDetail734')return {querySelectorAll:()=>[oldAction(selected1454+' の おもいで','',true)]};
  return query1454(selector);
 };
-doors[3].onclick();tap('みんなの おくりもの');tap('フレア');tap('flare の おもいで');
+doors[6].onclick();tap('みんなの おくりもの');tap('フレア');tap('flare の おもいで');
 assert.equal(visited,'flare の おもいで');
 ctx.app.querySelector=query1454;
 console.log('PASS replay follows the selected album');

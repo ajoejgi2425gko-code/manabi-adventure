@@ -342,15 +342,12 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const unanswered=mail(f).filter(x=>x.answer===undefined).length;
   const fresh=keepsake(f)==='ready';
   const next=ranksAt(bond(f));
-  const portrait=detail.parentElement?.querySelector('.portrait734');
-  if(portrait){
-   const options=button('おへや・きせかえ・おちゃかい',jump('visit'));
-   options.className='visit1452';options.setAttribute('aria-label',name(f)+'の おへや・きせかえ・おちゃかい');
-   portrait.append(options);
-  }
   const n=hmState(),ready=HMKeepsakes.available(n,f)&&!HMKeepsakes.read(n.keepsakes).includes(f);
   box.append(E('strong','',ranks[next]+' ♡ '+(next===4?'20':('あと '+((next+1)*5-bond(f))+' で '+ranks[next+1]))),
    button('おはなし',jump('home')),button('あそぶ',jump('game')),
+   button('おへや',jump('visit')),
+   button('きせかえ',()=>{if(owner===s&&available(f))friendDress552(f)}),
+   button('おちゃかい',()=>{if(owner===s&&available(f)&&teaGuests357().includes(f))teaStart357(f)}),
    button('ゆうじょう アルバム'+(fresh||unanswered?'　✉ おてがみ':ready?'　🎁':''),jump('album')));
   const meter=detail.querySelector('.bondPanel896');if(meter)meter.after(box);else detail.prepend(box);
  }
@@ -582,7 +579,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    page=next;const p=data(f),level=ranksAt(bond(f));
    begin(ranks[level]);
    if(page==='visit'){
-    begin('いっしょに すごそう');say('なにを しようか？');links('visit');return;
+    begin('おへや');say('どっちの おへやで あそぶ？');
+    add(name(f)+'の おへやへ',()=>go(()=>roomVisit756(f)));
+    const invite=Array.from(detail?.querySelectorAll?.(':scope > button')||[]).find(b=>b.classList.contains('inviteRoom734'));
+    if(invite)add('リボンの おへやに よぶ',()=>go(()=>invite.click()));
+    return;
    }
    if(page==='invite')return invitation();
    if(page==='album')return album();

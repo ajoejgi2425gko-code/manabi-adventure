@@ -12,7 +12,17 @@
  for(const [key,label,art,fn] of destinations){const b=document.createElement('button');b.type='button';b.dataset.home728=key;const img=document.createElement('img');img.src='assets/'+art;img.alt='';const text=document.createElement('span');text.textContent=label;b.append(img,text);b.onclick=fn;nav.append(b)}
  // Keep the top strip for the player status and a single menu trigger.
  const gate=p.querySelector('.top231 > button[onclick="parentGate()"]');
- if(gate){gate.textContent='おうちの かたへ';body.prepend(gate)}
+ if(gate){
+  const owner=s;
+  gate.removeAttribute('onclick');gate.type='button';gate.textContent='おうちの かたへ';
+  gate.setAttribute('aria-label',gate.textContent);
+  gate.onclick=()=>{
+   if(s!==owner||!gate.isConnected)return;
+   extra.open=false;summary.focus();
+   HMStudy1425.familyReport(null,()=>parent());
+  };
+  body.prepend(gate);
+ }
  const gems=p.querySelector('.journey232');
  if(gems){
   const link=gems.querySelector('.gemlink235');
