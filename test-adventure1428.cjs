@@ -45,8 +45,24 @@ class Node{
  querySelector(q){return this.querySelectorAll(q)[0]}
  click(){this.onclick()}
 }
+for(const [f,gate] of [['aqua','c1e4'],['flare','c2e4'],['flora','c3e4']]){
+ const early=Q.duoArt(f,[data.find(d=>d.friend===f).unlock]);
+ assert.equal(early.portrait,'ch-'+f+'-casual');
+ assert.equal(early.useCG,false);
+ assert.ok(fs.existsSync('assets/'+early.portrait+'.webp'));
+ const late=Q.duoArt(f,[gate]);
+ assert.equal(late.useCG,true);
+ assert.ok(fs.existsSync('assets/cg-quest1443-'+f+'.png'));
+ assert.ok(fs.existsSync('assets/'+late.portrait+'.webp'));
+}
 function checkArt(id,error=false){
  const frame=app.querySelector('.art1443'),pic=app.querySelector('.picture1443');
+ if(['aqua','flare','flora'].includes(id)&&!Q.duoArt(id,c.s.hmCampaign.completed).useCG){
+  assert.ok(frame&&!pic);
+  assert.equal(frame.querySelectorAll('.duo1428')[1].src,'assets/ch-'+id+'-casual.webp');
+  assert.ok(frame.querySelector('.skill1441'));
+  frame.click();frame.click();assert.ok(!app.querySelector('.art1443'));return;
+ }
  assert.equal(pic.src,'assets/cg-quest1443-'+id+'.png');
  const bytes=fs.readFileSync(pic.src);
  assert.ok(bytes.readUInt32BE(16)>bytes.readUInt32BE(20));
@@ -138,7 +154,7 @@ for(const {id,friend,unlock} of data){
    solveBoss(id,a.simple338.quest.seed,()=>a.simple338.quest.barrier,true);
    const expected=Q.duet(friend,Q.mastery(friend).awake);
    if(friend==='flora'||friend==='luna'){
-    assert.equal(queued,undefined);click('ふたりで');assert.ok(app.querySelector('.skill1441'));checkArt(friend,friend==='flora');
+    assert.equal(queued,undefined);click('ふたりで');assert.ok(app.querySelector('.skill1441'));checkArt(friend,friend==='luna');
    }else{
     assert.deepEqual(queued.lines,expected.slice(0,2));
     const first=queued;click('もういちど');click('ふたりで');first.events.done();

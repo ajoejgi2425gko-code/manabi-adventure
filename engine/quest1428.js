@@ -47,6 +47,12 @@ const HMQuest1428=(()=>{
   ['ほしの ハートアーチ','ハートスターの はし','きらめく ほしよ、ハートの はしに なって！','２コンボから ずっと れんぞくまほう！','★']
  ];
  const replies=["アクア、ひとつぶずつ ハートで つなぐよ！","フレア、いっしょに はばたこう！","フローラ、ふたりで かねを ならそう！","ルーナ、ピンクの ひかりを かさねるよ！","ステラ、むこうまで ハートを とどけよう！"];
+ // The first three companions join before their transformation episode.
+ function duoArt(friend,completed){
+  const gate={aqua:'c1e4',flare:'c2e4',flora:'c3e4'}[friend];
+  if(gate&&!completed.includes(gate))return {portrait:'ch-'+friend+'-casual',useCG:false};
+  return {portrait:({aqua:'ch-aqua-magic',flare:'ch-flare',flora:'ch-flora',luna:'sprite892/luna-cast',stella:'sprite890/stella-cast'})[friend],useCG:true};
+ }
  function duet(f,awake){
   const i=team.indexOf(f);
   return [[powers[f][0],spells[i][2]],['リボン',replies[i]],['リボン',spells[i][Number(awake)]+'！']];
@@ -229,11 +235,11 @@ const HMQuest1428=(()=>{
   return {root,body,close,alive,notice,bar};
  }
  // One full landscape frame; no change to the battle save or the award transaction.
- function showArt(ui,id,label,proceed){
+ function showArt(ui,id,label,proceed,liveScene){
   if(!ui.alive()||ui.root.querySelector('.art1443'))return;
   const previous=document.activeElement,keys=ui.root.onkeydown;
   let active=true;
-  const next=btn('',dismiss,'art1443'),pic=el('img','picture1443');
+  const next=btn('',dismiss,'art1443'),pic=liveScene||el('img','picture1443');
   function dismiss(){
    if(!active||!ui.alive())return;
    active=false;next.remove();ui.bar.inert=ui.body.inert=false;
@@ -241,14 +247,15 @@ const HMQuest1428=(()=>{
    if(previous?.isConnected)previous.focus();else ui.bar.children[0].focus();
    proceed?.();
   }
-  pic.alt=label;pic.draggable=false;
-  pic.onerror=dismiss;
+  next.setAttribute("aria-label",label+" つぎへ");
+  if(!liveScene){pic.alt=label;pic.draggable=false;}
+  if(!liveScene)pic.onerror=dismiss;
   next.append(pic,el('span','next1443','つぎへ ›'));
-  if(proceed)next.append(el('span','next1443 name1443',label));
+  if(proceed&&!liveScene)next.append(el('span','next1443 name1443',label));
   ui.bar.inert=ui.body.inert=true;
   ui.root.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')next.click()};
   ui.root.append(next);next.focus();
-  pic.src='assets/cg-quest1443-'+id+'.png';
+  if(!liveScene)pic.src='assets/cg-quest1443-'+id+'.png';
  }
  function scene(id,after=false){
   const place=places[ids.indexOf(id)],field=el('div','field1428');
@@ -653,7 +660,8 @@ const HMQuest1428=(()=>{
     const lines=duet(friend,tech.awake),intro=lines.slice(0,2);
     const live=()=>a===hmAdventureRun&&a.owner===s&&q===z.q&&b.isConnected&&ui.alive();
     const captions=intro.map(([who,text])=>el('p','duetCaption1441',who+'「'+text+'」'));
-    const ribbon=image('ch-ribbon-magic','duo1428'),partner=image(({aqua:'ch-aqua-magic',flare:'ch-flare',flora:'ch-flora',luna:'sprite892/luna-cast',stella:'sprite890/stella-cast'})[friend],'duo1428');
+    const art=duoArt(friend,hmState().completed);
+    const ribbon=image('ch-ribbon-magic','duo1428'),partner=image(art.portrait,'duo1428');
     ui.bar.children[1].textContent=tech.skill;
     field.style.setProperty('--partner',color);
     field.append(ribbon,partner,el('span','heart1428','♥'));
@@ -694,7 +702,7 @@ const HMQuest1428=(()=>{
       spark.style.setProperty('--ray',j*22.5+'deg');ring.append(spark);
      }
      field.append(ring,el('strong','skill1441',lines[2][1]));
-     showArt(ui,friend,lines[2][1],finish);
+     showArt(ui,friend,lines[2][1],finish,art.useCG?null:field);
      const complete=()=>{if(ticket===epoch&&!ui.root.querySelector('.art1443'))finish()};
      if(s.storyAutoVoice611!==false&&enabled()&&hmSpeakLines1015([lines[2]],null,{done:complete})){setTimeout(complete,4500);return}
      setTimeout(complete,1450);
@@ -727,6 +735,6 @@ const HMQuest1428=(()=>{
    return ret;
   };
  }
- return {duet,seal,mastery,rank,decorate,init,ids,rule,step,done,wrong,hit,bonus,plus,resolve,restore,award,daily,install,atlas,battleGame};
+ return {duoArt,duet,seal,mastery,rank,decorate,init,ids,rule,step,done,wrong,hit,bonus,plus,resolve,restore,award,daily,install,atlas,battleGame};
 })();
 if(typeof app!=='undefined')HMQuest1428.install();
