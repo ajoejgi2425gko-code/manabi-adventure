@@ -228,6 +228,28 @@ const HMQuest1428=(()=>{
   root.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')exit.click()};
   return {root,body,close,alive,notice,bar};
  }
+ // One full landscape frame; no change to the battle save or the award transaction.
+ function showArt(ui,id,label,proceed){
+  if(!ui.alive()||ui.root.querySelector('.art1443'))return;
+  const previous=document.activeElement,keys=ui.root.onkeydown;
+  let active=true;
+  const next=btn('',dismiss,'art1443'),pic=el('img','picture1443');
+  function dismiss(){
+   if(!active||!ui.alive())return;
+   active=false;next.remove();ui.bar.inert=ui.body.inert=false;
+   ui.root.onkeydown=keys;
+   if(previous?.isConnected)previous.focus();else ui.bar.children[0].focus();
+   proceed?.();
+  }
+  pic.alt=label;pic.draggable=false;
+  pic.onerror=dismiss;
+  next.append(pic,el('span','next1443','つぎへ ›'));
+  if(proceed)next.append(el('span','next1443 name1443',label));
+  ui.bar.inert=ui.body.inert=true;
+  ui.root.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')next.click()};
+  ui.root.append(next);next.focus();
+  pic.src='assets/cg-quest1443-'+id+'.png';
+ }
  function scene(id,after=false){
   const place=places[ids.indexOf(id)],field=el('div','field1428');
   field.style.backgroundImage='url("'+HMAssets.scene(place[after?5:4])+'")';
@@ -414,7 +436,7 @@ const HMQuest1428=(()=>{
    if(round===5){
     sky.append(image('ch-ribbon-magic','prize1428'),cards);
     side.append(el('strong','','５つの まほうが そろった！'),el('p','','リボン「みんなの ひかりを、わたしの ハートで つなぐよ！」'),
-     btn('♥ みんなで はなつ！',()=>{if(store({celebrated:true},{crowned:true})){if(typeof HMAudio!=='undefined')HMAudio.play('victory');if(typeof speak==='function'&&s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak('やったね！ほしぞらにえがおがもどったよ！','ミティ')}}));
+     btn('♥ みんなで はなつ！',()=>{if(store({celebrated:true},{crowned:true})){showArt(ui,'dawn','みんなの ひかりで ほしぞらが もどった！');if(typeof HMAudio!=='undefined')HMAudio.play('victory');if(typeof speak==='function'&&s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false)speak('やったね！ほしぞらにえがおがもどったよ！','ミティ')}}));
    }else{
     const v=order[round],id=ids[v],friend=team[v],hints=[
      'からからの くもに みずを とどけて！','こおった くもを ほのおで とかして！','しおれた つぼみに はなの まほうを！','まぼろしを つきの かがみに うつして！','ほしの みちを つないで！'
@@ -455,6 +477,7 @@ const HMQuest1428=(()=>{
     side.append(choices);
    }
    ui.body.replaceChildren(sky,side);
+   if(!round&&!run.barrier)showArt(ui,'shadow','ほしぞらの かげが あらわれた！');
   }
   function mission(special){
    const key=special?'secret':'errand',path=special?ids:[task];
@@ -479,7 +502,7 @@ const HMQuest1428=(()=>{
       for(const f of team)party.append(image('ch-'+f+'-casual','ready1429'));
       field.append(party);side.prepend(el('strong','','✦ ハートの ゆうしゃ ✦'),el('p','','ミティ「やったね！ ほしぞらに えがおが もどったよ！」'));
      }
-     if(special)side.append(btn('もういちど あそぶ',()=>{if(saveBook({secret:null}))mission(true)}));
+     if(special)side.append(btn('えを みる',()=>showArt(ui,'dawn','みんなの ひかり')),btn('もういちど あそぶ',()=>{if(saveBook({secret:null}))mission(true)}));
      ui.body.replaceChildren(field,side);return;
     }
     const id=path[run.stage],p=places[ids.indexOf(id)],field=scene(id),side=el('div','questSide1428');
@@ -671,7 +694,8 @@ const HMQuest1428=(()=>{
       spark.style.setProperty('--ray',j*22.5+'deg');ring.append(spark);
      }
      field.append(ring,el('strong','skill1441',lines[2][1]));
-     const complete=()=>{if(ticket===epoch)finish()};
+     showArt(ui,friend,lines[2][1],finish);
+     const complete=()=>{if(ticket===epoch&&!ui.root.querySelector('.art1443'))finish()};
      if(s.storyAutoVoice611!==false&&enabled()&&hmSpeakLines1015([lines[2]],null,{done:complete})){setTimeout(complete,4500);return}
      setTimeout(complete,1450);
     }

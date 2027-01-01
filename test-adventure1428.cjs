@@ -45,6 +45,15 @@ class Node{
  querySelector(q){return this.querySelectorAll(q)[0]}
  click(){this.onclick()}
 }
+function checkArt(id,error=false){
+ const frame=app.querySelector('.art1443'),pic=app.querySelector('.picture1443');
+ assert.equal(pic.src,'assets/cg-quest1443-'+id+'.png');
+ const bytes=fs.readFileSync(pic.src);
+ assert.ok(bytes.readUInt32BE(16)>bytes.readUInt32BE(20));
+ if(error)pic.onerror();else frame.click();
+ assert.ok(!app.querySelector('.art1443'));
+ frame.click();
+}
 const app=new Node(),input=new Node(),status=new Node(),root=new Node(),combat=new Node();
 combat.className='battle338';root.className='combat708';
 const header=new Node();header.className='combatHead708';root.append(header,combat);
@@ -129,18 +138,18 @@ for(const {id,friend,unlock} of data){
    solveBoss(id,a.simple338.quest.seed,()=>a.simple338.quest.barrier,true);
    const expected=Q.duet(friend,Q.mastery(friend).awake);
    if(friend==='flora'||friend==='luna'){
-    assert.equal(queued,undefined);click('ふたりで');assert.ok(app.querySelector('.skill1441'));click('スキップ');
+    assert.equal(queued,undefined);click('ふたりで');assert.ok(app.querySelector('.skill1441'));checkArt(friend,friend==='flora');
    }else{
     assert.deepEqual(queued.lines,expected.slice(0,2));
     const first=queued;click('もういちど');click('ふたりで');first.events.done();
     assert.equal(queued.lines.length,2);
     const intro=queued;
-    if(id==='pond'){click('スキップ');intro.events.done();assert.equal(queued,intro)}
+    if(id==='pond'){intro.events.done();checkArt(friend);intro.events.done()}
     else{
      intro.events.line(1);intro.events.done();
      assert.deepEqual(queued.lines,expected.slice(2));
      assert.ok(app.querySelector('.skill1441'));
-     queued.events.done();queued.events.done();
+     queued.events.done();queued.events.done();checkArt(friend);
     }
    }
    delete c.hmSpeakLines1015;delete c.s.voiceEnabled1107;delete c.s.storyAutoVoice611;
@@ -166,6 +175,7 @@ for(const id of Q.ids){
  for(const j of id==='pond'?order.flatMap((n,i)=>Array(n).fill(i)):order)app.querySelector('.game1428 '+id+'1428').children.filter(b=>b.tag==='button')[j].click();
  click('つぎへ');
 }
+checkArt('shadow');
 for(let r=0;r<5;r++){
  const st=c.s.quest1428.secret,index=(st.day+2*r)%5,targets=app.querySelector('.call1429').children;
  assert.equal(st.round||0,r);
@@ -195,7 +205,8 @@ for(let r=0;r<5;r++){
  solveBoss(Q.ids[index],st.day+r,()=>c.s.quest1428.secret.barrier,true);
  assert.equal(c.s.quest1428.secret.round,r+1);
 }
-fail=true;click('みんなで はなつ');assert.ok(!c.s.quest1428.crowned);fail=false;click('みんなで はなつ');
+fail=true;click('みんなで はなつ');assert.ok(!c.s.quest1428.crowned&&!app.querySelector('.art1443'));fail=false;click('みんなで はなつ');
+checkArt('dawn');click('えを みる');checkArt('dawn');
 assert.ok(c.s.quest1428.crowned&&stored.quest1428.secret.celebrated);
 assert.equal(Q.rank(c.s.quest1428).i,4);
 assert.ok(app.all.some(n=>n.textContent?.includes('ハートの ゆうしゃ')));
