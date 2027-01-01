@@ -200,7 +200,8 @@ function sessionTest(k,challenge){
  save(){if(!attempts++)return false;saved=JSON.stringify(ctx.s);return true}};
  vm.runInNewContext(source,ctx);
  const api=ctx.window.HMAssessment998;
- assert.ok(api.open('4','math',k,challenge));
+ let returned;
+ assert.ok(api.open('4','math',k,challenge,null,true));
  for(let i=0;i<5;i++){
   const svg=app.querySelector('svg'),prompt=find('assessmentQuestion1022').textContent;
   const rays=svg.querySelectorAll('line').map(e=>e.attrs).filter(a=>a.x1===160&&a.y1===155&&a.stroke!=='#555');
@@ -225,6 +226,9 @@ function sessionTest(k,challenge){
  assert.equal(ctx.s.assessment998,undefined);
  const retry=find('assessmentRetry1205');retry.onclick();retry.onclick();
  assert.equal(attempts,2);
+ ctx.HMStudy1425={album:(grade,key)=>{returned=[grade,key]}};
+ const back=find('assessmentReturn1205');
+ assert.match(back.textContent,/ずかん/);back.onclick();assert.deepEqual(returned,['4',k]);
  ctx.s=JSON.parse(saved);
  assert.equal(ctx.s.assessment998.length,1);
  assert.equal(api.certified(k),!challenge);

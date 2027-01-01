@@ -660,7 +660,7 @@ const HMStudy1425=(()=>{
   'ひとつずつ できることが ふえたね！','さいごまで あきらめなかったね！','きみの がんばりが はなを さかせたよ！',
   'むずかしい なぞも とけたね！','かんがえる ちからが ほしみたいに ひかってる！','６ねんの まほうが みんなを てらしているよ！'
  ];
- function album(g=1){
+ function album(g=1,selected=null){
   const d=modal(app,'まほうせき ずかん'),body=d.body;
   function show(grade){
    const {items,complete}=albumData(grade),n=items.filter(v=>v.passed).length;
@@ -669,17 +669,21 @@ const HMStudy1425=(()=>{
     const b=button(String(i)+'ねん'+(read().certificates?.[i]?' ★':''),()=>show(i));
     b.setAttribute('aria-pressed',String(i===grade));tabs.append(b);
    }
-   const info=E('div','info1427');detail.append(tabs,info);
+   const info=E('div','info1427'),tiles=new Map();detail.append(tabs,info);
    d.name.textContent='まほうせき ずかん　'+grade+'ねん　'+n+' / '+items.length;
    function select(v){
+    for(const [k,b] of tiles)b.setAttribute('aria-pressed',String(k===v.k));
     const name=['まほうの たね','ちいさな いし','かがやく いし','かんせい！'][v.stage];
     const stone=E('span','stone1427 stage'+v.stage);
     const go=button(v.ready&&!v.passed?'かくにん テストへ':'いっしょに まなぶ',()=>{
      if(session)return;
      if(studyLimitReached709()){d.close();studyLimitScreen709();return}
      d.close();gradeMenu45(String(grade),v.t);
-     if(v.ready&&!v.passed)HMAssessment998.open(String(grade),v.t,v.k);
-     else HMCourse995.launch(String(grade),v.t,v.k);
+     if(v.ready&&!v.passed)HMAssessment998.open(String(grade),v.t,v.k,false,null,true);
+     else {
+      app.querySelector('.academyTabs746 [data-key="quick"]')?.click();
+      HMCourse995.launch(String(grade),v.t,v.k,true);
+     }
     });
     info.replaceChildren(stone,E('strong','',v.label+'　'+name),E('small','',v.passed?'ごうかく おめでとう！':v.ready?'テストで ５もんのうち ４もん できたら かんせい！':'れんしゅう '+v.n+'もん・じぶんで '+v.c+'もん。５もん いじょうで ８わりを めざそう。'),go);
    }
@@ -690,12 +694,12 @@ const HMStudy1425=(()=>{
     for(const v of items.filter(x=>x.t===t)){
      const b=button('',()=>select(v));b.append(E('span','stone1427 stage'+v.stage),E('span','',v.label));
      const status=['まだ','れんしゅうちゅう','テストへ','✓ かんせい'][v.stage];
-     if(v.passed)b.className='done1445';
+     tiles.set(v.k,b);if(v.passed)b.className='done1445';
      b.append(E('small','',status));b.setAttribute('aria-label',v.label+'　'+status);grid.append(b);
     }
     list.append(grid);
    }
-   if(items.length)select(items.find(v=>!v.passed)||items[0]);
+   if(items.length)select(items.find(v=>v.k===selected)||items.find(v=>!v.passed)||items[0]);
    detail.append(E('small','','６つの しょうじょうと ぜんたんげん ごうかくで おへやに トロフィー！'));
    if(complete||read().certificates?.[grade]){
     const b=button(read().certificates?.[grade]?'しょうじょうを みる':'★ しゅうりょうしきへ',()=>{
@@ -711,6 +715,7 @@ const HMStudy1425=(()=>{
     detail.insertBefore(b,info);
    }
    body.replaceChildren(detail,list);
+   if(tiles.has(selected))tiles.get(selected).scrollIntoView?.({block:'nearest'});
   }
   show(/^[1-6]$/.test(String(g))?Number(g):1);
  }
@@ -911,25 +916,64 @@ const HMStudy1425=(()=>{
   'yesterday:きのう tomorrow:あした today:きょう beautiful:うつくしい difficult:むずかしい famous:ゆうめいな mountain:やま ocean:うみ forest:もり'
  ];
  const sizes1445={8:[2,2,2,2],16:[5,5,3,3],24:[8,8,4,4]};
+ const moreEnglish=[
+  'bear:くま elephant:ぞう panda:パンダ lion:ライオン banana:バナナ orange:オレンジ grape:ぶどう peach:もも pink:ピンク purple:むらさき one:いち two:に',
+  'eraser:けしゴム ruler:じょうぎ desk:つくえ bag:かばん door:ドア tree:き grass:くさ egg:たまご cheese:チーズ soup:スープ carrot:にんじん tomato:トマト',
+  'walk:あるく dance:おどる jump:とぶ read:よむ write:かく sleep:ねむる eat:たべる drink:のむ listen:きく sea:うみ rain:あめ snow:ゆき',
+  'Tuesday:かようび Wednesday:すいようび Thursday:もくようび Saturday:どようび autumn:あき cloudy:くもりの hot:あつい cold:さむい warm:あたたかい windy:かぜのつよい noon:しょうご evening:ゆうがた',
+  'park:こうえん museum:はくぶつかん zoo:どうぶつえん bakery:パンや post_office:ゆうびんきょく supermarket:スーパー art:ずこう English:えいご history:れきし classroom:きょうしつ nurse:かんごし doctor:いしゃ',
+  'last_week:せんしゅう next_week:らいしゅう last_year:きょねん next_year:らいねん interesting:おもしろい important:たいせつな easy:かんたんな kind:しんせつな island:しま lake:みずうみ beach:すなはま village:むら'
+ ];
+ const topic=q=>q.word||q.k;
+ const keyOf=q=>q.t+':'+topic(q);
+ const diary=g=>read().rotation1446?.[g]||{last:{},pending:[]};
+ function track(state,run,q,solo){
+  const {day,level}=run,old=diary(level),key=keyOf(q);
+  const pending=old.pending.filter(p=>keyOf(p.q)!==key||solo&&p.day===day);
+  if(!solo)pending.push({day,q});
+  const next={last:{...old.last,[key]:day},pending};
+  return {...state,rotation1446:{...state.rotation1446,[level]:next}};
+ }
  function dailyPlan(g,day=dayKey(),size=read().dailySize){
   const level=grade(g),counts=sizes1445[size]||sizes1445[16],items=albumData(level).items;
   const tasks=[],seen=new Set(),due=reviews(level).map(v=>v.k);
+  const {last,pending}=diary(level);
+  const rotation=(pool,t)=>{
+   const offset=day%pool.length;
+   const age=k=>last[t+':'+k]??-1;
+   return [...pool.slice(offset),...pool.slice(0,offset)].sort((a,b)=>age(a)-age(b));
+  };
+  // Reserve at most one place per subject for an earlier mistake. Always leave room for new material.
+  function recall(t,pool){
+   const p=pending.find(p=>p.day<day&&p.q.t===t&&pool.includes(topic(p.q)));
+   if(!p)return;
+   const {review, ...q}=p.q;
+   const opts=[...q.opts.slice(1),q.opts[0]];
+   tasks.push({...q,opts,recall:true});seen.add(q.prompt);
+   return topic(q);
+  }
   for(const [index,t] of ['math','lang'].entries()){
    const pool=items.filter(v=>v.t===t).map(v=>v.k);
-   const offset=day*3%pool.length;
-   const missed=pool.filter(k=>read().records?.['daily:'+k]?.waiting);
-   const keys=[...new Set([...missed,...due.filter(k=>pool.includes(k)),...pool.slice(offset),...pool.slice(0,offset)])];
+   const previous=recall(t,pool),order=rotation(pool,t).filter(k=>k!==previous);
+   const focus=!previous&&order.find(k=>due.includes(k)&&last[t+':'+k]!==day-1);
+   const keys=focus?[focus,...order.filter(k=>k!==focus)]:order;
    const sets=keys.slice(0,counts[index]+2).map(k=>HMAssessment998.questions(k,true).map(q=>({...q,k,t})));
    for(let i=0;i<5;i++)for(const set of sets){
     if(tasks.length>=counts[0]+index*counts[1])break;
     const q=set[i];if(q&&!seen.has(q.prompt)){tasks.push(q);seen.add(q.prompt)}
    }
   }
-  const words=words1445[level-1].split(' ').map(x=>x.split(':'));
-  for(let i=0;i<counts[2];i++){
-   const j=(day*2+i)%words.length,[word,c]=words[j],opts=[c,words[(j+1)%words.length][1],words[(j+4)%words.length][1]];
-   opts.unshift(...opts.splice((day+i)%3));
-   tasks.push({k:'words'+level,t:'english',prompt:word+'　の いみは？',word,c,opts});
+  const pairs=(words1445[level-1]+' '+moreEnglish[level-1]).split(' ').map(x=>x.replaceAll('_',' ').split(':'));
+  const words=pairs.map(x=>x[0]),previous=recall('english',words);
+  const order=rotation(words,'english').filter(word=>word!==previous);
+  for(let i=0;i<counts[2]-Number(!!previous);i++){
+   const word=order[i],j=words.indexOf(word),meaning=pairs[j][1];
+   const mode=(day+i)%3,reverse=mode===1;
+   const options=[j,(j+1+day%5)%words.length,(j+7+day%9)%words.length];
+   const opts=options.map(n=>pairs[n][reverse?0:1]),c=opts[0];
+   opts.unshift(...opts.splice((day+2*i)%3));
+   const prompt=reverse?'「'+meaning+'」を えいごで いうと？':word+'　の いみは？';
+   tasks.push({k:'words'+level,t:'english',prompt,word,meaning,mode,c,opts});
   }
   return {day,level,tasks,answers:[],total:counts.reduce((a,b)=>a+b),review:counts[3]};
  }
@@ -978,7 +1022,7 @@ const HMStudy1425=(()=>{
      const list=run.tasks.map((q,j)=>(q.review?'review':q.t)===t?run.answers[j]:null).filter(v=>v!==null);
      side.append(E('div','',(subjects[t]||'ふくしゅう')+'　'+list.filter(Boolean).length+' / '+list.length));
     }
-    const redo=run.tasks.filter((q,j)=>!run.answers[j]&&!q.review);
+    const redo=run.tasks.filter((q,j,all)=>!run.answers[j]&&all.findIndex((p,i)=>p.prompt===q.prompt&&!run.answers[i])===j);
     if(redo.length)side.append(button('まちがえた もんだいを とく',()=>retry(redo,0)));
     side.append(button('まほうせき ずかん',()=>{d.close();album(g)}),button('もっと ちょうせん',()=>{d.close();events(g,refresh)}),button('がっこうへ',d.close));return;
    }
@@ -1003,21 +1047,29 @@ const HMStudy1425=(()=>{
     }
     const state=addScore(read(),'daily:'+q.k,q.word?'えいご '+run.level+'ねん':units[q.k][1],q.t,solo,run.day);
     const log=q.review||q.word?null:{k:q.k,n:1,c:Number(solo),hints:0};
-    if(!saveRun({...run,answers,tasks,miss:false},state,log))return;
+    if(!saveRun({...run,answers,tasks,miss:false},track(state,run,q,solo),log))return;
     if(finished()){clearInterval(timer);timer=null}
-    side.replaceChildren(E('strong','','せいかい！　'+q.c),button(finished()?'きょうの きろく':'つぎへ ›',show));
+    const result=q.word?q.word+' ＝ '+(q.meaning||q.c):q.c;
+    side.replaceChildren(E('strong','','せいかい！　'+result),button(finished()?'きょうの きろく':'つぎへ ›',show));
    }
    const feedback=present(field,side,q,answer,i+1,run.total);
   }
   function present(field,side,q,fn,n,total){
    d.name.textContent=(q.review?'ふくしゅう ・ ':'')+subjects[q.t]+'　'+n+' / '+total;
-   const promptBox=E('strong','assessmentQuestion1022',q.prompt);
+   const voice=q.word&&s.voiceEnabled1107!==false&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined';
+   const listen=voice&&q.mode===2;
+   const promptBox=E('strong','assessmentQuestion1022',listen?'きこえた えいごの いみは？':q.prompt);
+   if(q.recall&&!q.review)field.append(E('small','recall1446','✦ まえに まなんだ もんだい'));
    field.append(E('small','',q.word?'えいご':units[q.k][1]),promptBox);
-   if(q.word&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){
+   if(!q.word)HMAssessment998.angleDiagram(field,q.k,[q],0);
+   if(voice&&q.mode!==1){
     field.append(button('🔊 えいごを きく',()=>{
      if(s.voiceEnabled1107===false)return;
-     stopStoryVoice611();const u=new SpeechSynthesisUtterance(q.word);u.lang='en-US';u.rate=.82;window.speechSynthesis.speak(u);
+     stopStoryVoice611();const u=new SpeechSynthesisUtterance(q.word);u.lang='en-US';u.rate=.82;
+     u.onerror=()=>{if(promptBox.isConnected)promptBox.textContent=q.prompt};
+     try{window.speechSynthesis.speak(u)}catch{promptBox.textContent=q.prompt}
     }));
+    if(listen)field.append(button('もじで みる',()=>{promptBox.textContent=q.prompt}));
    }else if(!q.word&&!reading(q.k,q.prompt)&&HMAssessment998.oral(q.k,q.prompt)){
     field.append(button('🔊 もんだいを きく',()=>speak(HMAssessment998.oral(q.k,q.prompt),'レイディ先生')));
    }

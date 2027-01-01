@@ -57,7 +57,7 @@ class N{
  setAttribute(){}
 }
 let writes=0,success=true;
-Object.assign(c,{today:()=>'2026/12/30',save(){writes++;return success},document:{createElement:()=>new N()},matchMedia:()=>({matches:true}),app:new N(),speak(){},stopStoryVoice611(){}});
+Object.assign(c,{today:()=>'2026/12/30',save(){writes++;return success},document:{createElement:()=>new N(),createElementNS:(_,tag)=>Object.assign(new N(),{tag})},matchMedia:()=>({matches:true}),app:new N(),speak(){},stopStoryVoice611(){}});
 run(read('dev808').split('\n').find(x=>x.startsWith('function commitFields1399(')));
 const z={k:'add',q:{t:'5 + 2',c:7},miss:true,i:0};
 X.record(z);assert.equal(z.return1427,false);
@@ -130,3 +130,41 @@ for(const grade of grades)for(const count of [8,16,24]){
  assert.ok(right45().children.some(node=>node.textContent?.includes('保護者向け')));exit45();
 }
 console.log('PASS 18 daily courses, 288 answers, rollback, grade, review, parent report, retry and reopen');
+
+// Run the short course on successive local dates. A mistake must survive
+// reloading and a correct same-day repeat, without starving untouched units.
+
+let day46=0;
+c.Date=class extends Date{constructor(...args){super(...(args.length?args:[2027,0,1+day46,12]))}};
+for(const g of grades){
+ c.s={logs:[],grade:String(g),school1425:{dailySize:8}};
+ const seen=new Set(),vocab=new Set(),kinds=new Set(),missed=[];
+ for(day46=0;day46<16;day46++){
+  c.app=new N();c.s=JSON.parse(JSON.stringify(c.s));
+  X.school(new N(),g).children[0].onclick();
+  const current=()=>c.s.school1425.dailyByGrade[g];
+  if(day46===1)for(const p of missed)assert.ok(current().tasks.some(q=>q.recall&&p===q.prompt));
+  if(day46===2)assert.equal(current().tasks.filter(q=>q.recall).length,0);
+  for(let i=0;i<8;i++){
+   const q=current().tasks[i],pick=v=>right45().children.find(b=>b.textContent===String(v)).onclick();
+   if(['protractor993','drawAngle994'].includes(q.k)){
+    const board=modal45().children[1].children[0];
+    const svg=board.children.find(n=>n.tag==='svg');
+    assert.ok(svg?.children.filter(n=>n.tag==='line').length>=39);
+   }
+   if(!q.review){
+    if(q.word){vocab.add(q.word);kinds.add(q.mode);assert.equal(q.c,q.mode===1?q.word:q.meaning)}
+    else seen.add(q.k);
+    assert.equal(new Set(q.opts.map(String)).size,q.opts.length);
+    if(day46===0&&i%2===0){missed.push(q.prompt);pick(q.opts.find(v=>v!==q.c))}
+   }
+   pick(q.c);right45().children.at(-1).onclick();
+  }
+  exit45();
+ }
+ assert.deepEqual([...seen].sort(),Array.from(X.albumData(g).items,v=>v.k).sort());
+ assert.equal(vocab.size,g<=3?24:21);
+ assert.equal(kinds.size,3);
+}
+delete c.Date;
+console.log('PASS 96 daily sessions, all 160 units, 135 English entries, 3 modes, next-day review');
