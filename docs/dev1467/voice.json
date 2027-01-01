@@ -1,0 +1,38 @@
+{
+  "[\"フレア\",\"フレア・プリズムチェンジ！\"]": {
+    "file": "assets/voice1107/1a6cc645b526b0881bda51529da2be647aba4d0c1c6ad3a6477aac376a627674.wav",
+    "sha256": "1a6cc645b526b0881bda51529da2be647aba4d0c1c6ad3a6477aac376a627674",
+    "reading": "フレア・プリズムチェンジ！",
+    "speakerId": 61,
+    "seconds": 2.2,
+    "rms": 2636,
+    "emotion": "joy"
+  },
+  "[\"フローラ\",\"フローラ・プリズムチェンジ！\"]": {
+    "file": "assets/voice1107/86fefcffcdbfcf7c9abd91bf6495e192563cd1ae9b3fdbf43a92ba453716c5d9.wav",
+    "sha256": "86fefcffcdbfcf7c9abd91bf6495e192563cd1ae9b3fdbf43a92ba453716c5d9",
+    "reading": "フローラ・プリズムチェンジ！",
+    "speakerId": 20,
+    "seconds": 2.07,
+    "rms": 2201,
+    "emotion": "joy"
+  },
+  "[\"ルーナ\",\"ルーナ・プリズムチェンジ！\"]": {
+    "file": "assets/voice1107/05fcc3f2d922c8222ad06cabea35f83f38df5e4917c8c65526f35ecbadf84372.wav",
+    "sha256": "05fcc3f2d922c8222ad06cabea35f83f38df5e4917c8c65526f35ecbadf84372",
+    "reading": "ルーナ・プリズムチェンジ！",
+    "speakerId": 16,
+    "seconds": 3.33,
+    "rms": 1980,
+    "emotion": "joy"
+  },
+  "[\"ステラ\",\"ステラ・プリズムチェンジ！\"]": {
+    "file": "assets/voice1107/8fc97b621b9cea04986750e437c9a86c70cff6a5e4c5829f24d46e16da5644b7.wav",
+    "sha256": "8fc97b621b9cea04986750e437c9a86c70cff6a5e4c5829f24d46e16da5644b7",
+    "reading": "ステラ・プリズムチェンジ！",
+    "speakerId": 3,
+    "seconds": 1.9,
+    "rms": 1295,
+    "emotion": "joy"
+  }
+}

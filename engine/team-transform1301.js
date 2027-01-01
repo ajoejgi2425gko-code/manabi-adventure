@@ -1,4 +1,4 @@
-// All members switch as one frame. The original page owns progress and saves.
+// Only awakened members perform their own call. The original page owns progress and saves.
 (()=>{
  'use strict';
  const members=[
@@ -16,87 +16,130 @@
   c6e3:[4,6,'バラに からまった 光を ほどこう！'],
   c7e3:[1,6,'みんなの 光で 門を 支えよう！']
  };
- const chant='みんな、せーの！ ハートミネラル・プリズムチェンジ！';
+ const art=['cg-transform743.webp','cg-aqua-transform1396.png','cg-flare-magic.webp','cg-flora-magic.webp','cg808-luna.webp','cg809-stella.webp'];
+ const finale='cg-team1467.png';
  let active=null;
  function show(count,title,valid,next){
   if(active||!valid())return;
   const dialog=document.createElement('dialog');
   if(typeof dialog.showModal!=='function')return next();
-  const owner=s;
+  const owner=s,group=members.slice(0,count);
   const live=()=>active===dialog&&dialog.isConnected&&owner===s&&valid();
+  const wide=globalThis.matchMedia?.('(orientation: landscape)');
+  const paused=()=>document.hidden||wide?.matches===false;
   const make=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
   dialog.className='team1301';
   dialog.setAttribute('aria-label','プリズムチェンジ');
   const heading=make('h2','',title),stage=make('div','teamStage1301');
-  const line=make('p','',count===1?'ハート・プリズムチェンジ！':chant);
-  const button=make('button','','へんしん！');
-  button.type='button';
-  const group=members.slice(0,count);
-  stage.style.setProperty('--n',count);
-  stage.dataset.size=String(count);
-  const ready=[];
-  function portraits(magic){
-   return group.map(([name,id,form,color])=>{
-    const unit=make('div','teamMember1301'),img=make('img','');
-    unit.style.setProperty('--jewel',color);
-    img.alt='';
-    ready.push(new Promise(resolve=>{
-     img.onload=resolve;
-     img.onerror=()=>{img.hidden=true;resolve()};
-    }));
-    img.src='assets/ch-'+id+(magic?(form?'-'+form:''):'-casual')+'.webp';
-    unit.append(img,make('span','',name));
-    return unit;
-   });
+  const line=make('p',''),button=make('button','step1467','へんしん！'),skip=make('button','skip1467','スキップ');
+  button.type=skip.type='button';
+  const caption=t=>{if(typeof storyText419==='function')storyText419(heading,t);else heading.textContent=t};
+  caption(title);
+  dialog.append(heading,stage,line,button,skip);
+  document.body.append(dialog);active=dialog;
+  let restoreMusic,index=-1,timer,serial=0,resume=null;
+  function stop(){if(typeof stopStoryVoice611==='function')stopStoryVoice611()}
+  function reset(){
+   serial++;clearTimeout(timer);resume=null;
   }
-  const before=portraits(false),after=portraits(true);
-  stage.replaceChildren(...before);
-  dialog.append(heading,stage,line,button);
-  document.body.append(dialog);
-  active=dialog;
-  let restoreMusic;
-  let changed=false,loaded=false,requested=false,timer,timeout;
-  const stop=()=>{if(typeof stopStoryVoice611==='function')stopStoryVoice611()};
   function close(proceed){
    if(active!==dialog)return;
    const ok=live();
-   active=null;clearTimeout(timer);clearTimeout(timeout);
+   reset();active=null;
+   document.removeEventListener?.('visibilitychange',sync);
+   wide?.removeEventListener?.('change',sync);
    if(dialog.open)dialog.close();
    dialog.remove();
    restoreMusic?.(ok&&proceed);
    if(ok)stop();
    if(ok&&proceed)next();
   }
-  function transform(){
-   if(changed)return;
+  function sync(){
    if(!live())return close(false);
-   changed=true;
-   clearTimeout(timer);clearTimeout(timeout);
-   stage.replaceChildren(...after);
-   dialog.classList.add('lit1301');
-   button.textContent='つぎへ ›';
+   if(!paused()&&resume){const fn=resume;resume=null;fn()}
+  }
+  function later(fn,delay){
+   const token=serial;
+   clearTimeout(timer);
+   timer=setTimeout(()=>{
+    if(serial!==token)return;
+    if(!live())return close(false);
+    if(paused()){resume=()=>later(fn,delay);return}
+    fn();
+   },delay);
+  }
+  function portrait(member,magic){
+   const [name,id,form,color]=member,unit=make('div','teamMember1301'),img=make('img','');
+   unit.style.setProperty('--jewel',color);
+   img.alt=name;
+   img.onerror=()=>{img.hidden=true};
+   img.src='assets/ch-'+id+(magic?(form?'-'+form:''):'-casual')+'.webp';
+   unit.append(img,make('span','',name));return unit;
+  }
+  function lineup(magic){
+   stage.style.setProperty('--n',count);
+   stage.replaceChildren(...group.map(member=>portrait(member,magic)));
+  }
+  function reveal(){
    if(restoreMusic)HMMusic.effect1304('25');
    else if(typeof HMAudio!=='undefined')HMAudio.play?.('transform');
   }
-  dialog.addEventListener('cancel',e=>{e.preventDefault();close(true)});
-  button.onclick=()=>{
-   if(changed)return close(true);
-   if(loaded)return transform();
-   requested=true;button.textContent='まほうの じゅんび中…';
-  };
-  try{dialog.showModal()}catch{close(true);return}
-  if(typeof HMMusic!=='undefined')restoreMusic=HMMusic.team1304?.(count);
-  stop();
-  if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false&&typeof hmSpeakLines1015==='function'){
-   hmSpeakLines1015([['リボン',line.textContent]]);
+  function finish(){
+   stage.dataset.phase='final';dialog.classList.add('lit1301');
+   caption(title);line.textContent=count===1?'リボン、へんしん かんりょう！':'みんなの こころを ひとつに！';
+   button.textContent='つぎへ ›';skip.hidden=true;
+   lineup(true);reveal();
+   if(count!==6)return;
+   const image=make('img','teamCG1467');
+   image.alt='ハートミネラル 6にん しゅうごう！';
+   image.onload=()=>{
+    if(!live()||index!==count)return;
+    stage.replaceChildren(image);stage.style.setProperty('--n',1);
+    dialog.classList.add('final1467');
+   };
+   image.src='assets/'+finale;
   }
-  // A slow or missing image may appear later, never alongside the previous costume.
-  timeout=setTimeout(transform,3500);
-  Promise.all(ready).then(()=>{
-   loaded=true;
-   if(!live()||changed)return;
-   if(requested)transform();else timer=setTimeout(transform,1500);
-  });
+  function step(){
+   if(!live())return close(false);
+   if(paused())return;
+   if(index===count)return close(true);
+   reset();stop();
+   if(++index===count)return finish();
+   const token=serial,[name,,,color]=group[index];
+   const phrase=(index===0?'ハート':name)+'・プリズムチェンジ！';
+   heading.textContent=name+'　'+(index+1)+' / '+count;
+   line.textContent=phrase;button.textContent='つぎへ ›';
+   stage.style.setProperty('--n',1);stage.style.setProperty('--jewel',color);
+   stage.dataset.phase='solo';dialog.classList.add('solo1467');
+   stage.replaceChildren(portrait(group[index],false));
+   const image=make('img','teamCG1467');image.alt=name+'の へんしん';
+   let shown=false;
+   function play(loaded){
+    if(shown||token!==serial)return;
+    if(!live())return close(false);
+    if(paused()){resume=()=>play(loaded);return}
+    shown=true;resume=null;clearTimeout(timer);
+    stage.replaceChildren(loaded?image:portrait(group[index],true));
+    const done=()=>{if(token===serial)later(step,420)};
+    later(step,2400);
+    if(s.storyAutoVoice611!==false&&s.voiceEnabled1107!==false&&typeof hmSpeakLines1015==='function'){
+     later(step,6500);
+     if(!hmSpeakLines1015([[name,phrase]],done,{done}))later(step,2400);
+    }
+   }
+   image.onload=()=>{if(token===serial&&!shown)later(()=>play(true),300)};
+   image.onerror=()=>play(false);
+   later(()=>play(false),2000);
+   image.src='assets/'+art[index];
+  }
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(!paused())close(true)});
+  button.onclick=step;skip.onclick=()=>{if(!paused())close(true)};
+  try{dialog.showModal()}catch{close(true);return}
+  document.addEventListener?.('visibilitychange',sync);
+  wide?.addEventListener?.('change',sync);
+  if(typeof HMMusic!=='undefined')restoreMusic=HMMusic.team1304?.(count);
+  stop();line.textContent='プリズムチェンジ！';
+  stage.dataset.size=String(count);lineup(false);later(step,1300);
  }
  function story(ep,index,valid,next){
   const event=events[ep.id];

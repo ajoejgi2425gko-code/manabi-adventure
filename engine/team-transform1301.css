@@ -37,3 +37,24 @@ dialog.team1301{
  @keyframes teamGlow1301{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.3)}}
  @keyframes teamReveal1301{from{opacity:.3;transform:translateY(4%)}to{opacity:1;transform:translateY(0)}}
 }
+
+/* Spotlight and full team plate use the original landscape aspect ratio. */
+dialog.team1301[open]{overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto auto;isolation:isolate}
+.team1301 h2{margin:0 18vw;align-self:center;position:relative;z-index:1}
+.team1301 button.skip1467{position:absolute;right:2.2vw;top:1.6vh;z-index:5;width:auto;min-height:38px;padding:4px 12px;font-size:clamp(13px,2.6vh,19px);color:#fff8eb;background:#482251db;border:1px solid #ffe59e}
+.team1301 button[hidden]{display:none!important}
+.team1301 .teamStage1301{width:100%;height:100%;align-self:stretch}
+.team1301 .teamCG1467{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+.team1301 .teamMember1301{min-width:0}
+.team1301 .teamMember1301 img{min-height:0;min-width:0}
+.team1301 .teamStage1301[data-phase=solo]{background:radial-gradient(ellipse closest-side,var(--jewel),transparent)}
+.team1301.solo1467:not(.lit1301) .teamStage1301,.team1301.final1467 .teamStage1301{position:absolute;inset:0;width:100vw;z-index:0}
+.team1301.solo1467:not(.lit1301) h2,.team1301.solo1467:not(.lit1301) p{background:#341642cc;border:1px solid #ffe8a1;border-radius:24px;padding:3px 14px}
+.team1301.solo1467:not(.lit1301) p{position:absolute;bottom:3vh;left:3vw;z-index:2}
+.team1301.solo1467:not(.lit1301) .step1467,.team1301.final1467 .step1467{position:absolute;bottom:2vh;right:3vw;z-index:3;width:auto;background:#fff7edec}
+.team1301.final1467 h2,.team1301.final1467 p{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .team1301 [data-phase=solo] .teamCG1467{animation:teamReveal1301 .48s ease-out both}
+ .team1301 [data-phase=solo]::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#fff9,var(--jewel),transparent 75%);animation:bloom1467 .75s ease-out both}
+ @keyframes bloom1467{0%{opacity:0;transform:scale(.2)}40%{opacity:.82}100%{opacity:0;transform:scale(1.4)}}
+}
