@@ -149,3 +149,22 @@
 #app .friends896 .friendDetail734:has(>.corner1423)>button{display:none!important}
 #app .friends896 .friendDetail734 .corner1423{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1.3vh,12px);padding:clamp(5px,1.4vh,14px)}
 #app .friends896 .friendDetail734 .corner1423 button{width:100%!important;min-height:clamp(43px,11vh,76px)!important;font-size:clamp(14px,3.6vh,21px)!important;padding:4px!important;white-space:normal!important;line-height:1.25}
+
+/* Four album sections share the same landscape panel and keyboard order. */
+#app .buddy1423 .actions1423.album1464{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(5px,1.3vh,12px);padding:3px;flex:1;align-content:stretch}
+#app .buddy1423 .actions1423.album1464>button.albumCard1464{
+ position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;min-height:68px!important;padding:6px 2px!important;white-space:pre-line!important;line-height:1.4;
+ font-size:clamp(12px,2.9vh,18px)!important;font-weight:bold;text-align:center;overflow-wrap:anywhere;
+ background:linear-gradient(#fffdf6,var(--page1464,#ffe6ee))!important;color:#652651!important;
+ border:2px solid #dfae6b!important;box-shadow:inset 0 0 0 2px #fff9ed,0 2px 3px #65265122!important}
+#app .albumCard1464::before{content:'♥';font-size:clamp(17px,5vh,38px);line-height:1;color:#b34377}
+#app .albumCard1464.mail1464{--page1464:#e2f5ff}
+#app .albumCard1464.mail1464::before{content:'✉';color:#226e96}
+#app .albumCard1464.treasure1464{--page1464:#ffe8bc}
+#app .albumCard1464.treasure1464::before{content:'◆';color:#a55b12}
+#app .albumCard1464.stories1464{--page1464:#eedffe}
+#app .albumCard1464.stories1464::before{content:'✦';color:#764ba8}
+#app .albumCard1464.fresh1464::after{content:'';position:absolute;right:6px;top:6px;border-radius:50%;width:9px;height:9px;background:#c72a69;box-shadow:0 0 0 2px white}
+#app .buddy1423 .albumCard1464:focus-visible{outline:3px solid #72327a;outline-offset:0}
+@media(max-height:380px){#app .buddy1423 .actions1423.album1464>button.albumCard1464{gap:1px;padding:3px 1px!important}}

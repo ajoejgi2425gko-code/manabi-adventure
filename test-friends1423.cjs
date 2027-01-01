@@ -127,7 +127,7 @@ for(const f of Object.keys(api.cast)){
  tap('えを おおきく');modal().children.at(-1).children[1].onclick();
  tap('つぎへ');tap('つぎへ');
  if(f!=='aqua'){ok=false;tap('ずっと しんゆうだよ');assert.ok(!s.friends1423[f].badge);ok=true;tap('ほぞんする');assert.ok(s.friends1423[f].badge)}
- tap('アルバム');tap('ずっと しんゆうの やくそく');
+ tap('アルバム');tap('しゃしん');tap('ずっと しんゆうの やくそく');
  const snapshot=JSON.stringify(s);tap('やくそくを もういちど');tap('みせて');tap('つぎへ');tap('つぎへ');tap('アルバム');assert.equal(JSON.stringify(s),snapshot);close();
 }
 console.log('PASS dev1424: 150 questions, 450 choices, profile save and dates, invitations, five promise events and album replay');
@@ -144,15 +144,15 @@ assert.equal(labels.length,6);
 assert.equal(labels[0],'おはなし');assert.match(labels[1],/あそぶ/);
 assert.match(labels[5],/アルバム.*おてがみ/);
 let roomUpdates=0;api.openAlbum('aqua',()=>roomUpdates++);tap('おてがみを よむ');tap('ゆうじょうの おてがみ');
-assert.ok(s.hmCampaign.letters.includes('aqua'));tap('アルバムへ');
+assert.ok(s.hmCampaign.letters.includes('aqua'));tap('たからものへ');
 ok=false;tap('うけとる');assert.equal(s.hmCampaign.keepsakes.join(),'flare');
 ok=true;tap('うけとる');tap('おへやに かざる');
 assert.deepEqual([...s.hmCampaign.displayKeepsakes].sort(),['aqua','flare']);
 ok=false;tap('おへやから しまう');assert.ok(s.hmCampaign.displayKeepsakes.includes('aqua'));
 ok=true;tap('おへやから しまう');assert.equal(s.hmCampaign.displayKeepsakes.join(),'flare');
-tap('みんなの おくりもの');tap('フレア');tap('おへやから しまう');close();
+tap('みんなの おくりもの');tap('フレア');tap('たからもの');tap('おへやから しまう');close();
 assert.equal(roomUpdates,2);
-for(const f of gifts.slice(2)){api.openAlbum(f);tap('うけとる');close()}
+for(const f of gifts.slice(2)){api.openAlbum(f);tap('たからもの');tap('うけとる');close()}
 assert.equal(new Set(s.hmCampaign.keepsakes).size,5);
 assert.equal(s.hmCampaign.keepsakes.length,5);
 assert.equal(s.hmCampaign.displayKeepsakes.length,0);
@@ -428,7 +428,7 @@ replyFirst();assert.equal(s.friends1423.aqua.turn,2);tap('またね');assert.equ
 
 doors[2].onclick();tap('しんけい');close();
 doors[6].onclick();tap('おてがみを よむ');close();
-doors[6].onclick();tap('おでかけの おはなし');assert.match(visited,/もういちど/);
+doors[6].onclick();tap('おはなし');tap('おでかけの おはなし');assert.match(visited,/もういちど/);
 assert.equal(portrait.children.length,0);
 ctx.roomVisit756=f=>visited='room:'+f;ctx.friendDress552=f=>visited='dress:'+f;
 ctx.teaGuests357=()=>Object.keys(api.cast);ctx.teaStart357=f=>visited='tea:'+f;
@@ -459,7 +459,7 @@ ok=true;tap('わたしも うれしい');assert.equal(api.mail('aqua').find(x=>x
 back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おてがみ/);
 tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
 back1438();back1438();assert.equal(answers().length,3);close();
-doors[6].onclick();tap('おてがみを よむ');back1438();tap('みんなの おくりもの');back1438();close();
+doors[6].onclick();tap('おてがみを よむ');back1438();tap('たからもの');tap('みんなの おくりもの');back1438();close();
 for(const f of Object.keys(api.cast)){
  fixed();start1438(f,6);
  for(let i=0;i<6;i++)pair1438(i,i+6);
@@ -475,7 +475,7 @@ ctx.app.querySelector=selector=>{
  if(selector==='.friendDetail734')return {querySelectorAll:()=>[oldAction(selected1454+' の おもいで','',true)]};
  return query1454(selector);
 };
-doors[6].onclick();tap('みんなの おくりもの');tap('フレア');tap('flare の おもいで');
+doors[6].onclick();tap('たからもの');tap('みんなの おくりもの');tap('フレア');tap('おはなし');tap('flare の おもいで');
 assert.equal(visited,'flare の おもいで');
 ctx.app.querySelector=query1454;
 console.log('PASS replay follows the selected album');
@@ -542,11 +542,42 @@ for(const [f,game] of Object.entries({aqua:'gem',flare:'grab',flora:'maid',luna:
    assert.ok(result.includes(original));if(mark===100)assert.ok(result.includes(firstChoice));
    assert.equal(s.friends1423[f].project1463[mark].choice,pick);
    assert.equal(ctx.family.profiles[0].record.friends1423[f].project1463[mark].choice,pick);
-   const after=JSON.stringify(s);tap('アルバムへ');tap('♡ '+mark+'　');tap('あのときの へんじ');
-   assert.equal(modal().children[2].children[0].textContent,result);back1438();assert.ok(answers().some(b=>b.textContent.includes('おてがみを よむ')));close();assert.equal(JSON.stringify(s),after);
+   const after=JSON.stringify(s);tap('アルバムへ');tap('おはなし');tap('♥ '+mark+'　');tap('あのときの へんじ');
+   assert.equal(modal().children[2].children[0].textContent,result);back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ '+mark)));back1438();assert.ok(answers().some(b=>b.textContent.includes('おてがみを よむ')));close();assert.equal(JSON.stringify(s),after);
    api.open(f);assert.equal(answers().length,3);assert.doesNotMatch(modal().children[2].children[0].textContent,/undefined/);close();
   }
  }
  assert.ok(win());assert.equal(s.hmCampaign.life.bonds[f],100);
 }
 console.log('PASS seven ranks, daily favorites, 20 friendship scenes, both paths, retry, album replay and cap');
+
+// A new friend has four clear sections. Following a hint must not grant the reward.
+for(const f of Object.keys(api.cast)){
+ const n=s.hmCampaign;
+ n.letters=[];n.keepsakes=[];n.displayKeepsakes=[];n.kingdom.items={};
+ n.life.bonds[f]=0;s.friends1423[f]={};
+ const text=()=>modal().children[2].children[0].textContent;
+ const before=JSON.stringify(s);
+ api.openAlbum(f);
+ assert.equal(answers().length,4);
+ assert.match(answers()[0].textContent,/0 \/ 4/);
+ assert.equal(modal().children[1].children.length,2);
+ tap('しゃしん');
+ tap('はじめての あそび');assert.match(text(),/クリア/);back1438();
+ tap('プレゼントこうかん');assert.match(text(),/あそんだ きねん/);back1438();
+ tap('しんゆうに なった');assert.match(text(),/あと 15/);back1438();
+ tap('ずっと しんゆう');assert.match(text(),/あと 20/);back1438();back1438();
+ tap('たからもの');assert.match(text(),/なかよし 3/);back1438();
+ tap('おはなし');tap('なかよし 35');assert.match(text(),/あと 35/);back1438();
+ close();assert.equal(JSON.stringify(s),before);
+ n.life.bonds[f]=3;api.openAlbum(f);tap('たからもの');tap('おてがみを よむ');
+ ok=false;tap('ゆうじょうの おてがみ');assert.ok(!s.hmCampaign.letters.includes(f));ok=true;
+ tap('ゆうじょうの おてがみ');back1438();back1438();assert.match(text(),/あと 2/);close();
+ s.hmCampaign.life.bonds[f]=5;api.openAlbum(f);assert.match(text(),/たからもの/);
+ tap('たからもの');tap('うけとる');assert.ok(s.hmCampaign.keepsakes.includes(f));close();
+ assert.ok(api.complete(f,'game'));api.openAlbum(f);tap('しゃしん');tap('プレゼントこうかん');
+ tap('おてがみを よむ');back1438();assert.ok(answers().some(b=>b.textContent.includes('プレゼントこうかん')));close();
+ s.hmCampaign.life.bonds[f]=35;api.openAlbum(f);tap('おはなし');tap('つづきを よむ');
+ answers()[0].onclick();back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ 35')));close();
+}
+console.log('PASS album: 5 partners, 4 sections, unlock hints, mail retry, treasure, chapter entry and back');
