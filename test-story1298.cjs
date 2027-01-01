@@ -85,7 +85,7 @@ assert.equal(c.storyCG775(petals53,2),'cg790-c5e5.webp');
 assert.equal(petals53.lines.filter((_,i)=>c.storyCG775(petals53,i)==='cg-nocturne-lantern.png').length,1);
 for(const [chapter,who,key,file,early] of [
  [4,'ルーナ','luna','cg808-luna.webp','cg757-c4e1.webp'],
- [5,'ステラ','stella','cg809-stella.webp','cg760-c5e1.webp']
+ [5,'ステラ','stella','cg809-stella.webp','cg-chart1449.png']
 ]){
  const first=ep('c'+chapter+'e1'),event=ep('c'+chapter+'e2');
  const cue=event.lines.findIndex(([speaker,text])=>speaker===who&&text.includes(who+'・プリズムチェンジ！'));

@@ -63,12 +63,15 @@ for(const e of book)for(const [i] of e.lines.entries()){
 }
 const forest=book.find(e=>e.id==='c3e1');
 assert.match(forest.lines[0][1],/小鳥/);
-assert.equal(c.storyCG775(forest,0),'cg757-c3e1.webp');
+assert.equal(c.storyCG775(forest,0),'cg-forest1449.png');
 assert.equal(c.storyCG775(forest,6),null);
 assert.ok(registry['cg-nocturne-lantern.png']);
-for(const [old,current] of [['cg745-c1e2.webp','cg-garden749.webp'],['cg745-c1e3.webp','cg-aqua749.webp'],['cg745-school.webp','cg-school749.webp']]){
+for(const [old,current] of [["cg757-c3e1.webp","cg-forest1449.png"],["cg760-c5e1.webp","cg-chart1449.png"],["cg-school749.webp","cg-school1449.png"],['cg745-c1e2.webp','cg-garden749.webp'],['cg745-c1e3.webp','cg-aqua749.webp'],['cg745-school.webp','cg-school1449.png']]){
  assert.ok(!Object.hasOwn(registry,old)&&Object.hasOwn(registry,current));
  assert.deepEqual([...c.cgRead710([old])],[current]);
  assert.deepEqual([...c.cgRead710([old,current])],[current]);
 }
 console.log('PASS 55 episodes, CG registration, forest cue and legacy album crops');
+
+for(const module of ['dev740','dev759'])assert.ok(read('engine/'+module+'.js').includes("school:'cg-school1449.png'"));
+assert.deepEqual([...c.cgRead710(['cg745-school.webp','cg-school749.webp','cg-school1449.png'])],['cg-school1449.png']);

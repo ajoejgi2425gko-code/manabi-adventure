@@ -37,7 +37,7 @@ const HMCG710=Object.freeze({
  'cg780-c5e4.webp':["黒薔薇の歌・いっしょに 歌おう", 'ものがたり'],
 
  'cg757-c2e5.webp':["星明かりのダンス", 'ものがたり'],
- 'cg757-c3e1.webp':["森からの手紙", 'ものがたり'],
+ 'cg-forest1449.png':["森からの手紙", 'ものがたり'],
  'cg757-c3e3.webp':["迷子の小鳥", 'ものがたり'],
  'cg757-c4e1.webp':["眠れない夜", 'ものがたり'],
 
@@ -54,7 +54,7 @@ const HMCG710=Object.freeze({
  'cg-aqua-transform1396.png':['アクアの はじめての へんしん','ものがたり'],
  'cg-ribbon-heart1396.png':['リボンの ハートの ひかり','ぼうけん'],
  'cg-aqua749.webp':['水色の出会い','ものがたり'],
- 'cg-school749.webp':['魔法学校初訪問','であい'],
+ 'cg-school1449.png':['魔法学校初訪問','であい'],
 
  'cg-transform743.webp':['はじめての へんしん','であい'],
  'cg-arrival742.webp':['王国へ ようこそ','であい'],
@@ -63,14 +63,17 @@ const HMCG710=Object.freeze({
  'cg-flora-magic.webp':['フローラの まほう','ぼうけん'],
  ...Object.fromEntries(Object.entries(HMFriendCG).map(([f,[file,title]])=>[file,[title,'なかま']])),
  "cg760-c4e3.webp":["ルルの鈴", 'ものがたり'],
- "cg760-c5e1.webp":["星の手紙", 'ものがたり'],
+ "cg-chart1449.png":["星の手紙", 'ものがたり'],
  "cg760-c5e3.webp":["騎士の灯台", 'ものがたり'],
 });
 // Older crops share the same discovery with the current illustration.
 const cgAliases710=new Map([
+ ["cg757-c3e1.webp","cg-forest1449.png"],
+ ["cg760-c5e1.webp","cg-chart1449.png"],
+ ["cg-school749.webp","cg-school1449.png"],
  ['cg745-c1e2.webp','cg-garden749.webp'],
  ['cg745-c1e3.webp','cg-aqua749.webp'],
- ['cg745-school.webp','cg-school749.webp']
+ ['cg745-school.webp','cg-school1449.png']
 ]);
 function cgRead710(raw){return Array.isArray(raw)?[...new Set(raw.map(f=>cgAliases710.get(f)??f).filter(x=>typeof x==='string'&&Object.hasOwn(HMCG710,x)))]:[]}
 function cgUnlock710(file,owner=s){if(owner!==s||!Object.hasOwn(HMCG710,file))return false;const a=cgRead710(s.eventCG710);if(a.includes(file))return false;const had=Object.hasOwn(s,"eventCG710"),old=s.eventCG710;s.eventCG710=[...a,file];let ok=false;try{ok=save()!==false}catch{/* Let the album offer a retry. */}if(!ok){if(had)s.eventCG710=old;else delete s.eventCG710;return false}return true}

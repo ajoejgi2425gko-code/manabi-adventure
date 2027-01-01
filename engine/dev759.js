@@ -13,7 +13,7 @@
   ['c2e4',['cg745-c2e1.webp','cg745-c2e2.webp','cg745-c2e3.webp','cg834-lantern.webp','cg807-lantern.webp']],
   ['c3e4',['cg834-flora.webp','cg808-clock.webp','cg757-c3e3.webp']],
   ['c4e1',['cg757-c4e1.webp']],
-  ['c5e1',['cg760-c5e1.webp']]
+  ['c5e1',['cg-chart1449.png']]
  ])for(const file of files)bonusAfter.set(file,chapter);
  const availableArt=(file,unlocked,completed,cleared=[])=>unlocked.includes(file)||
   (file==='cg-ribbon-heart1396.png'?cleared.includes('pond'):completed.includes(bonusAfter.get(file)));
@@ -22,7 +22,7 @@
  function exit(){stopStoryVoice611();if(valid())back();else home();owner=null}
  function frame(cls){hmPage('','');const p=app.querySelector('.hmPanel');p.className='hmPanel album759 '+cls;p.replaceChildren();return p}
  function card(title,art,action,locked=false){const b=btn('',action,'albumCard759');if(locked){b.disabled=true;b.append(node('span','secret759','♡'),node('span','cardLabel759','まだ ひみつ'));b.setAttribute('aria-label','まだ ひみつ');return b}b.setAttribute('aria-label',title);if(art)b.append(image(art,''));else b.append(node('span','secret759','📖'));b.append(node('span','cardLabel759',title));return b}
- const introFiles={arrival:'cg-arrival742.webp',school:'cg-school749.webp',shop:'cg-shop749.webp',room:'cg-room749.webp'};
+ const introFiles={arrival:'cg-arrival742.webp',school:'cg-school1449.png',shop:'cg-shop749.webp',room:'cg-room749.webp'};
  function episodeFiles(e){return [...new Set([...e.lines.map((_,i)=>storyCG775(e,i)),e.id==='c5e4'?'cg780-c5e4.webp':null].filter(Boolean))]}
  function gallery(){if(!valid())context();stopStoryVoice611();const unlocked=seen(),all=Object.keys(HMCG710),p=frame('albumList759');const head=node('header','albumHead759');head.append(btn('‹ もどる',exit),node('h2','','おもいで アルバム'),node('span','albumCount759',`${unlocked.length} / ${all.length} まい`));p.append(head);const tabs=node('nav','albumTabs759');for(const [id,label] of [['all','えを みる'],['story','おはなしを よむ']]){const b=btn(label,()=>{tab=id;page=0;pageAnchor=0;gallery()});b.setAttribute('aria-pressed',String(tab===id));tabs.append(b)}p.append(tabs);
  const items=[];
