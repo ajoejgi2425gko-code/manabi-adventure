@@ -581,3 +581,64 @@ for(const f of Object.keys(api.cast)){
  answers()[0].onclick();back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ 35')));close();
 }
 console.log('PASS album: 5 partners, 4 sections, unlock hints, mail retry, treasure, chapter entry and back');
+
+// Simulate local midnight without changing the game's day or the computer clock.
+{
+ let date=1,tea=null;
+ ctx.Date=class extends Date{constructor(){super(2027,0,date,12)}};
+ ctx.teaGuests357=()=>Object.keys(api.cast);ctx.teaStart357=f=>tea=f;
+ const room=read('engine/hm-room-guests.js');
+ ctx.HMRoomGuests=vm.runInContext(room.slice(0,room.indexOf('const hmGuestRoom'))+';HMRoomGuests',ctx);
+ const visit=read('engine/dev1004.js').split('\n').find(x=>x.includes('hmGuestVisit=function(f,prepared=null)'));
+ vm.runInContext(visit+'\nreturn true}',ctx);
+ const n=s.hmCampaign;n.life.day=120;
+ n.keepsakes=[];n.displayKeepsakes=[];n.roomGuests=[];
+ delete s.social1465;delete s.inviteDay1424;delete s.roomFriend736;
+ for(const f of Object.keys(api.cast)){s.friends1423[f]={};n.life.bonds[f]=10}
+ const invite=()=>{api.invite(root);return root.querySelector('.invite1424')};
+ const seen=new Set();
+ for(let j=0;j<5;j++){
+  const b=invite();assert.equal(invite(),b);const f=b.plan1465.friend;seen.add(f);
+  assert.equal(b.idea1465[0],'play');
+  const prior=JSON.stringify(s);
+  b.onclick();close();assert.equal(invite(),b);assert.equal(JSON.stringify(s),prior);
+  b.onclick();ok=false;answers()[0].onclick();assert.equal(JSON.stringify(s),prior);
+  ok=true;answers()[0].onclick();assert.equal(answers().length,2);
+  close();assert.ok(!invite());date++;
+ }
+ assert.equal(seen.size,5);
+ const teaCard=invite();assert.equal(teaCard.idea1465[0],'tea');
+ teaCard.onclick();tap('おちゃかいを ひらく');assert.equal(tea,teaCard.plan1465.friend);assert.ok(!invite());
+ date++;const stale=invite();ctx.s={};stale.onclick();assert.ok(!modal());ctx.s=s;
+ s.hmCampaign.life.day++;stale.onclick();if(modal()){tap('また こんど');assert.ok(!modal())}
+ assert.notEqual(s.social1465.invite.day,s.hmCampaign.life.day);
+ const knock=()=>{const nav=new N();api.door(nav,()=>true);api.door(nav,()=>true);assert.ok(nav.children.length<=1);return nav.children[0]};
+ const visitors=new Set();
+ for(let j=0;j<5;j++){
+  const b=knock(),f=b.plan1465.friend;visitors.add(f);
+  b.onclick();tap('おへやに よぶには');back1438();
+  const snapshot=JSON.stringify(s);ok=false;answers()[j%2].onclick();assert.equal(JSON.stringify(s),snapshot);
+  ok=true;answers()[j%2].onclick();assert.equal(s.friends1423[f].doorChoice1465,j%2);tap('またね');
+  assert.ok(!knock());date++;
+ }
+ assert.equal(visitors.size,5);
+ const again=knock();again.onclick();
+ assert.match(modal().children[2].children[0].textContent,/このまえは/);
+ close();
+ const next=invite(),id=next.plan1465.friend;
+ s.hmCampaign.life.bonds[id]=35;next.remove();
+ const chapterCard=invite();assert.equal(chapterCard.idea1465[0],'chapter');
+ chapterCard.onclick();tap('いっしょに よむ');assert.equal(answers().length,2);close();
+ assert.equal(s.friends1423[id].project1463,undefined);
+ date++;
+
+ s.hmCampaign.keepsakes=['flora'];s.hmCampaign.displayKeepsakes=['flora'];
+ const guest=knock();assert.equal(guest.plan1465.friend,'flora');guest.onclick();
+ const before=JSON.stringify(s);
+ ok=false;tap('おへやに どうぞ');assert.equal(JSON.stringify(s),before);
+ ok=true;tap('おへやに どうぞ');assert.equal(s.roomFriend736,'flora');
+ assert.ok(s.hmCampaign.roomGuests.includes('flora'));assert.ok(!modal());assert.ok(!knock());
+ delete s.roomFriend736;assert.ok(!knock());
+ date++;assert.ok(knock());
+ console.log('PASS daily invitations, five favorite routes, tea, profile isolation, doorstep replies, room guest retry and midnight');
+}
