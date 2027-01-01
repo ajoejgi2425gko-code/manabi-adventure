@@ -54,7 +54,7 @@ function reveal(n){
  }
  check(n,true);assert.equal(sounds.at(-1),'transform');
  if(n===6){
-  const cg=images.at(-1);assert.equal(cg.src,'assets/cg-team1467.png');
+  const cg=images.at(-1);assert.equal(cg.src,'assets/cg-team1468.png');
   const png=fs.readFileSync(cg.src);assert.ok(png.readUInt32BE(16)>png.readUInt32BE(20));
   cg.onload();assert.equal(stage.children[0],cg);
  }

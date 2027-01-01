@@ -6,10 +6,10 @@ const windowCode=read('dev816').split('\n').filter(x=>x.trim().startsWith('HMCat
 vm.runInNewContext(windowCode,{HMCatalog349:shop});
 const paths=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const assetHashes = Object.freeze\((.*)\)/)[1]);
 function verify(src){assert.ok(paths[src]&&fs.existsSync(src),src)}
-assert.equal(room.themes.length,6);
-assert.equal(room.themes.flatMap(t=>t[1]).length,34);
+assert.equal(room.themes.length,8);
+assert.equal(room.themes.flatMap(t=>t[1]).length,44);
 for(const [,list] of room.themes)for(const id of list)assert.ok(shop.items[id],id);
-for(const id of ['tank1417','box1417']){
+for(const id of ['tank1417','box1417','bedflare','bedstella']){
  const p=shop.items[id];verify(p.image);
  assert.equal(shop.buy({},p.price-1,id),null);
  const buy=shop.buy({},p.price,id);assert.equal(buy.jewels,0);
@@ -19,6 +19,10 @@ for(const id of ['tank1417','box1417']){
 assert.deepEqual([4,5,9,10,15,16,18,19].map(room.period),['night','morning','morning','day','day','sunset','sunset','night']);
 assert.equal(room.kind('furn662-7-copy1012-3'),'piano');
 assert.match(room.comment('tank1417-copy1012','すいそう','aqua'),/おきにいり/);
+for(const [guest,id] of Object.entries({aqua:'bedaqua',flora:'bedflora',luna:'bedmoon',flare:'bedflare',stella:'bedstella'})){
+ assert.match(room.comment(id+'-copy1012','ベッド',guest),/おきにいり/);
+ assert.doesNotMatch(room.comment('teacake','ケーキ',guest),/おきにいり/);
+}
 const draws=[],text=[],clicks=[];
 const ctx=new Proxy({drawImage(img){if(img.tagName!=='CANVAS')verify(img.src);draws.push(img.src)},fillText(t){text.push(t)},createLinearGradient(){return {addColorStop(){}}}},{get:(o,k)=>o[k]||(()=>{})});
 class Node{
@@ -89,5 +93,5 @@ const wait=()=>new Promise(resolve=>setImmediate(resolve));
  press(view,'スタンプ ★');view.querySelector('canvas').click({clientX:300,clientY:200});await wait();
  assert.ok(text.includes('★')&&text.includes('♥'));press(view,'PNG ほぞん');assert.equal(clicks.length,1);
  current=false;press(view,'PNG ほぞん');assert.equal(clicks.length,1);
- console.log('PASS room: 6 series, 34 products, shop, 12 actions, 5 guests, frames, stamps and PNG request');
+ console.log('PASS room: 8 series, 44 products, shop, 12 actions, 5 guests, frames, stamps and PNG request');
 })().catch(e=>{console.error(e);process.exitCode=1});

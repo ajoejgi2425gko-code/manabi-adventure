@@ -5,10 +5,12 @@ const HMRoom1417=(()=>{
   ['アクアパレス',['aqua','sky','bedaqua','window816-sea','tank1417']],
   ['フラワーガーデン',['mint','floorpattern8','bedflora','furn644-3','furn662-5']],
   ['ムーンナイト',['moon','floorpattern4','bedmoon','curtainstar','lightmoon','window825-starry']],
+  ['フレアの フレイムローズ',['rose','floorpattern7','bedflare','lightheart','furn644-5']],
+  ['ステラの スターパレス',['wallpattern2','snow','bedstella','curtain826-lavender','furn644-4']],
   ['スイーツパーティー',['peach','berry','teatable','teapot','teacake','teacookie']],
   ['クリスタルキャッスル',['wallpattern4','floorpattern6','furn644-2','furn644-6','furn662-6','furn662-7']]
  ];
- const friends={aqua:['アクア',1,'おさかなと いっしょに およぎたいな！'],flare:['フレア',4,'おやつの あとは ダンスしよう！'],flora:['フローラ',2,'おはなの いい かおりが するね。'],luna:['ルーナ',3,'ここで ほしを かぞえたいな。'],stella:['ステラ',5,'きらきら！ おしろの ぶとうかい みたい！']};
+ const friends={aqua:['アクア',1,'おさかなと いっしょに およぎたいな！'],flare:['フレア',4,'ほのおみたいに あかくて、げんきが でるね！'],flora:['フローラ',2,'おはなの いい かおりが するね。'],luna:['ルーナ',3,'ここで ほしを かぞえたいな。'],stella:['ステラ',5,'きらきら！ おへやが ほしぞらに なったみたい！']};
  const origin=id=>id.replace(/-copy1012(?:-[3-6])?$/,'');
  const kind=id=>{
   id=origin(id);
@@ -39,7 +41,7 @@ const HMRoom1417=(()=>{
   box.setAttribute('role','dialog');box.setAttribute('aria-label','かぐの シリーズ');
   box.append(header,tabs,grid);panel.append(box);
   function show(i){
-   grid.replaceChildren();Array.from(tabs.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+   grid.replaceChildren();grid.scrollTop=0;Array.from(tabs.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
    for(const id of themes[i][1]){
     const item=HMCatalog349.items[id],have=owned.includes(id);
     const b=control('',()=>{
@@ -56,7 +58,8 @@ const HMRoom1417=(()=>{
    const count=ids.filter(id=>owned.includes(id)).length;
    tabs.append(control((count===ids.length?'♡ ':'')+label+' '+count+'/'+ids.length,()=>show(i)));
   });
-  show(0);tabs.firstElementChild.focus();
+  const initial=friends[f]?.[1]??0;
+  show(initial);tabs.children[initial].focus();
  }
  // Capture the loaded room art, including the individual clothing canvases and layered furnishings.
  function fit(ctx,img,x,y,w,h,fill=false){
