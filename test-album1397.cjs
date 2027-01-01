@@ -52,3 +52,23 @@ for(const initial of [undefined,[aqua]]){
  }
 }
 console.log('PASS dance live/replay cues, five transformations, album save rollback and retry');
+
+const art753=read('engine/dev753.js'),art1241=read('engine/dev1241.js');
+run(art753.slice(art753.indexOf('const storyArt753='),art753.indexOf('if(typeof app',art753.indexOf('const storyArt753='))));
+run(art1241.slice(art1241.indexOf('const storyCG=storyCG775'),art1241.indexOf('// Replay has its own scene')));
+const registry=run('HMCG710');
+for(const e of book)for(const [i] of e.lines.entries()){
+ const f=c.storyCG775(e,i);
+ if(f)assert.ok(Object.hasOwn(registry,f)&&fs.existsSync('assets/'+f),e.id+' '+f);
+}
+const forest=book.find(e=>e.id==='c3e1');
+assert.match(forest.lines[0][1],/小鳥/);
+assert.equal(c.storyCG775(forest,0),'cg757-c3e1.webp');
+assert.equal(c.storyCG775(forest,6),null);
+assert.ok(registry['cg-nocturne-lantern.png']);
+for(const [old,current] of [['cg745-c1e2.webp','cg-garden749.webp'],['cg745-c1e3.webp','cg-aqua749.webp'],['cg745-school.webp','cg-school749.webp']]){
+ assert.ok(!Object.hasOwn(registry,old)&&Object.hasOwn(registry,current));
+ assert.deepEqual([...c.cgRead710([old])],[current]);
+ assert.deepEqual([...c.cgRead710([old,current])],[current]);
+}
+console.log('PASS 55 episodes, CG registration, forest cue and legacy album crops');

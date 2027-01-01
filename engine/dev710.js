@@ -1,5 +1,6 @@
 /* dev710: persistent event CG gallery. Unlock only real event illustrations. */
 const HMCG710=Object.freeze({
+"cg-nocturne-lantern.png":["夜の ランタン","ものがたり"],
 "cg957-selenite-team.webp":["月の門を支えるふたり","ものがたり"],
 "cg836-friendship.webp":["仲間を 頼っても いいんだね","ものがたり"],
 "cg834-flora.webp":["花の種と 新しい水の道","ものがたり"],
@@ -41,10 +42,7 @@ const HMCG710=Object.freeze({
  'cg757-c4e1.webp':["眠れない夜", 'ものがたり'],
 
  'cg745-c1e1.webp':["窓辺の星", "ものがたり"],
- 'cg745-c1e2.webp':["色をなくした庭", "ものがたり"],
- 'cg745-c1e3.webp':["水色の出会い", "ものがたり"],
  'cg745-c1e4.webp':["はじめての共闘", "ものがたり"],
- 'cg745-school.webp':["はじめての まほう学校", "であい"],
  'cg745-c2e3.webp':["小さな火の精", "ものがたり"],
  'cg745-c2e1.webp':["消えたランタン", "ものがたり"],
  'cg745-c1e5.webp':["ふたりの約束", "ものがたり"],
@@ -68,7 +66,13 @@ const HMCG710=Object.freeze({
  "cg760-c5e1.webp":["星の手紙", 'ものがたり'],
  "cg760-c5e3.webp":["騎士の灯台", 'ものがたり'],
 });
-function cgRead710(raw){return Array.isArray(raw)?[...new Set(raw.filter(x=>typeof x==='string'&&Object.hasOwn(HMCG710,x)))]:[]}
+// Older crops share the same discovery with the current illustration.
+const cgAliases710=new Map([
+ ['cg745-c1e2.webp','cg-garden749.webp'],
+ ['cg745-c1e3.webp','cg-aqua749.webp'],
+ ['cg745-school.webp','cg-school749.webp']
+]);
+function cgRead710(raw){return Array.isArray(raw)?[...new Set(raw.map(f=>cgAliases710.get(f)??f).filter(x=>typeof x==='string'&&Object.hasOwn(HMCG710,x)))]:[]}
 function cgUnlock710(file,owner=s){if(owner!==s||!Object.hasOwn(HMCG710,file))return false;const a=cgRead710(s.eventCG710);if(a.includes(file))return false;const had=Object.hasOwn(s,"eventCG710"),old=s.eventCG710;s.eventCG710=[...a,file];let ok=false;try{ok=save()!==false}catch{/* Let the album offer a retry. */}if(!ok){if(had)s.eventCG710=old;else delete s.eventCG710;return false}return true}
 function cgMigrate710(){return cgRead710(s.eventCG710)} // preserve all recorded unlocks; no inference from completion alone.
 function cgCapture710(owner){for(const img of app.querySelectorAll('.hmCG259 img')){const file=img.getAttribute('src')?.match(/^assets\/(cg-[a-z0-9-]+\.webp)$/)?.[1];if(!file||!Object.hasOwn(HMCG710,file))continue;const ready=()=>{if(owner===s&&app.contains(img)&&img.naturalWidth>0&&img.getClientRects().length&&cgUnlock710(file,owner)){const note=document.createElement('span');note.className='cgNotice710';note.setAttribute('role','status');note.textContent='♡ アルバムに のこしたよ！';img.parentElement.append(note)}};if(img.complete)ready();else img.addEventListener('load',ready,{once:true})}}
