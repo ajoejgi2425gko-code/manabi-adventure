@@ -168,3 +168,26 @@
 #app .albumCard1464.fresh1464::after{content:'';position:absolute;right:6px;top:6px;border-radius:50%;width:9px;height:9px;background:#c72a69;box-shadow:0 0 0 2px white}
 #app .buddy1423 .albumCard1464:focus-visible{outline:3px solid #72327a;outline-offset:0}
 @media(max-height:380px){#app .buddy1423 .actions1423.album1464>button.albumCard1464{gap:1px;padding:3px 1px!important}}
+
+/* The story frame shares the whole landscape scene. Only the reply list scrolls. */
+#app .buddy1423[data-dialog1472=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0;background:#462343}
+#app [data-dialog1472=true] .top1423{padding:4px 1%;background:#462343d9;color:white}
+#app [data-dialog1472=true] .stage1423,#app [data-dialog1472=true] .side1423{grid-area:2/1;border:0;border-radius:0}
+#app [data-dialog1472=true] .stage1423{align-items:start}
+#app [data-dialog1472=true] .stage1423>img.guest1423{width:100%;height:122%;object-position:top center}
+#app [data-dialog1472=true] .stage1423.duo1423>img{width:49%;height:115%;object-position:top center}
+#app [data-dialog1472=true] .side1423{align-self:end;justify-self:center;width:min(96%,1200px);box-sizing:border-box;margin:0 0 1vh;z-index:2;background:url("../assets/dialog-frame775.webp") center/100% 100% no-repeat,#fff9f2f7;border-radius:20px;display:grid;grid-template-rows:auto minmax(0,auto);padding:clamp(9px,2vh,20px) 3%;max-height:55%;gap:4px}
+
+#app [data-dialog1472=true] .line1423{border:none;background:none;max-height:22vh;padding:0;font-size:clamp(14px,3.65vh,24px);line-height:1.42;font-weight:500;color:#592443}
+#app [data-dialog1472=true] .line1423:before{content:'♡ ' attr(data-speaker);display:table;background:#923369;color:white;border:1px solid #efbf72;border-radius:1em;font:bold clamp(12px,2.8vh,17px)/1.3 sans-serif;padding:1px 12px}
+#app [data-dialog1472=true] .actions1423{grid-template-columns:repeat(auto-fit,minmax(min(26%,210px),1fr));max-height:24vh}
+#app [data-dialog1472=true] .actions1423 button{width:100%!important}
+#app [data-dialog1472=true] .gain1423{grid-column:1/-1}
+#app .buddy1423 .actions1423.album1464>button:first-child{grid-column:1/-1}
+
+/* The outing and friendship episodes keep their own replay and save handlers. */
+#app .friendScene716 .sceneBody715:not(.artOnly1107),#app .outing924:not(.artOnly1107){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;isolation:isolate;position:relative;min-height:0}
+#app .friendScene716 .sceneBody715:not(.artOnly1107)>.sceneView715,#app .outing924:not(.artOnly1107)>.outingArt924{grid-area:1/1;align-self:stretch;height:100%!important}
+#app .friendScene716 .sceneBody715:not(.artOnly1107)>.sceneControls715,#app .outing924:not(.artOnly1107)>.outingContent924{grid-area:1/1;align-self:end;justify-self:center;z-index:2;width:min(96%,1200px)!important;max-height:48%!important;box-sizing:border-box;overflow:auto!important;padding:2vh 3%!important;border:0!important;border-radius:20px;background:#fff9f2f5 url("../assets/dialog-frame775.webp") center/100% 100% no-repeat!important;justify-content:safe center}
+#app .outing924:not(.artOnly1107)>.outingArt924>.hmScene{height:100%!important;max-height:none!important}
+#app .outing924:not(.artOnly1107)>.outingArt924>.hmScene img,#app .friendScene716 .sceneBody715:not(.artOnly1107) .sceneView715>.hmScene img{height:120%!important;max-height:none!important;object-position:top center!important;align-self:start!important}

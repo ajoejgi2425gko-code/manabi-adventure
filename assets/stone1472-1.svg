@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112"><defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3ac"/><stop offset=".35" stop-color="#ffbf48"/><stop offset=".58" stop-color="#fff7c0"/><stop offset="1" stop-color="#d07320"/></linearGradient>
+<linearGradient id="gem" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#fa69b8"/><stop offset=".75" stop-color="#dd167c"/><stop offset="1" stop-color="#7d1669"/></linearGradient>
+<path id="shine" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" fill="#fff" stroke="#ef9d24" stroke-width="1.4"/>
+</defs><path d="M18 76L28 49L48 36L80 38L104 65L94 87L45 95Z" fill="#a9e6ff" stroke="#275487" stroke-width="5" stroke-linejoin="round"/><path fill="#398ecf" d="M20 75L41 60L64 65L46 92ZM65 65L83 50L101 65L93 86Z"/><path fill="#edfaff" d="M31 49L48 38L79 40L61 55Z"/><path fill="#2664ae" d="M45 92L64 65L93 86Z"/><use href="#shine" x="85" y="27"/></svg>

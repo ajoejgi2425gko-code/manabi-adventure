@@ -41,7 +41,7 @@ for(const [f,row] of Object.entries(api.cast)){
  let wins=0;
  api.game(f,stage,actions,line,button,()=>true,()=>{wins++;assert.ok(api.complete(f,'game'))});
  const field=stage.children.at(-1),tray=actions.children.at(-1),buttons=()=>field.children.filter(b=>b.tag==='button');
- if(f==='aqua')for(let i=0;i<3;i++){buttons().filter(b=>line.textContent.includes(b.textContent)).forEach(b=>b.click());drain()}
+ if(f==='aqua'){assert.equal(wins,0);assert.equal(stage.children.length,1);assert.ok(api.complete(f,'game',6))}
  if(f==='flare')for(let i=3;i<=5;i++){drain();const moves=line.textContent.match(/[◀★▶]/g);assert.equal(moves.length,i);moves.forEach(m=>buttons().find(b=>b.textContent===m).click())}
  if(f==='flora')for(let i=0;i<5;i++)tray.children[0].click();
  if(f==='luna'){
@@ -49,7 +49,7 @@ for(const [f,row] of Object.entries(api.cast)){
   for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(!buttons()[i].disabled&&!buttons()[j].disabled){buttons()[i].click();buttons()[j].click();drain()}
  }
  if(f==='stella'){for(let i=0;i<=6;i+=2){buttons()[i].click();drain()}tray.children[0].click();tray.children[0].click()}
- drain();assert.equal(wins,1,f);assert.ok(api.reply(f,'play',1));assert.ok(api.mail(f).find(x=>x.id==='play').got);
+ drain();assert.equal(wins,f==='aqua'?0:1,f);assert.ok(api.reply(f,'play',1));assert.ok(api.mail(f).find(x=>x.id==='play').got);
  for(const kind of ['talk','advice'])for(let i=0;i<3;i++)assert.ok(api.complete(f,kind,i));
  assert.equal(api.mail(f).filter(x=>x.id==='talk').length,1);
  for(let i=0;i<10;i++)api.complete(f,'game');
@@ -62,7 +62,7 @@ api.door(nav,()=>true);assert.equal(nav.children.length,1);
 s.hmCampaign.life.day++;api.door(nav,()=>true);assert.equal(nav.children.length,2);
 for(let i=2;i<42;i++){s.hmCampaign.life.day=i;assert.ok(api.reply('aqua','day'+i,0))}
 assert.equal(api.mail('aqua').length,32);assert.equal(api.reply('aqua','day41',1),false);
-console.log('PASS dev1423 friendship, 5 games, visits, letters, gifts, rollback, cap and badge');
+console.log('PASS dev1423 friendship, 4 local games, visits, letters, gifts, rollback, cap and badge');
 assert.ok(api.complete('flora','talk',0));const previousTopic=s.friends1423.flora.topic;
 s.hmCampaign.life.day++;assert.ok(api.complete('flora','talk',0));assert.notEqual(s.friends1423.flora.topic,previousTopic);
 for(const data of Object.values(api.chats)){assert.equal(data.length,30);for(const q of data)assert.equal(q.length,7)}
@@ -77,14 +77,18 @@ for(const f of Object.keys(api.cast)){
  s.friends1423[f]={};
  for(const [kind,count] of [['talk',20],['advice',10]]){
   const sequence=new Set();
+  s.hmCampaign.life.bonds[f]=25;
   for(let i=0;i<count*3;i++){
    const index=api.topic(f,kind),q=api.chats[f][index];
    sequence.add(index);questions.add(q[0]);assert.ok(q.every(x=>x&&!/\p{Script=Han}/u.test(x)));
    assert.equal(new Set([q[1],q[3],q[5]]).size,3);
+   const [preferred,hint]=api.wishes[f][index],before=s.hmCampaign.life.bonds[f];
+   assert.ok([0,1,2].includes(preferred)&&hint.length>0);
    assert.ok(api.complete(f,kind,Math.floor(i/count)));
+   assert.equal(s.hmCampaign.life.bonds[f]-before,Number(preferred===Math.floor(i/count)),f+' '+index);
    assert.equal(s.friends1423[f].topic,index);assert.equal(s.friends1423[f].last,Math.floor(i/count));
   }
-  assert.equal(sequence.size,count);
+  assert.equal(sequence.size,count);assert.equal(s.hmCampaign.life.bonds[f],25+count);
  }
  assert.equal(api.storyLine(f),'');
  assert.ok(fs.statSync('assets/friend1424-'+f+'.png').size>100000);
@@ -193,7 +197,7 @@ for(const f of Object.keys(api.cast)){
   assert.match(api.mail(f).find(x=>x.id==='play').text,/しんけい/);
   assert.match(api.memories(f)[0][0],/しんけい/);
   tap('もういちど あそぶ');assert.equal(board().children.length,count*2);
-  back1438();back1438();tap(api.cast[f][3]);back1438();close();drain();
+  back1438();back1438();if(f==='aqua')assert.ok(!modal().children[2].children[1].children.some(b=>b.textContent.includes('かいがら')));else{tap(api.cast[f][3]);back1438()}close();drain();
  }
 }
 const unchanged=JSON.stringify(s);
@@ -428,7 +432,7 @@ replyFirst();assert.equal(s.friends1423.aqua.turn,2);tap('またね');assert.equ
 
 doors[2].onclick();tap('しんけい');close();
 doors[6].onclick();tap('おてがみを よむ');close();
-doors[6].onclick();tap('おはなし');tap('おでかけの おはなし');assert.match(visited,/もういちど/);
+doors[6].onclick();tap('しゃしんと おもいで');tap('よんだ おはなし');tap('おでかけの おはなし');assert.match(visited,/もういちど/);
 assert.equal(portrait.children.length,0);
 ctx.roomVisit756=f=>visited='room:'+f;ctx.friendDress552=f=>visited='dress:'+f;
 ctx.teaGuests357=()=>Object.keys(api.cast);ctx.teaStart357=f=>visited='tea:'+f;
@@ -457,6 +461,7 @@ const snapshot1454=JSON.stringify(s);
 ok=false;tap('わたしも うれしい');assert.equal(JSON.stringify(s),snapshot1454);
 ok=true;tap('わたしも うれしい');assert.equal(api.mail('aqua').find(x=>x.id===gift1454.id).answer,0);
 back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おてがみ/);
+for(let page=0;page<7&&!actions1454().some(b=>b.textContent.includes('#'+gift1454.id.slice(4)));page++)tap('つぎの おてがみ');
 tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
 back1438();back1438();assert.equal(answers().length,3);close();
 doors[6].onclick();tap('おてがみを よむ');back1438();tap('たからもの');tap('みんなの おくりもの');back1438();close();
@@ -475,7 +480,7 @@ ctx.app.querySelector=selector=>{
  if(selector==='.friendDetail734')return {querySelectorAll:()=>[oldAction(selected1454+' の おもいで','',true)]};
  return query1454(selector);
 };
-doors[6].onclick();tap('たからもの');tap('みんなの おくりもの');tap('フレア');tap('おはなし');tap('flare の おもいで');
+doors[6].onclick();tap('たからもの');tap('みんなの おくりもの');tap('フレア');tap('しゃしんと おもいで');tap('よんだ おはなし');tap('flare の おもいで');
 assert.equal(visited,'flare の おもいで');
 ctx.app.querySelector=query1454;
 console.log('PASS replay follows the selected album');
@@ -542,8 +547,8 @@ for(const [f,game] of Object.entries({aqua:'gem',flare:'grab',flora:'maid',luna:
    assert.ok(result.includes(original));if(mark===100)assert.ok(result.includes(firstChoice));
    assert.equal(s.friends1423[f].project1463[mark].choice,pick);
    assert.equal(ctx.family.profiles[0].record.friends1423[f].project1463[mark].choice,pick);
-   const after=JSON.stringify(s);tap('アルバムへ');tap('おはなし');tap('♥ '+mark+'　');tap('あのときの へんじ');
-   assert.equal(modal().children[2].children[0].textContent,result);back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ '+mark)));back1438();assert.ok(answers().some(b=>b.textContent.includes('おてがみを よむ')));close();assert.equal(JSON.stringify(s),after);
+   const after=JSON.stringify(s);tap('アルバムへ');tap('しゃしんと おもいで');tap('よんだ おはなし');tap('♥ '+mark+'　');tap('あのときの へんじ');
+   assert.equal(modal().children[2].children[0].textContent,result);back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ '+mark)));back1438();assert.ok(answers().some(b=>b.textContent.includes('よんだ おはなし')));back1438();assert.ok(answers().some(b=>b.textContent.includes('おてがみを よむ')));close();assert.equal(JSON.stringify(s),after);
    api.open(f);assert.equal(answers().length,3);assert.doesNotMatch(modal().children[2].children[0].textContent,/undefined/);close();
   }
  }
@@ -559,7 +564,7 @@ for(const f of Object.keys(api.cast)){
  const text=()=>modal().children[2].children[0].textContent;
  const before=JSON.stringify(s);
  api.openAlbum(f);
- assert.equal(answers().length,4);
+ assert.equal(answers().length,3);
  assert.match(answers()[0].textContent,/0 \/ 4/);
  assert.equal(modal().children[1].children.length,2);
  tap('しゃしん');
@@ -568,7 +573,7 @@ for(const f of Object.keys(api.cast)){
  tap('しんゆうに なった');assert.match(text(),/あと 15/);back1438();
  tap('ずっと しんゆう');assert.match(text(),/あと 20/);back1438();back1438();
  tap('たからもの');assert.match(text(),/なかよし 3/);back1438();
- tap('おはなし');tap('なかよし 35');assert.match(text(),/あと 35/);back1438();
+ assert.ok(!answers().some(b=>b.textContent.includes('つづき')));
  close();assert.equal(JSON.stringify(s),before);
  n.life.bonds[f]=3;api.openAlbum(f);tap('たからもの');tap('おてがみを よむ');
  ok=false;tap('ゆうじょうの おてがみ');assert.ok(!s.hmCampaign.letters.includes(f));ok=true;
@@ -577,10 +582,10 @@ for(const f of Object.keys(api.cast)){
  tap('たからもの');tap('うけとる');assert.ok(s.hmCampaign.keepsakes.includes(f));close();
  assert.ok(api.complete(f,'game'));api.openAlbum(f);tap('しゃしん');tap('プレゼントこうかん');
  tap('おてがみを よむ');back1438();assert.ok(answers().some(b=>b.textContent.includes('プレゼントこうかん')));close();
- s.hmCampaign.life.bonds[f]=35;api.openAlbum(f);tap('おはなし');tap('つづきを よむ');
- answers()[0].onclick();back1438();assert.ok(answers().some(b=>b.textContent.includes('♥ 35')));close();
+ s.hmCampaign.life.bonds[f]=35;api.openAlbum(f);assert.equal(answers().length,3);close();api.open(f);
+ answers()[0].onclick();tap('アルバムへ');tap('しゃしんと おもいで');tap('よんだ おはなし');assert.ok(answers().some(b=>b.textContent.includes('♥ 35')));close();
 }
-console.log('PASS album: 5 partners, 4 sections, unlock hints, mail retry, treasure, chapter entry and back');
+console.log('PASS album: 5 partners, 3 sections, unlock hints, mail retry, treasure, chapter entry and back');
 
 // Simulate local midnight without changing the game's day or the computer clock.
 {
@@ -641,4 +646,26 @@ console.log('PASS album: 5 partners, 4 sections, unlock hints, mail retry, treas
  delete s.roomFriend736;assert.ok(!knock());
  date++;assert.ok(knock());
  console.log('PASS daily invitations, five favorite routes, tea, profile isolation, doorstep replies, room guest retry and midnight');
+}
+
+{
+ let opened=0;
+ const guide=read('engine/dev1067.js').match(/function hmGuide1472\(\)\{[\s\S]*?\n\}/)[0];
+ vm.runInNewContext(guide+'\nhmGuide1472()',{
+  hmScene:()=>'',window:{HMShell1047(){}},hmPage:(_,html)=>vm.runInNewContext(html.match(/onclick="([^"]+)">ミティと/)[1],{hmMityLife(){opened++}})
+ });
+ assert.equal(opened,1);
+ const scene=read('engine/renew507.js').split('\n').filter(line=>/^(const favoriteReply1472=|function friendshipFinish510\()/.test(line)).join('\n');
+ for(const f of Object.keys(api.cast))for(let i=0;i<2;i++){
+  const points=[0,1].map(choice=>{
+   const owner={},state={life:{bonds:{[f]:15}}};
+   assert.equal(vm.runInNewContext(scene+'\nfriendshipFinish510()',{
+    friendshipRun510:{owner,f,i,choice},s:owner,hmState:()=>state,friendshipRead510:()=>({[f]:Array(i).fill(0)}),
+    HMLife:{available:()=>true,bondMax:100},hmCommit865:()=>true,friendshipBook510(){}
+   }),true);
+   return state.life.bonds[f]-15;
+  });
+  assert.deepEqual(points.sort(),[0,1]);
+ }
+ console.log('PASS Mity guide and 10 friendship scenes, both choices');
 }

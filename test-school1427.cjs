@@ -126,6 +126,16 @@ for(const grade of grades)for(const count of [8,16,24]){
  right45().children.find(n=>n.textContent.includes('まちがえた')).onclick();
  right45().children.find(b=>b.textContent===String(first.c)).onclick();right45().children.at(-1).onclick();
  assert.equal(c.s.school1425.stars,count-1);exit45();
+ const recordButton=X.school(new N(),grade).children[3];
+ const beforeRecord=JSON.stringify(c.s);
+ recordButton.onclick();
+ assert.equal(modal45().children[0].children[1].textContent,'がくしゅうの きろく');
+ const card=right45().children[0];
+ assert.equal(card.children[0].textContent,grade+'ねん　きょうの がくしゅう');
+ assert.equal(card.children[2].value,count);
+ assert.ok(card.children.some(x=>x.textContent?.includes('さんすう')));
+ assert.equal(JSON.stringify(c.s),beforeRecord);
+ exit45();
  const gate=X.school(new N(),grade).children[4];gate.onclick();
  assert.ok(right45().children.some(node=>node.textContent?.includes('保護者向け')));exit45();
 }

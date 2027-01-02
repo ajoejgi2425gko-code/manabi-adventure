@@ -711,12 +711,12 @@ const HMStudy1425=(()=>{
     b.setAttribute('aria-pressed',String(i===grade));tabs.append(b);
    }
    const info=E('div','info1427'),tiles=new Map();detail.append(tabs,info);
-   d.name.textContent='まほうせき ずかん　'+grade+'ねん　'+n+' / '+items.length;
+   d.name.textContent='まほうせき ずかん　'+grade+'ねん　かんせい '+n+' / '+items.length;
    function select(v){
     for(const [k,b] of tiles)b.setAttribute('aria-pressed',String(k===v.k));
-    const name=['まほうの たね','ちいさな いし','かがやく いし','かんせい！'][v.stage];
-    const stone=E('span','stone1427 stage'+v.stage);
-    const go=button(v.ready&&!v.passed?'かくにん テストへ':'いっしょに まなぶ',()=>{
+    const name=['まだ はじめていないよ','れんしゅうちゅう','あと テストだけ！','✓ かんせい！'][v.stage];
+    const stone=art('stone1472-'+v.stage+'.svg','stone1427 stage'+v.stage);
+    const go=button(v.passed?'もういちど れんしゅう':v.ready?'かくにん テストへ':'れんしゅうする',()=>{
      if(session)return;
      if(studyLimitReached709()){d.close();studyLimitScreen709();return}
      d.close();gradeMenu45(String(grade),v.t);
@@ -726,16 +726,16 @@ const HMStudy1425=(()=>{
       HMCourse995.launch(String(grade),v.t,v.k,true);
      }
     });
-    info.replaceChildren(stone,E('strong','',v.label+'　'+name),E('small','',v.passed?'ごうかく おめでとう！':v.ready?'テストで ５もんのうち ４もん できたら かんせい！':'れんしゅう '+v.n+'もん・じぶんで '+v.c+'もん。５もん いじょうで ８わりを めざそう。'),go);
+    info.replaceChildren(stone,E('strong','',v.label+'　'+name),E('small','',v.passed?'ごうかく おめでとう！':v.ready?'テストで ５もんのうち ４もん できたら かんせい！':v.n<5?'まず あと '+(5-v.n)+'もん れんしゅうしよう。':'じぶんで できたのは '+v.n+'もんの うち '+v.c+'もん。５もんに ４もんを めざそう。'),go);
    }
    for(const t of ['math','lang']){
     const group=items.filter(v=>v.t===t);
     list.append(E('strong','',subjects[t]+'　かんせい '+group.filter(v=>v.passed).length+' / '+group.length));
     const grid=E('div','grid1427');
     for(const v of items.filter(x=>x.t===t)){
-     const b=button('',()=>select(v));b.append(E('span','stone1427 stage'+v.stage),E('span','',v.label));
+     const b=button('',()=>select(v));b.append(art('stone1472-'+v.stage+'.svg','stone1427 stage'+v.stage),E('span','',v.label));
      const status=['まだ','れんしゅうちゅう','テストへ','✓ かんせい'][v.stage];
-     tiles.set(v.k,b);if(v.passed)b.className='done1445';
+     tiles.set(v.k,b);if(v.passed)b.className='done1445';else if(v.ready)b.className='ready1472';
      b.append(E('small','',status));b.setAttribute('aria-label',v.label+'　'+status);grid.append(b);
     }
     list.append(grid);
@@ -839,30 +839,44 @@ const HMStudy1425=(()=>{
   help.className='help1425';const choices=panel.querySelector('.practiceControls712 .choices');
   if(choices&&!q.game&&!q.gamePractice)choices.after(help);else panel.querySelector('.practiceControls712')?.append(help);
  }
- function report(host,parents=false,settings=null){
-  const d=modal(app,'まほうの せいちょう',()=>{host?.()}),{body,head}=d;
+ function report(host,parents=false,settings=null,g=1){
+  const d=modal(app,'がくしゅうの きろく',()=>{host?.()}),{body,head}=d;
   const state=read(),level=Math.min(4,num(state.rank)),st=num(state.stars),left=goals[level+1]-st;
   const show=()=>{
    const cover=E('div','board1425'),rows=E('div','side1425');
    cover.append(art(level>=3?'school1425-dress.png':'ribbon-magic-cheer.webp'),E('strong','',ranks[level]),E('span','','★ '+st+(level===4?'　おめでとう！':left<=0?'　しんきゅう！':'　あと '+left+'こ')));
-   const entries=Object.values(state.records||{});
-   const status=E('p','', 'ひとりで せいかいすると ★１こ。れんぞく きろく '+num(state.best)+'もん');
+   const status=E('small','','ひとりで できると ★１こ。');
+   const run=todayRun(g),n=run?.answers.length||0,total=run?.total||Number(state.dailySize)||16;
+   const week=calendar(dayKey()-6,7),due=reviews(g);
+   rows.className+=' record1472';
+   function block(label,text,count,max){
+    const card=E('section','summary1472');
+    card.append(E('strong','',label),E('span','',text));
+    if(max){const bar=E('progress');bar.max=max;bar.value=count;bar.setAttribute('aria-label',label);card.append(bar)}
+    rows.append(card);return card;
+   }
+   const dailyCard=block(grade(g)+'ねん　きょうの がくしゅう',n===total?total+'もん おわったよ！':n?n+'もん おわったよ。あと '+(total-n)+'もん':'まず １もん やってみよう！',n,total);
+   if(n){
+    dailyCard.append(E('div','','１かいで せいかいした かず'));
+    for(const t of ['math','lang','english','review']){
+     const answers=run.answers.filter((_,i)=>(run.tasks[i]?.review?'review':run.tasks[i]?.t)===t);
+     if(answers.length)dailyCard.append(E('div','',(subjects[t]||'ふくしゅう')+'　'+answers.length+'もんの うち '+answers.filter(Boolean).length+'もん'));
+    }
+   }
+   rows.append(button(n===total?'きょうの けっかを みる':n?'つづきから まなぶ':'きょうの がくしゅうを はじめる',()=>{d.close();daily(g,host||(()=>{}))}));
+   if(due.length)rows.append(button('ふくしゅうする　'+due[0].rec.label,()=>{d.close();startReview(g,due[0].k,due[0].t)}));
+   block('さいきんの ７にちかん　ぜんぶの がくねん',week.days+'にち がんばったね。'+week.n+'もんの うち '+week.c+'もん ひとりで できたよ。',week.days,7);
    if(level<4&&left<=0){
     rows.append(button('しんきゅうしきへ',()=>{
      if(!promote()){status.textContent='ほぞん できなかったよ。もういちど おしてね。';return}
      host?.();const now=level+1;
      cover.replaceChildren(art(now===2?'school1425-desk.png':now>=3?'school1425-dress.png':'ribbon-magic-cheer.webp'),E('strong','',ranks[now]));stars(cover,5);
      const lines=['','れんしゅうの せいかが ひかったね！','ほしの つくえを もらったよ！ もようがえで かざろう。','まほうがっこうの せいふくを もらったよ！ きせかえで きてね。','みんなの じまんの だいまほうつかいだよ！'];
-     rows.replaceChildren(E('h3','','しんきゅう おめでとう！'),E('p','',lines[now]),button('よみあげ',()=>speak(lines[now],'レイディ先生')),button('きろくへ',()=>{d.close();report(host)}));
+     rows.replaceChildren(E('h3','','しんきゅう おめでとう！'),E('p','',lines[now]),button('よみあげ',()=>speak(lines[now],'レイディ先生')),button('きろくへ',()=>{d.close();report(host,false,null,g)}));
     }));
    }
-   rows.append(status,E('small','','★15　ほしの つくえ　／　★35　がっこうの せいふく'));
-   for(const [id,name] of Object.entries(subjects)){
-    const group=entries.filter(r=>r.subject===id);if(!group.length)continue;
-    rows.append(E('strong','',name+'　★ '+group.reduce((t,r)=>t+r.solo,0)+'　🏅 '+group.filter(r=>r.medal).length));
-   }
-   if(!entries.length)rows.append(E('p','','れんしゅうで ほしを あつめよう！'));
-   for(const item of entries)if(item.medal||item.recovered)rows.append(E('div','', (item.medal?'🏅 ':'')+item.label+(item.recovered?'　にがてを こくふく！':'')));
+   rows.append(status);
+   if(level<4&&left>0)block('つぎの もくひょう　'+ranks[level+1],'あと ★'+left+'こ'+(level===1?'で つくえが もらえるよ！':level===2?'で せいふくが もらえるよ！':'で しんきゅう！'),st,goals[level+1]);
    body.replaceChildren(cover,rows);
   };
   function parent(){
@@ -1229,7 +1243,7 @@ const HMStudy1425=(()=>{
  function school(quick,g){
   const bar=E('div','school1425'),home=E('section','start1433');
   const today=button('',()=>daily(g,refresh));
-  const records=button('がくしゅうの きろく',()=>report(refresh));
+  const records=button('がくしゅうの きろく',()=>report(refresh,false,null,g));
   const free=button('じゆうに おべんきょう',()=>home.openSubjects());
   const family=button('おうちの かたへ',()=>familyReport(refresh));
   today.className='today1433';family.className='family1445';

@@ -239,7 +239,7 @@ else if(app.querySelector('.sceneHome714'))hmTitle293();
  };
  const render=friendshipRender510;
  friendshipRender510=function(...args){const ret=render.apply(this,args),r=friendshipRun510;if(!r||r.owner!==s)return ret;
-  const finish=app.querySelector('.friendScene716 button[onclick="friendshipFinish510()"]');if(finish){finish.textContent=r.replay?'おはなしを とじる':'おはなしを おえる';const note=app.querySelector('.friendSave894');if(note)note.textContent='';}return ret;
+  const finish=app.querySelector('.friendScene716 button[onclick="friendshipFinish510()"]');if(finish){finish.textContent=r.replay?'おはなしを とじる':'おはなしを おえる';const note=app.querySelector('.friendSave894');if(note)note.textContent=!r.replay&&favoriteReply1472[r.f][r.i]===r.choice?'♥ きもちが ぴったり！':'';}return ret;
  };
  const finish=friendshipFinish510;
  friendshipFinish510=function(...args){const r=friendshipRun510,owner=s,ret=finish.apply(this,args);if(r&&r.owner===owner&&s===owner&&!r.replay&&ret===true&&friendshipRun510===null)returnFriend(r.f);return ret};
