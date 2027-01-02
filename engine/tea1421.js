@@ -210,6 +210,7 @@ const HMTea1421=(()=>{
   if(f==='mity'){
    old=mityBond1413(s);next=Math.min(Number.MAX_SAFE_INTEGER,old+bonus);changes.mityBond1413=next;
   }else{
+   const p=s.friends1423?.[f]||{};changes.friends1423={...s.friends1423,[f]:{...p,teas1473:(Number.isSafeInteger(p.teas1473)?p.teas1473:0)+1}};
    const life=hmState().life;old=life.bonds[f]||0;next=Math.min(HMLife.bondMax,old+bonus);
    changes.hmCampaign={...s.hmCampaign,life:{...life,bonds:{...life.bonds,[f]:next}}};
   }

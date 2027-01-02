@@ -144,9 +144,9 @@ const oldPhotos=JSON.stringify(s.bestDays1424);
 const detail=new N('div');
 api.entry(detail,'aqua');
 const labels=detail.children[0].children.slice(1).map(x=>x.textContent);
-assert.equal(labels.length,6);
+assert.equal(labels.length,7);
 assert.equal(labels[0],'おはなし');assert.match(labels[1],/あそぶ/);
-assert.match(labels[5],/アルバム.*おてがみ/);
+assert.match(labels[5],/しゃしんを とる/);assert.match(detail.children[0].children[7].children[1].textContent,/おてがみ/);
 let roomUpdates=0;api.openAlbum('aqua',()=>roomUpdates++);tap('おてがみを よむ');tap('ゆうじょうの おてがみ');
 assert.ok(s.hmCampaign.letters.includes('aqua'));tap('たからものへ');
 ok=false;tap('うけとる');assert.equal(s.hmCampaign.keepsakes.join(),'flare');
@@ -416,7 +416,7 @@ portal.querySelectorAll=()=>[Object.assign(oldAction('おへやに よぶ',''),{
 ctx.hmGiftMenu=f=>sent=f;
 api.entry(portal,'aqua');
 const doors=portal.children[0].children;
-assert.equal(doors.length,7);
+assert.equal(doors.length,8);
 const answers=()=>modal().children[2].children[1].children.filter(b=>b.tag==='button');
 const replyFirst=()=>{assert.equal(answers().length,3);answers()[0].onclick()};
 s.friends1423.aqua.turn=0;s.hmCampaign.kingdom.items.shell=0;
@@ -431,8 +431,8 @@ tap('もっと はなす');assert.equal(answers()[0].textContent,api.chats.aqua[
 replyFirst();assert.equal(s.friends1423.aqua.turn,2);tap('またね');assert.equal(sent,'');
 
 doors[2].onclick();tap('しんけい');close();
-doors[6].onclick();tap('おてがみを よむ');close();
-doors[6].onclick();tap('しゃしんと おもいで');tap('よんだ おはなし');tap('おでかけの おはなし');assert.match(visited,/もういちど/);
+doors[6].onclick();tap('ゆうじょう アルバム');tap('おてがみを よむ');close();
+doors[6].onclick();tap('ゆうじょう アルバム');tap('しゃしんと おもいで');tap('よんだ おはなし');tap('おでかけの おはなし');assert.match(visited,/もういちど/);
 assert.equal(portrait.children.length,0);
 ctx.roomVisit756=f=>visited='room:'+f;ctx.friendDress552=f=>visited='dress:'+f;
 ctx.teaGuests357=()=>Object.keys(api.cast);ctx.teaStart357=f=>visited='tea:'+f;
@@ -440,7 +440,7 @@ for(const f of Object.keys(api.cast)){
  const panel=new N('div');panel.querySelectorAll=portal.querySelectorAll;
  api.entry(panel,f);const row=panel.children[0].children;
  assert.deepEqual(row.slice(1,6).map(b=>b.textContent),['おはなし','あそぶ','おへや','きせかえ','おちゃかい']);
- assert.match(row[6].textContent,/ゆうじょう アルバム/);
+ assert.match(row[6].textContent,/しゃしんを とる/);
  row[3].onclick();tap('の おへやへ');assert.equal(visited,'room:'+f);
  row[3].onclick();tap('リボンの おへやに よぶ');assert.equal(visited,'おへやに よぶ');
  row[4].onclick();assert.equal(visited,'dress:'+f);
@@ -464,7 +464,7 @@ back1438();assert.match(actions1454()[0].textContent,/ゆうじょうの おて�
 for(let page=0;page<7&&!actions1454().some(b=>b.textContent.includes('#'+gift1454.id.slice(4)));page++)tap('つぎの おてがみ');
 tap('#'+gift1454.id.slice(4));assert.ok(actions1454().some(x=>x.textContent.includes('リボン「')));
 back1438();back1438();assert.equal(answers().length,3);close();
-doors[6].onclick();tap('おてがみを よむ');back1438();tap('たからもの');tap('みんなの おくりもの');back1438();close();
+doors[6].onclick();tap('ゆうじょう アルバム');tap('おてがみを よむ');back1438();tap('たからもの');tap('みんなの おくりもの');back1438();close();
 for(const f of Object.keys(api.cast)){
  fixed();start1438(f,6);
  for(let i=0;i<6;i++)pair1438(i,i+6);
@@ -480,7 +480,7 @@ ctx.app.querySelector=selector=>{
  if(selector==='.friendDetail734')return {querySelectorAll:()=>[oldAction(selected1454+' の おもいで','',true)]};
  return query1454(selector);
 };
-doors[6].onclick();tap('たからもの');tap('みんなの おくりもの');tap('フレア');tap('しゃしんと おもいで');tap('よんだ おはなし');tap('flare の おもいで');
+doors[6].onclick();tap('ゆうじょう アルバム');tap('たからもの');tap('みんなの おくりもの');tap('フレア');tap('しゃしんと おもいで');tap('よんだ おはなし');tap('flare の おもいで');
 assert.equal(visited,'flare の おもいで');
 ctx.app.querySelector=query1454;
 console.log('PASS replay follows the selected album');
@@ -668,4 +668,61 @@ console.log('PASS album: 5 partners, 3 sections, unlock hints, mail retry, treas
   assert.deepEqual(points.sort(),[0,1]);
  }
  console.log('PASS Mity guide and 10 friendship scenes, both choices');
+}
+
+{
+ let now=1;
+ ctx.Date=class extends Date{constructor(){super(2027,0,now,12)}};
+ ctx.roomEdit348=()=>visited='edit';
+ ctx.teaStart357=f=>visited='tea:'+f;
+ const ids=Object.keys(api.cast);
+ for(const f of ids){
+  s.friends1423[f]={};s.hmCampaign.life.bonds[f]=12;
+  for(let pose=0;pose<=4;pose++){
+   const card=api.printShot(f,{pose,bg:1,guest:1,frame:0,special:false});
+   for(const img of card.children.slice(0,2))assert.ok(fs.existsSync(img.src),img.src);
+   for(const img of api.printShot(f,{pose,bg:2,special:true,frame:3}).children.slice(0,2))assert.ok(fs.existsSync(img.src),img.src);
+  }
+  assert.ok(fs.existsSync('assets/cg-friend-'+f+'.webp'));
+  assert.match(api.relicArt(f).src,/^data:image\/svg/);
+ }
+ const saveCopy=()=>JSON.stringify(s);
+ api.open('aqua','quest');const before=saveCopy();ok=false;tap('もようがえ');assert.equal(saveCopy(),before);
+ ok=true;tap('もようがえ');assert.equal(visited,'edit');assert.ok(!api.mission('aqua').ready);
+ s.roomFree499=[{id:'test',x:12}];assert.ok(api.mission('aqua').ready);
+ api.open('aqua');ok=false;tap('おれいを もらう');assert.equal(api.mission('aqua').count,0);
+ ok=true;tap('おれいを もらう');assert.equal(api.mission('aqua').count,1);assert.equal(api.collect('aqua'),false);
+ const beforeReply=saveCopy();ok=false;tap('わたしも');assert.equal(saveCopy(),beforeReply);
+ ok=true;tap('わたしも');assert.ok(api.mail('aqua').find(t=>t.id==='thanks1').got);
+ assert.equal(api.reply('aqua','thanks1',1),false);close();
+ assert.ok(api.mission('aqua').wait);
+ const dayLetter=api.mail('aqua').find(x=>x.id.startsWith('day'));
+ assert.ok(api.reply('aqua',dayLetter.id,1));
+ now++;
+ assert.ok(api.mail('aqua').some(x=>x.id!==dayLetter.id&&x.invite&&x.answer===undefined));
+ api.open('aqua');assert.match(modal().children[2].children[0].textContent,/おへんじ ありがとう/);
+ answers()[0].onclick();close();assert.equal(s.friends1423.aqua.answer1473,null);
+ assert.equal(api.mission('aqua').kind,'game');
+ assert.ok(api.accept('flare'));assert.ok(!api.collect('flare'));assert.ok(api.complete('flare','game',{game:'grab',mode:'0'}));assert.ok(api.collect('flare'));
+ api.open('flora','quest');tap('おちゃかい');assert.equal(visited,'tea:flora');assert.ok(!api.collect('flora'));
+ s.friends1423.flora.teas1473=1;assert.ok(api.collect('flora'));
+ api.open('luna','quest');tap('しゃしんを とる');tap('リボン　');tap('ルーナ　');
+ ok=false;tap('この しゃしん');assert.equal(api.shots('luna').length,0);ok=true;tap('この しゃしん');assert.ok(api.mission('luna').ready);
+ tap('おへやに かざる');assert.equal(s.wall1473.f,'luna');close();
+ api.open('stella','quest');tap('しゃしんを とる');for(let j=0;j<3;j++)tap('わく　');
+ tap('この しゃしん');assert.ok(api.mission('stella').ready);close();
+ const snap=api.shots('stella')[0];s.friends1423.stella.shots1473=Array.from({length:12},()=>({...snap}));
+ api.open('stella','studio');tap('この しゃしん');tap('1　');tap('この しゃしんと');assert.equal(api.shots('stella').length,12);close();
+ const stage=new N('div');ctx.setTimeout=()=>0;N.prototype.addEventListener=()=>{};
+ s.hmCampaign.keepsakes=ids;s.hmCampaign.displayKeepsakes=ids;s.roomFriend736='flora';
+ api.roomMagic(stage,()=>true);assert.equal(stage.children[0].children.length,6);stage.children[0].children[3].onclick();
+ assert.match(stage.children.at(-1).children.at(-1).textContent,/フローラ/);
+ for(let month of [0,3,6,9]){
+  ctx.Date=class extends Date{constructor(){super(2027,month,1)}};
+  s.hmCampaign.life.bonds.aqua=100;s.friends1423.aqua={};
+  api.open('aqua','quest');tap('ふたりで でかける');assert.equal(api.mission('aqua').q.season,(month+10)%12/3|0);
+  answers()[1].onclick();tap('おれいへ');tap('おれいを もらう');tap('わたしも');assert.ok(s.friends1423.aqua.best1473);assert.equal(s.hmCampaign.life.bonds.aqua,100);
+  tap('しんゆうの ドレス');tap('この しゃしん');assert.ok(api.shots('aqua')[0].special);close();
+ }
+ console.log('PASS 5 requests, letter rewards, wardrobe art, camera, room effects, 4 seasons, rollback and retry');
 }

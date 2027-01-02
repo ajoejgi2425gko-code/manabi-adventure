@@ -39,11 +39,11 @@ if(typeof app!=='undefined')(()=>{
   const existing=panel.querySelector('.invite734');if(existing){existing.remove();return}
   const detail=el('details','invite734 invite756');detail.open=true;detail.append(el('summary','','おともだちを よぶ'));const list=el('div','inviteList734');detail.append(list);const owner=s;
   function change(key,value){if(owner!==s||!panel.isConnected)return false;const had=Object.hasOwn(s,key),old=s[key];if(value===undefined)delete s[key];else s[key]=value;if(!roomSave1318()){if(had)s[key]=old;else delete s[key];return false}return true}
-  function refresh(){if(!panel.isConnected||owner!==s)return;cast(stage,'ribbon');list.replaceChildren();const n=hmState(),g=HMRoomGuests.available(n,s.roomFriend736)?s.roomFriend736:null;list.append(el('p','guestNote736',g?hmFriendNames[g]+'が あそびに きているよ！':'おともだちを ひとり よべるよ。'));const m=btn(s.roomMity735===true?'ミティを おくる':'ミティを よぶ',()=>{if(change('roomMity735',s.roomMity735!==true))refresh()});m.setAttribute('aria-pressed',String(s.roomMity735===true));list.append(m);if(g)list.append(btn(hmFriendNames[g]+'を おくる',()=>{if(!change('roomFriend736',undefined))return;refresh();
+  function refresh(){if(!panel.isConnected||owner!==s)return;cast(stage,'ribbon');if(typeof HMFriends1423!=='undefined')HMFriends1423.roomMagic?.(stage,()=>panel.isConnected&&owner===s);list.replaceChildren();const n=hmState(),g=HMRoomGuests.available(n,s.roomFriend736)?s.roomFriend736:null;list.append(el('p','guestNote736',g?hmFriendNames[g]+'が あそびに きているよ！':'おともだちを ひとり よべるよ。'));const m=btn(s.roomMity735===true?'ミティを おくる':'ミティを よぶ',()=>{if(change('roomMity735',s.roomMity735!==true))refresh()});m.setAttribute('aria-pressed',String(s.roomMity735===true));list.append(m);if(g)list.append(btn(hmFriendNames[g]+'を おくる',()=>{if(!change('roomFriend736',undefined))return;refresh();
  const id=s.hmDressActive644,img=stage.querySelector('[data-room-resident755="ribbon"] img'),normal='assets/dress644-'+id+'.webp';
  if(img&&!s.hmCloset866?.active&&[2,3,4,5,6].includes(id)&&HMDress644.read(s.hmDressOwned644).includes(id)&&img.getAttribute('src')===normal){const pose='assets/exp1178/ribbon-d'+id+'-bow.webp';img.dataset.farewell1203='bow';img.addEventListener('error',()=>{if(img.getAttribute('src')===pose){delete img.dataset.farewell1203;img.src=normal}});img.src=pose;}
  list.querySelector('.guestNote736').textContent=hmFriendNames[g]+'、また あそぼうね！';
- }));for(const id of Object.keys(HMRoomGuests.stories)){if(id===g||!HMLife.available(n,id))continue;list.append(btn(hmFriendNames[id]+'を よぶ'+(HMRoomGuests.available(n,id)?'':'（じょうけん）'),()=>{let next=hmState();if(!HMRoomGuests.available(next,id)){if(!HMKeepsakes.read(next.keepsakes).includes(id)&&HMKeepsakes.available(next,id))next=HMKeepsakes.collect(next,id);if(HMKeepsakes.read(next.keepsakes).includes(id)&&!HMRoomGuests.available(next,id))next=HMDisplay.toggle(next,id)||next;if(!HMRoomGuests.available(next,id)){list.querySelector('.guestNote736').textContent='友情の 宝物を もらって かざると よべるよ。';return}}hmGuestVisit(id,next)}))}for(const id of HMKeepsakes.read(n.keepsakes)){const shown=HMDisplay.read(n.displayKeepsakes,n.keepsakes).includes(id);const b=btn(HMKeepsakes.items[id][0]+'：'+(shown?'しまう':'かざる'),()=>{if(change('hmCampaign',HMDisplay.toggle(hmState(),id)))refresh()});b.setAttribute('aria-pressed',String(shown));list.append(b)}list.append(btn('ゆうじょう アルバム',()=>HMFriends1423.openAlbum(g,refresh)),btn('とじる',()=>detail.remove()))}
+ }));for(const id of Object.keys(HMRoomGuests.stories)){if(id===g||!HMLife.available(n,id))continue;list.append(btn(hmFriendNames[id]+'を よぶ'+(HMRoomGuests.available(n,id)?'':'（じょうけん）'),()=>{let next=hmState();if(!HMRoomGuests.available(next,id)){if(!HMKeepsakes.read(next.keepsakes).includes(id)&&HMKeepsakes.available(next,id))next=HMKeepsakes.collect(next,id);if(HMKeepsakes.read(next.keepsakes).includes(id)&&!HMRoomGuests.available(next,id))next=HMDisplay.toggle(next,id)||next;if(!HMRoomGuests.available(next,id)){list.querySelector('.guestNote736').textContent='友情の 宝物を もらって かざると よべるよ。';return}}hmGuestVisit(id,next)}))}for(const id of HMKeepsakes.read(n.keepsakes)){const shown=HMDisplay.read(n.displayKeepsakes,n.keepsakes).includes(id);const b=btn((HMFriends1423.relics?.[id]?.[0]||HMKeepsakes.items[id][0])+'：'+(shown?'しまう':'かざる'),()=>{if(change('hmCampaign',HMDisplay.toggle(hmState(),id)))refresh()});b.setAttribute('aria-pressed',String(shown));list.append(b)}list.append(btn('たからものを かざる',()=>HMFriends1423.openAlbum(g,refresh,'treasure')),btn('とじる',()=>detail.remove()))}
   panel.querySelector('.roomBody755').append(detail);refresh();
  }
  function render(f,selected='',pick='',visit=false,saveFailed=false){
@@ -65,6 +65,7 @@ if(typeof app!=='undefined')(()=>{
      if(['wall','floor'].includes(slot)){writeFailed=false;HMRoom753.finish(a,slot,id);redraw()}
      else window.roomShopPlace845(f,id);
     }});
+   if(ribbon&&typeof HMFriends1423!=='undefined')HMFriends1423.roomMagic?.(stage,live);
    if(ribbon&&typeof HMFriends1423!=='undefined')HMFriends1423.door(nav,live,()=>{if(live())render(f,selected,pick,true)});window.scrollTo(0,0);return;}
   const controls=el('section','roomControls755');const tabs=el('div','roomTabs755 '+(ribbon?'roomTabs720':'friendTabs741'));const shelf=el('div','roomShelf755'),items=el('div','roomItems755 roomChoices499');const actions=el('div','roomActions755');
   HMRoom754.tabs(tabs,p.category,key=>{if(!live())return;p.category=key;p.scroll=0;p.scrollY=0;redraw()},HMRoom754.categories,(b,key,label)=>{b.className='roomTab755';if(ribbon)b.dataset.category720=key;b.append(makeImage(icons[key],''));b.prepend(b.lastChild);b.setAttribute('aria-label',label)});
@@ -76,6 +77,19 @@ if(typeof app!=='undefined')(()=>{
     b.dataset[ribbon?'id':'fpick']=d.id;b.setAttribute('aria-pressed',String(active));b.innerHTML=roomMark499(d)+`<small>${esc(d.name)}</small>`;b.classList.toggle('placed755',!!placed.length);
     if(placed.length){const badge=el('span','roomPlaced973',placed.length+'こ');badge.setAttribute('aria-hidden','true');b.append(badge)}
     b.setAttribute('aria-label',d.name+'、'+placed.length+'こ かざり中、'+(nextItem?'おく':'えらぶ'));items.append(b)
+   }
+   if(ribbon&&p.category==='furniture'&&typeof HMFriends1423!=='undefined'&&HMFriends1423.relics){
+    const n=hmState();
+    for(const id of HMKeepsakes.read(n.keepsakes)){
+     const [title,icon]=HMFriends1423.relics[id],shown=HMDisplay.read(n.displayKeepsakes,n.keepsakes).includes(id);
+     const b=btn('',()=>{
+      const next=HMDisplay.toggle(hmState(),id);
+      if(!next||!hmCommit865(next)){b.textContent='もういちど';return}
+      p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;redraw();
+     },'roomItem755');
+     b.append(HMFriends1423.relicArt(id),el('small','',title+(shown?'を しまう':'を かざる')));
+     b.setAttribute('aria-pressed',String(shown));items.append(b);
+    }
    }
    if(!items.children.length)items.append(el('p','roomEmpty755','まだ もっていないよ。お店で さがそう！'));
   }
@@ -190,7 +204,7 @@ const id=pick||selected;if(HMRoom816.isWindow(id)&&pick){place.textContent='ま�
    }
   }else p.figureTap1014=false;
   body.append(controls);panel.append(top,body);
-  finishPartial();app.replaceChildren(panel);cast(stage,f);panel.classList.toggle('roomView755',p.view);controls.hidden=p.view;stage.classList.toggle('editing499',!p.view);if(p.view)for(const b of stage.querySelectorAll('button')){b.disabled=true;b.tabIndex=-1}
+  finishPartial();app.replaceChildren(panel);cast(stage,f);if(ribbon&&typeof HMFriends1423!=='undefined')HMFriends1423.roomMagic?.(stage,live,true);panel.classList.toggle('roomView755',p.view);controls.hidden=p.view;stage.classList.toggle('editing499',!p.view);if(p.view)for(const b of stage.querySelectorAll('button')){b.disabled=true;b.tabIndex=-1}
   items.addEventListener('scroll',()=>{if(live()){p.scroll=items.scrollLeft;p.scrollY=items.scrollTop;syncArrows()}},{passive:true});const shelfObserver=new ResizeObserver(()=>{if(!live()){shelfObserver.disconnect();return}syncArrows()});shelfObserver.observe(items);requestAnimationFrame(()=>{if(live()){items.scrollLeft=p.scroll;items.scrollTop=p.scrollY||0;syncArrows();const active=tabs.querySelector('[aria-pressed=true]');if(active){const b=active.getBoundingClientRect(),r=tabs.getBoundingClientRect();if(b.left<r.left||b.right>r.right)tabs.scrollLeft+=b.left-r.left}}});
   // The panel only exposes names, layering and tap placement. Dragging needs no mode.
   const canDragFigure=()=>live()&&!p.view&&!pick&&!p.figureTap1014&&!p.furnitureTap1016;

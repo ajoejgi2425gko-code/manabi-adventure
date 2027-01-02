@@ -33,8 +33,8 @@ if(typeof app!=='undefined')(()=>{
 })();
 
 // Common stage markup, finish painting and geometry for every room; character and guest layers remain caller-supplied.
-function roomStage753(f,edit,selected=''){
- const a=roomAdapter753(f).read(),friend=f!=='ribbon';
+function roomStage753(f,edit,selected='',snapshot=null){
+ const a=snapshot||roomAdapter753(f).read(),friend=f!=='ribbon';
  return `<div class="roomFree499 ${edit?'editing499':''} ${friend?'friendRoom551':''}" data-room753="${esc(f)}" aria-label="おへや"><span class="finishWall643" aria-hidden="true"></span><span class="finishFloor643" aria-hidden="true"></span>${HMRoom753.pieces(a.positions,roomCatalog499(),selected,edit,roomSize526,roomDepth565,roomMark499,esc,friend)}</div>`;
 }
 function roomPaint753(stage,active){if(!stage)return;HMRoomFinish687.paint(stage,active);const wall=stage.querySelector('.finishWall643');const patterned=/^wallpattern[1-8]$/.test(active.wall||'');wall?.classList.toggle('pattern705',patterned);if(patterned)stage.style.setProperty('--wall544','transparent');}

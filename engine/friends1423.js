@@ -446,6 +446,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
  }
  function proposal(f){
   const p=data(f),i=pendingChapter(f);
+  if(mission(f).ready)return ['quest','おれいが あるよ！','おねがいを かなえてくれて ありがとう！','おれいへ','quest'];
   if(i>=0&&p.lastInvite1465!=='chapter')return ['chapter','つづきを よもう！','「'+projects[f][i][0]+'」の つづき、ふたりで はじめよう！','いっしょに よむ','home'];
   const key=favorites[f],game=key==='memory'?memoryName:tableNames[key];
   const options=[
@@ -497,9 +498,131 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
  const stamp=(id,text)=>({id,text});
  function mail(f){
   const row=cast[f],letters=journal(f);
-  const id='day'+day();
-  if(!letters.some(x=>x.id===id))letters.unshift(stamp(id,row[10+(day()-1)%2]));
+  const base='day'+day(),today=dateKey(),existing=letters.find(x=>x.id===base);
+  const id=existing?.date&&existing.date!==today?base+'@'+today:base;
+  const seed=day()+friendOrder.indexOf(f)+new Date().getDate();
+  if(!letters.some(x=>x.id===id))letters.unshift({...stamp(id,row[10+(day()-1)%2]),date:today,invite:seed%2?'tea':'visit',parcel:seed%3===0});
   return letters.slice(0,32);
+ }
+ // One shared activity record per friend. Store only recipe IDs, never canvas data.
+ const relics={
+  aqua:['あわの ランプ','🫧','○','わあ、あわの なかに おさかなが みえるよ！','あおい しずく'],
+  flare:['ほのおの だんろ','🔥','♨','ほのおと いっしょに ダンスしよう！','ひだまり'],
+  flora:['まほうの うえきばち','🪴','✿','ふたりで そだてた おはな、さいたね！','はなかんむり'],
+  luna:['つきの オルゴール','🌙','♫','この おと、ゆめの なかでも きこえるよ。','つきあかり'],
+  stella:['ほしぞらの ドーム','🔮','✦','ほら、ふたりの ながれぼし！','ほしくず']
+ };
+ const frames1473=['ハート','しずく','おはな','ほし'];
+ const locations=f=>[['おへや','ribbon-room'],[cast[f][0],cast[f][1]],['つきの にわ','bg-castle-night'],['もり','bg-forest'],['いずみ','bg-pond-after']];
+ const season=()=>Math.floor(((new Date().getMonth()+10)%12)/3);
+ const festivals=['さくらの ピクニック','なつの ほたるがり','もみじの さんぽ','ゆきの おしろ'];
+ const dateKey=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+ const shots=f=>Array.isArray(data(f).shots1473)?data(f).shots1473.filter(x=>x&&typeof x==='object').slice(0,12):[];
+ const friendOrder=['aqua','flare','flora','luna','stella'];
+ const jobs=[
+  ['room','おへやの かぐを うごかして、ダンスの ばしょを つくろう！','もようがえ'],
+  ['game','どの あそびでも いいよ。いっかい かってみて！','あそぶ'],
+  ['tea','ふたりで おやつを たべたいな。おちゃかいを ひらいてね！','おちゃかい'],
+  ['match','ふたりとも まほうの ふくで しゃしんを とりたいな！','しゃしんを とる'],
+  ['star','ほしの わくで いっしょに しゃしんを とろう！','しゃしんを とる']
+ ];
+ function roomMark(){
+  return JSON.stringify([s.roomFree499,s.hmCatalog349?.active,s.roomWindow816?.ribbon,s.roomFigures1012?.ribbon]);
+ }
+ function mission(f){
+  const p=data(f),count=number(p.done1473),q=p.task1473;
+  const best=bond(f)>=HMLife.bondMax;
+  const index=q?.index??(best&&count%2===0?5:(friendOrder.indexOf(f)+count)%5);
+  const [kind,request,action]=jobs[index]||['trip','しんゆうの きみと「'+festivals[q?.season??season()]+'」に いきたいな！','ふたりで でかける'];
+  const ready=!!q&&(kind==='tea'?number(p.teas1473)>q.base:kind==='game'?number(p.wins)>q.base:kind==='room'?roomMark()!==q.base:!!q.met);
+  const wait=!q&&p.last1473===dateKey()&&p.day1473===day();
+  return {count,index,kind,request,action,ready,wait,q};
+ }
+ function accept(f){
+  const m=mission(f);if(m.wait||m.q)return false;
+  const base=m.kind==='room'?roomMark():m.kind==='game'?number(data(f).wins):number(data(f).teas1473);
+  return commit(f,{task1473:{index:m.index,base,season:season()}});
+ }
+ function collect(f){
+  const m=mission(f);if(!m.ready)return false;
+  const id='thanks'+(m.count+1),bonus=bond(f)>=HMLife.bondMax;
+  const text=['おへや、ひろく なったね！','すごい！ こんどは まけないよ。','おやつ、おいしかったね。','おそろいの ふく、うれしかったよ。','ほしの しゃしん、たからものに するね。','ふたりの おでかけ、わすれないよ。'][m.index];
+  const note={id,text:text+' ありがとう！ おれいを いれたよ。',parcel:true,best:bonus};
+  return commit(f,{task1473:null,done1473:m.count+1,last1473:dateKey(),day1473:day(),
+   mail:[note,...mail(f)].slice(0,32)},bonus?0:1);
+ }
+ function clothes(f){
+  const a=[['いつもの','assets/ch-ribbon-casual.webp'],['まほう','assets/ch-ribbon-magic.webp']];
+  if(typeof HMDress644!=='undefined')for(const d of HMDress644.items)if(s.hmDressOwned644?.includes(d.id))a.push([d.name||'ドレス',d.art,d.id]);
+  return a;
+ }
+ const guestClothes=f=>['ch-'+f+'-casual',({aqua:'ch-aqua-magic',flare:'ch-flare-normal',flora:'ch-flora-normal',luna:'ch-luna',stella:'ch-stella'})[f]];
+ function printShot(f,x){
+  const card=E('div','snap1473 border'+number(x.frame)+(x.special?' shine1473':''));
+  const bg=locations(f)[number(x.bg)]||locations(f)[0];
+  card.style.backgroundImage='url("assets/'+bg[1]+'.webp")';
+  if(x.bg===0&&typeof roomAdapter753==='function'){
+   const adapter=roomAdapter753('ribbon'),scene=x.room?adapter.normalize(x.room):adapter.read();
+   const t=document.createElement('template');t.innerHTML=roomStage753('ribbon',false,'',scene);
+   const layer=t.content.firstElementChild;
+   roomPaint753(layer,scene.finish);roomGeometry753(layer,scene.finish);
+   layer.inert=true;layer.setAttribute('aria-hidden','true');card.append(layer);
+  }
+  const a=img('ch-ribbon-casual'),b=img(guestClothes(f)[x.guest===1?1:0]);
+  const look=clothes(f).find(v=>x.id!=null&&v[2]===x.id)||clothes(f)[x.magic?1:0];
+  a.src=look[1];a.alt='リボン';b.alt=name(f);
+  if(x.pose===1){a.src='assets/ribbon-casual-joy.webp';b.src='assets/'+cast[f][2]+'.webp'}
+  if(x.pose===2){a.src='assets/ch-ribbon-casual-seat688.webp';b.src='assets/ch-'+f+'-casual-seat'+(f==='aqua'||f==='luna'?692:688)+'.webp'}
+  if(x.pose===3){a.src='assets/ribbon-magic-joy.webp';b.src='assets/ch-'+f+'-'+(f==='flare'?'smile':'joy')+'.webp'}
+  if(x.pose===4){a.src='assets/ribbon-magic-joy.webp';b.src='assets/'+cast[f][2]+'.webp';card.classList.add('duet1473')}
+  if(x.special){a.src='assets/tea1004-ribbon-seat.webp';b.src='assets/exp1178/'+f+'-tea-'+(x.pose===4?'wave':'joy')+'.webp'}
+  const mark=['♡','♦','✿','★'][x.frame]||'♡';
+  card.append(a,b,E('span','',mark+'　'+(x.special?relics[f][4]:frames1473[x.frame])+'　'+mark));
+  return card;
+ }
+ function relicArt(k){
+  const palette={aqua:'#4cbce8',flare:'#fe7947',flora:'#62bc84',luna:'#aa7cec',stella:'#6866cd'};
+  const paths={
+   aqua:'<path d="M26 18Q4 34 14 48Q32 63 50 48Q60 34 38 18Z"/><g fill="#ecffff" stroke="#5aabcf"><circle cx="27" cy="39" r="6"/><circle cx="38" cy="30" r="4"/><circle cx="39" cy="45" r="3"/></g><path fill="#ffc466" d="M15 20L32 6L49 20Z"/>',
+   flare:'<rect x="7" y="18" width="50" height="38" rx="6"/><path fill="#722956" d="M16 53V34Q32 15 48 34V53Z"/><path fill="#ffbd44" d="M24 51Q15 44 27 35L27 42L35 27Q53 46 38 51Z"/><rect x="4" y="12" width="56" height="9" rx="3" fill="#ffdd85"/>',
+   flora:'<path d="M32 42Q5 36 10 22Q28 22 32 42Q34 23 55 22Q54 39 32 42"/><path fill="#ff99c6" d="M32 12C10 -2 9 23 22 23Q19 36 32 29Q48 37 43 23C59 15 44 1 32 12"/><circle cx="32" cy="19" r="6" fill="#ffed91"/><path fill="#ffb0bd" d="M14 37H50L43 57H21Z"/>',
+   luna:'<path fill="#ffdf75" d="M37 5Q3 15 19 35Q37 53 51 22Q26 33 37 5Z"/><path d="M10 40Q32 32 54 40L49 56H15Z"/><path fill="#fff" d="M46 6L49 13L56 15L49 17L46 24L43 17L36 15L43 13Z"/>',
+   stella:'<path d="M6 46C6 -2 58 -2 58 46Z"/><path fill="#fff199" d="M32 10L37 23L51 23L40 32L44 43L32 36L20 43L24 32L13 23L27 23Z"/><rect x="5" y="45" width="54" height="11" rx="5"/>'
+  };
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#aa6a45" stroke-width="1.6" stroke-linejoin="round" fill="'+palette[k]+'">'+paths[k]+'<rect x="11" y="54" width="42" height="5" rx="2" fill="#ffdc7d"/><path fill="#ff6196" d="M32 49C21 40 19 54 32 59C45 54 43 40 32 49Z"/></svg>';
+  return Object.assign(E('img','charm1473'),{alt:relics[k][0],src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ }
+ function roomMagic(stage,live,editor=false){
+  if(!stage||typeof HMDisplay==='undefined')return;
+  stage.querySelector('.rack1473')?.remove();
+  const n=hmState(),list=HMDisplay.read(n.displayKeepsakes,n.keepsakes).filter(available);
+  const wall=s.wall1473;
+  if(!list.length&&!(wall&&Object.hasOwn(cast,wall.f)&&available(wall.f)))return;
+  const rack=E('div','rack1473');
+  if(wall&&Object.hasOwn(cast,wall.f)&&available(wall.f)){
+   const pic=button('',()=>{if(live())open(wall.f,'studio')});
+   pic.className='wall1473';pic.setAttribute('aria-label','かざった しゃしん');pic.append(printShot(wall.f,wall));rack.append(pic);
+  }
+  for(const k of list){
+   const [title,icon,star,comment]=relics[k];
+   const b=button(icon,()=>{
+    if(!live())return;
+    stage.querySelector('.spell1473')?.remove();
+    const fx=E('div','spell1473 spell-'+k);
+    for(let i=0;i<16;i++){
+     const dot=E('i','',star);dot.style.left=(4+i*37%91)+'%';dot.style.animationDelay=(i%6)*.13+'s';fx.append(dot);
+    }
+    const together=s.roomFriend736===k;
+    fx.append(E('strong','',together?name(k)+'「'+comment+'」':title));
+    stage.append(fx);
+    if(together&&s.storyAutoVoice611!==false)speak(comment,name(k));
+    if(typeof HMAudio!=='undefined')HMAudio.play(k==='luna'?'moon':'heart');
+    setTimeout(()=>fx.remove(),3200);
+   });
+   b.textContent='';b.append(relicArt(k));b.title=title;b.setAttribute('aria-label',title);rack.append(b);
+  }
+  for(const event of ['pointerdown','pointerup','click'])rack.addEventListener(event,e=>e.stopPropagation());
+  if(editor)rack.inert=true;stage.append(rack);
  }
  function changes(f,fields){
   return {...s.friends1423,[f]:{...data(f),...fields}};
@@ -535,8 +658,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   const letters=mail(f),letter=letters.find(x=>x.id===id);
   if(!letter||letter.answer!==undefined||![0,1].includes(i))return false;
   const surprise=id==='play'&&!data(f).surprise;
-  const present=letter.present&&!data(f).returned,item=surprise?HMKingdomData.friends[f].gift:present?cast[f][12]:null;
-  return commit(f,{...(present?{firstExchange:day(),firstGift:letter.item,exchangeLook:outfit(s,f)}:{}),mail:letters.map(x=>x===letter?{...x,answer:i,got:item}:x),surprise:surprise||!!data(f).surprise,returned:present||!!data(f).returned},0,item);
+  const present=letter.present&&!data(f).returned,item=letter.parcel||surprise?HMKingdomData.friends[f].gift:present?cast[f][12]:null;
+  return commit(f,{...(letter.best?{best1473:true}:{}),...(letter.invite?{answer1473:{day:day(),date:dateKey(),i,invite:letter.invite}}:{}),...(present?{firstExchange:day(),firstGift:letter.item,exchangeLook:outfit(s,f)}:{}),mail:letters.map(x=>x===letter?{...x,answer:i,got:item}:x),surprise:surprise||!!data(f).surprise,returned:present||!!data(f).returned},0,item);
  }
  function complete(f,kind,choice){
   const row=cast[f],p=data(f),letters=mail(f),points=kind==='game'?2:1;
@@ -558,6 +681,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }else{
    if(!['talk','advice'].includes(kind)||![0,1,2].includes(choice))return false;
    fields.turn=number(p.turn)+1;fields.last=choice;
+   if(p.answer1473&&(p.answer1473.day!==day()||p.answer1473.date!==dateKey()))fields.answer1473=null;
    fields.topic=topic(f,kind);
    fields[kind+'Cursor']={day:day(),at:topics[kind].indexOf(fields.topic)};
    if(kind==='advice'&&!p.advised)fields.advised=true;
@@ -593,7 +717,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    button('おへや',jump('visit')),
    button('きせかえ',()=>{if(owner===s&&available(f))friendDress552(f)}),
    button('おちゃかい',()=>{if(owner===s&&available(f)&&teaGuests357().includes(f))teaStart357(f)}),
-   button('ゆうじょう アルバム'+(fresh||unanswered?'　✉ おてがみ':ready?'　🎁':''),jump('album')));
+   button('しゃしんを とる',jump('studio')));
+  const task=mission(f),inbox=E('div','post1473');
+  inbox.append(button(task.ready?'✦ できたよ！':task.wait?'♡ ありがとう':task.q?'♡ つづき':'♡ おねがい',jump('quest')));
+  if(fresh||unanswered||ready)inbox.append(button(fresh||unanswered?'✉ おてがみ':'🎁 おくりもの',jump(fresh||unanswered?'mail':'treasure')));
+  box.append(inbox);
   const meter=detail.querySelector('.bondPanel896');if(meter)meter.after(box);else detail.prepend(box);
  }
  function door(nav,live,refreshRoom){
@@ -611,11 +739,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   });
   b.plan1465=plan;b.className='knock1423';nav.prepend(b);
  }
- function openAlbum(preferred,refreshRoom){
+ function openAlbum(preferred,refreshRoom,start='album'){
   const availableIds=Object.keys(cast).filter(available);
   const n=hmState();
   const first=availableIds.includes(preferred)?preferred:availableIds.find(k=>HMKeepsakes.available(n,k)&&!HMKeepsakes.read(n.keepsakes).includes(k))||availableIds[0];
-  if(first)open(first,'album',null,refreshRoom);else hmFriendClub();
+  if(first)open(first,start,null,refreshRoom);else hmFriendClub();
  }
  function open(f,page='home',knock=null,refreshRoom,detail=null){
   const originPage=page;
@@ -682,6 +810,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     add('ききたいな',()=>show('secret'));
    }
    if(!extra&&step===4)extra=storyLine(f);
+   const task=mission(f);
+   if(!task.wait){
+    add(task.ready?'おねがい できたよ！':task.q?'おねがいの つづき':'おねがいを きく',quest);
+    if(!extra)extra=task.request;
+   }
    say(answer+(extra?'　'+extra:''));
 
    add('またね',()=>close());
@@ -704,10 +837,11 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(Object.hasOwn(tableNames,page))return show('game');
    if(playing(page))return show(page.slice(0,-1));
    if(['memory','memoryResult','local'].includes(page))return show('game');
+   if(page==='quest'||page==='studio'&&originPage==='quest')return close();
    if(page==='chapter'&&!chapterFromAlbum)return close();
    if(page===originPage||['home','door','invite','talk','advice','visitReply'].includes(page))return close();
    if(page==='result'&&resultFrom==='home')return close();
-   const parents={chapter:'stories',photos:'album',photo:'photos',stories:'photos',treasure:originPage==='door'&&knock?.isConnected?'door':'album',gifts:'treasure',letter:'mail',mail:mailFrom,album:albumFrom,result:resultFrom};
+   const parents={print:'roll',roll:'studio',studio:'album',trip:'quest',chapter:'stories',photos:'album',photo:'photos',stories:'photos',treasure:originPage==='door'&&knock?.isConnected?'door':'album',gifts:'treasure',letter:'mail',mail:mailFrom,album:albumFrom,result:resultFrom};
    show(parents[page]||'home');
   });
   top.append(back,title,btn('よみあげ',()=>speak(line.textContent,name(f))),btn('とじる',()=>close()));
@@ -715,7 +849,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   box.onkeydown=e=>{if(e.key==='Escape')close()};
   line.setAttribute('role','status');side.append(line,actions);box.append(top,stage,side);rest.forEach(x=>x.inert=true);panel.append(box);back.focus();
   function begin(label,joy=false){
-   const scene=['talk','advice','chapter','forever','secret','outing','invite','door','visitReply','letter'].includes(page)||(page==='result'&&resultFrom==='home');
+   const scene=['quest','trip','talk','advice','chapter','forever','secret','outing','invite','door','visitReply','letter'].includes(page)||(page==='result'&&resultFrom==='home');
    box.setAttribute('data-dialog1472',String(scene));
    line.setAttribute('data-speaker',name(f));
    actions.className='actions1423';
@@ -748,6 +882,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     if(ranksAt(before)!==ranksAt(bond(f)))actions.append(E('strong','gain1423','✦ '+ranks[ranksAt(bond(f))]+'に なったよ！'));
     if(kind==='forever'){picture('friend1424-'+f+'.png',row[4]);sparkle();actions.append(E('strong','gain1423','♡ '+row[4]));}
     if(kind==='game'&&pendingChapter(f)>=0)add('✦ おはなしへ',()=>show('home'));
+    if(mission(f).ready)add('おねがい できたよ！',quest);
     if(kind==='game'||kind==='forever')add('アルバムを みる',()=>show('album'));
     if(kind==='game'){
      add('もういちど あそぶ',()=>show(choice?.game?choice.game+choice.mode:choice?'memory'+choice:'local'));
@@ -764,16 +899,18 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   function letter(id){
    const item=mail(f).find(x=>x.id===id);if(!item)return show('mail');
    page='letter';begin('おてがみ',true);
-   const choices=item.id==='talk'?['いつでも きくよ！','いっしょに やってみよう！']:item.id.startsWith('day')?['もっと きかせて！','つぎは いっしょに いこうね！']:['わたしも うれしいよ！','また いっしょに あそぼうね！'];
-   say(item.text);
+   const choices=item.invite?['いっしょに あそぼう！','また こんどね！']:item.id==='talk'?['いつでも きくよ！','いっしょに やってみよう！']:item.id.startsWith('day')?['もっと きかせて！','つぎは いっしょに いこうね！']:['わたしも うれしいよ！','また いっしょに あそぼうね！'];
+   say(item.text+(item.invite==='tea'?' おちゃかいに こない？':item.invite?' わたしの おへやに こない？':''));
    if(item.answer===undefined){
-    if((item.present&&!data(f).returned)||(id==='play'&&!data(f).surprise))actions.append(E('strong','gain1423','♡ おへんじを すると プレゼントが あるよ！'));
+    if(item.parcel||(item.present&&!data(f).returned)||(id==='play'&&!data(f).surprise))actions.append(E('strong','gain1423','♡ おへんじを すると プレゼントが あるよ！'));
     for(let i=0;i<2;i++)add(choices[i],()=>{
      if(!reply(f,id,i)){warn();return}
      changed=true;letter(id);
     });
    }else{
     actions.append(E('p','answer1423','リボン「'+choices[item.answer]+'」'));
+    if(item.invite&&item.answer===0)add(item.invite==='tea'?'おちゃかいへ':'おへやへ',()=>go(()=>item.invite==='tea'?teaStart357(f):roomVisit756(f)));
+    if(item.best)add('しんゆうの ドレスと ポーズで さつえい',()=>{draft={bg:1,guest:1,pose:4,frame:3,special:true};studio()});
     if(item.got&&item.id.startsWith('gift'))add('こうかんの しゃしん',()=>show('photos'));
     if(item.got&&Object.hasOwn(gifts,item.got))actions.append(E('strong','gain1423','♡ '+gifts[item.got]+'を もらったよ！'));
    }
@@ -835,7 +972,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   function present(n){
    begin('たからもの',true);
    say(treasureHint(f,n));
-   const [label,description]=HMKeepsakes.items[f];
+   const label=relics[f][0],description='おへやで タッチすると まほうが でるよ！';
    const owned=HMKeepsakes.read(n.keepsakes).includes(f);
    const shown=HMDisplay.read(n.displayKeepsakes,n.keepsakes).includes(f);
    const ready=HMKeepsakes.available(n,f);
@@ -849,6 +986,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     say(!owned?label+'、たいせつに してね。':shown?'アルバムに しまったよ。':'おへやに かざったよ！');
    }
    if(owned||ready){
+    stage.append(relicArt(f));
     actions.append(E('strong','gain1423','🎁 '+label+(shown?'　かざっているよ':'')));
     if(owned)actions.append(E('span','',description));
     add(!owned?'おくりものを うけとる':shown?'おへやから しまう':'おへやに かざる',update);
@@ -868,6 +1006,104 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(keepsake(k,n)!=='read')return 'ゆうじょうの おてがみを よもう';
    if(hearts<5)return 'なかよし 5 まで あと '+(5-hearts);
    return 'うけとれるよ！';
+  }
+  let draft=null;
+  function quest(){
+   page='quest';begin('ふたりの おねがい',true);
+   const m=mission(f);
+   if(m.wait){say('ありがとう！ また あした、あそぼうね。');add('✉ おれいを よむ',()=>letter('thanks'+m.count));add('しゃしんを とる',()=>show('studio'));return}
+   say(m.ready?'やったね！ おれいの おてがみ、うけとってね。':m.request);
+   if(m.ready){
+    add('✉ おれいを もらう',()=>{
+     if(!collect(f))return warn();
+     changed=true;letter('thanks'+(m.count+1));
+    });
+    return;
+   }
+   add((m.q?'つづき　':'いっしょに　')+m.action,()=>{
+    if(!m.q&&!accept(f))return warn();
+    changed=true;
+    if(m.kind==='room')return go(()=>roomEdit348());
+    if(m.kind==='tea')return go(()=>teaStart357(f));
+    if(m.kind==='game')return show('game');
+    if(m.kind==='trip')return trip();
+    draft=null;show('studio');
+   });
+   if(m.q)add('あとで あそぶ',()=>close());
+   else add('また こんど',()=>close());
+  }
+  function trip(){
+   const q=data(f).task1473;if(!q)return;
+   page='trip';begin(festivals[q.season],true);
+   picture('cg-friend-'+f+'.webp',festivals[q.season]);
+   const [msg,a,b,one,two]=[
+    ['さくらの はなびら、なにに しよう？','おしばな','かんむり','おてがみに はさんで おくるね。','ふたりとも はるの おひめさまだね！'],
+    ['ほたるが ひかったよ！','そっと みまもる','ひかりで おへんじ','てのひらに とまったよ！','ほたると おはなし できたね！'],
+    ['もみじが ひらひら。なにを つくる？','しおり','はっぱの ふね','おなじ ページを ひらこうね！','ふたりの ふね、ならんで すすむよ。'],
+    ['ゆきの おしろに だれを よぶ？','ミティ','みんな','ちいさな あしあとが つづいてる！','おしろが にぎやかに なったね！']
+   ][q.season];
+   say(msg);
+   [a,b].forEach((label,i)=>add(label,()=>{
+    if(data(f).task1473!==q||!commit(f,{task1473:{...q,met:true},outing1473:{season:q.season,choice:i}}))return warn();
+    changed=true;begin('しんゆうの おでかけ',true);say(i?two:one);add('おれいへ',quest);
+   }));
+  }
+  function studio(){
+   const looks=clothes(f),m=mission(f),best=!!data(f).best1473;
+   const active=outfit(s,f);
+   draft??={bg:1,guest:active.friend,id:looks.find(x=>x[2]===active.dress)?.[2],magic:false,pose:0,frame:0,special:false};
+   const x=draft;
+   page='studio';begin('しゃしんを とる');
+   stage.replaceChildren(printShot(f,x));actions.className='actions1423 camera1473';
+   const need=m.q&&!m.ready&&['star','match'].includes(m.kind);
+   line.textContent=need?m.request:'ふたりの すがたを えらんでね。 ほぞん '+shots(f).length+' / 12';
+   function change(label,fn){add(label+' ›',()=>{const y=actions.scrollTop;fn();studio();actions.scrollTop=y})}
+   add('✦ この しゃしんを とる',()=>{
+    if(page!=='studio')return;
+    const all=shots(f),shot={...x,day:day()};
+    if(x.bg===0&&typeof roomAdapter753==='function')shot.room=roomAdapter753('ribbon').read();
+    function take(replace){
+     if(page!=='studio'||shots(f).length!==all.length)return;
+     const met=m.q&&((m.kind==='match'&&!x.special&&((!x.pose&&x.magic&&x.guest===1)||x.pose===3||x.pose===4))||(m.kind==='star'&&x.frame===3));
+     const next=[shot,...all.filter((_,i)=>i!==replace)];
+     if(!commit(f,{shots1473:next,...(met?{task1473:{...m.q,met:true}}:{})}))return warn();
+     changed=true;viewShot(0);
+    }
+    if(all.length<12)return take(-1);
+    line.textContent='いっぱいだよ。いれかえる しゃしんを えらんでね。';
+    actions.replaceChildren();add('やめる',studio);
+    all.forEach((t,i)=>add((i+1)+'　'+locations(f)[t.bg][0]+'　'+t.day+'にちめ',()=>{
+     stage.replaceChildren(printShot(f,t));actions.replaceChildren();add('この しゃしんと いれかえる',()=>take(i));add('やめる',studio);
+    }));
+   });
+   const at=x.id!=null?Math.max(0,looks.findIndex(v=>v[2]===x.id)):x.magic?1:0;
+   change('リボン　'+(x.pose?'ポーズちゅう':looks[at][0]),()=>{const i=(at+1)%looks.length;x.special=false;x.pose=0;x.magic=i===1;x.id=looks[i][2]});
+   change(name(f)+'　'+(x.pose?'ポーズちゅう':x.guest?'まほう':'いつもの'),()=>{x.special=false;x.pose=0;x.guest=1-x.guest});
+   change('しぐさ　'+['そのまま','にっこり','おすわり','へんしん','しんゆうポーズ'][x.pose],()=>{x.special=false;x.pose=(x.pose+1)%(best?5:4)});
+   change('ばしょ　'+locations(f)[x.bg][0],()=>x.bg=(x.bg+1)%locations(f).length);
+   change('わく　'+frames1473[x.frame],()=>x.frame=(x.frame+1)%4);
+   if(best)change('おちゃかい ドレス　'+(x.special?'きているよ':'きてみる'),()=>{x.special=!x.special;x.pose=x.special?4:0});
+   add('とった しゃしん',()=>show('roll'));
+   add('ゆうじょう アルバム',()=>show('album'));
+  }
+  function roll(){
+   begin('とった しゃしん');const all=shots(f);
+   line.textContent=all.length?'しゃしんを えらぶと おへやに かざれるよ。':'はじめの １まいを とろう！';
+   if(all.length)stage.replaceChildren(printShot(f,all[0]));
+   add('しゃしんを とる',studio);
+   all.forEach((x,i)=>add((i+1)+'　'+locations(f)[x.bg][0]+'　'+frames1473[x.frame]+'　'+x.day+'にちめ',()=>viewShot(i)));
+  }
+  function viewShot(i){
+   const x=shots(f)[i];if(!x)return show('roll');
+   page='print';begin('きねんしゃしん',true);stage.replaceChildren(printShot(f,x));sparkle();
+   const framed=s.wall1473?.f===f&&JSON.stringify({...x,f})===JSON.stringify(s.wall1473);
+   line.textContent=framed?'おへやに かざっているよ。':'ふたりで ぱちり！';
+   if(mission(f).ready)add('✦ おねがい できたよ！',quest);
+   add(framed?'おへやから しまう':'おへやに かざる',()=>{
+    if(!commitFields1399({wall1473:framed?null:{...x,f}}))return warn();
+    changed=true;viewShot(i);
+   });
+   add('とりなおす',studio);add('とった しゃしん',()=>show('roll'));add('おへやを みる',()=>go(()=>roomVisit756('ribbon')));
   }
   function album(){
    const n=hmState(),p=data(f),photos=memories(f).filter(x=>x[1]).length;
@@ -923,6 +1159,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    const p=data(f),n=hmState(),items=memories(f);
    begin('しゃしん　'+items.filter(x=>x[1]).length+' / 4',true);
    say('♥ は しゃしん。♡ を おすと あつめかたが わかるよ。');
+   if(shots(f).length)add('ふたりの しゃしん '+shots(f).length+'まい',()=>show('roll'));
    if((number(p.turn)&&integerChoice(p.last)&&chats[f][p.topic])||chapters.some(mark=>integerPick(p.project1463?.[mark]?.choice))||albumLinks(true))add('よんだ おはなし',()=>show('stories'));
    for(const [label,ready,date,key] of items){
     const caption=label+(date?'　'+date+'にちめ':'');
@@ -1001,7 +1238,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    };
    const q=messages[f];
    const recall=integerPick(p.doorChoice1465)?'このまえは「'+q[3+p.doorChoice1465]+'」だったね。':'リボンちゃん、あそびに きたよ！ ';
-   say(canEnter?'リボンちゃん！ '+(p.welcomed1465?row[8]:'おへやの '+HMKeepsakes.items[f][0]+'を みせて！'):recall+q[0]);
+   say(bond(f)>=100?'しんゆうの リボンに あいたくて きちゃった！ '+row[8]:canEnter?'リボンちゃん！ '+(p.welcomed1465?row[8]:'おへやの '+relics[f][0]+'を みせて！'):recall+q[0]);
    if(canEnter)add('おへやに どうぞ',()=>respond({visit:day(),welcomed1465:true},()=>close(false),true));
    else{
     for(const choice of [0,1])add(q[3+choice],()=>respond({visit:day(),doorChoice1465:choice},()=>{
@@ -1011,6 +1248,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     }));
     add('おへやに よぶには？',()=>show('treasure'));
    }
+   if(bond(f)>=100&&!mission(f).wait)add('しんゆうの おねがい',()=>respond({visit:day()},quest));
    if(canEnter)add('いっしょに あそぶ',()=>respond({visit:day()},()=>show(favorites[f])));
    add('また こんど',()=>respond({visit:day()},()=>close()));
   }
@@ -1019,6 +1257,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    if(next==='album'&&page==='result')albumFrom=resultFrom;
    if(next==='mail'&&!['letter','mail'].includes(page)){mailPage=0;mailFrom=page==='result'?resultFrom:page==='photo'?'photos':page;}
    if(next==='local'&&f==='aqua')next='memory';
+   if(next==='home'&&mission(f).ready&&pendingChapter(f)<0)return quest();
    if(next==='home'){
     const pending=pendingChapter(f);
     if(pending>=0)return chapter(pending);
@@ -1034,6 +1273,9 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     return;
    }
    if(page==='invite')return invitation();
+   if(page==='quest')return quest();
+   if(page==='studio')return studio();
+   if(page==='roll')return roll();
    if(page==='album')return album();
    if(page==='photos')return photos();
    if(page==='treasure')return present(hmState());
@@ -1043,7 +1285,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     const n=hmState(),owned=HMKeepsakes.read(n.keepsakes),display=HMDisplay.read(n.displayKeepsakes,n.keepsakes);
     say('なかまを えらぶと、そのこの アルバムが ひらくよ。');
     for(const k of Object.keys(cast)){
-     const status=owned.includes(k)?HMKeepsakes.items[k][0]+(display.includes(k)?'　かざっているよ':''):treasureHint(k,n);
+     const status=owned.includes(k)?relics[k][0]+(display.includes(k)?'　かざっているよ':''):treasureHint(k,n);
      const tile=add(name(k)+'　'+status,()=>{
       if(k===f)return show('album');
       close();
@@ -1086,8 +1328,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
      actions.append(E('strong','gain1423',answered?'おへんじ したよ':'おへんじを かこう'));
      for(const item of group){
       const id=item.id;
-      const label=id.startsWith('gift')?(gifts[item.item]||'おくりもの')+'の おれい　#'+id.slice(4):
-       id.startsWith('day')?id.slice(3)+'にちめの おてがみ':id==='play'?'あそんだ きねん':id==='talk'?'そうだんの おれい':'しんゆうの やくそく';
+      const label=id.startsWith('thanks')?'おねがいの おれい #'+id.slice(6):id.startsWith('gift')?(gifts[item.item]||'おくりもの')+'の おれい　#'+id.slice(4):
+       id.startsWith('day')?id.includes('@')?id.split('@')[1]+'の おてがみ':id.slice(3)+'にちめの おてがみ':id==='play'?'あそんだ きねん':id==='talk'?'そうだんの おれい':'しんゆうの やくそく';
       add((answered?'✓ ':'♡ ')+label,()=>letter(id));
      }
     }
@@ -1097,7 +1339,9 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     const i=topic(f,page),q=chats[f][i];
     const greeting=['','リボンちゃん、','ねえ、ふたりで かんがえよう。','しんゆうの きみに きいてほしいな。','リボンちゃんと はなすと ほっとするよ。','きみになら いえるよ。','ふたりなら きっと できるね！'][level];
     const kind=page,ticket=serial;
-    say(greeting+q[0]+'　'+wishes[f][i][1]);
+    const last=p.answer1473;
+    const after=last&&((last.day!==day()||last.date!==dateKey()))?(last.i?'おへんじ ありがとう！ また こんど あそぼうね。':last.invite==='tea'?'おちゃかいの おやつ、なにに しよう？':'おへやで あそぶの、たのしみ！'):'';
+    say(after+greeting+q[0]+'　'+wishes[f][i][1]);
     for(let j=0;j<3;j++)add(q[1+j*2],()=>{if(serial===ticket)reward(kind,j,q[2+j*2])});
     return;
    }
@@ -1713,5 +1957,5 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }
   const stars=points.map(([x,y],j)=>point(String(j+1),x,y,()=>{if(i%2===0)link(j)}));
  }
- return {wishes,track,invite,topic,topics,memories,storyLine,entry,door,open,openAlbum,sendGift,ranksAt,mail,reply,complete,game,cast,chats,hello};
+ return {relics,relicArt,roomMagic,mission,accept,collect,shots,printShot,wishes,track,invite,topic,topics,memories,storyLine,entry,door,open,openAlbum,sendGift,ranksAt,mail,reply,complete,game,cast,chats,hello};
 })();

@@ -50,3 +50,13 @@ for(const room of ['ribbon','aqua']){
  c.s=JSON.parse(c.saved);a.equal(undo(),false);a.equal(c.s.hmEconomy.jewels,60);
 }
 console.log('PASS room purchase, figures, furniture, presets, undo, retry and profile isolation');
+
+{
+ c.s={roomFree499:[{id:'lamp',x:32,y:50,scale:1}]};
+ Object.assign(c,{roomSize526:()=>[10,10],roomDepth565:()=>1,roomMark499:()=>'*',esc:String});
+ const frozen=JSON.parse(JSON.stringify(c.roomAdapter753('ribbon').read()));
+ c.s.roomFree499[0].x=68;
+ a.match(c.roomStage753('ribbon',false,'',c.roomAdapter753('ribbon').normalize(frozen)),/left:32%/);
+ a.match(c.roomStage753('ribbon',false),/left:68%/);
+ console.log('PASS photo furniture stays at capture position after editing room');
+}

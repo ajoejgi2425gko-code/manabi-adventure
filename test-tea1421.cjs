@@ -106,8 +106,8 @@ function press(t){const b=find(t);assert.ok(b&&!b.disabled,t);b.click()}
  press('おへやの かべと ゆか');await tick();assert.ok(drawings.includes('assets/room819-heart-wall.webp'));
  press('しゃしん');await tick();press('しゃしんを ほぞん');assert.match(downloads[0],/\.png$/);
  press('おやつ');press('cookie');failure=true;press('fruit');assert.equal(env.s.hmCampaign.life.bonds.aqua,8);assert.equal(env.s.hmTeaMemory361,undefined);
- failure='throw';press('ほぞんを やりなおす');assert.equal(m.saved,false);
- failure=false;press('ほぞんを やりなおす');render();assert.equal(env.s.hmCampaign.life.bonds.aqua,10);assert.equal(env.s.hmTeaMemory361.length,1);assert.equal(env.s.hmTeaMemory361[0].baked,true);
+ failure='throw';press('ほぞんを やりなおす');assert.equal(m.saved,false);assert.equal(env.s.friends1423?.aqua?.teas1473,undefined);
+ failure=false;press('ほぞんを やりなおす');render();assert.equal(env.s.hmCampaign.life.bonds.aqua,10);assert.equal(env.s.friends1423.aqua.teas1473,1);assert.equal(env.s.hmTeaMemory361.length,1);assert.equal(env.s.hmTeaMemory361[0].baked,true);
  const old=env.s;env.s=JSON.parse(saved);assert.equal(env.s.hmCampaign.life.bonds.aqua,10);assert.deepEqual(env.s.hmCampaign.completed,['c1e3']);
  start('mity');render();press('fruit');press('cake');press('cookie');assert.equal(env.s.mityBond1413,2);assert.equal(old.mityBond1413,undefined);
  start('flora');render();press('cookie');press('cake');press('fruit');assert.equal(env.s.hmCampaign.life.bonds.flora,1);
