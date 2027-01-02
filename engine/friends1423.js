@@ -763,8 +763,18 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }
   const btn=(text,fn)=>button(text,()=>{if(live())fn()});
   const add=(text,fn)=>{const b=btn(text,fn);actions.append(b);return b};
-  const say=t=>{line.textContent=t;line.scrollTop=0;if(s.storyAutoVoice611!==false)speak(t,name(f))};
-  const warn=()=>line.textContent='ほぞん できなかったよ。もういちど おしてね。';
+  // Keep variable counters out of clip keys. The replay button uses the same queue.
+  let speech1474=null;
+  function read1474(){
+   const parts=speech1474?.text===line.textContent?speech1474.parts:[line.textContent];
+   if(parts.length>1&&typeof hmSpeakLines1015==='function')return hmSpeakLines1015(parts.map(t=>[name(f),t]));
+   return speak(parts[0],name(f));
+  }
+  const say=(text,parts=[text],automatic=true)=>{
+   line.textContent=text;line.scrollTop=0;speech1474={text,parts:parts.filter(Boolean)};
+   if(automatic&&s.storyAutoVoice611!==false)read1474();
+  };
+  const warn=()=>say('ほぞん できなかったよ。もういちど おしてね。');
   const go=fn=>{close(false);fn()};
   function albumLinks(check=false){
    if(!detail?.querySelectorAll)return;
@@ -815,7 +825,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     add(task.ready?'おねがい できたよ！':task.q?'おねがいの つづき':'おねがいを きく',quest);
     if(!extra)extra=task.request;
    }
-   say(answer+(extra?'　'+extra:''));
+   const message=answer+(extra?'　'+extra:'');
+   say(message,extra&&extra===task.request?[answer,extra]:[message]);
 
    add('またね',()=>close());
   }
@@ -844,7 +855,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    const parents={print:'roll',roll:'studio',studio:'album',trip:'quest',chapter:'stories',photos:'album',photo:'photos',stories:'photos',treasure:originPage==='door'&&knock?.isConnected?'door':'album',gifts:'treasure',letter:'mail',mail:mailFrom,album:albumFrom,result:resultFrom};
    show(parents[page]||'home');
   });
-  top.append(back,title,btn('よみあげ',()=>speak(line.textContent,name(f))),btn('とじる',()=>close()));
+  top.append(back,title,btn('よみあげ',read1474),btn('とじる',()=>close()));
   box.setAttribute('role','dialog');box.setAttribute('aria-label',name(f)+'と すごす');
   box.onkeydown=e=>{if(e.key==='Escape')close()};
   line.setAttribute('role','status');side.append(line,actions);box.append(top,stage,side);rest.forEach(x=>x.inert=true);panel.append(box);back.focus();
@@ -1049,14 +1060,15 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    }));
   }
   function studio(){
-   const looks=clothes(f),m=mission(f),best=!!data(f).best1473;
+   const looks=clothes(f),m=mission(f),best=!!data(f).best1473,entering=page!=='studio'||!draft;
    const active=outfit(s,f);
    draft??={bg:1,guest:active.friend,id:looks.find(x=>x[2]===active.dress)?.[2],magic:false,pose:0,frame:0,special:false};
    const x=draft;
    page='studio';begin('しゃしんを とる');
    stage.replaceChildren(printShot(f,x));actions.className='actions1423 camera1473';
    const need=m.q&&!m.ready&&['star','match'].includes(m.kind);
-   line.textContent=need?m.request:'ふたりの すがたを えらんでね。 ほぞん '+shots(f).length+' / 12';
+   const hint=need?m.request:'ふたりの すがたを えらんでね。';
+   say(hint+(need?'':' ほぞん '+shots(f).length+' / 12'),[hint],entering);
    function change(label,fn){add(label+' ›',()=>{const y=actions.scrollTop;fn();studio();actions.scrollTop=y})}
    add('✦ この しゃしんを とる',()=>{
     if(page!=='studio')return;
@@ -1070,7 +1082,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
      changed=true;viewShot(0);
     }
     if(all.length<12)return take(-1);
-    line.textContent='いっぱいだよ。いれかえる しゃしんを えらんでね。';
+    say('いっぱいだよ。いれかえる しゃしんを えらんでね。');
     actions.replaceChildren();add('やめる',studio);
     all.forEach((t,i)=>add((i+1)+'　'+locations(f)[t.bg][0]+'　'+t.day+'にちめ',()=>{
      stage.replaceChildren(printShot(f,t));actions.replaceChildren();add('この しゃしんと いれかえる',()=>take(i));add('やめる',studio);
@@ -1088,7 +1100,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
   }
   function roll(){
    begin('とった しゃしん');const all=shots(f);
-   line.textContent=all.length?'しゃしんを えらぶと おへやに かざれるよ。':'はじめの １まいを とろう！';
+   say(all.length?'しゃしんを えらぶと おへやに かざれるよ。':'はじめの １まいを とろう！');
    if(all.length)stage.replaceChildren(printShot(f,all[0]));
    add('しゃしんを とる',studio);
    all.forEach((x,i)=>add((i+1)+'　'+locations(f)[x.bg][0]+'　'+frames1473[x.frame]+'　'+x.day+'にちめ',()=>viewShot(i)));
@@ -1097,7 +1109,7 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
    const x=shots(f)[i];if(!x)return show('roll');
    page='print';begin('きねんしゃしん',true);stage.replaceChildren(printShot(f,x));sparkle();
    const framed=s.wall1473?.f===f&&JSON.stringify({...x,f})===JSON.stringify(s.wall1473);
-   line.textContent=framed?'おへやに かざっているよ。':'ふたりで ぱちり！';
+   say(framed?'おへやに かざっているよ。':'ふたりで ぱちり！');
    if(mission(f).ready)add('✦ おねがい できたよ！',quest);
    add(framed?'おへやから しまう':'おへやに かざる',()=>{
     if(!commitFields1399({wall1473:framed?null:{...x,f}}))return warn();
@@ -1341,7 +1353,8 @@ stella:['あたらしい せいざに なまえを つけましょう。','ミ�
     const kind=page,ticket=serial;
     const last=p.answer1473;
     const after=last&&((last.day!==day()||last.date!==dateKey()))?(last.i?'おへんじ ありがとう！ また こんど あそぼうね。':last.invite==='tea'?'おちゃかいの おやつ、なにに しよう？':'おへやで あそぶの、たのしみ！'):'';
-    say(after+greeting+q[0]+'　'+wishes[f][i][1]);
+    const question=greeting+q[0]+'　'+wishes[f][i][1];
+    say(after+question,[after,question]);
     for(let j=0;j<3;j++)add(q[1+j*2],()=>{if(serial===ticket)reward(kind,j,q[2+j*2])});
     return;
    }

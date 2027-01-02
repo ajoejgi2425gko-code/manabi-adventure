@@ -726,3 +726,23 @@ console.log('PASS album: 5 partners, 3 sections, unlock hints, mail retry, treas
  }
  console.log('PASS 5 requests, letter rewards, wardrobe art, camera, room effects, 4 seasons, rollback and retry');
 }
+
+{
+ const spoken=[],queue=[],voices=JSON.parse(read('docs/dev1474/voice.json'));
+ ctx.speak=(text,who)=>spoken.push(JSON.stringify([who,text]));
+ ctx.hmSpeakLines1015=lines=>queue.push(lines);
+ s.storyAutoVoice611=true;
+ for(const f of Object.keys(api.cast)){
+  s.friends1423[f]={};s.hmCampaign.life.bonds[f]=12;
+  api.open(f,'quest');assert.ok(voices[spoken.at(-1)],spoken.at(-1));close();
+  api.open(f,'studio');const auto=spoken.at(-1);assert.ok(voices[auto],auto);
+  const n=spoken.length;tap('わく　');assert.equal(spoken.length,n);
+  modal().children[0].children[2].onclick();assert.equal(spoken.at(-1),auto);
+  tap('この しゃしん');assert.ok(voices[spoken.at(-1)]);close();
+  const daily=api.mail(f).find(x=>x.invite);assert.ok(api.reply(f,daily.id,0));
+  s.hmCampaign.life.day++;api.open(f);assert.ok(voices[JSON.stringify(queue.at(-1)[0])]);close();
+  s.storyAutoVoice611=false;const before=spoken.length;api.open(f,'studio');assert.equal(spoken.length,before);
+  modal().children[0].children[2].onclick();assert.ok(voices[spoken.at(-1)]);assert.equal(spoken.length,before+1);close();s.storyAutoVoice611=true;
+ }
+ console.log('PASS automatic and manual VOICEVOX cues on five friend screens and split next-day speech');
+}
