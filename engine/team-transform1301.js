@@ -73,7 +73,7 @@
    unit.style.setProperty('--jewel',color);
    img.alt=name;
    img.onerror=()=>{img.hidden=true};
-   img.src='assets/ch-'+id+(magic?(form?'-'+form:''):'-casual')+'.webp';
+   img.src=magic&&id!=='ribbon'&&id!=='aqua'?'assets/ch-'+id+'-item1470.png':'assets/ch-'+id+(magic?(form?'-'+form:''):'-casual')+'.webp';
    unit.append(img,make('span','',name));return unit;
   }
   function lineup(magic){

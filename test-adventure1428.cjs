@@ -52,8 +52,8 @@ for(const [f,gate] of [['aqua','c1e4'],['flare','c2e4'],['flora','c3e4']]){
  assert.ok(fs.existsSync('assets/'+early.portrait+'.webp'));
  const late=Q.duoArt(f,[gate]);
  assert.equal(late.useCG,true);
- assert.ok(fs.existsSync('assets/cg-quest1443-'+f+'.png'));
- assert.ok(fs.existsSync('assets/'+late.portrait+'.webp'));
+ assert.equal(late.portrait,f==='aqua'?'ch-aqua-magic':'ch-'+f+'-item1470.png');
+ assert.ok(fs.existsSync('assets/'+late.portrait+(f==='aqua'?'.webp':'')));
 }
 function checkArt(id,error=false){
  const frame=app.querySelector('.art1443'),pic=app.querySelector('.picture1443');
@@ -63,7 +63,7 @@ function checkArt(id,error=false){
   assert.ok(frame.querySelector('.skill1441'));
   frame.click();frame.click();assert.ok(!app.querySelector('.art1443'));return;
  }
- assert.equal(pic.src,'assets/cg-quest1443-'+id+'.png');
+ assert.equal(pic.src,'assets/cg-quest'+(['flare','flora','luna','stella','dawn'].includes(id)?1470:1443)+'-'+id+'.png');
  const bytes=fs.readFileSync(pic.src);
  assert.ok(bytes.readUInt32BE(16)>bytes.readUInt32BE(20));
  if(error)pic.onerror();else frame.click();

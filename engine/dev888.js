@@ -3,10 +3,10 @@
  'use strict';
  const specs=Object.freeze({
   aqua:{base:'assets/ch-aqua-magic.webp',pose:'assets/sprite888/aqua-cast.webp'},
-  flare:{base:'assets/ch-flare-normal.webp',pose:'assets/ch-flare.webp'},
-  flora:{base:'assets/ch-flora-normal.webp',pose:'assets/ch-flora.webp'},
-  luna:{base:'assets/ch-luna.webp',pose:'assets/sprite892/luna-cast.webp'},
-  stella:{base:'assets/ch-stella.webp',pose:'assets/sprite890/stella-cast.webp'}
+  flare:{base:'assets/ch-flare-item1470.png'},
+  flora:{base:'assets/ch-flora-item1470.png'},
+  luna:{base:'assets/ch-luna-item1470.png'},
+  stella:{base:'assets/ch-stella-item1470.png'}
  });
  const limit=600, duration=1350, cached=new Map();
  // A replay can select friends unlocked much later. Only the current chapter
@@ -75,7 +75,7 @@
    victoryArt=new Image();victoryArt.src=cutIn;
   }
   const spec=reaction(a?.run);
-  if(spec&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
+  if(spec?.pose&&a?.owner===s&&a.run.phase==='cast'&&app.querySelector('.combat708 .battle338'))preload(spec.pose).catch(()=>{});
   return ret;
  };
  // The win has already been saved. This scene never casts again or awards jewels.
@@ -139,7 +139,11 @@
   if(!eligible||ret===false||s!==owner||a!==hmAdventureRun||!(a.simple338?.hp<hp)||document.hidden)return ret;
   const stage=app.querySelector('.combat708 .battle338art')||app.querySelector('.victory708 .lastArt708');
   const im=[...(stage?.querySelectorAll('.hmScene img')||[])].find(e=>e.getAttribute('src')===spec.base);
-  if(im)show(im,a,owner,spec);
+  if(im&&spec.pose)show(im,a,owner,spec);
+  else if(im&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   // Keep the item in hand during a successful cast.
+   im.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.24) drop-shadow(0 0 9px #fff3a7)'},{filter:'brightness(1)'}],{duration:680});
+  }
   return ret;
  };
  addEventListener('resize',()=>stop());

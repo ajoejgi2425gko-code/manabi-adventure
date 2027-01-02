@@ -26,7 +26,7 @@ function check(count,magic){
  assert.equal(units.length,count);
  units.forEach((unit,i)=>{
   const img=unit.children[0],suffix=magic?['-magic','-magic','-normal','-normal','',''][i]:'-casual';
-  assert.equal(img.src,'assets/ch-'+team[i]+suffix+'.webp');
+  assert.equal(img.src,magic&&i>=2?'assets/ch-'+team[i]+'-item1470.png':'assets/ch-'+team[i]+suffix+'.webp');
   assert.ok(fs.existsSync(img.src));
  });
 }

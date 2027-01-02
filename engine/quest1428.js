@@ -51,7 +51,7 @@ const HMQuest1428=(()=>{
  function duoArt(friend,completed){
   const gate={aqua:'c1e4',flare:'c2e4',flora:'c3e4'}[friend];
   if(gate&&!completed.includes(gate))return {portrait:'ch-'+friend+'-casual',useCG:false};
-  return {portrait:({aqua:'ch-aqua-magic',flare:'ch-flare',flora:'ch-flora',luna:'sprite892/luna-cast',stella:'sprite890/stella-cast'})[friend],useCG:true};
+  return {portrait:friend==='aqua'?'ch-aqua-magic':'ch-'+friend+'-item1470.png',useCG:true};
  }
  function duet(f,awake){
   const i=team.indexOf(f);
@@ -216,7 +216,7 @@ const HMQuest1428=(()=>{
   return unlocked.length?unlocked[d%unlocked.length]:null;
  }
  const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
- const image=(name,cls)=>Object.assign(el('img',cls),{src:'assets/'+name+'.webp',alt:'',draggable:false});
+ const image=(name,cls)=>Object.assign(el('img',cls),{src:'assets/'+name+(name.endsWith('.png')?'':'.webp'),alt:'',draggable:false});
  function btn(label,fn,cls=''){
   const who=s,b=el('button',cls,label);b.type='button';
   b.onclick=()=>{if(who===s&&b.isConnected&&!b.disabled&&!document.hidden&&matchMedia('(orientation: landscape)').matches)fn(b)};
@@ -255,7 +255,7 @@ const HMQuest1428=(()=>{
   ui.bar.inert=ui.body.inert=true;
   ui.root.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')next.click()};
   ui.root.append(next);next.focus();
-  if(!liveScene)pic.src='assets/cg-quest1443-'+id+'.png';
+  if(!liveScene)pic.src='assets/cg-quest'+(id==='shadow'||id==='aqua'?'1443':'1470')+'-'+id+'.png';
  }
  function scene(id,after=false){
   const place=places[ids.indexOf(id)],field=el('div','field1428');
